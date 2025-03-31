@@ -1,4 +1,8 @@
 @import url(./main.css);
+@import url(./dashboard-today-action.css);
+@import url(./dashboard-activities.css);
+@import url(./dashboard-calendar.css);
+@import url(./dashboard-more.css);
 
 .dashboard-tab{
     position: fixed;
@@ -10,15 +14,15 @@
     padding: 20px;
 }
 
-
 .dashboard-tab span.dashboard-tab-item{
     background-color: var(--tab-bg);
-    padding: 10px;
+    padding: 10px 30px;
     border-radius: 100px;
     /* width: 128.578px; */
     text-align: center;
 }
 
+.dashboard-tab span.dashboard-tab-item.active,
 .dashboard-tab span.dashboard-tab-item:hover{
     background-color: var(--l-green);
     color: var(--green-font);

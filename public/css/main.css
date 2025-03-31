@@ -17,13 +17,13 @@ body{
     --green: #419E2D;
     --red: #FD8181;
     --shadow: #e3e3e3;
-    --l-black: #474747;
+    --l-black: #7a7a7a;
     --icon-color: #2e2e2e;
     --green-shadow: #e0f5e0;
     --blue-shadow: #d6d6f0;
     --dark-green: #1d8207;
     --green-font: #0d4401;
-    --tab-bg: #dae7ed;
+    --tab-bg: #e4e8ea;
 }
 
 ::-webkit-scrollbar{
@@ -32,10 +32,17 @@ body{
 
 /* ::-webkit-scrollbar{
     width: 5px;
-    height: 8px;
     background-color: #aaa;
+    border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb{
-    background: #000;
+    background: var(--l-blue);
+    border-radius: 10px;
+    cursor: pointer;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background: var(--blue);
 } */

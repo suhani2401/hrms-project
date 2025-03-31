@@ -17,6 +17,7 @@ nav.vertical-nav i{
     font-size: 1.7em;
     color: var(--icon-color);
     width: 40px;
+    text-align: center;
 }
 
 nav.vertical-nav div.nav-item{
