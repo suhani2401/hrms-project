@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })
 document.addEventListener("DOMContentLoaded",()=>{
     document.getElementById("loginbtn").addEventListener("click",()=>{
-        window.location.href = "/LoginPage";
+        window.location.href = "/login";
     })
 })
 

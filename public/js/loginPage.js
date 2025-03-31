@@ -2,10 +2,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document
         .getElementById("submit")
         .addEventListener("click", async (event) => {
+            event.preventDefault()
             const email = document.getElementById("email").value;
             const password = document.getElementById("pass").value;
-            console.log(email);
-            event.preventDefault();
+            // console.log(email)
             try {
                 const response = await fetch("/login-handle", {
                     method: "POST",
@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
                 const result = await response.json();
                 console.log(result);
+                window.location.href = "/emp/dashboard";
             } catch (error) {
                 console.log(error);
             }

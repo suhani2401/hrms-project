@@ -7,7 +7,7 @@ exports.loginPage = (req, res) => {
     res.render("LoginPage")
 }
 
-exports.setPassword = (req,res)=>{
+exports.setPassword = (req, res) => {
     res.render("SetPassword")
 }
 
@@ -18,12 +18,11 @@ exports.submitdata = (req, res) => {
 
 exports.loginuser = (req, res) => {
     console.log(req.body);
-
-    res.json("hello...");
+     res.json("halooooooo");
 }
 
 
-exports.setPASS = (req,res)=>{
+exports.setPASS = (req, res) => {
     console.log(req.body);
     res.json("helllloooo");
 }
