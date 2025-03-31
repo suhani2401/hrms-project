@@ -1,6 +1,21 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("basicdetail").click();
+    let fileInput = document.getElementById("resume-file");
+// console.log(fileInput);
+
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files[0];
+        console.log(file);
+
+        const reader = new FileReader();
+
+        reader.readAsDataURL(file);
+        reader.onload = function (e) {
+            document.getElementById('label-resume').innerHTML = '<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;';
+            document.getElementById("filename").innerHTML = `${file.name} uploaded`;
+        };
+      });
 })
 document.addEventListener("DOMContentLoaded",()=>{
     document.getElementById("loginbtn").addEventListener("click",()=>{
@@ -9,6 +24,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 })
 
 async function sendData() {
+
     const data = new FormData(document.getElementById("candidateDetails"));
     console.log(data);
 
@@ -22,6 +38,8 @@ async function sendData() {
 
 //     document.getElementById("basicdetail").click();
 }
+
+
 
 function openTab(evt, tabname) {
     evt.preventDefault();
@@ -89,13 +107,14 @@ function addWorkExperience() {
     workContainer.insertAdjacentHTML('beforeend', newWork);
 }
 
-document.getElementById("companyname"),addEventListener("change",()=>{
+// document.getElementById("companyname").addEventListener("change",()=>{
     
-    if(document.getElementById("companyname")!= ""){
-        console.log("here");
-        document.getElementById("companyname").setAttribute("required","");
-        document.getElementById("from").setAttribute("required","");
-        document.getElementById("to").setAttribute("required","");
-        document.getElementById("designation").setAttribute("required","");
-    }
-})
+//     if(document.getElementById("companyname")!= ""){
+//         // console.log("here");
+//         document.getElementById("companyname").setAttribute("required","");
+//         document.getElementById("from").setAttribute("required","");
+//         document.getElementById("to").setAttribute("required","");
+//         document.getElementById("designation").setAttribute("required","");
+//     }
+// })
+

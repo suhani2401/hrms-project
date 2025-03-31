@@ -12,7 +12,7 @@ exports.setPassword = (req, res) => {
 }
 
 exports.submitdata = (req, res) => {
-    console.log(req.body);
+    console.log(req.body,req.file);
     res.json("hello")
 }
 

@@ -1,11 +1,11 @@
 const express = require("express");
 const { homePage ,submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
-const { uploadNothing } = require("../middleware/multer");
+const { uploadResume } = require("../middleware/multer");
 const routes = express.Router();
 
 routes.get('/',homePage);
 
-routes.post('/sendData',uploadNothing,submitdata);
+routes.post('/sendData',uploadResume,submitdata);
 
 routes.get('/login',loginPage);
 routes.post('/login-handle',loginuser);

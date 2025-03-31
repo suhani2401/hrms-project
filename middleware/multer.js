@@ -1,6 +1,6 @@
 const express = require('express');
 const multer = require('multer');
-const { generalResponse } = require('../helper/generalResponse');
+const { sendResponse } = require('../helper/sendResponse');
 
 
 const app = express();
@@ -27,11 +27,11 @@ const uploadFile = multer({
     }
 })
 
-const uploadProfile = (req, res, next) => {
-    const uploader = uploadFile.single('profilepic')
+const uploadResume = (req, res, next) => {
+    const uploader = uploadFile.single('resume-file')
     uploader(req, res, (err) => {
         if (err) {
-            res.json(generalResponse({ sucess: false }, "not uploaded", 400));
+            // sendResponse({ sucess: false }, "not uploaded", 400);
         }
         next();
     })
@@ -41,7 +41,7 @@ const uploadNothing = (req, res, next) => {
     const uploader = uploadFile.none()
     uploader(req, res, (err) => {
         if (err) {
-            res.json(generalResponse({ sucess: false }, "not uploaded", 400));
+            // sendResponse({ sucess: false }, "not uploaded", 400);
         }
         next();
     })
@@ -50,4 +50,4 @@ const uploadNothing = (req, res, next) => {
 
 
 
-module.exports = { uploadProfile, uploadNothing };
+module.exports = { uploadResume, uploadNothing };
