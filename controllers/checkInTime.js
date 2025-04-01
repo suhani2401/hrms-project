@@ -1,0 +1,21 @@
+const db = require("../config/db");
+const { sendResponse } = require("../helper/sendResponse");
+
+
+exports.checkInTime = async (req, res) => {
+    try{
+        
+        const {userId} = req.params;
+
+        const checkInQuery = `INSERT INTO employee_checkin (user_id)
+                                                    VALUES (${userId})`
+
+        const [checkInResult] = await db.query(checkInQuery);
+                
+        sendResponse(res,200,"Check in time inserted!")
+    }
+    catch(err) {
+        console.log("err at post check in time api!");
+        sendResponse(res,500,"err at post check in time api!",err)
+    }
+}

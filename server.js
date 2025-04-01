@@ -3,6 +3,7 @@ const dotenv = require('dotenv').config();
 const bodyParser = require('body-parser');
 const path = require("path");
 const routes = require('./routes/route');
+const db = require('./config/db')
 
 const app = express();
 
@@ -18,4 +19,7 @@ const port = 3000
 
 
 app.use('/', routes);
-app.listen(port, () => console.log(`${port}!`))
+app.listen(port, () => {
+    console.log(`app listening on port: ${port}`)
+    console.log(`http://localhost:${port}`);
+})
