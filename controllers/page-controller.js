@@ -18,11 +18,20 @@ exports.expense_claims = (req,res)=>{
     res.render("./selfPages/expense-claims");
 }
 
-exports.manager = (req,res)=>{
-    res.render("./managerPages/manager");
-}
 
 
-exports.hrdashboard = (req,res)=>{
+exports.hr_dashboard = (req,res)=>{
     res.render("./managerPages/dashboard");
+}
+exports.hr_attendance = (req,res)=>{
+    res.render("./managerPages/attendance");
+}
+exports.hr_leaves = (req,res)=>{
+    res.render("./managerPages/leaves");
+}
+exports.hr_expense_claims = (req,res)=>{
+    res.render("./managerPages/expense_claims");
+}
+exports.hr_teams = (req,res)=>{
+    res.render("./managerPages/teams");
 }
