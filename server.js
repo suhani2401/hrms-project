@@ -17,5 +17,8 @@ app.set("view engine","ejs")
 const port = 3000 
 
 
+
+
+
 app.use('/', routes);
 app.listen(port, () => console.log(`${port}!`))
