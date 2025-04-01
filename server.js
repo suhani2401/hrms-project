@@ -4,8 +4,7 @@ const bodyParser = require('body-parser');
 const path = require("path");
 const routes = require('./routes/route');
 const page_routes = require('./routes/render-page');
-const manager_page_routes = require('./routes/mnager-page');
-const db = require('./config/db');
+const manager_page_routes = require('./routes/manager-page');
 
 const app = express();
 
