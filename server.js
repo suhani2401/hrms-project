@@ -3,6 +3,7 @@ const dotenv = require('dotenv').config();
 const bodyParser = require('body-parser');
 const path = require("path");
 const routes = require('./routes/route');
+const db = require('./config/db');
 
 const app = express();
 
@@ -13,9 +14,13 @@ app.use(express.static(path.join(__dirname,'public')));
 // app.use('/uploads', express.static('uploads'));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.set("view engine","ejs")
-const port = 3000 
+app.set("view engine","ejs");
+const port = 3000;
 
+app.get('/hr',(req,res)=>{
+    res.render('hrpr');
+})
 
 app.use('/', routes);
-app.listen(port, () => console.log(`${port}!`))
+
+app.listen(port, () => console.log(`server running on port ${port}`));

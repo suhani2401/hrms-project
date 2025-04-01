@@ -1,7 +1,65 @@
 const express = require("express");
 const { homePage } = require("../controllers/controller");
+// const { getInsertedData,updateOnboard, mailer } = require("../controllers/hrController");
+const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
+
+const multer = require('multer');
+const upload = multer();
+
 const routes = express.Router();
+const db = require("../config/db");
+const { validatePassword } = require("../middleware/hrvalidation");
+const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
 
 routes.get('/',homePage);
+
+// // for view registered details
+// routes.get('/hr/get-inserted-data',upload.none(),listData);
+// routes.post('/hr/update-onboard',upload.none(),updateOnboard);
+// routes.get('/hr/update-mail',upload.none(),mailer);
+
+
+// hr page routes
+//for listing
+routes.get('/hr/list-data',listData);
+
+
+// for After-onboard form
+routes.get('/hr/update-onboard',onboardForm);
+
+
+// for onboard update & send mail
+routes.post('/hr/update-onboard',upload.none(),updateOnboard);
+ 
+// on reject update & send mail
+routes.get('/hr/onreject',onReject);
+
+// for reset password page
+routes.get('/hr/reset-password-page',resetPage);
+
+
+// for update password
+routes.post('/hr/reset-password-update',upload.none(),validatePassword,updatePassword);
+
+
+// leaves
+routes.get('/hr/get-all-leaves',allLeaves);
+// approved leave or Reject Leave update table
+routes.get('/hr/approve-leave',approveLeave);
+
+// checkin checkout of all users
+routes.get('/hr/all-checkin-data',getAllCheckinData)
+// all breakin data of the user
+routes.get('/hr/all-breakin-data',getUserBreakinData)
+// last checkin data of the user
+routes.get('/hr/get-user-checkin',getUserCheckinData)
+// update checkout and break out on form submission
+routes.post('/hr/set-breakin-data',setData)
+
+
+/// calender on hr page
+routes.get('/hr/all-leaves',leaveData);
+// birthdays on hr 
+routes.get('/hr/birthdays',birthdays)
 
 module.exports = routes;  
