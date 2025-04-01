@@ -12,8 +12,9 @@ exports.attendanceSummary = async(req, res) => {
         let month = d.getMonth()+1;
         //const month = 3;
 
-        const checkInOutDiffQuery = `SELECT DAY(ECI.checkin_time) AS dayList,ECI.checkin_time AS checkInTime,IFNULL(ECI.checkout_time,"-") AS checkOutTime,IFNULL(timediff(ECI.checkout_time,ECI.checkin_time),0) as checkInOutDiff from employee_checkin AS ECI 
-                                where ECI.user_id=${userId} AND MONTH(ECI.checkin_time) = ${month} order by dayList DESC` 
+        const checkInOutDiffQuery = `SELECT DAY(ECI.checkin_time) AS dayList,ECI.checkin_time AS checkInTime,IFNULL(ECI.checkout_time,"-") AS checkOutTime,
+                                    IFNULL(timediff(ECI.checkout_time,ECI.checkin_time),0) as checkInOutDiff from employee_checkin AS ECI 
+                                    where ECI.user_id=${userId} AND MONTH(ECI.checkin_time) = ${month} order by dayList DESC` 
         
         const [checkInOutDiffResult] = await db.query(checkInOutDiffQuery);
 
@@ -121,8 +122,10 @@ exports.attendanceSummary = async(req, res) => {
 
                 //total break time
                 let breakTime_ = parseFloat(breakInOutDiffResult[i]?.finalSum);
+                let extraTime = 0;
                 if(checkInOutDiff[i].checkOutTimestamp != '-'){
                     if(breakTime_ < 60){
+                        extraTime = Math.trunc(60 - breakTime_);
                         breakTime_ = 60;
                     }
                 }    
@@ -153,7 +156,7 @@ exports.attendanceSummary = async(req, res) => {
                 let totalBreakMinutes = breakInOutDiffResult[i]?.finalSum;
                 let minuteDiff;
                 if(totalBreakMinutes != undefined){
-                    minuteDiff = Math.abs(parseFloat(checkInOutDiff[i].finalSum) - parseFloat(totalBreakMinutes));
+                    minuteDiff = Math.abs(parseFloat(checkInOutDiff[i].finalSum) - parseFloat(totalBreakMinutes) - extraTime);
                 }
                 else{
                     totalBreakMinutes = 0;
@@ -190,8 +193,6 @@ exports.attendanceSummary = async(req, res) => {
 
 
         const workingTime = `${workedHours.toFixed(0)} hr ${minutes} mins`
-
-       
 
         console.log("total working time:",workingTime);
         console.log("late count",lateCount);
