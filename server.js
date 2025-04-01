@@ -17,20 +17,14 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.set("view engine","ejs")
 const port = 3000 
 
-// console.log("above");
-
-// db.connect((err)=>{
-//   if(err){
-//       console.log(err); 
-//   }
-//   else{
-//       console.log("db connected");
-      
-//   }
-// })
-
-// console.log("below");
-
+db.connect((err)=>{
+    if(err){
+        console.log(err); 
+    }else{
+        console.log("hrms db connected");
+        
+    }
+})
 
 app.use('/', routes);
 app.listen(port, () => console.log(`${port}!`))
