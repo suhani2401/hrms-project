@@ -1,0 +1,72 @@
+@import url("/css/main.css");
+
+.hotline-main {
+    position: fixed;
+    left: 269.266px;
+    top: 100px;
+    height: calc(100% - 100px);
+    width: calc(100% - 264.266px);
+    display: grid;
+    grid-template-columns: 49% 49%;
+    gap: 20px;
+    padding: 20px;
+    overflow: auto;
+}
+
+.hotline-emp-status-tab {
+    position: fixed;
+    left: 269.266px;
+    top: 99px;
+    display: flex;
+    width: calc(100% - 264.266px);
+    gap: 20px;
+    padding: 20px;
+}
+
+.online,
+.on-break,
+.on-wfh,
+.offline,
+.on-leave {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    width: 200vw;
+    height: 13vh;
+    color: white;
+    text-align: center;
+    justify-content: center;
+}
+
+.online {
+    background: linear-gradient(270deg, #419E2D 0.06%, #FFFFFF 178.21%);
+}   
+.on-break {
+    background: linear-gradient(270deg, #3F738D 0%, #FFFFFF 181.94%);
+}
+.on-wfh {
+    background: linear-gradient(269.28deg, #8CD092 11.34%, #FFFFFF 200.52%);
+}
+.offline {
+    background: linear-gradient(270deg, #779BAD -0.16%, #FFFFFF 182.68%);
+}
+.on-leave {
+    background: linear-gradient(270deg, #FD8181 -0.16%, #FFFFFF 185.48%);
+}
+
+.filter {
+    position: fixed;
+    left: 269.266px;
+    top: 220px;
+    display: flex;
+    justify-content: flex-end;
+    width: calc(100% - 264.266px);
+    gap: 20px;
+    padding: 20px;
+}
+
+select{
+    border-radius: 10px;
+    width: 12vw;
+    height: 5vh;
+}
