@@ -3,6 +3,7 @@ const dotenv = require('dotenv').config();
 const bodyParser = require('body-parser');
 const path = require("path");
 const routes = require('./routes/route');
+const db = require('./config/db');
 
 const app = express();
 
@@ -16,6 +17,14 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.set("view engine","ejs")
 const port = 3000 
 
+db.connect((err)=>{
+    if(err){
+        console.log(err); 
+    }else{
+        console.log("hrms db connected");
+        
+    }
+})
 
 app.use('/', routes);
 app.listen(port, () => console.log(`${port}!`))
