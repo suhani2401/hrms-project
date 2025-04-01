@@ -6,6 +6,8 @@ const nav_hotline = document.getElementById('nav-hotline');
 const nav_attendance = document.getElementById('nav-attendance');
 const nav_leaves = document.getElementById('nav-leaves');
 const nav_expense_claims = document.getElementById('nav-expense-claims');
+const nav_self = document.getElementById('nav-self');
+const nav_manager = document.getElementById('nav-manager');
 
 // const i_dashboard = document.getElementById('i-dashboard');
 // const i_hotline = document.getElementById('i-hotline');
@@ -57,5 +59,13 @@ nav_leaves.addEventListener('click', function(){
 
 nav_expense_claims.addEventListener('click', function(){
     window.location.href = '/emp/expense-claims';
+});
+
+nav_self.addEventListener('click', function(){
+    window.location.href = '/emp/dashboard';
+});
+
+nav_manager.addEventListener('click', function(){
+    window.location.href = '/manager/manager-panel';
 });
 

@@ -3,7 +3,8 @@ const { dashboard,
         hotline,
         attendance,
         leaves,
-        expense_claims    
+        expense_claims,
+        manager    
     } = require("../controllers/page-controller");
 const page_routes = express.Router();
 
@@ -12,5 +13,6 @@ page_routes.get('/hotline', hotline);
 page_routes.get('/attendance', attendance);
 page_routes.get('/leaves', leaves);
 page_routes.get('/expense-claims', expense_claims);
+page_routes.get('/manager-panel', manager);
 
 module.exports = page_routes;
