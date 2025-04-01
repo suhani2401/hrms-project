@@ -1,0 +1,14 @@
+
+
+// i_attendance.classList.add('active-nav-item');
+// i_hotline.classList.remove('active-nav-item');
+// i_dashboard.classList.remove('active-nav-item');
+// i_leaves.classList.remove('active-nav-item');
+// i_expense_claims.classList.remove('active-nav-item');
+
+// nav_attendance.classList.add('active-nav-item');
+nav_manager.classList.add('active-nav-item');
+// nav_hotline.classList.remove('active-nav-item');
+// nav_dashboard.classList.remove('active-nav-item');
+// nav_leaves.classList.remove('active-nav-item');
+// nav_expense_claims.classList.remove('active-nav-item');
