@@ -7,6 +7,7 @@ const nav_leaves = document.getElementById('nav-leaves');
 const nav_expense_claims = document.getElementById('nav-expense-claims');
 const nav_self = document.getElementById('nav-self');
 const nav_manager = document.getElementById('nav-manager');
+const nav_teams = document.getElementById('nav-teams');
 
 // const i_dashboard = document.getElementById('i-dashboard');
 // const i_hotline = document.getElementById('i-hotline');
@@ -43,6 +44,7 @@ const nav_manager = document.getElementById('nav-manager');
 nav_dashboard.addEventListener('click', function(){
     window.location.href = '/manager/dashboard';
 });
+// hr_dashboard ,hr_attendance,hr_leaves,hr_expense_claims,hr_teams
 
 nav_attendance.addEventListener('click', function(){
     window.location.href = '/manager/attendance';
@@ -54,6 +56,9 @@ nav_leaves.addEventListener('click', function(){
 
 nav_expense_claims.addEventListener('click', function(){
     window.location.href = '/manager/expense-claims';
+});
+nav_teams.addEventListener('click', function(){
+    window.location.href = '/manager/teams';
 });
 
 nav_self.addEventListener('click', function(){
