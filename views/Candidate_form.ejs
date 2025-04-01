@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Candidate_form</title>
+    <script src="/js/candidateForm.js"></script>
+    <link rel="stylesheet" href="/css/candidateForm.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+
+</style>
+
+<body>
+    <div class="formdiv">
+        <div class="tabs">
+            <h3>Candidate Form</h3>
+            <button class="tablinks" id="basicdetail" onclick="openTab(event, 'basicdetails')">Basic Details</button>
+            <button class="tablinks" id="education" onclick="openTab(event, 'educationContainer')">Education</button>
+            <button class="tablinks" id="workexp" onclick="openTab(event, 'workContainer')">Work Experience</button>
+            <button id="loginbtn">Login</button>
+        </div>
+
+        <div class="candidateForm">
+            <form id="candidateDetails">
+                <div id="basicdetails" class="tabcontent">
+                    <div class="grid-container">
+                        <input type="text" name="fname" id="fname" placeholder="First name" >
+                        <input type="text" name="lname" id="lname" placeholder="Last name">
+                        <input type="text" name="email" id="email" placeholder="Email">
+                        <input type="text" name="phone" id="phone" placeholder="Phone number">
+                        <input type="text" name="emergency_phone" id="emergencyphone"
+                            placeholder="Emergency Phone Number">
+                        <input type="text" name="excpt_ctc" id="exctc" placeholder="Expected CTC (In Figures)">
+                        <input type="date" name="dob" id="dob" placeholder="Date of Birth">
+
+                        <div>
+                            <label for="gender">Gender: </label>
+                            <input type="radio" name="gender" id="male" value="male">
+                            <label for="male">Male</label>
+                            <input type="radio" name="gender" id="Female" value="Female">
+                            <label for="Female">Female</label>
+                            <input type="radio" name="gender" id="other" value="other">
+                            <label for="other">Other</label>
+                        </div>
+
+                        <div>
+                            <label for="relationshipstatus">Marital status: </label>
+                            <select name="marital_status" id="rstatus">
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="state">State: </label>
+                            <select name="state">
+                                <option value="Gujarat">Gujarat</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="City">City: </label>
+                            <select name="city">
+                                <option value="Ahmedabad">Ahmedabad</option>
+                            </select>
+                        </div>
+
+                        <input type="text" name="zip_code" id="zipcode" placeholder="ZipCode">
+                        <textarea name="address" id="address" placeholder="Address"></textarea>
+                    </div>
+                    <center>
+                        <button id="nextbtn" class="tablinks"
+                            onclick="openTab(event, 'educationContainer')">Next</button>
+                    </center>
+                </div>
+
+                <div id="educationContainer" class="tabcontent">
+                    <div id="edudiv">
+                        <div class="dynamic-field">
+                            <input type="text" name="qualification[]" placeholder="Qualification"  />
+                            <input type="text" name="board[]" placeholder="Board/university"  />
+                            <input type="text" name="passing_year[]" placeholder="Passing Year"  />
+                            <input type="text" name="percentage[]" placeholder="Percentage"  />
+                            <button type="button" class="add-button" onclick="addEducation()"><i
+                                    class="fa-solid fa-plus" style="color: black;"></i></button>
+                        </div>
+                    </div>
+                    <center> <button id="nextbtn" class="tablinks"
+                            onclick="openTab(event, 'workContainer')">Next</button>
+                    </center>
+                </div>
+
+                <div id="workContainer" class="tabcontent">
+                    <label for="resume-file" id="label-resume"><i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;Upload Resume</label>
+                    <input type="file" name="resume-file" id="resume-file">
+                    <span id="filename"></span>
+                    <div id="workdiv">
+                        <div class="dynamic-field">
+                            <input type="text" name="company_name[]" placeholder="Company Name" id="companyname" />
+                            <input type="text" name="from_date[]" placeholder="From" id="from" />
+                            <input type="text" name="to_date[]" placeholder="To" id="to" />
+                            <input type="text" name="designation[]" placeholder="Designation" id="designation" />
+                            <button class="add-button" type="button" onclick="addWorkExperience()">
+                                <i class="fa-solid fa-plus" style="color: black;"></i>
+                            </button>
+
+                        </div>
+                    </div>
+                    <center><button id="submitbtn" type="button" value="submit">Submit</button></center>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+
+</html>

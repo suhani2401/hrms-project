@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS - Dashboard</title>
+    <link rel="shortcut icon" href="/assets/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/css/vertical-nav.css">
+    <link rel="stylesheet" href="/css/horizontal-nav.css">
+    <link rel="stylesheet" href="/css/dashboard-tab.css">
+</head>
+<body>
+    <%- include('horizontal-nav'); %>
+    <%- include('vertical-nav'); %>
+    <%- include('dashboard-tab'); %>
+    <%- include('dashboard-main'); %>
+    <%- include('dashboard-activities'); %>
+    <%- include('dashboard-calendar'); %>
+    <%- include('dashboard-more'); %>
+
+    <script src="/js/vertical-nav.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/dashboard-tab.js"></script>
+</body>
+</html>
