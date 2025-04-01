@@ -4,6 +4,7 @@ const bodyParser = require('body-parser');
 const path = require("path");
 const routes = require('./routes/route');
 const page_routes = require('./routes/render-page');
+const manager_page_routes = require('./routes/mnager-page');
 
 const app = express();
 
@@ -16,5 +17,6 @@ const port = 3000
 
 app.use('/', routes);
 app.use('/emp/', page_routes);
+app.use('/manager/', manager_page_routes);
 
 app.listen(port, () => console.log(`${port}!`))
