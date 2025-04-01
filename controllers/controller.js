@@ -1,9 +1,28 @@
-const db = require("../config/db")
+exports.homePage = (req, res) => {
+    res.render("Candidate_form");
+}
 
-const homePage = (req,res)=>{
-    res.send("hello...")
+exports.loginPage = (req, res) => {
+    console.log(req.body);
+    res.render("LoginPage")
+}
+
+exports.setPassword = (req, res) => {
+    res.render("SetPassword")
+}
+
+exports.submitdata = (req, res) => {
+    console.log(req.body,req.file);
+    res.json("hello")
+}
+
+exports.loginuser = (req, res) => {
+    console.log(req.body);
+     res.json("halooooooo");
 }
 
 
-
-module.exports ={homePage}
+exports.setPASS = (req, res) => {
+    console.log(req.body);
+    res.json("helllloooo");
+}
