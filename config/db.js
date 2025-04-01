@@ -2,10 +2,17 @@ const mysql = require("mysql2");
 const dotenv = require('dotenv').config();
 
 const db = mysql.createConnection({
-    host : process.env.HOST,
-    user : process.env.USER,
-    password : process.env.PASSWORD,
-    database : "Twitter" 
+    // host : process.env.HOST,
+    // user : process.env.USER,
+    // password : process.env.PASSWORD,
+    // database : "hrms_project" 
+
+    host : "192.168.22.108",
+    user : "swapnil",
+    password : "Root@123",
+    database : "hrms_project" 
+
+
 }).promise();
 
 db.connect((err)=>{
@@ -17,4 +24,4 @@ db.connect((err)=>{
     }
 })
 
-module.exports = db;
+module.exports = {db};
