@@ -24,6 +24,7 @@ body{
     --dark-green: #1d8207;
     --green-font: #0d4401;
     --tab-bg: #e4e8ea;
+    --tab-font: rgb(49, 49, 49);
 }
 
 ::-webkit-scrollbar{
