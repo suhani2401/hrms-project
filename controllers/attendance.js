@@ -9,11 +9,14 @@ exports.attendance = async(req, res) => {
         const {userId} = req.params;
 
         const d = new Date();
-        //let month = d.getMonth()+1;
-        const month = 3;
+        const date = d.getDate();
+        const month = d.getMonth()+1;
+        const year = d.getFullYear();
+        //const month = 3;
 
         const checkInOutDiffQuery = `SELECT DAY(ECI.checkin_time) AS dayList,ECI.checkin_time AS checkInTime,timediff(ECI.checkout_time,ECI.checkin_time) as checkInOutDiff from employee_checkin AS ECI 
-                                where ECI.user_id=${userId} AND MONTH(ECI.checkin_time) = ${month} order by dayList` 
+                                    where ECI.user_id=${userId} AND MONTH(ECI.checkin_time) = ${month} AND YEAR(ECI.checkin_time) = ${year}
+                                    order by dayList` 
         
         const [checkInOutDiffResult] = await db.query(checkInOutDiffQuery);
 
@@ -21,16 +24,21 @@ exports.attendance = async(req, res) => {
                                     sum(minute(timediff(EBI.breakout_time,EBI.breakin_time))) +
                                     sum(second(timediff(EBI.breakout_time,EBI.breakin_time)))*1/60) AS finalSum 
                                     from employee_breakin AS EBI
-                                    where EBI.user_id=${userId} AND MONTH(EBI.breakin_time) = ${month}
+                                    where EBI.user_id=${userId} AND MONTH(EBI.breakin_time) = ${month} AND YEAR(EBI.breakin_time) = ${year}
                                     group by DAY(EBI.breakin_time)
                                     order by dayList;`
 
         const [breakInOutDiffResult] = await db.query(breakInOutDIffQuery);
 
+        const leaveCountQuery = `SELECT COUNT(*) AS leaveCount FROM employee_leaves 
+                                WHERE user_id = ${userId} AND DAY(date) < ${date} AND MONTH(date) = ${month} AND YEAR(date) = ${year} AND status = 'approved'`
+
+        const [leaveCountResult] = await db.query(leaveCountQuery);
+        const leaveCount = leaveCountResult[0].leaveCount;
+
         let checkInOutDiff = [];
         let lateCount = 0;
         let attendanceCount = 0;
-        let productivityRatio = 0;
 
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++ ){
 
@@ -83,16 +91,19 @@ exports.attendance = async(req, res) => {
             }
         }
         
-        console.log(result);
         const workedHours = workedMinutes/60;
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
 
-        const workingTime = `${workedHours.toFixed(0)} hr ${minutes} mins`
+        const workingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
 
-        console.log("total working time:",workingTime);
-        console.log("late count",lateCount);
-        console.log("attendance count",attendanceCount);
+        const data = {
+            attendance : attendanceCount + ' Days',
+            late : lateCount + ' Days',
+            absent : leaveCount + ' Days',
+            workedHours : workingTime
+        }
 
+        console.log("the data",data);
         sendResponse(res,200,"attendance data fetched");
 
     }

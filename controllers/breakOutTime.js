@@ -1,4 +1,5 @@
 const db = require("../config/db");
+const { getISTTime } = require("../helper/getISTTime");
 const { sendResponse } = require("../helper/sendResponse");
 
 
@@ -6,24 +7,8 @@ exports.breakOutTime = async (req, res) => {
 
     try{
         
-        const currentDate = new Date(); 
-        const date = new Date().toJSON().slice(0, 10);
-        let currentHour = currentDate.getHours();
-        let currentMinute = currentDate.getMinutes();
-        let currentSecond = currentDate.getSeconds();
-
-        if(currentHour < 10){
-            currentHour = '0'+currentHour;
-        }
-        if(currentMinute < 10){
-            currentMinute = '0'+currentMinute;
-        }
-        if(currentSecond < 10){
-            currentSecond = '0'+currentSecond;
-        }
-
-        const time = currentHour+":"+currentMinute+":"+currentSecond;
-        const breakOutTimestamp = date + ' ' + time;
+        let currentDate = new Date();
+        let currentTimestamp = getISTTime(currentDate);
 
         const {userId} = req.params;
 
@@ -35,7 +20,7 @@ exports.breakOutTime = async (req, res) => {
         const checkOutId = breakOutIdResult[0].id;
 
         const breakOutQuery = `UPDATE employee_breakin 
-                               SET breakout_time = '${breakOutTimestamp}'
+                               SET breakout_time = '${currentTimestamp}'
                                WHERE user_id = ${userId} AND id = ${checkOutId}`
             
         const [breakOutResult] = await db.query(breakOutQuery)
