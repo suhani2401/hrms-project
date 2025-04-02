@@ -5,7 +5,7 @@ const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, filterList, filterName, filterDate } = require("../controllers/hr-controller/hrPage");
 
 const multer = require('multer');
-const upload = multer();
+// const upload = multer();
 
 const routes = express.Router();
 const db = require("../config/db");
