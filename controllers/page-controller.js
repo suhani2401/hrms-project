@@ -18,6 +18,13 @@ exports.expense_claims = (req,res)=>{
     res.render("./selfPages/expense-claims");
 }
 
+exports.self_profile = (req,res)=>{
+    res.render("./selfPages/self-profile/self-profile");
+}
+
+exports.manager = (req,res)=>{
+    res.render("./managerPages/manager");
+}
 
 
 exports.hr_dashboard = (req,res)=>{

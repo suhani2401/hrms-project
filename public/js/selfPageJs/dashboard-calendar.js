@@ -1,6 +1,20 @@
 const current_month = document.querySelector('.current-month');
 const btn_prev_month = document.querySelector('.btn-prev-month');
 const btn_next_month = document.querySelector('.btn-next-month');
+const btn_leave = document.querySelector('.btn-leave');
+const btn_birthday = document.querySelector('.btn-birthday');
+
+btn_leave.classList.add('active');
+
+btn_leave.addEventListener('click', function(){
+    btn_leave.classList.add('active');
+    btn_birthday.classList.remove('active');
+});
+
+btn_birthday.addEventListener('click', function(){
+    btn_birthday.classList.add('active');
+    btn_leave.classList.remove('active');
+});
 
 const today = new Date();
 
@@ -110,12 +124,12 @@ const month_starting_day = {
 
 let cur_month = month;
 
-function makeCalendar(month){
+function makeCalendar(mon){
 
-    if(month == 'January'){
+    if(mon == 'January'){
         btn_prev_month.style.backgroundColor = 'var(--l-black)';
     }
-    else if(month == 'December'){
+    else if(mon == 'December'){
         btn_next_month.style.backgroundColor = 'var(--l-black)';
     }
     else{
@@ -138,13 +152,15 @@ function makeCalendar(month){
         count++;
     });
 
-    current_month.innerText = `${month}, ${year}`;
-    const day_count = getDayCount(month_starting_day[month]);
+    current_month.innerText = `${mon}, ${year}`;
+    const day_count = getDayCount(month_starting_day[mon]);
     // console.log(day_count);
-    for(i = day_count, j = 1; j <= days_in_month[month];i++,j++){
+    for(i = day_count, j = 1; j <= days_in_month[mon];i++,j++){
         let span = document.querySelector(`.date-box-${i}`);
         span.innerText = j;
         // console.log(i, j);
+
+        // console.log(month, cur_month);
 
         if(month == cur_month && span.innerText == today.getDate()){
             span.style.backgroundColor = 'var(--highlight)';
@@ -158,8 +174,8 @@ btn_prev_month.addEventListener('click', function(){
     let prev_month = getPrevMonth(cur_month);
 
     if(prev_month != 'none'){
-        makeCalendar(prev_month);
         cur_month = prev_month;
+        makeCalendar(prev_month);
     }
 });
 
@@ -168,8 +184,8 @@ btn_next_month.addEventListener('click', function(){
     let next_month = getNextMonth(cur_month);
 
     if(next_month != 'none'){
-        makeCalendar(next_month);
         cur_month = next_month;
+        makeCalendar(next_month);
     }
 });
 
