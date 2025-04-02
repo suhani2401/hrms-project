@@ -1,5 +1,5 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validteToken, validateToken } = require("../controllers/controller");
 const upload = require("../config/multer");
 const routes = express.Router();
 
@@ -20,13 +20,20 @@ routes.get("/validateLogin",upload.none(),validateLogin)
 
 // routes.get("/getCookie",getCookie)
 
-routes.post("/submitLeave",upload.none(),submitLeave)
+routes.post("/submitLeave",validateToken,upload.none(),submitLeave)
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",upload.none(),submitExpense)
+routes.post("/submitExpense",validateToken,upload.none(),submitExpense)
 
 
+//  for handling the files
+
+routes.post("/handleFile",upload.single("cvFile"),handleFile)
+routes.get("/file",(req,res)=>{
+  res.render("file")
+})
+routes.get("/getFile",getFile)
 
 
 // for example

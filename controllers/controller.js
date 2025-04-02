@@ -2,14 +2,18 @@
 //     res.send("hello...")
 // }
 
-const db = require("../config/db");
+
+const {db} = require("../config/db");
 const { sendResponse } = require("../helper/generalResponse");
 const { registrationSchema } = require("../middleware/joiSchema");
 const bcrypt = require("bcrypt");
+const jwt=require("jsonwebtoken");
 
 function homePage(req, res) {
   res.send("hello");
 }
+
+
 
 // -------------------  VALIDATING USER -------------------
 
@@ -102,9 +106,6 @@ async function newRegistration(req, res) {
   // console.log(fname);
   // console.log(dob);
   try {
-    // let response=await registrationSchema.validateAsync(fname, lname, email, gender, address, state, city, phone, emergency_phone, dob, zip_code, expt_ctc, marital_status)
-
-    // console.log("response from joi: ",response);
 
 
     // -----------   data insertion for bd -------------
@@ -137,17 +138,13 @@ async function newRegistration(req, res) {
 
 
     // -----------   data insertion for education-------------
-    let user_id = result1.insertId;
-    let insert_edu_details_sql = `INSERT INTO employee_qualification ( user_id, qualification, board, passing_year, percentage) VALUES (?,?,?,?,?)`;
+    let email_id = result1.insertId;
+    let insert_edu_details_sql = `INSERT INTO employee_qualification ( email_id, qualification, board, passing_year, percentage) VALUES (?,?,?,?,?)`;
     let qualificationLength = qualification.length;
-    // if (
-    //   qualificationLength === board.length &&
-    //   qualificationLength === passing_year.length &&
-    //   percentage.length === qualificationLength
-    // ) {
+
     for (i = 0; i < qualificationLength; i++) {
       const [result2] = await db.query(insert_edu_details_sql, [
-        user_id,
+        email_id,
         qualification[i],
         board[i],
         passing_year[i],
@@ -155,7 +152,7 @@ async function newRegistration(req, res) {
       ]);
     }
     console.log(`data inserted in education details`);
-    //    console.log("index: ",index);
+
 
     // -----------   data insertion for user experiance -------------
 
@@ -184,7 +181,7 @@ async function newRegistration(req, res) {
   }
 }
 
-// --------------       RESET PASSWORD ------------
+// --------------       RESET PASSWORD      ------------
 async function resetPassword(req, res) {
   try {
     console.log("inside the reset password....");
@@ -196,7 +193,7 @@ async function resetPassword(req, res) {
     // according to that we will store the password
     // let assume id=1;
 
-    let user_id = 16;
+    let email_id = 16;
 
     let password = req.body.password;
 
@@ -206,7 +203,7 @@ async function resetPassword(req, res) {
 
     console.log("hash password: ", hashPassword);
 
-    let sql1 = `update  employee_bd set password="${hashPassword}" where user_id="${user_id}"`;
+    let sql1 = `update  employee_bd set password="${hashPassword}" where email_id="${email_id}"`;
 
     let [result1, index1] = await db.query(sql1);
 
@@ -218,7 +215,7 @@ async function resetPassword(req, res) {
   }
 }
 
-// --------------       VALIDATION FOR  RESET PASSWORD
+// --------------       VALIDATION FOR  RESET PASSWORD      --------------------------
 async function resetPassValidation(req, res, next) {
   console.log("inside the resetPassValidation....");
 
@@ -237,7 +234,7 @@ async function resetPassValidation(req, res, next) {
   }
 }
 
-// -----------          LOGIN ------------------------
+// -----------          LOGIN       ------------------------
 async function validateLogin(req, res) {
   // get data from token or cookies
   // we require user-id and password
@@ -246,10 +243,10 @@ async function validateLogin(req, res) {
     console.log("data for login validation: ", req.body);
     let userPassword = req.body.password;
 
-    let user_id = req.body.user_id;
-    console.log("id for login: ", user_id);
+    let email_id = req.body.email_id;
+    console.log("id for login: ", email_id);
 
-    let sql = `select * from employee_bd where email="${user_id}"`;
+    let sql = `select * from employee_bd where email="${email_id}"`;
     // console.log();
 
     let [result, index] = await db.query(sql);
@@ -258,7 +255,7 @@ async function validateLogin(req, res) {
     console.log("length of the data: ", result.length);
 
     if (result.length == 1) {
-      let sql1 = `select password from employee_bd where email="${user_id}"`;
+      let sql1 = `select password from employee_bd where email="${email_id}"`;
 
       let [result, index] = await db.query(sql1);
 
@@ -271,8 +268,22 @@ async function validateLogin(req, res) {
       if (validatePass) {
         console.log("password validated: ", validatePass);
 
+
+        // ------ genrating token---------
+        let sql2 = `select user_id from employee_bd where email="${email_id}"`;
+        let [result2,index2]=await db.query(sql2);
+        console.log(result2);
+        
+        let token=jwt.sign({user_id:result2[0].user_id,email:"abc@gmail.com"},process.env.SECRET_KEY,{expiresIn:'1h'});
+        console.log("this is my token: ",token);
+
+        // let decode=jwt.verify(token,process.env.SECRET_KEY);
+        // console.log(decode);
+
+
         // setting cookie
-        res.cookie("userId", req.body.user_id);
+        res.cookie("email_id", req.body.email_id);
+        res.cookie("token",token)
         // res.json("password validated...");
         return sendResponse(res,200,"login successful");
       } else {
@@ -291,7 +302,7 @@ async function validateLogin(req, res) {
 async function getCookie(req, res) {
   console.log("fetching cookie data: ");
   console.log(req.cookies);
-  let email = req.cookies.userId;
+  let email = req.cookies.email_id;
   console.log("email of the user: ", email);
   // res.clearCookie('fname');
 
@@ -303,26 +314,37 @@ async function submitLeave(req, res) {
   try {
     console.log("data of leave application : ", req.body);
 
+    console.log("cookies: ",req.cookies);
+
     // user id from cookie
-    let user_email = req.cookies.userId;
+    let user_email = req.cookies.email_id;
     console.log("user email :", user_email);
 
-    // let user_id
+    // let email_id
 
-    let sql1 = `select user_id from employee_bd where email="${user_email}"`;
-    let [result1, index1] = await db.query(sql1);
-    console.log("User id :", result1[0].user_id);
+    // let sql1 = `select email_id from employee_bd where email="${user_email}"`;
+    // let [result1, index1] = await db.query(sql1);
+    // console.log("User id :", result1[0].email_id);
 
-    let user_id = result1[0].user_id;
+    // let email_id = result1[0].email_id;
 
-    let { leave_type, leave_reason, start_date, end_date, status } = req.body;
 
-    let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,start_date,end_date,status) values 
-    ("${user_id}","${leave_type}","${leave_reason}","${start_date}","${end_date}","${status}")`;
+    // fetching user id from the token
+    let tokenDecode=jwt.verify(req.cookies.token,process.env.SECRET_KEY);
+    console.log("decoded token: ",tokenDecode);
+    let user_id=tokenDecode.id
+
+
+    let { leave_type, leave_reason, date, status } = req.body;
+
+    let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,date,status) values 
+    ("${user_id}","${leave_type}","${leave_reason}","${date}","${status}")`;
 
     let [result2, index2] = await db.query(sql);
     console.log("data inserted into leave table: ", result2);
     return sendResponse(res,200,"data inserted into leave table");
+
+
   } catch (error) {
     console.log("Error from submit Leave", error);
      return sendResponse(res,500,"something went wrong");
@@ -335,13 +357,11 @@ async function submitExpense(req, res) {
 
   try {
     // ----------- FETCHING USER ID -------------
-    let user_email = req.cookies.userId;
+    let user_email = req.cookies.email_id;
 
-    let sql1 = `select user_id from employee_bd where email="${user_email}"`;
-    let [result1, index1] = await db.query(sql1);
-    console.log("User id :", result1[0].user_id);
-
-    let user_id = result1[0].user_id;
+    let tokenDecode=jwt.verify(req.cookies.token,process.env.SECRET_KEY);
+    console.log(tokenDecode);
+    let user_id=tokenDecode.id
 
     //  --------------------- SETTING FORM DATA -----------------------
 
@@ -370,6 +390,68 @@ async function submitExpense(req, res) {
   }
 }
 
+
+// ----------------     TOKEN VALIDATION    ----------------------------------
+async function validateToken(req,res,next) {
+  
+  console.log("inside the validate token: ");
+
+try{
+
+  let valid=await jwt.verify(req.cookies.token,process.env.SECRET_KEY);
+  console.log(valid);
+  next();
+}catch(error){
+  console.log("Error from token validation: ",error);
+  res.json("Access Denied...")
+}
+
+  // if(req.cookies.token){
+  //   next();
+  // }
+  // else{
+  //   res.json("")
+  // }
+
+}
+
+
+//  -------------------------- for uploading file     -------------------
+async function handleFile(req,res) {
+  console.log("this is my file.. ",req.file);
+
+  // console.log(object);
+  try{
+
+    let path=req.file.path.split("/");
+    console.log("new path: ",path);
+    path.shift();
+    let newPath=path.join("/");
+    console.log("new path: ",newPath);
+
+  let userId=34
+    let sql=`update employee_bd set cvFile="${newPath}" where email_id=${userId}`
+    let[result,index]=await db.query(sql);
+    console.log(result);
+  }catch(error){
+    console.log("Error in storing the file: ",error);
+  }
+}
+
+async function getFile(req,res) {
+  console.log("inside the file ");
+  let userId=34 
+  let sql=`select cvFile from employee_bd where email_id=${userId}`;
+
+  let [result,index]=await db.query(sql);
+  console.log(result[0]);
+  let filePath=result[0].cvFile;
+  console.log(filePath);
+
+  res.json(filePath)
+
+}
+
 module.exports = {
   newRegistration,
   homePage,
@@ -380,4 +462,7 @@ module.exports = {
   getCookie,
   submitLeave,
   submitExpense,
+  handleFile,
+  getFile,
+  validateToken
 };

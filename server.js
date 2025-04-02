@@ -4,8 +4,11 @@ const bodyParser = require('body-parser');
 const path = require("path");
 const routes = require('./routes/route');
 const db = require('./config/db');
+const cors=require("cors")
+
 
 const app = express();
+app.use(cors())
 
 // app.use('/public', express.static('public'));
 app.use(express.static(path.join(__dirname,'public')));
