@@ -60,7 +60,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(6, auto);
-  margin: 15px 0px;
+  margin: 15px;
   text-align: center;
   border: 1px solid var(--l-blue);
   border-radius: 20px;
@@ -99,7 +99,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--l-blue);
 
 }
-
+.schedule-btn:hover{
+  background-color: var(--green);
+}
 .candidate {
   padding: 10px 0px;
   display: flex;
@@ -110,7 +112,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .onboard {
-  background-color: var(--l-green);
+  background-color: var(--green);
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -220,7 +222,7 @@ h2{
 
 }
 #cancel{
-  padding: 15px;
+  padding: 5px 14px;
   border-radius: 10px;
   background-color: var(--red);
   border: none;
@@ -233,3 +235,4 @@ h2{
   background: #ffd83c;
   filter: blur(3px);
 } */
+

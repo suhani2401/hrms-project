@@ -1,0 +1,108 @@
+@import url("./main.css");
+
+.dashboard-main {
+  position: fixed;
+  left: 269.266px;
+  top: 100px;
+  /* height: calc(100% - 160px); */
+  width: calc(100% - 264.266px);
+  display: grid;
+  /* grid-template-columns: 49% 49%; */
+  gap: 20px;
+  padding: 20px;
+  overflow: auto;
+}
+.search-input {
+  display: flex;
+  width: 100%;
+  gap: 30px;
+}
+
+.search-input > input,
+select {
+  width: 20%;
+  border-radius: 10px;
+  height: 50px;
+  text-align: center;
+  outline: none;
+  border: 1px solid var(--l-blue);
+}
+
+input:focus,
+select:focus {
+  border: 3px solid var(--blue);
+}
+input[type="date"]:hover {
+  border: 3px solid var(--blue);
+}
+
+::placeholder {
+  font-size: 1.2em;
+  color: var(--black);
+}
+
+.list-applicant {
+  display: grid;
+  font-size: 1.2em;
+  grid-template-columns: repeat(8, auto);
+  margin: 15px 0px;
+  text-align: center;
+  border: 1px solid var(--l-blue);
+  border-radius: 20px;
+}
+
+.list-applicant span.left-top {
+  border-radius: 17px 0 0 0;
+}
+
+.list-applicant span.right-top {
+  border-radius: 0 17px 0 0;
+}
+
+.list-applicant .header {
+  /* border-right: 1px solid var(--bLUE); */
+  color: white;
+  font-weight: 600;
+  padding: 20px;
+  background-color: var(--blue);
+}
+
+
+.expenses {
+    padding: 10px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top:1px solid var(--blue) ;
+  
+  }
+
+
+.accept {
+    background-color: var(--green);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+      font-size: 1.2em;
+    cursor: pointer;
+    color: white;
+    border: 1px solid var(--l-green);
+  }
+
+  .reject {
+    background-color: var(--red);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 6px;
+    font-size: 1.4em;
+    border: 1px solid var(--red);
+    color: white;
+    cursor: pointer;
+  }
+
+  .action{
+    display: flex;
+    gap: 20px;
+  }

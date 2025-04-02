@@ -1,0 +1,112 @@
+<div class="main-teams-page" id="teams-main">
+    <div class="search-input">
+        <input type="text" name="search" id="searchbox" placeholder="search">
+        <button class="add-btn" id="add_btn"> + New</button>
+    </div>
+
+    <div class="list-of-teams">
+        <div class="team-card">
+            <img src="/assets/vk.jpeg" alt="">
+            <div class="details">
+                <p>Team Name : Roar lions</p>
+                <p>Created At : 08/11/2003</p>
+                <p>Lead Name : Virat kohli</p>
+                <p>Members : 9 </p>
+                <div class="btns">
+                    <button class="edit-team" id="edit-team-1">Edit</button>
+                    <button class="delete-team" id="delete-team-1">Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <img src="/assets/vk.jpeg" alt="">
+            <div class="details">
+                <p>Team Name : Roar lions</p>
+                <p>Created At : 08/11/2003</p>
+                <p>Lead Name : Virat kohli</p>
+                <p>Members : 9 </p>
+                <div class="btns">
+                    <button class="edit-team" id="edit-team-2">Edit</button>
+                    <button class="delete-team" id="delete-team-2">Delete</button>
+                </div>
+            </div>
+        </div>
+        <div class="team-card">
+            <img src="/assets/vk.jpeg" alt="">
+            <div class="details">
+                <p>Team Name : Roar lions</p>
+                <p>Created At : 08/11/2003</p>
+                <p>Lead Name : Virat kohli</p>
+                <p>Members : 9 </p>
+                <div class="btns">
+                    <button class="edit-team" id="edit-team-3">Edit</button>
+                    <button class="delete-team" id="delete-team-3">Delete</button>
+                </div>
+            </div>
+        </div>
+        <div class="team-card">
+            <img src="/assets/vk.jpeg" alt="">
+            <div class="details">
+                <p>Team Name : Roar lions</p>
+                <p>Created At : 08/11/2003</p>
+                <p>Lead Name : Virat kohli</p>
+                <p>Members : 9 </p>
+                <div class="btns">
+
+                    <button class="edit-team" id="edit-team-4">Edit</button>
+                    <button class="delete-team" id="delete-team-4">Delete</button>
+                </div>
+            </div>
+        </div>
+        <div class="team-card">
+            <img src="/assets/vk.jpeg" alt="">
+            <div class="details">
+                <p>Team Name : Roar lions</p>
+                <p>Created At : 08/11/2003</p>
+                <p>Lead Name : Virat kohli</p>
+                <p>Members : 9 </p>
+                <div class="btns">
+                    <button class="edit-team" id="edit-team-5">Edit</button>
+                    <button class="delete-team" id="delete-team-5">Delete</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="add-team-div" id="add-team-div">
+        <h2>Add New Team</h2>
+        <form id="team-add-form">
+            <div class="formdiv">
+                <input type="text" name="emp_id" id="id" placeholder="Leader Id">
+
+                <input type="text" name="name" id="name" placeholder="Leader Name">
+                <input type="text" name="team_name" id="team_name" placeholder="Team Name">
+            </div>
+
+            <div class="formdiv">
+                <label for="member">Members:</label>
+                <input type="text" name="members" id="members" placeholder="No Of Members">
+            </div>
+
+
+            <div id="memberDiv" class="formdiv">
+                <div id="dynamic-field">
+                    <input type="text" name="member_emp_id[]" id="member_id" placeholder="Employee ID">
+                    <input type="text" name="member_name[]" id="member_name" placeholder="Member Name">
+                    <input type="text" name="role[]" id="role" placeholder="Member Role">
+                    <button type="button" class="add-button" onclick="addMember()"><i
+                            class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+            <div class="btns"> 
+                <button type="button" id="create-team">Create</button>
+                <button type="button" id="cancel">Cancel</button>
+            </div>
+        </form>
+
+
+    </div>
+</div>

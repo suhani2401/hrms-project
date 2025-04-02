@@ -38,35 +38,80 @@
     </div>
 </div>
 
-<div class="attendance-hr-edit-action">
+<div class="attendance-hr-edit-action" id="dashboard-main">
     <div class="search-input-edit">
         <input type="text" name="search" id="searchbox" placeholder="search">
     </div>
 
-    <div class="emp-list-attendance">
+    <div class="emp-list-attendance-edit">
         <span class="header left-top">Employee id</span>
         <span class="header">Employee Name</span>
-        <span class="header">Date</span>
-        <span class="header right-top">Time</span>
+        <span class="header">Comments</span>
+        <span class="header right-top">Edit</span>
 
-        <span class="employee emp-id abs">1</span>
-        <span class="employee emp-name abs">Akshay</span>
-        <span class="employee emp-date abs">08/11/2003</span>
-        <span class="employee emp-time abs">11:22 AM</span>
+        <span class="employee emp-id ">1</span>
+        <span class="employee emp-name ">Akshay</span>
+        <span class="employee emp-comment ">Comment</span>
+        <span class="employee emp-edit "><button class="edit-btn" id="edit-btn-1">Edit</button></span>
 
-        <span class="employee emp-id abs">2</span>
-        <span class="employee emp-name abs">Akshay</span>
-        <span class="employee emp-date abs">08/11/2003</span>
-        <span class="employee emp-time abs">11:22 AM</span>
+        <span class="employee emp-id ">2</span>
+        <span class="employee emp-name ">Akshay</span>
+        <span class="employee emp-comment ">Comment</span>
+        <span class="employee emp-edit "><button class="edit-btn" id="edit-btn-2">Edit</button></span>
 
-        <span class="employee emp-id pre">3</span>
-        <span class="employee emp-name pre">Akshay</span>
-        <span class="employee emp-date pre">08/11/2003</span>
-        <span class="employee emp-time pre">11:22 AM</span>
+        <span class="employee emp-id ">3</span>
+        <span class="employee emp-name ">Akshay</span>
+        <span class="employee emp-comment ">Comment</span>
+        <span class="employee emp-edit "><button class="edit-btn" id="edit-btn-3">Edit</button></span>
 
-        <span class="employee emp-id pre">4</span>
-        <span class="employee emp-name pre">Akshay</span>
-        <span class="employee emp-date pre">08/11/2003</span>
-        <span class="employee emp-time pre">11:22 AM</span>
+        <span class="employee emp-id ">4</span>
+        <span class="employee emp-name ">Akshay</span>
+        <span class="employee emp-comment ">Comment</span>
+        <span class="employee emp-edit "><button class="edit-btn" id="edit-btn-4">Edit</button></span>
+    </div>
+
+    <div class="edit-form-hr" id="editForm">
+        <h2>Edit Time</h2>
+        <form id="edit-form-hr-time">
+            <div class="lable-input first-row">
+                <label for="emp_id">Employee Id</label>
+                <input type="text" name="emp_id" id="emp_id" readonly value="25DEV058">
+            
+
+                <label for="emp_name">Employee Name</label>
+                <input type="text" name="emp_name" id="emp_name" readonly value="Akshay">
+       
+       
+                <label for="comment">Comment</label>
+                <input type="text" name="comment" id="comment" readonly value="comment">
+           
+            </div>
+
+
+            <div  class="lable-input grid-layout">
+                <label for="checkout_time">Checkin Time</label>
+                <input type="datetime-local" name="chekin_time" id="chekin_time" value="119.30">
+
+
+                <label for="checkout_time">Checkout Time</label>
+                <input type="datetime-local" name="checkout_time" id="checkout_time" value="7.30">
+            
+
+
+                <label for="breakin_time">Breakin Time</label>
+                <input type="datetime-local" name="breakin_time" id="breakin_time" value="9.30">
+          
+
+
+                <label for="breakout_time">Breakout Time</label>
+                <input type="datetime-local" name="breakout_time" id="breakout_time" value="9.30">
+
+            </div>
+        </form>
+
+        <div class=" lable-input btns" >
+            <button type="button" name="edit" id="edit">Edit</button>
+            <button type="button" name="cancel" id="cancel">Cancel</button>
+        </div>
     </div>
 </div>
