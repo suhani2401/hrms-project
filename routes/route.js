@@ -71,11 +71,13 @@ routes.post('/hr/set-breakin-data',setData)
 routes.get('/hr/all-leaves',leaveData);
 // birthdays on hr 
 routes.get('/hr/birthdays',birthdays)
-const multer = require('multer');
+// const multer = require('multer');
+
 const { currentAttendance } = require("../controllers/currentAttendance");
 const { employeeActivities, searchEmployeeeActivities, searchEmployeeActivitiesByTime } = require("../controllers/employeeActivities");
 const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
 const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../controllers/holidaysAll");
+const { filterLeavesType, filterLeaveStatus, filterLeavesDuration, leaveTypeSorting, byDateSorting } = require("../controllers/filterLeaves");
 
 const storage = multer.diskStorage({
     destination: (req, imageFile, cb) => {
@@ -96,14 +98,26 @@ const storage = multer.diskStorage({
     },
   });
 
+/*------------------------------------User DashBoard----------------------------------------------*/
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
 routes.get('/currentAttendance',upload.none(),currentAttendance)
 routes.post('/publicHolidays',upload.single("file"),holidays)
 routes.get('/holidaysAll',getHolidays)
-routes.post('/holidaysAll',updateHolidays)
-routes.post('/deleteHoliday',deleteHolidays)
 routes.get('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
+
+/*---------------------------HR Side to Update the holiday list Every Year--------------------*/
+routes.post('/holidaysAll',updateHolidays)
+routes.post('/deleteHoliday',deleteHolidays)
+
+
+/*------------------------------------User Leaves Filter--------------------------------------------*/
+routes.get('/leave/filter-leave-type',upload.none(),filterLeavesType)
+routes.get('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
+routes.get('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
+routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
+routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
+
 
 module.exports = routes;  

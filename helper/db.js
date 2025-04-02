@@ -1,13 +1,3 @@
-	
-hiren_parmar
-3:44 PM
-
-
-
-
-
-
-
 const mysql = require("mysql2");
 const dotenv = require('dotenv').config();
 
@@ -28,7 +18,6 @@ db.connect((err)=>{
         console.log(err); 
     }else{
         console.log("hrms db connected");
-
     }
 })
 
