@@ -1,31 +1,43 @@
 const express = require("express");
-const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
+// const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
+const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 const {schedule_mail} = require("../controllers/schedule")
-const {expense_create, show_expenses, approve} = require("../controllers/expense");
-const {hotline2, status} = require("../controllers/hotline");
+const {expense_create, show_expenses, approve, search_by_category, search_by_expname} = require("../controllers/expense");
+const {hotline2, status, search_by_dept} = require("../controllers/hotline");
 const {teams, newTeam, endTeam} = require("../controllers/team")
+const {forget_password} = require("../controllers/forget_password")
 const routes = express.Router();
 
-// routes.get('/', nextPage);
-routes.get('/home', homePage);
-// routes.get
-routes.post('/', userlist);
-// routes.post('/get-users', userlist)
-
-routes.post('/mail', mail);
+// scheduling mail
 
 routes.post('/schedule_mail', schedule_mail);
 
+//employee expenses
+
+routes.get('/show_expenses', expense_page)
 routes.post('/expense_create', expense_create);
 routes.post('/show_expenses', show_expenses);
 routes.post('/approve', approve);
+routes.post('/search_by_category', search_by_category);
+routes.post('/search_by_expname', search_by_expname);
 
+//hotline
+
+routes.get('/hotline', hotline_page)
 routes.post('/hotline', hotline2);
 routes.post('/status', status);
+routes.post('/search_by_dept', search_by_dept);
 
+//teams
+
+routes.get('/teams', teams_page)
 routes.post('/teams', teams);
 routes.post('/newTeam', newTeam);
 routes.post('/endTeam', endTeam);
+
+//forget password
+
+routes.post('/forget_password', forget_password)
 
 
 

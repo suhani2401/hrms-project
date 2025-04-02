@@ -1,6 +1,6 @@
 const con = require("../config/db");
 const sendMail = require("../controllers/nodemailer");
-const sendResponse = require("../helper/generalResponse");
+const {sendResponse} = require("../helper/generalResponse");
 
 
 
@@ -26,7 +26,7 @@ exports.schedule_mail = async(req,res)=> {
     sendMail(body.email, subject, text, html)
 
 
-    console.log(result)
+    // console.log(result)
 
     sendResponse(res,200,"interview scheduled successfully")
     }

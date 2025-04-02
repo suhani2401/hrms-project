@@ -1,5 +1,5 @@
 const con = require("../config/db");
-const sendResponse = require("../helper/generalResponse");
+const {sendResponse} = require("../helper/generalResponse");
 // const sendResponse = require("../helper/generalResponse");
 
 
@@ -85,7 +85,7 @@ exports.hotline2 = async(req, res) => {
 
 
     //Offline
-    const query14 = `select * from employee_bd eb left join employee_checkin ec on eb.user_id = ec.user_id left join employee_leaves el on eb.user_id = el.user_id where (checkout_time is not null and date(checkin_time) = (select curdate()))or (leave_type != 'wfh' and status = 1 and (select curdate()) BETWEEN start_date AND end_date);`
+    const query14 = `select * from employee_bd eb left join employee_checkin ec on eb.user_id = ec.user_id left join employee_leaves el on eb.user_id = el.user_id where (checkout_time is not null and date(checkin_time) = curdate())or (leave_type != 'wfh' and status = 'approved' and date = curdate());`
     
     const [offlineData] = await con.query(query14)
 
@@ -102,7 +102,7 @@ exports.hotline2 = async(req, res) => {
 
 
     //On Leave
-    const query15 = `select eb.user_id from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type != 'wfh' and status = 1 and (select curdate()) BETWEEN start_date AND end_date;`
+    const query15 = `select eb.user_id from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type != 'wfh' and status = 'approved' and date = curdate();`
     
     const [onLeaveData] = await con.query(query15);
 
@@ -117,15 +117,15 @@ exports.hotline2 = async(req, res) => {
     }
 
 
-    const query16 = `select * from employee_bd where is_employee = 0 `
+    const query16 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id`
     const [allUserData] = await con.query(query16)
 
     // res.json({allUserData});
 
     sendResponse(res,200,"status updated successfully", allUserData)
     }
-    catch{
-        sendResponse(res,500,"error in updating status")
+    catch(error){
+        sendResponse(res,500,"error in updating status",error)
     }
 
 }
@@ -139,30 +139,77 @@ exports.status = async(req,res) => {
     const status = req.body.name;
 
     if(status == 'OnWFH'){
-        let query1 = `select * from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type = 'wfh' and status = 1 and (select curdate()) BETWEEN start_date AND end_date;`
+        let query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id left join employee_documents ed on eb.user_id = ed.user_id where leave_type = 'wfh' and status = 'approved' and date = curdate();`
         const [requiredData1] = await con.query(query1)
         // res.json({requiredData1})
         sendResponse(res,200,"current status data fetched successfully", requiredData1)
     }
 
     else{
-        let query2 = `select * from employee_bd where cur_status = '${status}'`; 
+        let query2 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where cur_status = '${status}'`; 
         const [requiredData2] = await con.query(query2)   
         // res.json({requiredData2})
         sendResponse(res,200,"current status data fetched successfully", requiredData2)
     }
 
     
-// console.log(query)
 
-    
-
-    // else{
-    //     query = `select * from employee_bd where is_employee = 1`
-    // }
     }
     catch{
         sendResponse(res,500,"error in fetching current status data")
     }   
 }
 
+
+
+exports.search_by_dept = async(req,res) => {
+
+    try{
+    const dept = req.body.dept ? req.body.dept : '%%';
+    const designation = req.body.designation ? req.body.designation : '%%';
+    const name = req.body.name ? req.body.dept : '%%';
+    
+
+    const query1 = `select user_id, fname, lname, dept, designation, cur_status from employee_bd where (dept = '${dept}') and (fname like '%${name}%' or fname like '%${name}%') and (designation like '${designation}')`
+    console.log(query1);
+    const [data] = await con.query(query1)
+
+    sendResponse(res,200,"search by dept data fetched successfully", data)
+
+    }
+    catch(error){
+        sendResponse(res,500,"error in fetching search by dept data", error)
+    }
+}
+
+// exports.search_by_designation = async(req,res) => {
+
+//     try{
+//     const designation = req.body.designation;
+
+//     const query1 = `select user_id, fname, lname, dept, designation, cur_status from employee_bd where dept = '${designation}'`
+//     const [data] = await con.query(query1)
+
+//     sendResponse(res,200,"search by designation data fetched successfully", data)
+
+//     }
+//     catch(error){
+//         sendResponse(res,500,"error in fetching search by designation data", error)
+//     }
+// }
+
+// exports.search_by_name = async(req,res) => {
+
+//     try{
+//     const name = req.body.name;
+
+//     const query1 = `select user_id, fname, lname, dept, designation, cur_status from employee_bd where fname like '%${name}%' or lname like '%${name}'`
+//     const [data] = await con.query(query1)
+
+//     sendResponse(res,200,"search by name data fetched successfully", data)
+
+//     }
+//     catch(error){
+//         sendResponse(res,500,"error in fetching search by name data", error)
+//     }
+// }

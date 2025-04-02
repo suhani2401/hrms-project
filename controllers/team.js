@@ -1,14 +1,17 @@
 const con = require("../config/db");
+const {sendResponse} = require("../helper/generalResponse");
 
 exports.teams = async(req,res) => {
     try{
-    const query1 = `select name, project_name, DATE_FORMAT(start_date, '%d/%m/%Y') as start_date, no_of_members from team_lead where end_date is null`
+    const query1 = `select name, team_name, DATE_FORMAT(start_date, '%d/%m/%Y') as start_date, no_of_members from team_lead where end_date is null`
 
     const [teamData] = await con.query(query1)
-    res.json({teamData})
-    }
-    catch{
+    // res.json({teamData})
 
+    sendResponse(res,200,"team data fetched successfully", teamData)
+    }
+    catch(error){
+        sendResponse(res,500,"error in fetching team data",error)
     }
 }
 
@@ -18,8 +21,8 @@ exports.newTeam = async(req,res) => {
 
     console.log(data);
 
-    const query1 = `insert into team_lead(emp_id, name, project_name) values(?,?,?)`
-    const values = [data.emp_id, data.name, data.project_name]
+    const query1 = `insert into team_lead(emp_id, name, team_name, no_of_members) values(?,?,?,?)`
+    const values = [data.emp_id, data.name, data.team_name, data.members]
 
     const result = await con.query(query1, values)
     const team_id = result[0].insertId
@@ -49,24 +52,44 @@ exports.newTeam = async(req,res) => {
         await con.query(query3, values3);
     }
 
-    const query5 = `update team_lead set no_of_members = ${members} where team_id = ${team_id}`
-    await con.query(query5);
-
-    res.send("done....")
+    // res.send("done....")
+    sendResponse(res,200,"team created successfully")
 }
-catch{
-
+catch(error){
+    sendResponse(res,500,"error in creating team",error)
 }    
 
 
 }
 
 exports.endTeam = async(req,res) => {
-    
+
+    try{    
     const team_id = parseInt(req.body.team_id);
 
     const query1 = `update team_lead set end_date = CURRENT_TIMESTAMP where team_id = ${team_id}`
     await con.query(query1)
 
-    res.send("done...")
+    // res.send("done...")
+    sendResponse(res,200,"team ended successfully")
+    }
+    catch(error){
+        sendResponse(res,500,"error in ending team",error)
+    }
+}
+
+exports.search_by_teamName = async(req,res) => {
+    try{
+
+    const teamName = req.body.team_name;
+
+    const query1 = `select name, team_name, DATE_FORMAT(start_date, '%d/%m/%Y') as start_date, no_of_members from team_lead where end_date is null and team_name like '%${teamName}%'`;
+    const [teamData] = await con.query(query1);
+
+    sendResponse(res,200,"data of search by name is fetched successfully",teamData)
+
+    }
+    catch(error){
+        sendResponse(res,500,"error in searching data",error)
+    }    
 }
