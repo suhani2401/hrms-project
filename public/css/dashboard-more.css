@@ -1,5 +1,6 @@
 @import url(./main.css);
 
+
 .dashboard-more{
     position: fixed;
     left: 269.266px;
@@ -14,6 +15,8 @@
 }
 .container{
     display: flex;
+    margin: 5px;
+    height: ;
 }
 .upcoming-bday{
    width : 30%;
@@ -22,15 +25,33 @@
    margin: 15px;
    display: flex;
    flex-direction: column;
+   
 
 } 
+.small-container{
+    display: flex;
+   flex-direction: column;
+   align-items: center;
+}
 .upcoming-bday img{
     width: 200px;
     height: 200px;
+    margin: 10px;
+    
 }
 .upcoming-bday p{
-    margin: 5px;
+    /* margin: 5px; */
+    /* align-items: ; */
+    color: rgb(42, 41, 41);
+    font-weight: 500;
+    font-size: 16px;
 }
+.name-container p{
+    display: flex;
+    flex-direction: column;
+    /* margin-left: -3%; */
+  }
+
 .upcoming-bday .btn{
     display: flex;
     margin-left: 55%;
@@ -45,9 +66,20 @@
    margin: 15px;
    color: white;
 }
-.upcoming-bday p{
-    margin: 15px;
-}
+#bday-name{
+   font-size: 25px;
+   /* color: gray; */
+ } 
+ #bday-dept{
+    font-size: 20px;
+    color: rgb(59, 58, 58);
+    /* color: gray; */
+  } 
+  #date{
+    font-size: 15px;
+    /* color: gray; */
+    color: rgb(94, 93, 93);
+  } 
 .holidays{
     width: 70%;
    background-color:  #f6f1f1;
@@ -68,31 +100,31 @@
 .holidays #hname{
  
   position: absolute;
-  top: 50%;
-  left: 60%;
+  top: 48%;
+  left: 64%;
   color:#f6f1f1;
   transform: translate(-50%, -50%);
   font-size: 25px;
-
   z-index: 2;
+  font-weight: 550;
   /* width: 30%; */
   
 }
 .holidays #hdate{
     position: absolute;
     top: 55%;
-    left: 60%;
+    left: 64%;
     color:#f6f1f1;
     transform: translate(-50%, -50%);
     z-index: 2;
     font-size: 25px;
-    font-weight: 400;
+    font-weight: 550;
     /* width: 30%; */
 }
 .line{
     height: 2px;
     width: 100%;
-    background-color: gray;
+    background-color: rgb(210, 206, 206);
 }
   .holidays .btn{
     display: flex;
@@ -113,8 +145,9 @@ width: 87px;
 #view{
     width: 105px;
     height: 40px;
-    background-color: var(--l-blue);
+    background-color: rgb(161, 175, 192);
     border-radius: 10px;
+    margin-left: 5px;
 }
 .change button{
     height: 25px;
@@ -128,4 +161,9 @@ width: 87px;
 .change button i{
     color: white;
 }
-
+.holidays p{
+    color: rgb(42, 41, 41);
+    
+    font-weight: 500;
+    font-size: 16px;
+}

@@ -2,7 +2,7 @@ const express = require("express");
 const { homePage ,submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 // const { getInsertedData,updateOnboard, mailer } = require("../controllers/hrController");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
-const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, filterList, filterName, filterDate } = require("../controllers/hr-controller/hrPage");
+const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
 
 const multer = require('multer');
 const upload = multer();
@@ -11,6 +11,7 @@ const routes = express.Router();
 const db = require("../config/db");
 const { validatePassword } = require("../middleware/hrvalidation");
 const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
+const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
 routes.get('/',homePage);
 
@@ -22,17 +23,22 @@ routes.get('/set-password',setPassword);
 routes.post('/setPass',setPASS);
 
 
-// // for view registered details
-// routes.get('/hr/get-inserted-data',upload.none(),listData);
-// routes.post('/hr/update-onboard',upload.none(),updateOnboard);
-// routes.get('/hr/update-mail',upload.none(),mailer);
 
 
 // hr page routes
 //for listing
 routes.get('/hr/list-data',listData);
-routes.post('/hr/filter-name',uploadNothing,filterName)
-routes.post('/hr/filter-date',uploadNothing,filterDate)
+// filter routes
+
+routes.post('/hr/filter-dashboard-name',uploadNothing,filterName)
+routes.post('/hr/filter-dashboard-date',uploadNothing,filterDate)
+// checkin filter
+routes.get('/hr/filter-checkin',checkin);
+routes.get('/hr/filter-checkout',checkout);
+routes.get('/hr/filter-breakout',breakout);
+routes.get('/hr/filter-on-date',onDate);
+routes.get('/hr/filter-comment-name',onCommentName);
+
 
 // for After-onboard form
 // routes.get('/hr/update-onboard',onboardForm);
@@ -63,7 +69,7 @@ routes.get('/hr/all-checkin-data',getAllCheckinData)
 routes.get('/hr/all-breakin-data',getUserBreakinData)
 // last checkin data of the user
 routes.get('/hr/get-user-checkin',getUserCheckinData)
-// update checkout and break out on form submission   ////////////////with joi validation remaining
+// update checkout and break out on form submission   
 routes.post('/hr/set-breakin-data',setData)
 
 

@@ -18,40 +18,8 @@ const listData = async (req, res) => {
 };
  
 // search filter with name 
-const filterName =async (req,res)=>{
-  try {
-    let name = req.body.name;
-    // let date = req.body.date;
-    console.log(name);
-    // console.log(date);
-    let sql = `select * from employee_bd where is_employee is null and  fname like '${name}%' or lname like '${name}%'`
-   let [result] = await db.query(sql);
-   console.log(result);
-   sendResponse(res,200,"filtering through name done",result);
-   
-    // console.log(sql);
-  } catch (error) {
-   sendResponse(res,500,"filtering through name error",error);
-    
-  }
-}
-const filterDate = async(req,res)=>{
-  try {
-    // let name = req.body.name;
-    let date = req.body.date;
-    // console.log(name);
-    console.log(date);
-    let sql = `select * from employee_bd where is_employee is null and applied_on=${date}`
-   let [result] = await db.query(sql);
 
-    sendResponse(res,200,"filtering through date done",result);
-   
-    console.log(sql);
-  } catch (error) {
-   sendResponse(res,500,"filtering through date error",error);
-    
-  }
-}
+
 const onReject = async(req,res)=>{
   try {
     let user_id = req.query.id;
@@ -320,8 +288,6 @@ const setData = async(req,res)=>{
 
 module.exports = {
   listData,
-  filterName,
-  filterDate,
   onReject,
   onboardForm,
   updateOnboard,
