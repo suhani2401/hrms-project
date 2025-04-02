@@ -1,5 +1,5 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, fetchProfileData } = require("../controllers/controller");
 const upload = require("../config/multer");
 const routes = express.Router();
 
@@ -27,7 +27,9 @@ routes.post("/submitLeave",upload.none(),submitLeave)
 routes.post("/submitExpense",upload.none(),submitExpense)
 
 
+// ---------------  profile page ---------------------
 
+routes.post('/userprofile',upload.none(),fetchProfileData);
 
 // for example
 

@@ -106,10 +106,7 @@ async function newRegistration(req, res) {
 
     // console.log("response from joi: ",response);
 
-
     // -----------   data insertion for bd -------------
-
-
 
     let sql1 = `insert into employee_bd ( fname, lname, email, gender, address, state, city, phone, emergency_phone, dob, zip_code, expt_ctc, marital_status) values (?,?,?,?,?,?,?,?,?,?,?,?,?) `;
 
@@ -130,11 +127,6 @@ async function newRegistration(req, res) {
     ]);
 
     console.log("result from employee basic details : ", result1);
-
-
-
-
-
 
     // -----------   data insertion for education-------------
     let user_id = result1.insertId;
@@ -177,10 +169,10 @@ async function newRegistration(req, res) {
 
     let [result2, index2] = await db.query(sql2, [expArr]);
     console.log("result from work experiance : ", result2);
-    return sendResponse(res,200,"user data inserted in db");
+    return sendResponse(res, 200, "user data inserted in db");
   } catch (error) {
     console.log(error);
-    return sendResponse(res,500,"something went wrong");
+    return sendResponse(res, 500, "something went wrong");
   }
 }
 
@@ -211,10 +203,10 @@ async function resetPassword(req, res) {
     let [result1, index1] = await db.query(sql1);
 
     console.log(result1);
-    return sendResponse(res,200,"password resent successfully");
+    return sendResponse(res, 200, "password resent successfully");
   } catch (error) {
     console.log("Error from reset password: ", error);
-    return sendResponse(res,500,"something went wrong");
+    return sendResponse(res, 500, "something went wrong");
   }
 }
 
@@ -231,7 +223,6 @@ async function resetPassValidation(req, res, next) {
   if (req.body.password == req.body.confrm_password) {
     console.log("password validated...");
     next();
-
   } else {
     console.log("password does not matched...");
   }
@@ -274,16 +265,16 @@ async function validateLogin(req, res) {
         // setting cookie
         res.cookie("userId", req.body.user_id);
         // res.json("password validated...");
-        return sendResponse(res,200,"login successful");
+        return sendResponse(res, 200, "login successful");
       } else {
         console.log("password invalid");
         // res.json("Invalid credentials");
-        return sendResponse(res,500,"invalid credentials");
+        return sendResponse(res, 500, "invalid credentials");
       }
     }
   } catch (error) {
     console.log("Error: ", error);
-    return sendResponse(res,500,"something went wrong");
+    return sendResponse(res, 500, "something went wrong");
   }
 }
 
@@ -322,10 +313,10 @@ async function submitLeave(req, res) {
 
     let [result2, index2] = await db.query(sql);
     console.log("data inserted into leave table: ", result2);
-    return sendResponse(res,200,"data inserted into leave table");
+    return sendResponse(res, 200, "data inserted into leave table");
   } catch (error) {
     console.log("Error from submit Leave", error);
-     return sendResponse(res,500,"something went wrong");
+    return sendResponse(res, 500, "something went wrong");
   }
 }
 
@@ -363,11 +354,27 @@ async function submitExpense(req, res) {
     let [result2, index2] = await db.query(sql2);
 
     console.log("data inserted expense form: ", result2);
-    return sendResponse(res,200,"data inserted expense form");
+    return sendResponse(res, 200, "data inserted expense form");
   } catch (error) {
     console.log("Error in expense form: ", error);
-    return sendResponse(res,500,"something went wrong");
+    return sendResponse(res, 500, "something went wrong");
   }
+}
+
+// --------------------  PROFILE PAGE  --------------------------------
+async function fetchProfileData(req, res, next) {
+  let email = req.cookies.userId;
+  let company_relations_sql = `SELECT dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = 1 `;
+  let work_duration_sql = `SELECT TIMESTAMPDIFF(YEAR, dob, CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, dob, CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(dob, INTERVAL TIMESTAMPDIFF(YEAR, dob, CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=1`;
+  let basic_info_sql = `SELECT fname,lname,emp_id,email,gender,DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB,marital_status,is_employee,allowed_wfh FROM employee_bd  WHERE user_id = 1 `;
+  let contact_info_sql = `SELECT phone,emergency_phone,emergency_contact_person,address ,permanent_address FROM employee_bd WHERE user_id=1`;
+  let document_sql =  `SELECT * FROM employee_documents WHERE user_id=2                                                                                                  `;
+  const [basic_info, index] = await db.query(basic_info_sql);
+  const [company_relations] = await db.query(company_relations_sql);
+  const [work_duration] = await db.query(work_duration_sql);
+  const [contact_info]= await db.query(contact_info_sql);
+  const [document] = await db.query(document_sql);
+  console.log(basic_info, company_relations, work_duration,contact_info,document);
 }
 
 module.exports = {
@@ -380,4 +387,5 @@ module.exports = {
   getCookie,
   submitLeave,
   submitExpense,
+  fetchProfileData,
 };

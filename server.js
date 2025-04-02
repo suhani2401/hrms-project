@@ -27,4 +27,5 @@ const port = 3000
 // })
 
 app.use('/', routes);
+app.use('/uploads', express.static('uploads'));
 app.listen(port, () => console.log(`${port}!`))
