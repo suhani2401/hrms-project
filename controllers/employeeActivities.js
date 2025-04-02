@@ -45,6 +45,9 @@ exports.employeeActivities = async (req, res) => {
     }
   };
 
+/*------------------------Search Employee Activities By Name----------------------------------------*/
+//localhost:3000/searchEmployeeeActivitiesByName
+
 exports.searchEmployeeeActivities = async(req,res)=>{
   const {searchInput} = req.body
   // console.log(searchInput);
@@ -74,5 +77,38 @@ exports.searchEmployeeeActivities = async(req,res)=>{
       return sendResponse(res,200,"Employee Searched Successfully",searchEmployeeResult)
   } catch (error) {
       return sendResponse(res,500,"Internal Server Error")
+  }
+}
+
+/*------------------------Search Employee Activities By Time----------------------------------------*/
+exports.searchEmployeeActivitiesByTime = async(req,res)=>{
+  const {from_time,to_time} = req.body;
+  console.log(from_time,to_time);
+  try {
+    let sql = `SELECT e.user_id, e.fname, e.lname, c.checkin_time AS activity_time , 'Checked-in' AS activity_type
+                FROM employee_bd AS e LEFT JOIN employee_checkin AS c 
+                ON e.user_id = c.user_id
+                WHERE DATE(c.checkin_time) = CURDATE() AND TIME(c.checkin_time) BETWEEN '${from_time}' AND '${to_time}'
+                UNION All 
+                SELECT e.user_id, e.fname, e.lname, c.checkout_time AS activity_time , 'Checked-out' AS activity_type
+                FROM employee_bd AS e LEFT JOIN employee_checkin AS c 
+                ON e.user_id = c.user_id
+                WHERE DATE(c.checkout_time) = CURDATE() AND TIME(c.checkout_time) BETWEEN '${from_time}' AND '${to_time}'
+                UNION ALL
+                SELECT e.user_id, e.fname, e.lname, b.breakin_time AS activity_time , 'Breaked-in' AS activity_type
+                FROM employee_bd AS e LEFT JOIN employee_breakin AS b
+                ON e.user_id = b.user_id
+                WHERE DATE(b.breakin_time) = CURDATE() AND TIME(b.breakin_time) BETWEEN '${from_time}' AND '${to_time}'
+                UNION All
+                SELECT e.user_id, e.fname, e.lname, b.breakout_time AS activity_time , 'Breaked-out' AS activity_type
+                FROM employee_bd AS e LEFT JOIN employee_breakin AS b 
+                ON e.user_id = b.user_id
+                WHERE DATE(b.breakout_time) = CURDATE() AND TIME(b.breakout_time) BETWEEN '${from_time}' AND '${to_time}'
+                ORDER BY activity_time DESC;`
+    // console.log(sql);
+    let [searchEmployeeResultByTime] = await conn.query(sql)
+    return sendResponse(res,200,"Search Employee Activities By Time Successfully",searchEmployeeResultByTime)
+  } catch (error) {
+    return sendResponse(res,500,"Internal Server Error")
   }
 }

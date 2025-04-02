@@ -2,7 +2,7 @@ const express = require("express");
 const routes = express.Router();
 const multer = require('multer');
 const { currentAttendance } = require("../controllers/currentAttendance");
-const { employeeActivities, searchEmployeeeActivities } = require("../controllers/employeeActivities");
+const { employeeActivities, searchEmployeeeActivities, searchEmployeeActivitiesByTime } = require("../controllers/employeeActivities");
 const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
 const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../controllers/holidaysAll");
 
@@ -33,5 +33,6 @@ routes.get('/holidaysAll',getHolidays)
 routes.post('/holidaysAll',updateHolidays)
 routes.post('/deleteHoliday',deleteHolidays)
 routes.get('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
+routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
 
 module.exports = routes;  
