@@ -14,7 +14,7 @@ activateTab(tab_basic_info);
 
 function activateTab(tab){
     if(tab == tab_basic_info){
-        basic_info.style.display = 'grid';
+        basic_info.style.display = 'flex';
         company_relations.style.display = 'none';
         contact_info.style.display = 'none';
         documents.style.display = 'none';

@@ -43,7 +43,7 @@ user_box.addEventListener('click', function (event) {
     const span_title_profile = document.createElement('span');
     setCSS(span_title_profile);
     span_title_profile.addEventListener('click', function(){
-        window.location.href = './self/profile';
+        window.location.href = './profile';
     });
     span_title_profile.innerHTML = '<i class="fa-regular fa-user"></i> Profile';
 

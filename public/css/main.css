@@ -26,6 +26,7 @@ body{
     --green-font: #0d4401;
     --tab-bg: #e4e8ea;
     --highlight: #779bad54;
+    --link-color: #5b5bff;
 }
 
 ::-webkit-scrollbar{
