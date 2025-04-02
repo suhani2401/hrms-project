@@ -1,0 +1,122 @@
+<div class="dashboard-main" id="dashboard-main">
+    <div class="search-input">
+        <select name="status" id="status" placeholder="status">
+            <option value="approved">Approved</option>
+            <option value="pending">Pending</option>
+            <option value="rejected">Rejected</option>
+            <option value="cancel">Canceled</option>
+        </select>
+        <button class="add-btn" id="add_btn"> + New</button>
+    </div>
+
+    <div class="list-applicant">
+        <span class="header left-top">
+            Title
+        </span>
+        <span class="header">
+            Category
+        </span>
+        <span class="header">
+            Ammount
+        </span>
+        <span class="header">
+            Bill Date
+        </span>
+        <span class="header right-top">
+            Status
+        </span>
+
+
+        <span class="expenses employee-title">123456</span>
+        <span class="expenses employee-category">food</span>
+        <span class="expenses employee-ammount">123245</span>
+        <span class="expenses employee-bill-date"> 08/11/2003</span>
+        <span class="expenses employee-action ">
+            <p class="pending"> Pending</p>
+        </span>
+
+        <span class="expenses employee-title">123456</span>
+        <span class="expenses employee-category">food</span>
+        <span class="expenses employee-ammount">123245</span>
+        <span class="expenses employee-bill-date"> 08/11/2003</span>
+        <span class="expenses employee-action ">
+            <p class="approved"> Approved</p>
+        </span>
+
+        <span class="expenses employee-title">123456</span>
+        <span class="expenses employee-category">food</span>
+        <span class="expenses employee-ammount">123245</span>
+        <span class="expenses employee-bill-date"> 08/11/2003</span>
+        <span class="expenses employee-action ">
+            <p class="rejected">Rejected</p>
+        </span>
+
+        <span class="expenses employee-title">123456</span>
+        <span class="expenses employee-category">food</span>
+        <span class="expenses employee-ammount">123245</span>
+        <span class="expenses employee-bill-date"> 08/11/2003</span>
+        <span class="expenses employee-action">
+            <p class="cancel">Canceled</p>
+        </span>
+
+
+
+
+    </div>
+
+    <div class="expenses-claim" id="expenses-claim-div">
+        <h2>Add Expenses</h2>
+        <form id="expenses-claim-form">
+            <div class="form-full-row">
+                <label for="title">Tiltle: </label>
+                <input type="text" name="title" id="title" placeholder="Title of your Expenses">
+            </div>
+
+            <div class="form-full-row">
+                <label for="description">Reason: </label>
+                <textarea type="text" name="description" id="description"
+                    placeholder="Reason of your Expenses"></textarea>
+            </div>
+
+
+            <!-- <div class="grid-layout"> -->
+                <div class="category">
+                <label for="category">Category: </label>
+                <select name="category" id="category">
+                    <option value="food">Food</option>
+                    <option value="medical">Medical</option>
+                    <option value="fun">Fun</option>
+                </select>
+
+                <label for="amount">Ammount: </label>
+                <input type="text" name="amount" id="amount" placeholder="Your Expense amount">
+            </div>
+
+            <div class="category">
+                <label for="bill_date" >Bill Date: </label>
+                <input type="date" name="bill_date" id="bill_date" placeholder="Your Expense amount">
+                
+                <label for="bill" id="bill-label"> <i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;Upload bill</label>
+                <input type="file" name="bill" id="bill" placeholder="Your Expense amount">
+                <span id="filename"></span>
+        </div>
+
+
+                    <div class="category">
+                <label for="merchent">Merchent: </label>
+                <input type="text" name="merchent" id="merchent" placeholder="Vendor Name">
+
+
+                <label for="payment_method">Payment Method: </label>
+                <input type="text" name="payment_method" id="payment_method" placeholder="Payment Method">
+</div>
+
+            <!-- </div> -->
+
+            <div class="btns">
+                <button type="button" id="submit">Claim</button>
+                <button type="button" id="cancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>

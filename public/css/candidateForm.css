@@ -258,7 +258,7 @@ input#resume-file{
   display: none;
 }
 
-#resume{
+#label-resume{
   cursor: pointer;
   font-size: 1.2em;
 }
