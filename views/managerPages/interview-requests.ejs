@@ -1,4 +1,4 @@
-<div class="dashboard-main">
+<div class="dashboard-main" id="dashboard-main">
     <div class="search-input">
         <input type="text" name="search" id="searchbox" placeholder="search">
         <input type="date" name="searchBydate" id="searchBydate" placeholder="DD/MM/YYYY">
@@ -32,9 +32,9 @@
         <span class="candidate  candidate-email">123@gmail.com</span>
         <span class="candidate  candidate-cv"><a href="#">link</a></span>
         <span class="candidate  candidate-action">
-            <button id="schedule">Schedule</button>
-            <i id="onboard" class="fa-solid fa-check"></i>
-            <i id="reject" class="fa-solid fa-xmark"></i>
+            <button id="schedule_1" class="schedule-btn">Schedule</button>
+            <i id="onboard_1" class="fa-solid fa-check onboard"></i>
+            <i id="reject_1" class="fa-solid fa-xmark reject"></i>
         </span>
 
         <span class="candidate  candidate-id">1</span>
@@ -43,9 +43,9 @@
         <span class="candidate  candidate-email">123@gmail.com</span>
         <span class="candidate  candidate-cv"><a href="#">link</a></span>
         <span class="candidate  candidate-action">
-            <button id="schedule">Schedule</button>
-            <i id="onboard" class="fa-solid fa-check"></i>
-            <i id="reject" class="fa-solid fa-xmark"></i>
+            <button id="schedule_2" class="schedule-btn">Schedule</button>
+            <i id="onboard_2" class="fa-solid fa-check onboard"></i>
+            <i id="reject_2" class="fa-solid fa-xmark reject"></i>
         </span>
 
         <span class="candidate  candidate-id">1</span>
@@ -54,9 +54,9 @@
         <span class="candidate  candidate-email">123@gmail.com</span>
         <span class="candidate  candidate-cv"><a href="#">link</a></span>
         <span class="candidate  candidate-action">
-            <button id="schedule">Schedule</button>
-            <i id="onboard" class="fa-solid fa-check"></i>
-            <i id="reject" class="fa-solid fa-xmark"></i>
+            <button id="schedule_3" class="schedule-btn">Schedule</button>
+            <i id="onboard_3" class="fa-solid fa-check onboard"></i>
+            <i id="reject_3" class="fa-solid fa-xmark reject"></i>
         </span>
 
         <span class="candidate  candidate-id">1</span>
@@ -65,9 +65,9 @@
         <span class="candidate  candidate-email">123@gmail.com</span>
         <span class="candidate  candidate-cv"><a href="#">link</a></span>
         <span class="candidate  candidate-action">
-            <button id="schedule">Schedule</button>
-            <i id="onboard" class="fa-solid fa-check"></i>
-            <i id="reject" class="fa-solid fa-xmark"></i>
+            <button id="schedule_4" class="schedule-btn">Schedule</button>
+            <i id="onboard_4" class="fa-solid fa-check onboard"></i>
+            <i id="reject_4" class="fa-solid fa-xmark reject"></i>
         </span>
 
         <span class="candidate  candidate-id">1</span>
@@ -76,11 +76,11 @@
         <span class="candidate  candidate-email">123@gmail.com</span>
         <span class="candidate  candidate-cv"><a href="#">link</a></span>
         <span class="candidate  candidate-action">
-            <button id="schedule">Schedule</button>
-            <i id="onboard" class="fa-solid fa-check"></i>
-            <i id="reject" class="fa-solid fa-xmark"></i>
+            <button id="schedule_5" class="schedule-btn">Schedule</button>
+            <i id="onboard_5" class="fa-solid fa-check onboard"></i>
+            <i id="reject_5" class="fa-solid fa-xmark reject"></i>
         </span>
-        
+
 
         <span class="candidate candidate-id">1</span>
         <span class="candidate candidate-name">Akshay</span>
@@ -88,19 +88,23 @@
         <span class="candidate candidate-email">123@gmail.com</span>
         <span class="candidate candidate-cv"><a href="#">link</a></span>
         <span class="candidate candidate-action">
-            <button id="schedule">Schedule</button>
-            <i id="onboard" class="fa-solid fa-check"></i>
-            <i id="reject" class="fa-solid fa-xmark"></i>
+            <button id="schedule_6" class="schedule-btn">Schedule</button>
+            <i id="onboard_6" class="fa-solid fa-check onboard"></i>
+            <i id="reject_6" class="fa-solid fa-xmark reject"></i>
         </span>
 
     </div>
     <div id="scheduleForm">
+        <h2>Schedule interview</h2>
+
         <form id="schedule-interview">
-            <input type="text" name="interview_venue" id="interview_venue">
-            <input type="date" name="interview_date" id="interview_date">
-            <input type="text" name="interview_time" id="interview_time">
-            <input type="text" name="interviewer" id="interviewer">
+            <input type="text" name="interview_venue" id="interview_venue" placeholder="Interview Venue">
+            <input type="date" name="interview_date" id="interview_date" placeholder="Interview Date">
+            <input type="text" name="interview_time" id="interview_time" placeholder="Interview Time">
+            <input type="text" name="interviewer" id="interviewer" placeholder="Interviewer name">
+            <div id="formbtns"> <button   type="button"     id="schedule-interview-btn"> Submit </button>
+                <button type="button" id="cancel">Cancel</button>
+            </div>
         </form>
     </div>
 </div>
-
