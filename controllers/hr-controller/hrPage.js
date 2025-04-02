@@ -4,7 +4,7 @@ const { sendMail } = require("../../config/mailer");
 
 const listData = async (req, res) => {
   try {
-    let getDataQuery = `select * from employee_bd where is_employee=null`;
+    let getDataQuery = `select * from employee_bd where is_employee is null`;
 
     let [result, index] = await db.query(getDataQuery);
 
@@ -13,10 +13,45 @@ const listData = async (req, res) => {
   } catch (error) {
     // console.log(error);
    
-    sendResponse(res, 500, "checkin data retreived", error);
+    sendResponse(res, 500, "list data not retreived", error);
   }
 };
  
+// search filter with name 
+const filterName =async (req,res)=>{
+  try {
+    let name = req.body.name;
+    // let date = req.body.date;
+    console.log(name);
+    // console.log(date);
+    let sql = `select * from employee_bd where is_employee is null and  fname like '${name}%' or lname like '${name}%'`
+   let [result] = await db.query(sql);
+   console.log(result);
+   sendResponse(res,200,"filtering through name done",result);
+   
+    // console.log(sql);
+  } catch (error) {
+   sendResponse(res,500,"filtering through name error",error);
+    
+  }
+}
+const filterDate = async(req,res)=>{
+  try {
+    // let name = req.body.name;
+    let date = req.body.date;
+    // console.log(name);
+    console.log(date);
+    let sql = `select * from employee_bd where is_employee is null and applied_on=${date}`
+   let [result] = await db.query(sql);
+
+    sendResponse(res,200,"filtering through date done",result);
+   
+    console.log(sql);
+  } catch (error) {
+   sendResponse(res,500,"filtering through date error",error);
+    
+  }
+}
 const onReject = async(req,res)=>{
   try {
     let user_id = req.query.id;
@@ -33,7 +68,7 @@ const onReject = async(req,res)=>{
     // console.log(result);
   } catch (error) {
     // console.log(error);
-    sendResponse(res, 500, "list data of pending state", error);
+    sendResponse(res, 500, "on rejection error", error);
 
   }
 
@@ -78,7 +113,10 @@ const updateOnboard = async (req, res) => {
       `set paswword here`,
       `<h1>Hello<a href='${link}'>${link}</a></h1>`
     );
-    sendResponse(res, 200, "on board update", updateQuery2);
+    sendResponse(res, 200, "on board update", {
+      result1 : result2,
+      result2 : updateRes
+    });
 
 
   } catch (error) {
@@ -282,6 +320,8 @@ const setData = async(req,res)=>{
 
 module.exports = {
   listData,
+  filterName,
+  filterDate,
   onReject,
   onboardForm,
   updateOnboard,

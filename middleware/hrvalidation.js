@@ -1,5 +1,5 @@
 const joi = require('joi')
-const { generalResponse } = require('../helper/generalResponse')
+const { generalResponse, sendResponse } = require('../helper/generalResponse')
 
 const passwordSchema = joi.object({
     password : joi.string().required(),
@@ -18,7 +18,9 @@ const validatePassword = (req,res,next)=>{
     if(error){
         const errors = error.details.map((err)=>err.message);
         console.log(errors);
-        return res.status(400).json(generalResponse(errors))
+        return sendResponse(res,500,"error in validation",{
+            error: errors
+        })
     }
     next();
 
