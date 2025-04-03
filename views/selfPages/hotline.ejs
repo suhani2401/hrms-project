@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS - Hotline</title>
+    <link rel="shortcut icon" href="/assets/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/css/vertical-nav.css">
+    <link rel="stylesheet" href="/css/horizontal-nav.css">
+    <link rel="stylesheet" href="/css/hotline.css">
+</head>
+
+<body>
+    <%- include('../horizontal-nav'); %>
+    <%- include('../selfPages/vertical-nav'); %>
+    <section class="hotline-main">
+        <div class="hotline-emp-status-tab">
+            <div class="online">
+                <div class="status-img">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="hotline-status">
+                    <span class="status-name">Online</span>
+                    <span class="status-count">33</span>
+                </div>
+            </div>
+            <div class="on-break">
+                <div class="status-img">
+                    <i class="fa-solid fa-mug-hot"></i> 
+                </div>
+                <div class="hotline-status">
+                    <span class="status-name">On Break</span>
+                    <span class="status-count">4</span>
+                </div>
+            </div>
+            <div class="on-wfh">
+                <div class="status-img">
+                    <i class="fa-solid fa-house-laptop"></i>
+                </div>
+                <div class="hotline-status">
+                    <span class="status-name">On WFH</span>
+                    <span class="status-count">33</span>
+                </div>
+            </div>
+            <div class="offline">
+                <div class="status-img">
+                    <i class="fa-solid fa-door-open"></i>
+                </div>
+                <div class="hotline-status">
+                    <span class="status-name">Offline</span>
+                    <span class="status-count">37</span>
+                </div>
+            </div>
+            <div class="on-leave">
+                <div class="status-img">
+                    <i class="fa-solid fa-person-walking-arrow-right"></i>
+                </div>
+                <div class="hotline-status">
+                    <span class="status-name">On Leave</span>
+                    <span class="status-count">14</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter">
+            <select name="department" id="department">
+                <option value="Select Department">Select Department</option>
+            </select>
+
+            <select name="designation" id="designation">
+                <option value="Select Designation">Select Designation</option>
+            </select>
+
+            <input type="text" name="search" id="search" placeholder="Search">
+
+            <span class="btn-refresh-emp-activity"><i class="fa-solid fa-rotate"></i></span>
+        </div>
+
+        <div class="hotline-cards-list">
+            <div class="hotline-card">
+                <img src="/uploads/pexels-bess-hamiti-83687-36487.jpg" width="262" height="250" alt="">
+                <span class="department">Development</span>
+                <h3>Saniya Gohil</h3>
+                <span class="designation">Software Developer Trainee</span>
+                <div class="status"><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>Online</div>
+            </div>
+            <div class="hotline-card">
+                <img src="/uploads/pexels-bess-hamiti-83687-36487.jpg" width="262" height="250" alt="">
+                <span class="department">Development</span>
+                <h3>Saniya Gohil</h3>
+                <span class="designation">Software Developer Trainee</span>
+            </div>
+            <div class="hotline-card">
+                <img src="/uploads/pexels-bess-hamiti-83687-36487.jpg" width="262" height="250" alt="">
+                <span class="department">Development</span>
+                <h3>Saniya Gohil</h3>
+                <span class="designation">Software Developer Trainee</span>
+            </div>
+            <div class="hotline-card">
+                <img src="/uploads/pexels-bess-hamiti-83687-36487.jpg" width="262" height="250" alt="">
+                <span class="department">Development</span>
+                <h3>Saniya Gohil</h3>
+                <span class="designation">Software Developer Trainee</span> 
+            </div>
+            <div class="hotline-card">
+                <img src="/uploads/pexels-bess-hamiti-83687-36487.jpg" width="262" height="250" alt="">
+                <span class="department">Development</span>
+                <h3>Saniya Gohil</h3>
+                <span class="designation">Software Developer Trainee</span>
+            </div>
+            <div class="hotline-card">
+                <img src="/uploads/pexels-bess-hamiti-83687-36487.jpg" width="262" height="250" alt="">
+                <span class="department">Development</span>
+                <h3>Saniya Gohil</h3>
+                <span class="designation">Software Developer Trainee</span>
+            </div>
+            <div class="hotline-card">
+                <img src="/uploads/pexels-bess-hamiti-83687-36487.jpg" width="262" height="250" alt="">
+                <span class="department">Development</span>
+                <h3>Saniya Gohil</h3>
+                <span class="designation">Software Developer Trainee</span>
+            </div>
+            <div class="hotline-card">
+                <img src="/uploads/pexels-bess-hamiti-83687-36487.jpg" width="262" height="250" alt="">
+                <span class="department">Development</span>
+                <h3>Saniya Gohil</h3>
+                <span class="designation">Software Developer Trainee</span>
+            </div>
+            <div class="hotline-card">
+                <img src="/uploads/pexels-bess-hamiti-83687-36487.jpg" width="262" height="250" alt="">
+                <span class="department">Development</span>
+                <h3>Saniya Gohil</h3>
+                <span class="designation">Software Developer Trainee</span>
+            </div>
+        </div>
+    </section>
+    <script src="/js/selfPageJs/vertical-nav.js"></script>
+    <script src="/js/self.js"></script>
+    <script src="/js/selfPageJs/hotline.js"></script>
+</body>
+
+</html>

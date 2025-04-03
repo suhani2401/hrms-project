@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoginPage</title>
+    <link rel="stylesheet" href="/css/LoginPage.css">
+    <script src="/js/loginPage.js"></script>
+</head>
+
+<body>
+
+    <div class="sidebar hidden" id="sidebar">
+        <!-- <img src="/assets/login.png" alt="" id="loginpng"> -->
+        <div class="login-image-logo">
+            <img src="https://www.esparkinfo.com/wp-content/uploads/2024/03/eSpark-logo-white.svg" alt="" width="240"
+                height="54">
+        </div>
+        <div id="msg">
+            <h2 class="Welcome">Welcome</h2>
+            <p>Stay organized, track progress, and manage tasks efforrlessly Login to continue!</p>
+        </div>
+
+    </div>
+
+
+    <div class="loginform" id="loginFORM">
+        <form id="logindata">
+            <h3 for="signup">Login</h3>
+            <input type="text" name="email" placeholder="Enter Email" id="email" class="ip-txt"/>
+            <input type="password" name="password" id="pass" placeholder="Enter Password" class="ip-txt"/>
+            <div class="pass"> 
+                <input type="checkbox" id="show" onclick="myFunction()" />
+                <label for="show">Show Password</label>
+            </div>
+            <input type="button" id="submit" value="Submit" required />
+        </form>
+        <p id="errorMessage"></p>
+    </div>
+
+</body>
+
+</html>

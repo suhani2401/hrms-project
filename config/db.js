@@ -14,6 +14,10 @@ const db = mysql.createConnection({
     // database : "hrms_project" 
 
 
+// host : "localhost",
+// user : "root",
+// password : "password",
+// database : "hrms_project" 
 }).promise();
 
 db.connect((err)=>{

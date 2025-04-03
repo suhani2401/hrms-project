@@ -6,28 +6,24 @@ const routes = require('./routes/route');
 const db = require('./config/db');
 const cors=require("cors")
 
+const page_routes = require('./routes/render-page');
+const manager_page_routes = require('./routes/manager-page');
 
 const app = express();
 app.use(cors())
 
-// app.use('/public', express.static('public'));
 app.use(express.static(path.join(__dirname,'public')));
-// app.use('/uploads', express.static(path.join(__dirname,'public/uploads')));
-
-// app.use('/uploads', express.static('uploads'));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.set("view engine","ejs")
-const port = 3000 
+app.set("view engine","ejs");
+const port = 3000;
 
-// db.connect((err)=>{
-//     if(err){
-//         console.log(err); 
-//     }else{
-//         console.log("hrms db connected");
-        
-//     }
-// })
+app.get('/hr',(req,res)=>{
+    res.render('hrpr');
+})
 
 app.use('/', routes);
+app.use('/emp/', page_routes);
+app.use('/manager/', manager_page_routes);
+
 app.listen(port, () => console.log(`${port}!`))
