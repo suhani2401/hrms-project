@@ -163,7 +163,7 @@ const { employeeActivities, searchEmployeeeActivities, searchEmployeeActivitiesB
 const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
 const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../controllers/holidaysAll");
 const { filterLeavesType, filterLeaveStatus, filterLeavesDuration, leaveTypeSorting, byDateSorting } = require("../controllers/filterLeaves");
-const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate } = require("../controllers/filterExpenses");
+const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, expenseTypeSorting, expenseCategorySorting, expenseAmountSorting, expenseBillSorting } = require("../controllers/filterExpenses");
 
 // const storage = multer.diskStorage({
 //     destination: (req, imageFile, cb) => {
@@ -210,6 +210,11 @@ routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
 routes.get('/expense/filter-expense-type',upload.none(),filterExpensesByType)
 routes.get('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
 routes.get('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
+routes.get('/expense/filter-expenseType-sorting',upload.none(),expenseTypeSorting)
+routes.get('/expense/filter-expenseCategory-sorting',upload.none(),expenseCategorySorting)
+routes.get('/expense/filter-expenseAmount-sorting',upload.none(),expenseAmountSorting)
+routes.get('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSorting)
+
 
 routes.post('/check-in/:userId',upload.any(),checkInTime)
 routes.post('/check-out/:userId',upload.any(),checkOutTime)
