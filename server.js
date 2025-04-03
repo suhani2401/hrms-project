@@ -11,9 +11,12 @@ const app = express();
 app.use(express.static(path.join(__dirname,'public')));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.set("view engine","ejs")
-const port = 3000 
+app.set("view engine","ejs");
+const port = 3000;
 
+app.get('/hr',(req,res)=>{
+    res.render('hrpr');
+})
 
 app.use('/', routes);
 app.use('/emp/', page_routes);
