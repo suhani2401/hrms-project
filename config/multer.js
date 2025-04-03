@@ -59,5 +59,49 @@ const uploadExpense=multer({
   storage:multerStorageForExpense
 })
 
-module.exports={upload,uploadCv,uploadExpense};
+
+// for storing the documents
+
+const Docsstorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    console.log(file);
+    if (file.fieldname === "profile_pic") {
+      if (file.mimetype === "image/jpeg") {
+        cb(null, "./public/uploads");
+      } else {
+        cb(new Error("Only JPEG and JPG file is allowed in profile pic!"), false);
+      }
+    } else {
+      if (file.mimetype === "application/pdf") {
+        cb(null, "./public/uploads");
+      } else {
+        cb(new Error("Only PDF files are allowed!"), false);
+      }
+    }
+  },
+  filename: (req, file, cb) => {
+    // console.log(file,"filename");
+    // console.log(path.extname("hello"));
+    // console.log(file.mimetype);
+    // console.log(file.mimetype === "application/pdf");
+    // console.log(Date.now());
+    // console.log(new Date());
+    cb(
+      null,
+      `user${req.cookies.userId}_${file.fieldname}_${new Date()}${path.extname(
+        file.originalname
+      )}`
+    );
+  },
+});
+
+const uploadDocs = multer({
+  storage: Docsstorage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+});
+
+
+
+
+module.exports={upload,uploadCv,uploadExpense,uploadDocs};
                       

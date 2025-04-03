@@ -1,13 +1,12 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validteToken, validateToken, fetchProfileData, editProfile } = require("../controllers/controller");
-const {uploadCv,uploadExpense} = require("../config/multer");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile } = require("../controllers/controller");
+const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
-// const { getInsertedData,updateOnboard, mailer } = require("../controllers/hrController");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
 
 const multer = require('multer');
-const upload = multer();
+// const upload = multer();
 
 const routes = express.Router();
 const db = require("../config/db");
@@ -22,6 +21,12 @@ const cookieParser=require("cookie-parser");
 // const uploadCv = require("../config/multer");
 routes.use(cookieParser())
     
+
+
+
+
+
+
 routes.get('/',homePage);
 
 routes.post('/',uploadCv.single("cvFile"),validateUserData,newRegistration)
@@ -58,7 +63,7 @@ routes.get("/fetchProfileData", upload.none(), fetchProfileData);
 
 routes.post(
   "/editProfile",
-  upload.fields([
+  uploadDocs.fields([
     { name: "profile_pic", maxCount: 1 },
     { name: "driving_license_file", maxCount: 1 },
     { name: "pan_file", maxCount: 1 },
