@@ -1,41 +1,45 @@
 <section class="basic-info">
     <div class="div-left">
-        <img src="/assets/pexels-bess-hamiti-83687-36487.jpg" alt="Profile" />
-        <span class="span-upload-img"><i class="fa-solid fa-upload"></i> Upload Image</span>
+        <img alt="Profile" id="show-img"/>
+        <label class="span-upload-img" for="profile-img"><i class="fa-solid fa-upload"></i> Upload Image</label>
+        <input type="file" name="file" id="profile-img" class="hidden">
+        <span class="btn-remove">Remove Image</span>
     </div>
     <div class="div-right">
         <div class="div-inner-block">
-            <span class="title">Full Name: </span>
+            <label class="title" for="">Full Name: </label>
             <input type="text" class="value span-full-name" />
         </div>
 
         <div class="div-inner-block">
-            <span class="title">Employee ID: </span>
+            <label class="title" for="">Employee ID: </label>
             <input type="text" class="value span-emp-id" />
         </div>
 
         <div class="div-inner-block">
-            <span class="title">Email: </span>
+            <label class="title" for="">Email: </label>
             <input type="text" class="value span-email" />
         </div>
 
         <div class="div-inner-block">
-            <span class="title">Gender: </span>
+            <label class="title" for="">Gender: </label>
+            <div class="div-gender">
+                <input type="radio" name="gender" id="male" class="radio span-gender" />
+                <label for="male">Male</label>
+    
+                <input type="radio" name="gender" id="female" class="radio span-gender" />
+                <label for="female">Female</label>
+            </div>
 
-            <label for="male">Male</label>
-            <input type="radio" name="gender" id="male" class="value span-gender" />
-
-            <label for="male">Female</label>
-            <input type="radio" name="gender" id="female" class="value span-gender" />
         </div>
 
         <div class="div-inner-block">
-            <span class="title">Date of Birth: </span>
+            <label class="title" for="">Date of Birth: </label>
             <input type="date" class="value span-dob" />
         </div>
 
         <div class="div-inner-block">
-            <span class="title">Marital Status: </span>
+            <label class="title" for="">Marital Status: </label>
             <select class="value span-marital-status">
                 <option value="Married">Married</option>
                 <option value="Unmarried">Unmarried</option>
@@ -43,14 +47,10 @@
         </div>
 
         <div class="div-inner-block">
-            <span class="title">Status: </span>
-            <input type="text" class="value span-status status-active" />
-        </div>
-
-        <div class="div-inner-block">
-            <span class="title">Allowed WFH: </span>
-            <input type="text" class="value span-allowed-wfh" />
+            <label class="title" for="bio">Bio: </label>
+            <textarea class="value txt-bio" id="bio"></textarea>
         </div>
 
     </div>
 </section>
+<script src="/js/selfPageJs/edit-profile/upload-img.js"></script>
