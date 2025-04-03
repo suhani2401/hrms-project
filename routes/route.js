@@ -1,5 +1,5 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
@@ -51,7 +51,7 @@ routes.get('/',homePage);
 
 routes.post('/',uploadCv.single("cvFile"),validateUserData,newRegistration)
 
-routes.post("/resetPassword",validateToken,upload.none(),resetPassValidation,resetPassword)
+routes.post("/resetPassword",upload.none(),resetPassValidation,resetPassword)
 
 routes.get("/validateLogin",upload.none(),validateLogin)
 
@@ -82,7 +82,7 @@ routes.post('/sendData',upload.single("cvFile"),submitdata);
 routes.get("/fetchProfileData", upload.none(), fetchProfileData);
 
 routes.post(
-  "/editProfile",
+  "/edit-profile",
   uploadDocs.fields([
     { name: "profile_pic", maxCount: 1 },
     { name: "driving_license_file", maxCount: 1 },
@@ -93,6 +93,14 @@ routes.post(
     { name: "marksheet_file", maxCount: 1 },
   ]),editProfile
 );
+
+
+routes.get("/logOut",logOut)
+
+routes.post("/changePassword",upload.none(),changePassword)
+
+// insert query parameter...
+routes.post("/removeFile",validateToken,removeFile);
 
 
 
