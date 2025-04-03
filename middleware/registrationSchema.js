@@ -35,12 +35,10 @@ const registrationSchema = joi.object({
   passing_year: joi
     .array()
     .items(joi.string().required())
-    
     .required(),
   percentage: joi
     .array()
     .items(joi.string().required())
-    
     .required(),
 });
 
