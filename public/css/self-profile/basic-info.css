@@ -39,6 +39,16 @@
     cursor: pointer;
 }
 
+.basic-info .div-left span.btn-resign{
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    background-color: var(--d-red);
+    cursor: pointer;
+}
+
 .basic-info .div-right{
     display: flex;
     flex-direction: column;
