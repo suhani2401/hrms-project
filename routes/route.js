@@ -106,7 +106,7 @@ routes.post('/setPass',setPASS);
 //for listing
 routes.get('/hr/list-data',listData);
 // filter routes
-
+// routes.get('/onboard:id',)
 routes.post('/hr/filter-dashboard-name',uploadNothing,filterName)
 routes.post('/hr/filter-dashboard-date',uploadNothing,filterDate)
 // checkin filter
