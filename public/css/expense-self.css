@@ -242,3 +242,27 @@ width: 50%;
 input[type="date"]{
   width: 37%;
 }
+
+select {
+  -webkit-appearance: none;
+}
+
+select {
+  outline: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+input {
+  position: relative;
+}

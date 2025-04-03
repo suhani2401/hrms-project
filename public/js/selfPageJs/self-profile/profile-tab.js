@@ -103,3 +103,18 @@ tab_documents.addEventListener('click', function(){
 tab_social_network.addEventListener('click', function(){
     activateTab(tab_social_network);
 });
+
+
+
+document.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById("resign").addEventListener("click",()=>{
+        document.getElementById("user-profile").classList.toggle("blured");
+        document.getElementById("resignation-form").style.display = "block";
+        
+    })
+    document.getElementById("cancel").addEventListener("click",()=>{
+        document.getElementById("user-profile").classList.toggle("blured");
+        document.getElementById("resignation-form").style.display = "none";
+        
+    })
+})

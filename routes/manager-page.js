@@ -1,6 +1,6 @@
 const express = require("express");
 const { 
-        hr_dashboard ,hr_attendance,hr_leaves,hr_expense_claims,hr_teams,hr_resignation
+    self_profile, hr_dashboard ,hr_attendance,hr_leaves,hr_expense_claims,hr_teams,hr_resignation
     } = require("../controllers/page-controller");
     
 const manager_page_routes = express.Router();
@@ -12,5 +12,7 @@ manager_page_routes.get('/leaves', hr_leaves);
 manager_page_routes.get('/expense-claims', hr_expense_claims);
 manager_page_routes.get('/teams', hr_teams);
 manager_page_routes.get('/resignation', hr_resignation);
+manager_page_routes.get('/profile', self_profile);
+
 
 module.exports = manager_page_routes;

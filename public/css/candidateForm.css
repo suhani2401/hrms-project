@@ -64,7 +64,7 @@ input[type="radio"] {
 input:focus,
 select:focus,
 textarea:focus {
-  border: 2px solid var(--blue);
+  border: 3px solid var(--blue);
 }
 
 select {
@@ -267,4 +267,28 @@ span#filename{
   color: var(--green);
   font-weight: bold;
   font-size: 1.2em;
+}
+
+select {
+  -webkit-appearance: none;
+}
+
+select {
+  outline: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+input {
+  position: relative;
 }
