@@ -1,7 +1,7 @@
 @import url("/css/main.css");
 
-.hotline-main {
-position: fixed;
+.attendance-main {
+    position: fixed;
     left: 269.266px;
     top: 160px;
     height: calc(100% - 160px);
@@ -42,7 +42,7 @@ position: fixed;
 }
 
 .attendance-status {
-    font-size: 1.2em;
+    font-size: 2.5vh;
     font-weight: 600;
     color: var(--tab-font);
     display: flex;
@@ -63,7 +63,7 @@ position: fixed;
     background: linear-gradient(270deg, rgba(253, 126, 15, 0.79) 0%, #FFFFFF 152.65%);
 }
 
-.half-days  {
+.half-days {
     background: linear-gradient(270deg, #779BAD -0.16%, #FFFFFF 182.68%);
 }
 
@@ -80,9 +80,10 @@ position: fixed;
 }
 
 .filter {
-    position: fixed;
+    /* position: fixed;
     left: 269.266px;
-    top: 220px;
+    top: 220px; */
+    grid-column: 1/span 2;
     display: flex;
     justify-content: flex-end;
     width: calc(100% - 264.266px);
@@ -111,15 +112,13 @@ position: fixed;
     height: 60%;
     gap: 30px;
     margin: 10px;
-    max-width: calc(100% - 264.266px);
+    width: calc(100% - 285px);
     padding: 10px;
 }
 
-table{
+table {
     border-radius: 10px;
     border-spacing: 0;
-    text-align: center;
-    width: 80vw;
     border: 0.5px solid var(--l-black);
 }
 
@@ -145,10 +144,10 @@ td {
 .working-hours-late {
     margin: auto;
     display: flex;
-    font-size: 0.8em;
+    font-size: 1.7vh;
     gap: 5px;
-    justify-content: center;
-    padding: 2px;
+    justify-content: space-around;
+    padding: 4px;
     width: 6vw;
     align-items: center;
     color: var(--red);
@@ -159,10 +158,10 @@ td {
 .working-hours {
     margin: auto;
     display: flex;
-    font-size: 0.8em;
+    font-size: 1.7vh;
     gap: 5px;
-    justify-content: center;
-    padding: 2px;
+    justify-content: space-around;
+    padding: 4px;
     width: 6vw;
     align-items: center;
     color: var(--green);

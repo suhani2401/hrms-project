@@ -51,3 +51,7 @@ body{
 ::-webkit-scrollbar-thumb:hover{
     background: var(--blue);
 } */
+
+select{
+    -webkit-appearance: none;
+  }

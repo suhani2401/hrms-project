@@ -22,8 +22,19 @@ document.addEventListener("DOMContentLoaded", () => {
             // document.getElementById("scheduleForm").style.opacity = 1;
         })
     }
+    for (let i = 1; i < 7; i++) {
+        document.getElementById(`onboard_${i}`).addEventListener("click", () => {
+            document.getElementById("dashboard-main").classList.toggle("blured")
+            document.getElementById("approve-form").style.display = "block";
+            // document.getElementById("scheduleForm").style.opacity = 1;
+        })
+    }
     document.getElementById("cancel").addEventListener("click",()=>{
         document.getElementById("scheduleForm").style.display = "none";
+        document.getElementById("dashboard-main").classList.toggle("blured")
+    })
+    document.getElementById("cancel_details").addEventListener("click",()=>{
+        document.getElementById("approve-form").style.display = "none";
         document.getElementById("dashboard-main").classList.toggle("blured")
     })
 })
