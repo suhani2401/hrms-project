@@ -1,9 +1,10 @@
 const con = require("../../config/db");
-const sendMail = require("../../controllers/nodemailer");
+const sendMail = require("../nodemailer");
 const {sendResponse} = require("../../helper/generalResponse");
 
 
 exports.forget_password = async(req,res) => {
+    try{
     const email = req.body.email
 
     const query1 = `select password from employee_bd where email = '${email}'`
@@ -26,5 +27,25 @@ exports.forget_password = async(req,res) => {
         sendMail(email, subject, text, html)
 
     }
-    res.send("hello....")
+
+    sendResponse(res,200,"email seent successfully")
+}
+    // res.send("hello....")
+    catch(error){
+        sendResponse(res,500,"error in sending mail for forget password", error)
+    }
+}
+
+exports.forget_reset_password = async(req,res) => {
+    try{
+        const email = req.query.email
+        const password = req.body.password   
+        const query1 = `update employee_bd set password = '${password}' where email = '${email}'`
+        await con.query(query1)
+    
+    sendResponse(res,200,"password set successfully")
+}
+    catch(error){
+        sendResponse(res,500,"error in setting password",error);                                             
+    }
 }
