@@ -8,10 +8,11 @@ const { sendResponse } = require("../helper/generalResponse");
 const bcrypt = require("bcrypt");
 const jwt=require("jsonwebtoken");
 const { registrationSchema } = require("../middleware/registrationSchema");
+const { func } = require("joi");
 
-function homePage(req, res) {
-  res.send("hello");
-}
+// function homePage(req, res) {
+//   res.send("hello");
+// }
 
 
 // -------------------  VALIDATING USER -------------------
@@ -495,6 +496,68 @@ async function getFile(req,res) {
 
 }
 
+
+// exports.homePage = (req, res) => {
+//     res.render("Candidate_form");
+// }
+
+function homePage(req,res){
+  res.render("Candidate_form");
+}
+
+function loginPage(req,res){
+      console.log(req.body);
+    res.render("LoginPage")
+}
+
+
+function setPassword(req,res){
+      res.render("SetPassword")
+}
+
+function submitdata(req,res){
+      console.log(req.body,req.file);
+    res.json("hello")
+}
+
+function loginuser(req,res){
+      console.log(req.body);
+     res.json("halooooooo");
+}
+
+function setPASS(req,res){
+      console.log(req.body);
+    res.json("helllloooo");
+}
+
+
+// exports.loginPage = (req, res) => {
+//     console.log(req.body);
+//     res.render("LoginPage")
+// }
+
+// exports.setPassword = (req, res) => {
+//     res.render("SetPassword")
+// }
+
+// exports.submitdata = (req, res) => {
+//     console.log(req.body,req.file);
+//     res.json("hello")
+// }
+
+// exports.loginuser = (req, res) => {
+//     console.log(req.body);
+//      res.json("halooooooo");
+// }
+
+
+// exports.setPASS = (req, res) => {
+//     console.log(req.body);
+//     res.json("helllloooo");
+// }
+
+
+
 module.exports = {
   newRegistration,
   homePage,
@@ -507,33 +570,13 @@ module.exports = {
   submitExpense,
   handleFile,
   getFile,
-  validateToken
+  validateToken,
+
+  loginPage,
+  setPASS,
+  loginuser,
+  setPassword,
+  submitdata
+
+
 };
-exports.homePage = (req, res) => {
-    res.render("Candidate_form");
-}
-
-exports.loginPage = (req, res) => {
-    console.log(req.body);
-    res.render("LoginPage")
-}
-
-exports.setPassword = (req, res) => {
-    res.render("SetPassword")
-}
-
-exports.submitdata = (req, res) => {
-    console.log(req.body,req.file);
-    res.json("hello")
-}
-
-exports.loginuser = (req, res) => {
-    console.log(req.body);
-     res.json("halooooooo");
-}
-
-
-exports.setPASS = (req, res) => {
-    console.log(req.body);
-    res.json("helllloooo");
-}

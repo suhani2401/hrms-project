@@ -1,7 +1,7 @@
 const express = require("express");
 const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validteToken, validateToken } = require("../controllers/controller");
-const {uploadCv,uploadExpense,upload} = require("../config/multer");
-const { homePage ,submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
+const {uploadCv,uploadExpense} = require("../config/multer");
+const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 // const { getInsertedData,updateOnboard, mailer } = require("../controllers/hrController");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
@@ -19,7 +19,7 @@ const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentNa
 
 const cookie=require("cookies");
 const cookieParser=require("cookie-parser");
-const uploadCvCv = require("../config/multer");
+// const uploadCv = require("../config/multer");
 routes.use(cookieParser())
     
 routes.get('/',homePage);
@@ -52,7 +52,7 @@ routes.get("/getFile",getFile)
 // for example
 
 // routes.post("/update",uploadCv.none(),updateHrData)
-routes.post('/sendData',uploadResume,submitdata);
+routes.post('/sendData',upload.single("cvFile"),submitdata);
 
 routes.get('/login',loginPage);
 routes.post('/login-handle',loginuser);
