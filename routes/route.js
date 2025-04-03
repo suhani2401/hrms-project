@@ -136,5 +136,59 @@ routes.post('/hr/set-breakin-data',setData)
 routes.get('/hr/all-leaves',leaveData);
 // birthdays on hr 
 routes.get('/hr/birthdays',birthdays)
+// const multer = require('multer');
+
+const { currentAttendance } = require("../controllers/currentAttendance");
+const { employeeActivities, searchEmployeeeActivities, searchEmployeeActivitiesByTime } = require("../controllers/employeeActivities");
+const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
+const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../controllers/holidaysAll");
+const { filterLeavesType, filterLeaveStatus, filterLeavesDuration, leaveTypeSorting, byDateSorting } = require("../controllers/filterLeaves");
+const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate } = require("../controllers/filterExpenses");
+
+const storage = multer.diskStorage({
+    destination: (req, imageFile, cb) => {
+      cb(null, "./public/uploads/holiday_image");
+    },
+    filename: (req, imageFile, cb) => {
+      cb(null, imageFile.fieldname + Date.now() + "-" + imageFile.originalname);
+    },
+  });
+
+  const upload = multer({
+    storage: storage,
+    fileFilter(req, file, cb) {
+      if (!file.originalname.match(/\.(png|jpg|jpeg)$/)) {
+        return cb(new Error("Please upload a Image"));
+      }
+      cb(undefined, true);
+    },
+  });
+
+/*------------------------------------User DashBoard----------------------------------------------*/
+routes.get('/getBirthDayOfAll',getBirthdayOfAll)
+routes.get('/employeeActivities',employeeActivities)
+routes.get('/currentAttendance',upload.none(),currentAttendance)
+routes.post('/publicHolidays',upload.single("file"),holidays)
+routes.get('/holidaysAll',getHolidays)
+routes.get('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
+routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
+
+/*---------------------------HR Side to Update the holiday list Every Year--------------------*/
+routes.post('/holidaysAll',updateHolidays)
+routes.post('/deleteHoliday',deleteHolidays)
+
+
+/*------------------------------------User Leaves Filter--------------------------------------------*/
+routes.get('/leave/filter-leave-type',upload.none(),filterLeavesType)
+routes.get('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
+routes.get('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
+routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
+routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
+
+
+/*------------------------------------User Expenses Filter--------------------------------------------*/
+routes.get('/expense/filter-expense-type',upload.none(),filterExpensesByType)
+routes.get('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
+routes.get('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
 
 module.exports = routes;  
