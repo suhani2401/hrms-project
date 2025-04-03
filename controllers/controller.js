@@ -4,8 +4,10 @@
 
 const db = require("../config/db");
 const { sendResponse } = require("../helper/generalResponse");
-const { registrationSchema } = require("../middleware/joiSchema");
+// const { registrationSchema } = require("../middleware/joiSchema");
+// registrationSchema
 const bcrypt = require("bcrypt");
+const { registrationSchema } = require("../middleware/registrationSchema");
 
 function homePage(req, res) {
   res.send("hello");
@@ -263,7 +265,7 @@ async function validateLogin(req, res) {
         console.log("password validated: ", validatePass);
 
         // setting cookie
-        res.cookie("userId", req.body.user_id);
+        res.cookie("user_id", req.body.user_id);
         // res.json("password validated...");
         return sendResponse(res, 200, "login successful");
       } else {
@@ -282,7 +284,7 @@ async function validateLogin(req, res) {
 async function getCookie(req, res) {
   console.log("fetching cookie data: ");
   console.log(req.cookies);
-  let email = req.cookies.userId;
+  let email = req.cookies.user_id;
   console.log("email of the user: ", email);
   // res.clearCookie('fname');
 
@@ -295,7 +297,7 @@ async function submitLeave(req, res) {
     console.log("data of leave application : ", req.body);
 
     // user id from cookie
-    let user_email = req.cookies.userId;
+    let user_email = req.cookies.user_id;
     console.log("user email :", user_email);
 
     // let user_id
@@ -368,13 +370,180 @@ async function fetchProfileData(req, res, next) {
   let work_duration_sql = `SELECT TIMESTAMPDIFF(YEAR, dob, CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, dob, CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(dob, INTERVAL TIMESTAMPDIFF(YEAR, dob, CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=1`;
   let basic_info_sql = `SELECT fname,lname,emp_id,email,gender,DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB,marital_status,is_employee,allowed_wfh FROM employee_bd  WHERE user_id = 1 `;
   let contact_info_sql = `SELECT phone,emergency_phone,emergency_contact_person,address ,permanent_address FROM employee_bd WHERE user_id=1`;
-  let document_sql =  `SELECT * FROM employee_documents WHERE user_id=2                                                                                                  `;
+  let document_sql = `SELECT * FROM employee_documents WHERE user_id=2                                                                                                  `;
+  let social_network_sql = `SELECT * FROM employee_social_network WHERE user_id=1`;
   const [basic_info, index] = await db.query(basic_info_sql);
   const [company_relations] = await db.query(company_relations_sql);
   const [work_duration] = await db.query(work_duration_sql);
-  const [contact_info]= await db.query(contact_info_sql);
+  const [contact_info] = await db.query(contact_info_sql);
   const [document] = await db.query(document_sql);
-  console.log(basic_info, company_relations, work_duration,contact_info,document);
+  const [social_network] = await db.query(social_network_sql);
+  console.log(
+    basic_info,
+    company_relations,
+    work_duration,
+    contact_info,
+    document,
+    social_network
+  );
+}
+
+function file(req, res) {
+  return sendResponse(res, 500, "hello");
+}
+
+async function editProfile(req, res) {
+  try {
+    let user_id = req.cookies.user_id;
+    const {
+      fname,
+      lname,
+      dob,
+      marital_status,
+      email,
+      gender,
+      bio,
+      address,
+      phone,
+      emergency_phone,
+      emergency_contact_person,
+      slack_username,
+      facebook_username,
+      twitter_username,
+      linkedin_username,
+      driving_license_number,
+      pan_number,
+      voterid_number,
+      uan_number,
+      pf_number,
+      esic_number,
+      aadhar_password,
+      driving_license_file,
+      pan_file,
+      aadhar_file,
+      voter_id_file,
+      school_leaving_file,
+      marksheet_file,
+    } = req.body;
+
+    //updating basic info................................................
+    let update_basic_info = `UPDATE employee_bd SET fname=?,lname=?,dob=?,marital_status=?,email=?,gender=?,bio=? WHERE user_id=2`;
+    await db.query(update_basic_info, [
+      fname,
+      lname,
+      dob,
+      marital_status,
+      email,
+      gender,
+      bio,
+    ]);
+    console.log(`basic info updated`);
+
+    //updating contact info...............................................
+    let update_contact_info = `UPDATE employee_bd SET address=?,phone=?,emergency_phone=?,emergency_contact_person=? WHERE user_id=2`;
+    await db.query(update_contact_info, [
+      address,
+      phone,
+      emergency_phone,
+      emergency_contact_person,
+    ]);
+    console.log(`contact info updated`);
+
+    //updating social network handles........................................
+    let social_network_sql = `SELECT * FROM employee_social_network WHERE user_id=1`;
+    const [social_network] = await db.query(social_network_sql);
+    if (
+      slack_username == "" &&
+      facebook_username == "" &&
+      twitter_username == "" &&
+      linkedin_username == ""
+    ) {
+      //we have nothing to do.......
+    } else {
+      if (social_network.length) {
+        let update_social_network = `UPDATE employee_social_network SET slack_username=?,facebook_username=?,twitter_username=?,linkedin_username=? WHERE user_id=1`;
+        await db.query(update_social_network, [
+          slack_username,
+          facebook_username,
+          twitter_username,
+          linkedin_username,
+        ]);
+      } else {
+        let insert_social_network = `INSERT INTO employee_social_network (slack_username,facebook_username,twitter_username,linkedin_username) VALUES (?,?,?,?)`;
+        await db.query(insert_social_network, [
+          slack_username,
+          facebook_username,
+          twitter_username,
+          linkedin_username,
+        ]);
+      }
+    }
+
+    //updating documents...............................................
+
+    let documents_sql = `SELECT * FROM employee_documents WHERE user_id=1`;
+    const [documents] = await db.query(documents_sql);
+    if (
+      driving_license_number == "" &&
+      pan_number == "" &&
+      voterid_number == "" &&
+      uan_number == "" &&
+      pf_number == "" &&
+      esic_number == "" &&
+      aadhar_password == "" &&
+      driving_license_file == "" &&
+      pan_file == "" &&
+      aadhar_file == "" &&
+      voter_id_file == "" &&
+      school_leaving_file == "" &&
+      marksheet_file == ""
+    ) {
+      //nothing to do
+    } else {
+      if (documents.length) {
+        let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=? WHERE user_id=1`;
+        await db.query(update_document_sql, [
+          driving_license_number,
+          pan_number,
+          voterid_number,
+          uan_number,
+          pf_number,
+          esic_number,
+          aadhar_password,
+          driving_license_file,
+          pan_file,
+          aadhar_file,
+          voter_id_file,
+          school_leaving_file,
+          marksheet_file,
+        ]);
+        console.log(`documents updated`);
+      } else {
+        let insert_document_sql = `INSERT INTO employee_documents (driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+        await db.query(insert_document_sql, [
+          driving_license_number,
+          pan_number,
+          voterid_number,
+          uan_number,
+          pf_number,
+          esic_number,
+          aadhar_password,
+          driving_license_file,
+          pan_file,
+          aadhar_file,
+          voter_id_file,
+          school_leaving_file,
+          marksheet_file,
+        ]);
+        console.log(`documents inserted`);
+      }
+    }
+
+    return sendResponse(res, 200, "profile info updated ");
+  } catch (error) {
+    console.log(error, "error in updating profile ");
+    return sendResponse(res, 500, "something went wrong");
+  }
 }
 
 module.exports = {
@@ -388,4 +557,6 @@ module.exports = {
   submitLeave,
   submitExpense,
   fetchProfileData,
+  file,
+  editProfile,
 };
