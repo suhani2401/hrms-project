@@ -139,21 +139,17 @@ input[type="text"] {
     grid-template-columns: repeat(4, 1fr);
     justify-content: space-evenly;
     gap: 30px;
-    margin: 10px;
     height: 77%;
-    width: calc(100% - 43px);
-    padding: 10px;
+    width: calc(100% - 40px);
+    padding: 10px 0;
 }
 
 .hotline-card {
+    box-shadow: 0 0px 8px rgba(0, 0, 0, 0.5);
     background-color: var(--tab-bg);
     text-align: center;
     border-radius: 10px;
     font-size: 1.2em;
-}
-
-.designation { 
-    padding-bottom: 10px;
 }
 
 .hotline-card img {
