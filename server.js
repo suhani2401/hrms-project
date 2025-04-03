@@ -22,9 +22,6 @@ app.get('/hr',(req,res)=>{
     res.render('hrpr');
 })
 
-
-
-
 app.use('/', routes);
 app.use('/emp/', page_routes);
 app.use('/manager/', manager_page_routes);
