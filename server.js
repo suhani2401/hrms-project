@@ -5,7 +5,7 @@ const path = require("path");
 const routes = require('./routes/route');
 const db = require('./config/db');
 const cors=require("cors")
-
+const {cloudinaryConnect} = require('./config/cloudinary')
 const page_routes = require('./routes/render-page');
 const manager_page_routes = require('./routes/manager-page');
 
@@ -17,7 +17,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.set("view engine","ejs");
 const port = 3000;
-
+cloudinaryConnect();
 app.get('/hr',(req,res)=>{
     res.render('hrpr');
 })

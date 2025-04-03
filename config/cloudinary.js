@@ -1,19 +1,38 @@
 // import { v2 as cloudinary } from 'cloudinary';
 const cloudinary = require('cloudinary').v2;
 
+exports.cloudinaryConnect = ()=>{
+    try {
+        cloudinary.config({ 
+            cloud_name: 'djbjxnfat', 
+            api_key: '112293675752216', 
+            api_secret: 'NsDRae2XDINlkRXdBvXIPHkuEcE' // Click 'View API Keys' above to copy your API secret
+        }); 
+        console.log("connected"); 
+    } catch (error) {
+        console.log(error);
+    }
+}
 
-let img = `https://www.google.com/url?sa=i&url=https%3A%2F%2Funsplash.com%2Fs%2Fphotos%2Fimage&psig=AOvVaw2j7c4O9vfPeMiHVHbgqAH2&ust=1743750905018000&source=images&cd=vfe&opi=89978449&ved=2ahUKEwjhsLe7qLuMAxV0RmwGHaH9KkAQjRx6BAgAEBk`
+let img = `/home/parmita/Development/hrms-project/public/assets/pexels-bess-hamiti-83687-36487.jpg`
 
 async function cloud(){
-    const result = await cloudinary.uploader.upload(img)
-    console.log("entered coud");
+    try {
+        
+        const result = await cloudinary.uploader.upload(img)
+       const url = await cloudinary.url(img, {width: 100, height: 150, crop: "fill"})
+       console.log(url);
+        console.log("entered coud");
+    } catch (error) {
+        console.log(error);
+    }
 }
  // Configuration
- cloudinary.config({ 
-    cloud_name: 'djbjxnfat', 
-    api_key: '112293675752216', 
-    api_secret: 'NsDRae2XDINlkRXdBvXIPHkuEcE' // Click 'View API Keys' above to copy your API secret
-});
+//  cloudinary.config({ 
+//     cloud_name: 'djbjxnfat', 
+//     api_key: '112293675752216', 
+//     api_secret: 'NsDRae2XDINlkRXdBvXIPHkuEcE' // Click 'View API Keys' above to copy your API secret
+// });
 // variable =`CLOUDINARY_URL=cloudinary://112293675752216:NsDRae2XDINlkRXdBvXIPHkuEcE@djbjxnfat`
 
 cloud()
