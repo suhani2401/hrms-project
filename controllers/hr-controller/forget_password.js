@@ -13,7 +13,7 @@ exports.forget_password = async(req,res) => {
     if(result.length != 0){
         const subject = "reset password"
         const text = ""
-        const html = `<h2>below given is the link to reset your password</h2><h4><a href="#">reset password</a></h4>`
+        const html = `<h2>below given is the link to reset your password</h2><h4><a href="#?email = ${email}">reset password</a></h4>`
 
 
         sendMail(email, subject, text, html)

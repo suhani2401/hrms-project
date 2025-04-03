@@ -9,17 +9,6 @@ const db = mysql.createConnection({
     password : process.env.PASSWORD,
     database : "hrms_project" 
 
-
-    // host : "localhost",
-    // user : "root",
-    // password : "password",
-    // database : "hrms_project" 
-
-
-// host : "localhost",
-// user : "root",
-// password : "password",
-// database : "hrms_project" 
 }).promise();/*  */
 
 db.connect((err)=>{
@@ -31,4 +20,4 @@ db.connect((err)=>{
     }
 })
 
-module.exports = {db};
+module.exports = db;
