@@ -276,7 +276,9 @@ select {
 select {
   outline: none;
 }
-
+input[type="date"]{
+  width: 90%;
+}
 input[type="date"]::-webkit-calendar-picker-indicator {
   background: transparent;
   bottom: 0;

@@ -45,11 +45,9 @@ routes.use(cookieParser())
 
 
 
-
-
 routes.get('/',homePage);
 
-routes.post('/',uploadCv.single("cvFile"),validateUserData,newRegistration)
+routes.post('/sendData',uploadCv.single("cvFile"),validateUserData,newRegistration)
 
 routes.post("/resetPassword",validateToken,upload.none(),resetPassValidation,resetPassword)
 
@@ -77,7 +75,7 @@ routes.get("/getFile",getFile)
 // for example
 
 // routes.post("/update",uploadCv.none(),updateHrData)
-routes.post('/sendData',upload.single("cvFile"),submitdata);
+// routes.post('/sendData',upload.single("cvFile"),submitdata);
 
 routes.get("/fetchProfileData", upload.none(), fetchProfileData);
 
