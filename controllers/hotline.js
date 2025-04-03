@@ -18,18 +18,6 @@ exports.user_profile = async(req,res) => {
 }
 
 
-// exports.WFH = async(req,res) => {
-//     try{
-//     const query1 =`select * from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type = 'wfh' and status = 1 and (select curdate()) BETWEEN start_date AND end_date;`
-
-//     const [data] = await con.query(query1)
-
-//     sendResponse(res,500,"error in rejecting expense")
-//     }
-//     catch{
-        
-//     }
-// }
 
 exports.hotline2 = async(req, res) => {
     try{
@@ -67,21 +55,7 @@ exports.hotline2 = async(req, res) => {
     }
 
 
-    //On WFH
-    // const query13 = `select eb.user_id from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type = 'wfh' and status = 1 and (select curdate()) BETWEEN start_date AND end_date;`
     
-    // const [OnWFHData] = await con.query(query13)
-
-    // const array3 = [];
-    // OnWFHData.forEach(item => {
-    //     array3.push(item.user_id);
-    // })
-
-    // if(array3.length != 0){
-    // const query23 = `update employee_bd set cur_status = 'OnWFH' where user_id in (${array3})`
-    // await con.query(query23);
-    // }
-
 
 
     //Offline
@@ -182,34 +156,3 @@ exports.search_by_dept = async(req,res) => {
     }
 }
 
-// exports.search_by_designation = async(req,res) => {
-
-//     try{
-//     const designation = req.body.designation;
-
-//     const query1 = `select user_id, fname, lname, dept, designation, cur_status from employee_bd where dept = '${designation}'`
-//     const [data] = await con.query(query1)
-
-//     sendResponse(res,200,"search by designation data fetched successfully", data)
-
-//     }
-//     catch(error){
-//         sendResponse(res,500,"error in fetching search by designation data", error)
-//     }
-// }
-
-// exports.search_by_name = async(req,res) => {
-
-//     try{
-//     const name = req.body.name;
-
-//     const query1 = `select user_id, fname, lname, dept, designation, cur_status from employee_bd where fname like '%${name}%' or lname like '%${name}'`
-//     const [data] = await con.query(query1)
-
-//     sendResponse(res,200,"search by name data fetched successfully", data)
-
-//     }
-//     catch(error){
-//         sendResponse(res,500,"error in fetching search by name data", error)
-//     }
-// }

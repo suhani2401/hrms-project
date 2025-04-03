@@ -1,27 +1,27 @@
-const con = require("../config/db");
+const con = require("../../config/db");
 // const sendMail = require("../controllers/nodemailer");
-const {sendResponse} = require("../helper/generalResponse");
+const {sendResponse} = require("../../helper/generalResponse");
 
-exports.expense_create = async(req,res) => {
-    try{
-    const email = req.cookies.email;
-    const data = req.body
+// exports.expense_create = async(req,res) => {
+//     try{
+//     const email = req.cookies.email;
+//     const data = req.body
 
-    const query1 = `select user_id from employee_bd where email = '${email}'`
-    const [result] = await con.query(query1)
-    const user_id = result[0].user_id;
+//     const query1 = `select user_id from employee_bd where email = '${email}'`
+//     const [result] = await con.query(query1)
+//     const user_id = result[0].user_id;
 
-    const query2 = `insert into employee_expenses(user_id,title,category,description,amount,bill_date,payment_method)`
-    const values = [user_id,body.title,body.category,data.description,data.amount,data.bill_date,data.payment_method]
+//     const query2 = `insert into employee_expenses(user_id,title,category,description,amount,bill_date,payment_method)`
+//     const values = [user_id,body.title,body.category,data.description,data.amount,data.bill_date,data.payment_method]
 
-    await con.query(query2,values)
+//     await con.query(query2,values)
 
-    sendResponse(res,200,"expense created successfully")
-    }
-    catch(error){
-        sendResponse(res,500,"error in creating expense",error)
-    }
-}
+//     sendResponse(res,200,"expense created successfully")
+//     }
+//     catch(error){
+//         sendResponse(res,500,"error in creating expense",error)
+//     }
+// }
 
 exports.show_expenses = async(req,res) => {
     try{

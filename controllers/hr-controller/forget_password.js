@@ -1,6 +1,6 @@
-const con = require("../config/db");
-const sendMail = require("../controllers/nodemailer");
-const {sendResponse} = require("../helper/generalResponse");
+const con = require("../../config/db");
+const sendMail = require("../../controllers/nodemailer");
+const {sendResponse} = require("../../helper/generalResponse");
 
 
 exports.forget_password = async(req,res) => {

@@ -1,6 +1,6 @@
-const con = require("../config/db");
-const sendMail = require("../controllers/nodemailer");
-const {sendResponse} = require("../helper/generalResponse");
+const con = require("../../config/db");
+const sendMail = require("../nodemailer");
+const {sendResponse} = require("../../helper/generalResponse");
 
 
 
@@ -16,7 +16,7 @@ exports.schedule_mail = async(req,res)=> {
 
     const query2 = `insert into employee_interview(user_id, interview_date, interview_venue, interview_time, interviewer) values(?,?,?,?,?)`
     const values = [user_id, body.interview_date, body.interview_venue, body.interview_time, body.interviewer]
-    await con.query(query2, values)
+    await con.query(query2, values)   
 
     const subject = "interview schedule"
     const text = "Good morning"
