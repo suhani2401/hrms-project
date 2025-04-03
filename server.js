@@ -17,6 +17,9 @@ app.use(cors())
 app.use(express.static(path.join(__dirname,'public')));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname,'public')));
+app.use(express_fileupload());
+app.use(express.json());
 app.set("view engine","ejs");
 const port = 3000;
 
@@ -36,14 +39,11 @@ app.use('/manager/', manager_page_routes);
 // const app = express();
 
 // app.use('/public', express.static('public'));
-app.use(express.static(path.join(__dirname,'public')));
 // app.use('/uploads', express.static(path.join(__dirname,'public/uploads')));
 
 // app.use('/uploads', express.static('uploads'));
 // app.use(bodyParser.json());
 // app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express_fileupload());
-app.use(express.json());
 
 // app.set("view engine","ejs")
 // const port = 3000 
