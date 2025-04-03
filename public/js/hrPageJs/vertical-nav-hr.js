@@ -66,6 +66,6 @@ nav_self.addEventListener('click', function(){
 });
 
 nav_manager.addEventListener('click', function(){
-    window.location.href = '/manager/manager-panel';
+    window.location.href = '/manager/dashboard';
 });
 

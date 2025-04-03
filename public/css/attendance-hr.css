@@ -1,0 +1,277 @@
+@import url("./main.css");
+@import url("./dashboard-tab.css");
+
+.attendance-hr-main-listing,
+.attendance-hr-edit-action {
+  position: fixed;
+  left: 269.266px;
+  top: 160px;
+  height: calc(100% - 160px - 40px);
+  width: calc(100% - 264.266px - 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  overflow: auto;
+  background-color: var(--tab-bg);
+  margin: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.search-input {
+  display: flex;
+  width: 100%;
+  gap: 30px;
+}
+
+.search-input > input,
+select {
+  width: 15%;
+  border-radius: 10px;
+  height: 50px;
+  text-align: center;
+  outline: none;
+  border: 1px solid var(--l-blue);
+}
+
+input:focus,
+select:focus {
+  border: 3px solid var(--blue);
+}
+input[type="date"]:hover {
+  border: 3px solid var(--blue);
+}
+
+::placeholder {
+  text-align: center;
+  font-size: 1.2em;
+  color: var(--black);
+}
+
+input {
+  position: relative;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+.emp-list-attendance {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  border: 1px solid var(--l-blue);
+  border-radius: 20px;
+}
+
+.emp-list-attendance .header {
+  color: white;
+  font-weight: 600;
+  padding: 20px;
+  background-color: var(--blue);
+}
+
+.header.left-top {
+  border-radius: 17px 0px 0px 0px;
+}
+
+.header.right-top {
+  border-radius: 0px 17px 0px 0px;
+}
+
+.employee {
+  padding: 20px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--blue);
+}
+
+.emp-list-attendance .abs {
+  background-color: #eecdcd;
+}
+.emp-list-attendance .pre {
+  background-color: #b3e7b7;
+}
+
+.emp-list-attendance-edit {
+  display: grid;
+  border: 1px solid var(--l-blue);
+  border-radius: 20px;
+  grid-template-columns: repeat(4, auto);
+}
+.search-input-edit {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+.emp-list-attendance-edit .employee {
+  padding: 12px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--blue);
+}
+
+.emp-list-attendance-edit .header {
+  color: white;
+  font-weight: 600;
+  padding: 20px;
+  background-color: var(--blue);
+}
+.search-input-edit > input {
+  width: 20%;
+  border-radius: 10px;
+  height: 50px;
+  text-align: center;
+  outline: none;
+  border: 1px solid var(--l-blue);
+}
+
+.edit-btn {
+  background-color: var(--l-blue);
+  cursor: pointer;
+  color: white;
+  font-size: 1.2em;
+  padding: 3px 25px;
+  border: none;
+  border-radius: 20px;
+}
+
+.edit-btn:hover {
+  background-color: var(--green);
+}
+
+#editForm {
+  top: 50%;
+  position: fixed;
+  background-color: white;
+  border-radius: 20px;
+  transform: translate(-50%, -50%);
+  display: none;
+  width: 70%;
+  left: 60%;
+  /* z-index: 100; */
+  border: 1px solid var(--blue);
+}
+
+.blured > *:not(#editForm) {
+  filter: blur(10px);
+}
+
+#edit-form-hr-time {
+  display: flex;
+  flex-direction: column;
+  margin: 20px;
+ 
+  row-gap: 25px;
+}
+label{
+  align-items: center;
+}
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 0px 9px;
+  outline: none;
+  border: 1px solid var(--l-blue);
+}
+input:focus {
+  border: 3px solid var(--blue);
+}
+select {
+  background-color: white;
+}
+.chekin {
+  grid-column: 1 / span 2;
+}
+
+.lable-input {
+  display: flex;
+}
+
+h2 {
+  background-color: var(--blue);
+  color: white;
+  font-size: 1.6em;
+  padding: 20px;
+  margin-top: 0;
+  border-radius: 17px 17px 0px 0px;
+}
+
+#edit {
+  padding: 15px 30px;
+  border-radius: 10px;
+  background-color: var(--blue);
+  border: none;
+  cursor: pointer;
+  margin: 10px 5px;
+  color: white;
+  font-size: 1.2em;
+}
+#edit:hover {
+  background-color: var(--green);
+}
+
+#cancel {
+  padding: 15px;
+  border-radius: 10px;
+  background-color: var(--red);
+  border: none;
+  cursor: pointer;
+  margin: 10px 5px;
+  color: white;
+  font-size: 1.2em;
+}
+
+.btns {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/*   */
+
+.first-row {
+  display: flex;
+}
+
+.grid-layout {
+  row-gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  align-items: center;
+}
+
+.grid-layout > input {
+  text-align: center;
+  margin-left: 0;
+}
+.grid-layout > label {
+  margin-right: 0;
+  margin: 0px;
+}

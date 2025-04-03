@@ -10,6 +10,7 @@ nav.vertical-nav{
     top: 94px;
     z-index: 1;
     padding: 20px 20px 0 20px;
+    overflow: auto;
     background: linear-gradient(to left, var(--green-shadow) 25%, var(--blue-shadow));
 }
 

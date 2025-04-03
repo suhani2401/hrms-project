@@ -1,0 +1,120 @@
+@import url(./main.css);
+
+.dashboard-calendar{
+    position: fixed;
+    left: 269.266px;
+    top: 100px;
+    height: calc(100% - 160px - 40px);
+    width: calc(100% - 264.266px - 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    overflow: auto;
+    background-color: var(--tab-bg);
+    margin: 20px;
+    border-radius: 20px;
+}
+
+.dashboard-calendar .top-bar-calendar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--blue);
+}
+
+.dashboard-calendar .top-bar-calendar .top-bar-calendar-left{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-calendar .top-bar-calendar .top-bar-calendar-right{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-calendar .top-bar-calendar .top-bar-calendar-left span.btn{
+    background-color: var(--icon-color);
+    color: white;
+    padding: 4px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.dashboard-calendar .top-bar-calendar .top-bar-calendar-left span.current-month{
+    width: 150px;
+    text-align: center;
+}
+
+.dashboard-calendar .top-bar-calendar .top-bar-calendar-right span.btn{
+    border: 1px solid var(--blue);
+    padding: 5px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.dashboard-calendar .top-bar-calendar .top-bar-calendar-right span.btn.active{
+    background-color: var(--blue);
+    color: white;
+    /* border: none; */
+}
+
+.dashboard-calendar .calendar-view{
+    display: grid;
+    grid-template-columns: repeat(7, calc(100% / 7));
+    /* height:83%;
+    overflow: auto; */
+    /* gap: 1px; */
+    /* padding: 1px; */
+    /* background-color: var(--blue); */
+    /* border: 0.25px solid var(--icon-color); */
+    border-radius: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard-calendar .calendar-view span.header{
+    /* border: none; */
+    /* border-right: 0.5px solid var(--icon-color);
+    border-bottom: 0.5px solid var(--icon-color); */
+    background-color: var(--blue);
+    color: white;
+    /* padding: 20px 65px; */
+}
+
+.dashboard-calendar .calendar-view span{
+    /* border-right: 0.5px solid var(--icon-color);
+    border-bottom: 0.5px solid var(--icon-color); */
+    border: 0.25px solid var(--l-blue);
+    /* background-color: var(--tab-bg); */
+    text-align: center;
+    /* width: 100%; */
+    height: 9.5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center
+    /* padding: 20px; */
+}
+
+.dashboard-calendar .calendar-view span.left-top{
+    border-radius: 20px 0 0 0;
+}
+
+.dashboard-calendar .calendar-view span.right-top{
+    border-radius: 0 20px 0 0;
+}
+
+.dashboard-calendar .calendar-view span.left-bottom{
+    border-radius: 0 0 0 20px;
+}
+
+.dashboard-calendar .calendar-view span.right-bottom{
+    border-radius: 0 0 20px 0;
+}
