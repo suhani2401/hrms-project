@@ -28,7 +28,7 @@ body{
     --tab-font: rgb(47, 47, 47);
     --highlight: #779bad54;
     --orange : #bd6f2f;
-    --link-color: #5b5bff;
+    --link-color: #bb1abb;
 }
 
 ::-webkit-scrollbar{
@@ -52,6 +52,11 @@ body{
     background: var(--blue);
 } */
 
-select{
+/* select{
     -webkit-appearance: none;
-  }
+} */
+
+::selection{
+    background-color: var(--l-blue);
+    color: white;
+}
