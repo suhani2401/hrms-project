@@ -9,25 +9,25 @@ body {
   font-family: "Mona Sans", sans-serif;
 }
 
-:root {
-  --l-green: #8cd092;
-  --blue: #3f738d;
-  --l-blue: #779bad;
-  --green: #419e2d;
-  --red: #fd8181;
-  --d-red: #fc6464;
-  --shadow: #e3e3e3;
-  --l-black: #7a7a7a;
-  --icon-color: #2e2e2e;
-  --green-shadow: #e0f5e0;
-  --blue-shadow: #d6d6f0;
-  --dark-green: #1d8207;
-  --green-font: #0d4401;
-  --tab-bg: #e4e8ea;
-  --tab-font: rgb(47, 47, 47);
-  --highlight: #779bad54;
-  --orange: #bd6f2f;
-  --link-color: #5b5bff;
+:root{
+    --l-green: #8CD092;
+    --blue: #3F738D;
+    --l-blue: #779BAD;
+    --green: #419E2D;
+    --red: #FD8181;
+    --d-red: #fc6464;
+    --shadow: #e3e3e3;
+    --l-black: #7a7a7a;
+    --icon-color: #2e2e2e;
+    --green-shadow: #e0f5e0;
+    --blue-shadow: #d6d6f0;
+    --dark-green: #1d8207;
+    --green-font: #0d4401;
+    --tab-bg: #e4e8ea;
+    --tab-font: rgb(47, 47, 47);
+    --highlight: #779bad54;
+    --orange : #bd6f2f;
+    --link-color: #bb1abb;
 }
 
 ::-webkit-scrollbar {
@@ -51,4 +51,11 @@ body {
     background: var(--blue);
 } */
 
+/* select{
+    -webkit-appearance: none;
+} */
 
+::selection{
+    background-color: var(--l-blue);
+    color: white;
+}
