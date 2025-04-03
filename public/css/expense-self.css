@@ -137,6 +137,8 @@ margin: 20px;
 
 .blured > *:not(#expenses-claim-div) {
   filter: blur(10px);
+  pointer-events: none;
+  user-select: none;
 }
 
 h2 {
