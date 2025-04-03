@@ -1,6 +1,7 @@
 const db = require("../../config/db");
 const { sendResponse } = require("../../helper/sendResponse");
 const { sendMail } = require("../../config/mailer");
+const { cloud } = require("../../config/cloudinary");
  
 
 // get leaves information of each user in that year
@@ -32,5 +33,6 @@ const birthdays = async(req,res)=>{
         sendResponse(res,500,"birthdays not retrieved",error)
     }
 }
+
 
 module.exports = { leaveData,birthdays }

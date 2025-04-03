@@ -5,7 +5,7 @@ const path = require("path");
 const routes = require('./routes/route');
 const db = require('./config/db');
 const cors=require("cors")
-const {cloudinaryConnect} = require('./config/cloudinary')
+const {cloudinaryConnect} = require('./middleware/cloudinaryMidd')
 const page_routes = require('./routes/render-page');
 const manager_page_routes = require('./routes/manager-page');
 

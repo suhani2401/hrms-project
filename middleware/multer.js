@@ -50,4 +50,11 @@ const uploadNothing = (req, res, next) => {
 
 
 
+
+
+
+
+
+
+
 module.exports = { uploadResume, uploadNothing };

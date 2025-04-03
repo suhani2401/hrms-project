@@ -4,7 +4,7 @@ const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer")
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
-
+const { resignListing, resignApprove } = require("../controllers/hr-controller/resign");
 // const multer = require('multer');
 // const upload = multer();
 
@@ -158,12 +158,17 @@ routes.get('/hr/all-leaves',leaveData);
 routes.get('/hr/birthdays',birthdays)
 // const multer = require('multer');
 
+// resignation routes /////////////////
+routes.get('/hr/resign-listing',resignListing)
+routes.get('/hr/resign-approve',resignApprove)
+
 const { currentAttendance } = require("../controllers/currentAttendance");
 const { employeeActivities, searchEmployeeeActivities, searchEmployeeActivitiesByTime } = require("../controllers/employeeActivities");
 const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
 const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../controllers/holidaysAll");
 const { filterLeavesType, filterLeaveStatus, filterLeavesDuration, leaveTypeSorting, byDateSorting } = require("../controllers/filterLeaves");
 const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate } = require("../controllers/filterExpenses");
+
 
 // const storage = multer.diskStorage({
 //     destination: (req, imageFile, cb) => {
