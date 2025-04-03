@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>This is my file: </h1>
+  <a href="#iframe" onclick="myFun()" >CvFile</a>
+  <iframe  frameborder="0" height="1000px" width="1000px" id="iframe" hidden></iframe>
+
+  <script>
+
+    window.addEventListener("load",async(event)=>{
+      event.preventDefault();
+      console.log("function called...");
+      let file=await fetch("http://localhost:3000/getFile");
+      let fileRes=await file.json()   
+      console.log(fileRes);
+
+
+      let iframe=document.getElementById("iframe");
+      iframe.setAttribute("src",fileRes);
+     
+
+    })
+
+    function myFun(){
+      let iframe=document.getElementById("iframe");
+       iframe.style.display="block"
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,11 +1,12 @@
 const express = require("express");
-const { homePage ,submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
-// const { getInsertedData,updateOnboard, mailer } = require("../controllers/hrController");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile } = require("../controllers/controller");
+const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer");
+const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
 
 const multer = require('multer');
-const upload = multer();
+// const upload = multer();
 
 const routes = express.Router();
 const db = require("../config/db");
@@ -13,9 +14,67 @@ const { validatePassword } = require("../middleware/hrvalidation");
 const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
+// setting cookies
+
+const cookie=require("cookies");
+const cookieParser=require("cookie-parser");
+// const uploadCv = require("../config/multer");
+routes.use(cookieParser())
+    
+
+
+
+
+
+
 routes.get('/',homePage);
 
-routes.post('/sendData',uploadResume,submitdata);
+routes.post('/',uploadCv.single("cvFile"),validateUserData,newRegistration)
+
+routes.post("/resetPassword",validateToken,upload.none(),resetPassValidation,resetPassword)
+
+routes.get("/validateLogin",upload.none(),validateLogin)
+
+routes.get("/getCookie",getCookie)
+
+routes.post("/submitLeave",validateToken,upload.none(),submitLeave)
+
+// ---------------  expense form ---------------------
+
+routes.post("/submitExpense",validateToken,uploadExpense.single("expenseFile"),submitExpense)
+
+
+
+//  for handling the files
+
+routes.post("/handleFile",uploadCv.single("cvFile"),handleFile)
+routes.get("/file",(req,res)=>{
+  res.render("file")
+})
+routes.get("/getFile",getFile)
+
+
+// for example
+
+// routes.post("/update",uploadCv.none(),updateHrData)
+routes.post('/sendData',upload.single("cvFile"),submitdata);
+
+routes.get("/fetchProfileData", upload.none(), fetchProfileData);
+
+routes.post(
+  "/editProfile",
+  uploadDocs.fields([
+    { name: "profile_pic", maxCount: 1 },
+    { name: "driving_license_file", maxCount: 1 },
+    { name: "pan_file", maxCount: 1 },
+    { name: "aadhar_file", maxCount: 1 },
+    { name: "voter_id_file", maxCount: 1 },
+    { name: "school_leaving_file", maxCount: 1 },
+    { name: "marksheet_file", maxCount: 1 },
+  ]),editProfile
+);
+
+
 
 routes.get('/login',loginPage);
 routes.post('/login-handle',loginuser);

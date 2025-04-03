@@ -7,6 +7,13 @@ const db = mysql.createConnection({
     password : process.env.PASSWORD,
     database : "hrms_project" 
 
+
+    // host : "localhost",
+    // user : "root",
+    // password : "password",
+    // database : "hrms_project" 
+
+
 // host : "localhost",
 // user : "root",
 // password : "password",
@@ -18,7 +25,8 @@ db.connect((err)=>{
         console.log(err); 
     }else{
         console.log("hrms db connected");
+        
     }
 })
 
-module.exports = db;
+module.exports = {db};

@@ -3,10 +3,14 @@ const dotenv = require('dotenv').config();
 const bodyParser = require('body-parser');
 const path = require("path");
 const routes = require('./routes/route');
+const db = require('./config/db');
+const cors=require("cors")
+
 const page_routes = require('./routes/render-page');
 const manager_page_routes = require('./routes/manager-page');
 
 const app = express();
+app.use(cors())
 
 app.use(express.static(path.join(__dirname,'public')));
 app.use(bodyParser.json());

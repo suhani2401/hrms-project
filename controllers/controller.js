@@ -1,28 +1,777 @@
-exports.homePage = (req, res) => {
-    res.render("Candidate_form");
+// exports.homePage = (req,res)=>{
+//     res.send("hello...")
+// }
+
+
+const {db} = require("../config/db");
+const { sendResponse } = require("../helper/generalResponse");
+const bcrypt = require("bcrypt");
+const jwt=require("jsonwebtoken");
+const { registrationSchema } = require("../middleware/registrationSchema");
+const { func } = require("joi");
+
+// function homePage(req, res) {
+//   res.send("hello");
+// }
+
+
+// -------------------  VALIDATING USER -------------------
+
+async function validateUserData(req, res, next) {
+  try {
+    console.log(req.body);
+    const {
+      fname,
+      lname,
+      email,
+      gender,
+      address,
+      state,
+      city,
+      phone,
+      emergency_phone,
+      dob,
+      zip_code,
+      expt_ctc,
+      marital_status,
+      qualification,
+      board,
+      passing_year,
+      percentage,
+    } = req.body;
+    const response = await registrationSchema.validateAsync({
+      fname,
+      lname,
+      email,
+      gender,
+      address,
+      state,
+      city,
+      phone,
+      emergency_phone,
+      dob,
+      zip_code,
+      expt_ctc,
+      marital_status,
+      qualification,
+      board,
+      passing_year,
+      percentage,
+    });
+    console.log(response);
+    let qualificationLength = qualification.length;
+    if (
+      qualificationLength === board.length &&
+      qualificationLength === passing_year.length &&
+      percentage.length === qualificationLength
+    ) {
+      // sendResponse(res, 200, "Validation Successfull");
+
+      console.log("validation successful");
+      next();
+    } else {
+      sendResponse(res, 500, "education fields are not in same length");
+    }
+  } catch (error) {
+    console.log("error in registration validation", error);
+    console.log("error in registration validation", error.details[0].message);
+    sendResponse(res, 500, error.details[0].message);
+  }
 }
 
-exports.loginPage = (req, res) => {
-    console.log(req.body);
+// ----------------     REGISTRATION -------------------
+
+async function newRegistration(req, res) {
+
+  console.log("user registration form data: ", req.body);
+  // console.log("this is my file: ",req.file); 
+
+  const {
+    fname,
+    lname,
+    email,
+    gender,
+    address,
+    state,
+    city,
+    phone,
+    emergency_phone,
+    dob,
+    zip_code,
+    expt_ctc,
+    marital_status,
+    qualification,
+    board,
+    passing_year,
+    percentage,
+    company_name,
+    from_date,
+    to_date,
+    designation
+  } = req.body;
+
+  // console.log(fname);
+  // console.log(dob);
+  try {
+
+
+    // -----------   data insertion for bd -------------
+
+
+
+    let sql1 = `insert into employee_bd ( fname, lname, email, gender, address, state, city, phone, emergency_phone, dob, zip_code, expt_ctc, marital_status) values (?,?,?,?,?,?,?,?,?,?,?,?,?) `;
+
+    let [result1, index1] = await db.query(sql1, [
+      fname,
+      lname,
+      email,
+      gender,
+      address,
+      state,
+      city,
+      phone,
+      emergency_phone,
+      dob,
+      zip_code,
+      expt_ctc,
+      marital_status
+      // qualification,
+      // board,
+      // passing_year,
+      // percentage
+    ]);
+
+    console.log("result from employee basic details : ", result1);
+
+    // let last_insertedId=result1.insertId;
+    
+
+    console.log("-----------------------------------------------------");
+
+
+
+    // -----------   data insertion for education-------------
+    let user_id = result1.insertId;
+    let insert_edu_details_sql = `INSERT INTO employee_qualification ( user_id, qualification, board, passing_year, percentage) VALUES ? `;
+
+    // let insert_edu_details_sql = `update employee_qualification set qualification=?, board=?, passing_year=?, percentage=? where user_id=${last_insertedId} `  ;
+
+    let qualificationLength = qualification.length;
+      let education_details=[];
+    for (i = 0; i < qualificationLength; i++) {
+      education_details.push([])
+      education_details[i].push(user_id),
+      education_details[i].push(qualification[i]),
+      education_details[i].push(board[i]),
+      education_details[i].push(passing_year[i]),
+      education_details[i].push(percentage[i])
+        // qualification[i],
+        // board[i],
+        // passing_year[i],
+        // percentage[i]
+    }
+    console.log("this is my education details array: ",education_details);
+
+    let [result,index]=await db.query(insert_edu_details_sql,[education_details])
+
+    console.log(`data inserted in education details`,result);
+
+
+    // -----------   data insertion for user experiance -------------
+
+    let expArr = [];
+
+    for (i = 0; i < req.body.company_name.length; i++) {
+      expArr.push([]);
+
+      // user id will come here
+      expArr[i].push(user_id),
+      expArr[i].push(req.body.company_name[i]);
+      expArr[i].push(req.body.from_date[i]);
+      expArr[i].push(req.body.to_date[i]);
+      expArr[i].push(req.body.designation[i]);
+    }
+
+    console.log("experiance array: ", expArr);
+
+    let sql2 = `insert into employee_workex (user_id,company_name,from_date,to_date,designation) values ? `;
+
+    let [result2, index2] = await db.query(sql2, [expArr]);
+    console.log("result from work experiance : ", result2);
+    return sendResponse(res,200,"user data inserted in db");
+  } catch (error) {
+    console.log(error);
+    return sendResponse(res,500,"something went wrong");
+  }
+
+
+}
+
+// --------------       RESET PASSWORD      ------------
+async function resetPassword(req, res) {
+  try {
+    console.log("inside the reset password....");
+    console.log("password data: ", req.body);
+    console.log("cookie data: ",req.cookies);
+
+    //  ----------------------------------------------------------------------------
+    //  we will use cookies for storing the data
+    // we need user id from here
+    // according to that we will store the password
+    // let assume id=1;
+
+    // let email_id = 16;
+    // let user_id=req.cookies.user_id
+    let email=req.body.email
+
+    let password = req.body.password;
+
+    //generating the bcrypt password
+    const saltRounds = 10;
+    const hashPassword = bcrypt.hashSync(password, saltRounds);
+
+    console.log("hash password: ", hashPassword);
+
+    let sql1 = `update  employee_bd set password="${hashPassword}" where email="${email}"`;
+
+    let [result1, index1] = await db.query(sql1);
+
+    console.log(result1);
+    return sendResponse(res,200,"password reset successfully");
+  } catch (error) {
+    console.log("Error from reset password: ", error);
+    return sendResponse(res,500,"something went wrong");
+  }
+}
+
+// --------------       VALIDATION FOR  RESET PASSWORD      --------------------------
+async function resetPassValidation(req, res, next) {
+  console.log("inside the resetPassValidation....");
+
+  // we need user id from here
+  // according to that we will store the password
+  // let assume id=1;
+
+  console.log("data: ", req.body);
+
+  if (req.body.password == req.body.confrm_password) {
+    console.log("password validated...");
+    next();
+
+  } else {
+    console.log("password does not matched...");
+  }
+}
+
+// -----------          LOGIN       ------------------------
+async function validateLogin(req, res) {
+  // get data from token or cookies
+  // we require user-id and password
+
+  try {
+    console.log("data for login validation: ", req.body);
+    let userPassword = req.body.password;
+
+    let email_id = req.body.email_id;
+    console.log("id for login: ", email_id);
+
+    let sql = `select * from employee_bd where email="${email_id}"`;
+    // console.log();
+
+    let [result, index] = await db.query(sql);
+    // console.log("result from login validation: ",index);
+    console.log("user is present in database: ", result);
+    console.log("length of the data: ", result.length);
+
+    if (result.length == 1) {
+      let sql1 = `select password from employee_bd where email="${email_id}"`;
+
+      let [result, index] = await db.query(sql1);
+
+      let dbPass = result[0].password;
+      console.log(dbPass);
+
+      let validatePass = await bcrypt.compare(userPassword, dbPass);
+      console.log("result from password validation: ", validatePass);
+
+      if (validatePass) {
+        console.log("password validated: ", validatePass);
+
+
+        // ------ genrating token---------
+        let sql2 = `select user_id from employee_bd where email="${email_id}"`;
+        let [result2,index2]=await db.query(sql2);
+        console.log(result2);
+        
+        let token=jwt.sign({user_id:result2[0].user_id,email:"abc@gmail.com"},process.env.SECRET_KEY,{expiresIn:'1h'});
+        console.log("this is my token: ",token);
+
+        // let decode=jwt.verify(token,process.env.SECRET_KEY);
+        // console.log(decode);
+
+
+        // setting cookie
+        
+        res.cookie("user_id",result2[0].user_id)
+        res.cookie("email_id", req.body.email_id);
+        res.cookie("token",token)
+        // res.json("password validated...");
+        return sendResponse(res,200,"login successful");
+      } else {
+        console.log("password invalid");
+        // res.json("Invalid credentials");
+        return sendResponse(res,500,"invalid credentials");
+      }
+    }
+  } catch (error) {
+    console.log("Error: ", error);
+    return sendResponse(res,500,"something went wrong");
+  }
+}
+
+// -----------------    CHECKING COOKIE   ----------------------------
+async function getCookie(req, res) {
+  console.log("fetching cookie data: ");
+  console.log(req.cookies);
+  let email = req.cookies.email_id;
+  console.log("email of the user: ", email);
+  // res.clearCookie('fname');
+
+  // res.cookie("fname",data.fname)
+}
+
+// --------------------- LEAVE FORM ------------------------------------
+async function submitLeave(req, res) {
+  try {
+    console.log("data of leave application : ", req.body);
+
+    console.log("cookies: ",req.cookies);
+
+    // user id from cookie
+    let user_email = req.cookies.email_id;
+    console.log("user email :", user_email);
+
+    // let email_id
+
+    // let sql1 = `select email_id from employee_bd where email="${user_email}"`;
+    // let [result1, index1] = await db.query(sql1);
+    // console.log("User id :", result1[0].email_id);
+
+    // let email_id = result1[0].email_id;
+
+
+    // fetching user id from the token
+    let tokenDecode=jwt.verify(req.cookies.token,process.env.SECRET_KEY);
+    console.log("decoded token: ",tokenDecode);
+    // let user_id=tokenDecode.id
+    let user_id=req.cookies.user_id 
+    // let user_id="35";
+
+
+    let { leave_type, leave_reason, date, status } = req.body;
+
+    let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,date,is_half) values 
+    ("${user_id}","${leave_type}","${leave_reason}","${date}","${is_half}")`;
+
+    let [result2, index2] = await db.query(sql);
+    console.log("data inserted into leave table: ", result2);
+    return sendResponse(res,200,"data inserted into leave table");
+
+
+  } catch (error) {
+    console.log("Error from submit Leave", error);
+     return sendResponse(res,500,"something went wrong");
+  }
+}
+
+// --------------------  EXPENSE  FORM --------------------------------
+async function submitExpense(req, res) {
+  console.log("inside the expense form...");
+  console.log("this is expense file: ",req.file);
+
+  try {
+    // ----------- FETCHING USER ID -------------
+    let user_email = req.cookies.email_id;
+    console.log("cookie: ",req.cookies);
+    let tokenDecode=jwt.verify(req.cookies.token,process.env.SECRET_KEY);
+    console.log(tokenDecode);
+    // let user_id=tokenDecode.id
+
+    // let user_id="35";
+    let user_id=req.cookies.user_id
+    //  --------------------- SETTING FORM DATA -----------------------
+
+    console.log("Data from expense form: ", req.body);
+
+    let {
+      title,
+      category,
+      description,
+      amount,
+      bill_date,
+      payment_method,
+      approve_status,
+    } = req.body;
+
+
+
+    let path=req.file.path.split("/");
+    console.log("new path: ",path);
+    path.shift();
+    let expenseFilePath=path.join("/");
+    console.log("new path: ",expenseFilePath);
+
+
+
+
+    let sql2 = `insert into employee_expenses (user_id,title,category,description,amount,bill_date,payment_method,approve_status,expenseFile) 
+    values ("${user_id}","${title}","${category}","${description}","${amount}","${bill_date}","${payment_method}","${approve_status}","${expenseFilePath}")`;
+
+    let [result2, index2] = await db.query(sql2);
+
+    console.log("data inserted in expense form: ", result2);
+    return sendResponse(res,200,"data inserted expense form");
+  } catch (error) {
+    console.log("Error in expense form: ", error);
+    return sendResponse(res,500,"something went wrong");
+  }
+
+
+}
+
+
+// ----------------     TOKEN VALIDATION    ----------------------------------
+async function validateToken(req,res,next) {
+  
+  console.log("inside the validate token: ");
+
+try{
+
+  let valid=await jwt.verify(req.cookies.token,process.env.SECRET_KEY);
+  console.log(valid);
+  next();
+}catch(error){
+  console.log("Error from token validation: ",error.message);
+  // res.json("Access Denied...")
+  sendResponse(res,400,error.message)
+}
+
+
+
+}
+
+
+//  -------------------------- for uploading file     -------------------
+async function handleFile(req,res) {
+  console.log("this is my file.. ",req.file);
+
+  // console.log(object);
+  try{
+
+    let path=req.file.path.split("/");
+    console.log("new path: ",path);
+    path.shift();
+    let newPath=path.join("/");
+    console.log("new path: ",newPath);
+
+  let userId=34
+    let sql=`update employee_bd set cvFile="${newPath}" where user_id=${userId}`
+    let[result,index]=await db.query(sql);
+    console.log(result);
+  }catch(error){
+    console.log("Error in storing the file: ",error);
+  }
+}
+
+async function getFile(req,res) {
+  console.log("inside the file ");
+  let userId=34 
+  let sql=`select cvFile from employee_bd where user_id=${userId}`;
+
+  let [result,index]=await db.query(sql);
+  console.log(result[0]);
+  let filePath=result[0].cvFile;
+  console.log(filePath);
+
+  res.json(filePath)
+
+}
+
+
+
+async function fetchProfileData(req, res, next) {
+  // let email = req.cookies.userId;
+  let user_id=req.cookies.user_id;
+  // let user_id=1;
+  let company_relations_sql = `SELECT dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = ${user_id} `;
+
+  let work_duration_sql = `SELECT TIMESTAMPDIFF(YEAR, dob, CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, dob, CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(dob, INTERVAL TIMESTAMPDIFF(YEAR, dob, CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
+
+  let basic_info_sql = `SELECT fname,lname,emp_id,email,gender,DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB,marital_status,is_employee,allowed_wfh FROM employee_bd  WHERE user_id = ${user_id} `;
+
+  let contact_info_sql = `SELECT phone,emergency_phone,emergency_contact_person,address ,permanent_address FROM employee_bd WHERE user_id=${user_id}`;
+
+  let document_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}                
+                                                                                    `;
+  let social_network_sql = `SELECT * FROM employee_social_network WHERE user_id=${user_id}`;
+  const [basic_info, index] = await db.query(basic_info_sql);
+  const [company_relations] = await db.query(company_relations_sql);
+  const [work_duration] = await db.query(work_duration_sql);
+  const [contact_info] = await db.query(contact_info_sql);
+  const [document] = await db.query(document_sql);
+  const [social_network] = await db.query(social_network_sql);
+  console.log(
+    basic_info,
+    company_relations,
+    work_duration,
+    contact_info,
+    document,
+    social_network
+  );
+
+  // return sendResponse(res, 200, "profile data..",{basic_info:basic_info,company_relations:company_relations,work_duration:work_duration,contact_info:contact_info,document:document,social_network:social_network});
+  return sendResponse(res, 200, "profile data..",{basic_info,company_relations,work_duration,contact_info,document,social_network});
+}
+
+
+async function editProfile(req, res) {
+  try {
+    let user_id = req.cookies.user_id;
+    // let user_id=2;
+    const {
+      fname,
+      lname,
+      dob,
+      marital_status,
+      email,
+      gender,
+      bio,
+      address,
+      phone,
+      emergency_phone,
+      emergency_contact_person,
+      slack_username,
+      facebook_username,
+      twitter_username,
+      linkedin_username,
+      driving_license_number,
+      pan_number,
+      voterid_number,
+      uan_number,
+      pf_number,
+      esic_number,
+      aadhar_password,
+      driving_license_file,
+      pan_file,
+      aadhar_file,
+      voter_id_file,
+      school_leaving_file,
+      marksheet_file,
+    } = req.body;
+
+    //updating basic info................................................
+    let update_basic_info = `UPDATE employee_bd SET fname=?,lname=?,dob=?,marital_status=?,email=?,gender=?,bio=? WHERE user_id=${user_id}`;
+    await db.query(update_basic_info, [
+      fname,
+      lname,
+      dob,
+      marital_status,
+      email,
+      gender,
+      bio,
+    ]);
+    console.log(`basic info updated`);
+
+    //updating contact info...............................................
+    let update_contact_info = `UPDATE employee_bd SET address=?,phone=?,emergency_phone=?,emergency_contact_person=? WHERE user_id=${user_id}`;
+    await db.query(update_contact_info, [
+      address,
+      phone,
+      emergency_phone,
+      emergency_contact_person,
+    ]);
+    console.log(`contact info updated`);
+
+    //updating social network handles........................................
+    let social_network_sql = `SELECT * FROM employee_social_network WHERE user_id=${user_id}`;
+    const [social_network] = await db.query(social_network_sql);
+    if (
+      slack_username == "" &&
+      facebook_username == "" &&
+      twitter_username == "" &&
+      linkedin_username == ""
+    ) {
+      //we have nothing to do.......
+    } else {
+      if (social_network.length) {
+        let update_social_network = `UPDATE employee_social_network SET slack_username=?,facebook_username=?,twitter_username=?,linkedin_username=? WHERE user_id=${user_id}`;
+        await db.query(update_social_network, [
+          slack_username,
+          facebook_username,
+          twitter_username,
+          linkedin_username,
+        ]);
+      } else {
+        let insert_social_network = `INSERT INTO employee_social_network (user_id,slack_username,facebook_username,twitter_username,linkedin_username) VALUES (?,?,?,?,?)`;
+        await db.query(insert_social_network, [
+          user_id,
+          slack_username,
+          facebook_username,
+          twitter_username,
+          linkedin_username,
+        ]);
+      }
+    }
+
+    //updating documents...............................................
+
+    let documents_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}`;
+    const [documents] = await db.query(documents_sql);
+    if (
+      driving_license_number == "" &&
+      pan_number == "" &&
+      voterid_number == "" &&
+      uan_number == "" &&
+      pf_number == "" &&
+      esic_number == "" &&
+      aadhar_password == "" &&
+      driving_license_file == "" &&
+      pan_file == "" &&
+      aadhar_file == "" &&
+      voter_id_file == "" &&
+      school_leaving_file == "" &&
+      marksheet_file == ""
+    ) {
+      //nothing to do
+    } else {
+      if (documents.length) {
+        let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=? WHERE user_id=${user_id}`;
+        await db.query(update_document_sql, [
+          driving_license_number,
+          pan_number,
+          voterid_number,
+          uan_number,
+          pf_number,
+          esic_number,
+          aadhar_password,
+          driving_license_file,
+          pan_file,
+          aadhar_file,
+          voter_id_file,
+          school_leaving_file,
+          marksheet_file,
+        ]);
+        console.log(`documents updated`);
+      } else {
+        let insert_document_sql = `INSERT INTO employee_documents (user_id,driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+        await db.query(insert_document_sql, [
+          user_id,
+          driving_license_number,
+          pan_number,
+          voterid_number,
+          uan_number,
+          pf_number,
+          esic_number,
+          aadhar_password,
+          driving_license_file,
+          pan_file,
+          aadhar_file,
+          voter_id_file,
+          school_leaving_file,
+          marksheet_file,
+        ]);
+        console.log(`documents inserted`);
+      }
+    }
+
+    return sendResponse(res, 200, "profile info updated ");
+  } catch (error) {
+    console.log(error, "error in updating profile ");
+    return sendResponse(res, 500, "something went wrong");
+  }
+}
+
+
+function homePage(req,res){
+  res.render("Candidate_form");
+}
+
+function loginPage(req,res){
+      console.log(req.body);
     res.render("LoginPage")
 }
 
-exports.setPassword = (req, res) => {
-    res.render("SetPassword")
+
+function setPassword(req,res){
+      res.render("SetPassword")
 }
 
-exports.submitdata = (req, res) => {
-    console.log(req.body,req.file);
+function submitdata(req,res){
+      console.log(req.body,req.file);
     res.json("hello")
 }
 
-exports.loginuser = (req, res) => {
-    console.log(req.body);
+function loginuser(req,res){
+      console.log(req.body);
      res.json("halooooooo");
 }
 
-
-exports.setPASS = (req, res) => {
-    console.log(req.body);
+function setPASS(req,res){
+      console.log(req.body);
     res.json("helllloooo");
 }
+
+
+// exports.loginPage = (req, res) => {
+//     console.log(req.body);
+//     res.render("LoginPage")
+// }
+
+// exports.setPassword = (req, res) => {
+//     res.render("SetPassword")
+// }
+
+// exports.submitdata = (req, res) => {
+//     console.log(req.body,req.file);
+//     res.json("hello")
+// }
+
+// exports.loginuser = (req, res) => {
+//     console.log(req.body);
+//      res.json("halooooooo");
+// }
+
+
+// exports.setPASS = (req, res) => {
+//     console.log(req.body);
+//     res.json("helllloooo");
+// }
+
+
+
+module.exports = {
+  newRegistration,
+  homePage,
+  validateUserData,
+  resetPassword,
+  resetPassValidation,
+  validateLogin,
+  getCookie,
+  submitLeave,
+  submitExpense,
+  handleFile,
+  getFile,
+  validateToken,
+  fetchProfileData,
+  editProfile,
+
+
+
+  loginPage,
+  setPASS,
+  loginuser,
+  setPassword,
+  submitdata
+
+
+};

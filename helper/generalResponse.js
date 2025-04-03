@@ -1,3 +1,5 @@
+
+
 // exports.generalResponse = (data,message,code) => {
 //     return {
 //         data : data,
@@ -11,3 +13,4 @@ exports.sendResponse = (res, statusCode, message, data = null) => {
       data: data,
     });
   };
+  
