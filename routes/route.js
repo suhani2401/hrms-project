@@ -1,5 +1,5 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validteToken, validateToken } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validteToken, validateToken, fetchProfileData, editProfile } = require("../controllers/controller");
 const {uploadCv,uploadExpense} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 // const { getInsertedData,updateOnboard, mailer } = require("../controllers/hrController");
@@ -53,6 +53,23 @@ routes.get("/getFile",getFile)
 
 // routes.post("/update",uploadCv.none(),updateHrData)
 routes.post('/sendData',upload.single("cvFile"),submitdata);
+
+routes.get("/fetchProfileData", upload.none(), fetchProfileData);
+
+routes.post(
+  "/editProfile",
+  upload.fields([
+    { name: "profile_pic", maxCount: 1 },
+    { name: "driving_license_file", maxCount: 1 },
+    { name: "pan_file", maxCount: 1 },
+    { name: "aadhar_file", maxCount: 1 },
+    { name: "voter_id_file", maxCount: 1 },
+    { name: "school_leaving_file", maxCount: 1 },
+    { name: "marksheet_file", maxCount: 1 },
+  ]),editProfile
+);
+
+
 
 routes.get('/login',loginPage);
 routes.post('/login-handle',loginuser);
