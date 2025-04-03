@@ -1,0 +1,90 @@
+@import url(./main.css);
+
+.dashboard-activities{
+    position: fixed;
+    left: 269.266px;
+    top: 160px;
+    height: calc(100% - 160px - 40px);
+    width: calc(100% - 264.266px - 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    overflow: auto;
+    background-color: var(--tab-bg);
+    margin: 20px;
+    border-radius: 20px;
+}
+
+.dashboard-activities span.box-title{
+    border-bottom: 1px solid var(--l-blue);
+    font-size: 1.2em;
+}
+
+.dashboard-activities .filter-bar{
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    align-items: center;
+}
+    
+.dashboard-activities .filter-bar input.ip-txt{
+    border: 1px solid var(--blue);
+    border-radius: 20px;
+    padding: 8px 10px;
+    background-color: var(--tab-bg);
+}
+
+.dashboard-activities .filter-bar input.ip-txt:focus{
+    background-color: white;
+    outline: none;
+}
+
+.dashboard-activities .filter-bar span.btn-refresh-emp-activity{
+    border-radius: 25px;
+    width: 40px;
+    height: 40px;
+    padding-top: 5px;
+    font-size: 1.2em;
+    background-color: var(--blue);
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
+
+.dashboard-activities .emp-activity-list{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 75%;
+    overflow: auto;
+}
+    
+.dashboard-activities .emp-activity-list .emp-activity-list-item{
+    display: flex;
+    gap: 10px;
+}
+    
+.dashboard-activities .emp-activity-list .emp-activity-list-item span.checked-in{
+    color: var(--green);
+    font-weight: bold;
+}
+
+.dashboard-activities .emp-activity-list .emp-activity-list-item span.break-in{
+    color: var(--blue);
+    font-weight: bold;
+}
+    
+.dashboard-activities .emp-activity-list .emp-activity-list-item span.break-out{
+    color: var(--l-blue);
+    font-weight: bold;
+}
+    
+.dashboard-activities .emp-activity-list .emp-activity-list-item span.checked-out{
+    color: var(--red);
+    font-weight: bold;
+}
+    
+.dashboard-activities .emp-activity-list .emp-activity-list-item .time{
+    color: var(--l-black);
+}
