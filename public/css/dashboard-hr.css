@@ -79,7 +79,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   /* border-right: 1px solid var(--bLUE); */
   color: white;
   font-weight: 600;
-  padding: 20px;
+  padding: 15px;
   background-color: var(--blue);
 }
 .candidate-action {
@@ -153,22 +153,21 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
-#scheduleForm{
+#scheduleForm,#approve-form{
   text-align: center;
-  top: 50%;
+  top: 55%;
   position: fixed;
   background-color: white;
   border-radius: 20px;
   transform: translate(-50%, -50%);
   display: none;
   width: 20%;
-  left: 52%;
+  left: 60%;
   /* z-index: 100; */
   border: 1px solid var(--blue);
-
 }
 
-#schedule-interview{
+#schedule-interview,#employee-details{
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -176,7 +175,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin: 20px;
 }
 
-#schedule-interview>input {
+#schedule-interview input,#employee-details input,select {
   width: 100%;
   padding: 10px;
   border-radius: 10px;
@@ -185,25 +184,27 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--l-blue);
 }
 
-#schedule-interview>input:focus{
+#schedule-interview input:focus,#employee-details input:focus{
   border: 3px solid var(--blue);
 }
 
 h2{
-  padding: 20px;
+  padding: 10px;
   margin-top: 0px;
   color: white;
-  border-radius: 20px 20px 0px 0px;
+  border-radius: 17px 17px 0px 0px;
   background-color: var(--blue);
 }
 
-.blured > *:not(#scheduleForm){
+.blured > *:not(#scheduleForm,#approve-form){
  filter: blur(10px);
+ pointer-events: none;
+ user-select: none;
 }
 
 
-#schedule-interview-btn{
-  padding: 15px;
+#submit,#send{
+  padding:6px 15px;
   border-radius: 10px;
   background-color: var(--blue);
   border: none;
@@ -213,7 +214,7 @@ h2{
   font-size: 1.2em;
 }
 
-#schedule-interview-btn:hover{
+#submit,#send{
   background-color: var(--green);
   color: white;
 }
@@ -222,7 +223,7 @@ h2{
   display: flex;
 
 }
-#cancel{
+#cancel,#cancel_details{
   padding: 5px 14px;
   border-radius: 10px;
   background-color: var(--red);

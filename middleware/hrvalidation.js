@@ -1,5 +1,5 @@
 const joi = require('joi')
-const { generalResponse, sendResponse } = require('../helper/generalResponse')
+const { sendResponse } = require('../helper/sendResponse')
 
 const passwordSchema = joi.object({
     password : joi.string().required(),

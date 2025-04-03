@@ -95,6 +95,8 @@ img {
 
 .blured > *:not(#add-team-div) {
   filter: blur(10px);
+  pointer-events: none;
+  user-select: none;
 }
 
 h2 {

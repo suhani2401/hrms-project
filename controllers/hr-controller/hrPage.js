@@ -1,5 +1,5 @@
 const db = require("../../config/db");
-const { sendResponse } = require("../../helper/generalResponse");
+const { sendResponse } = require("../../helper/sendResponse");
 const { sendMail } = require("../../config/mailer");
 
 const listData = async (req, res) => {
@@ -89,7 +89,7 @@ const updateOnboard = async (req, res) => {
 
   } catch (error) {
     console.log(error);
-    //   res.status(200).json(generalResponse(result, "successfully data updated"));
+    //   res.status(200).json(sendResponse(result, "successfully data updated"));
     sendResponse(res, 500, "on board update", error);
 
   }

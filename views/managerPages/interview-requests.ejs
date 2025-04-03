@@ -94,16 +94,40 @@
         </span>
 
     </div>
+
     <div id="scheduleForm">
         <h2>Schedule interview</h2>
-
         <form id="schedule-interview">
             <input type="text" name="interview_venue" id="interview_venue" placeholder="Interview Venue">
             <input type="datetime-local" name="interview_date" id="interview_date" placeholder="Interview Date">
             <!-- <input type="text" name="interview_time" id="interview_time" placeholder="Interview Time"> -->
             <input type="text" name="interviewer" id="interviewer" placeholder="Interviewer name">
-            <div id="formbtns"> <button   type="button"     id="schedule-interview-btn"> Submit </button>
+            <div id="formbtns"> <button type="button" id="submit"> Submit </button>
                 <button type="button" id="cancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+
+
+    <div id="approve-form">
+        <h2>Employee Details</h2>
+        <form id="employee-details">
+
+            <select name="department" id="department">
+                <option value="Hr">Hr</option>
+                <option value="development">Development</option>
+                <option value="design">Design</option>
+            </select>
+
+            <input type="text" name="designation" id="designation" placeholder="Designation">
+            <input type="text" name="given_ctc" id="given_ctc" placeholder="Given ctc">
+
+            <input type="date" name="joining" id="joining" placeholder="Joining Date">
+            <!-- <input type="text" name="interview_time" id="interview_time" placeholder="Interview Time"> -->
+            <div id="formbtns"> 
+                <button type="button" id="send"> Send </button>
+                <button type="button" id="cancel_details">Cancel</button>
             </div>
         </form>
     </div>

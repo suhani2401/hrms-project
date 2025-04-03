@@ -1,5 +1,5 @@
 const db = require("../../config/db");
-const { sendResponse } = require("../../helper/generalResponse");
+const { sendResponse } = require("../../helper/sendResponse");
 const { sendMail } = require("../../config/mailer");
 
 

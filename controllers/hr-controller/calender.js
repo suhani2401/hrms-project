@@ -1,5 +1,5 @@
 const db = require("../../config/db");
-const { sendResponse } = require("../../helper/generalResponse");
+const { sendResponse } = require("../../helper/sendResponse");
 const { sendMail } = require("../../config/mailer");
  
 
@@ -13,7 +13,7 @@ try {
         let querypending = `select employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='pending' and employee_leaves.date like '${year}%'`
         let [result2,index2] = await db.query(querypending);
         console.log(result2);
-    sendResponse(res,200,"leaves data retrieved",{
+        sendResponse(res,200,"leaves data retrieved",{
         approved : result1,
         pending : result2
     })
