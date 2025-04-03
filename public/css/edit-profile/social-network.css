@@ -1,0 +1,60 @@
+.social-network{
+    position: fixed;
+    left: 269.266px;
+    top: 160px;
+    height: calc(100% - 160px - 40px);
+    width: calc(100% - 264.266px - 40px);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow: auto;
+    background-color: var(--tab-bg);
+    margin: 20px;
+    border-radius: 20px;
+    row-gap: 20px;
+    /* justify-content: center; */
+    border: 1px solid var(--blue);
+}
+
+.social-network .div-inner-block{
+    display: grid;
+    grid-template-columns: auto 75%;
+    align-items: center;
+    /* row-gap: 40px; */
+    column-gap: 5px;
+}
+
+.social-network .div-inner-block span.title{
+    color: var(--blue);
+    font-weight: bold;
+    letter-spacing: 0.8px;
+}
+
+.social-network .div-inner-block span.value{
+    background-color: white;
+    border: 1px solid var(--l-blue);
+    /* color: var(--blue); */
+    /* font-weight: 500; */
+    padding: 5px 10px;
+    border-radius: 7px;
+    /* width: 75%; */
+    text-decoration: underline;
+    cursor: pointer;
+    color: var(--link-color);
+    text-decoration-thickness: 1px;
+    font-weight: normal;
+}
+
+.social-network .div-inner-block span.status-active{
+    background-color: var(--green);
+    /* border: 1px solid var(--l-blue); */
+    color: white;
+    font-weight: bold;
+    /* padding: 5px;
+    border-radius: 7px;
+    width: 75%; */
+}
+
+.social-network .div-inner-block span.status-active i{
+    padding: 0 10px;
+}
