@@ -4,7 +4,7 @@
     position: fixed;
     left: 269.266px;
     top: 100px;
-    height: calc(100% - 100px);
+    height: calc(100% - 160px);
     width: calc(100% - 264.266px);
     padding: 20px;
 }
@@ -28,7 +28,7 @@
     display: flex;
     border-radius: 20px;
     width: calc(100% - 264.266px);
-    height: fit-content;
+    height: 13vh;
     padding: 12px;
     gap: 20px;
     justify-content: space-evenly;
@@ -57,22 +57,26 @@
     text-align: center;
 }
 
-.hotline-status i{
+.hotline-status i {
     color: var(--icon-color);
 }
 
 .online {
     background: linear-gradient(270deg, #419E2D 0.06%, #FFFFFF 178.21%);
-}   
+}
+
 .on-break {
     background: linear-gradient(270deg, #3F738D 0%, #FFFFFF 181.94%);
 }
+
 .on-wfh {
     background: linear-gradient(269.28deg, #8CD092 11.34%, #FFFFFF 200.52%);
 }
+
 .offline {
     background: linear-gradient(270deg, #779BAD -0.16%, #FFFFFF 182.68%);
 }
+
 .on-leave {
     background: linear-gradient(270deg, #FD8181 -0.16%, #FFFFFF 185.48%);
 }
@@ -80,7 +84,7 @@
 .filter {
     position: fixed;
     left: 269.266px;
-    top: 220px;
+    top: 225px;
     display: flex;
     justify-content: flex-end;
     width: calc(100% - 264.266px);
@@ -91,11 +95,12 @@
 .filter select {
     border-radius: 10px;
     width: 15vw;
-    border: none; 
-    padding: 10px;       
+    border: none;
+    padding: 10px;
 }
 
-.filter select:focus, input[type="text"] {
+.filter select:focus,
+input[type="text"] {
     outline: none;
 }
 
@@ -129,11 +134,12 @@
     left: 269.266px;
     top: 290px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: space-evenly;
     gap: 30px;
-    margin: 10px ;
+    margin: 10px;
     height: 60%;
-    max-width: calc(100% - 264.266px);
+    width: calc(100% - 290px);
     padding: 10px;
 }
 
@@ -141,15 +147,25 @@
     background-color: var(--tab-bg);
     text-align: center;
     border-radius: 10px;
-    padding: 10px;
     font-size: 1.2em;
+}
+
+.designation { 
+    padding-bottom: 10px;
+}
+
+.hotline-card img {
+    border-radius: 10px 10px 0 0;
+    width: 100%;
+    height: 30vh;
 }
 
 .status {
     position: relative;
-    top: -370px;
-    left: 180px;
-    width: calc(100% - 190px);
+    top: 0;
+    left: 75%;
+    width: max-content;
+    height: inherit;
     color: var(--green);
     border-radius: 20px;
     display: flex;
