@@ -102,28 +102,17 @@
 }
 
 .today-attendance-data {
-    /* position: absolute;
-    right: 0;
-    top: 20%;
-    overflow: auto; */
-
-    /* height: 70%;
-    gap: 30px;
-    margin: 10px;
-    width: calc(100% - 40px);
-    padding: 10px 0; */
-    /* overflow: auto; */
     position: absolute;
     right: 0;
     top: 20%;
     overflow: auto;
     display: flex;
     flex-direction: column;
-    gap: 30px;
     height: 77%;
-    width: calc(100% - 40px);
-    padding: 20px 0;
-    margin: 10px 0;
+    gap: 30px;
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin: 10px;
 }
 
 table {
