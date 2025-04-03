@@ -78,6 +78,7 @@ const { employeeActivities, searchEmployeeeActivities, searchEmployeeActivitiesB
 const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
 const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../controllers/holidaysAll");
 const { filterLeavesType, filterLeaveStatus, filterLeavesDuration, leaveTypeSorting, byDateSorting } = require("../controllers/filterLeaves");
+const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate } = require("../controllers/filterExpenses");
 
 const storage = multer.diskStorage({
     destination: (req, imageFile, cb) => {
@@ -119,5 +120,10 @@ routes.get('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
 routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
 routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
 
+
+/*------------------------------------User Expenses Filter--------------------------------------------*/
+routes.get('/expense/filter-expense-type',upload.none(),filterExpensesByType)
+routes.get('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
+routes.get('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
 
 module.exports = routes;  
