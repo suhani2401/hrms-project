@@ -29,7 +29,7 @@ app.use('/', routes);
 app.use('/emp/', page_routes);
 app.use('/manager/', manager_page_routes);
 
-app.listen(port, () => console.log(`${port}!`))
+// app.listen(port, () => console.log(`${port}!`))
 app.listen(port, () => {
     console.log(`app listening on port: ${port}`)
     console.log(`http://localhost:${port}`);

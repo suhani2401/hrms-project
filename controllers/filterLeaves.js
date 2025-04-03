@@ -1,5 +1,5 @@
 const conn = require("../config/db");
-const { sendResponse } = require("../helper/generalResponse");
+const { sendResponse } = require("../helper/sendResponse");
 
 /*----------------------------Search Section of Filter Leaves-------------------------------- */
 exports.filterLeavesType = async(req,res)=>{

@@ -5,12 +5,12 @@ const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../contr
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
 
-const multer = require('multer');
+// const multer = require('multer');
 // const upload = multer();
 
-const { homePage } = require("../controllers/controller");
+// const { homePage } = require("../controllers/controller");
 const { checkInTime } = require("../controllers/checkInTime");
-const multer = require('multer');
+// const multer = require('multer');
 const { checkOutTime } = require("../controllers/checkOutTime");
 const { breakInTime } = require("../controllers/breakInTime");
 const { breakOutTime } = require("../controllers/breakOutTime");
@@ -24,6 +24,16 @@ const { validatePassword } = require("../middleware/hrvalidation");
 const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
+
+// const upload = multer({
+//   storage: storage,
+//   fileFilter(req, file, cb) {
+//     if (!file.originalname.match(/\.(png|jpg|jpeg)$/)) {
+//       return cb(new Error("Please upload a Image"));
+//     }
+//     cb(undefined, true);
+//   },
+// });
 // setting cookies
 
 const cookie=require("cookies");
@@ -155,24 +165,24 @@ const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../co
 const { filterLeavesType, filterLeaveStatus, filterLeavesDuration, leaveTypeSorting, byDateSorting } = require("../controllers/filterLeaves");
 const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate } = require("../controllers/filterExpenses");
 
-const storage = multer.diskStorage({
-    destination: (req, imageFile, cb) => {
-      cb(null, "./public/uploads/holiday_image");
-    },
-    filename: (req, imageFile, cb) => {
-      cb(null, imageFile.fieldname + Date.now() + "-" + imageFile.originalname);
-    },
-  });
+// const storage = multer.diskStorage({
+//     destination: (req, imageFile, cb) => {
+//       cb(null, "./public/uploads/holiday_image");
+//     },
+//     filename: (req, imageFile, cb) => {
+//       cb(null, imageFile.fieldname + Date.now() + "-" + imageFile.originalname);
+//     },
+//   });
 
-  const upload = multer({
-    storage: storage,
-    fileFilter(req, file, cb) {
-      if (!file.originalname.match(/\.(png|jpg|jpeg)$/)) {
-        return cb(new Error("Please upload a Image"));
-      }
-      cb(undefined, true);
-    },
-  });
+  // const upload = multer({
+  //   storage: storage,
+  //   fileFilter(req, file, cb) {
+  //     if (!file.originalname.match(/\.(png|jpg|jpeg)$/)) {
+  //       return cb(new Error("Please upload a Image"));
+  //     }
+  //     cb(undefined, true);
+  //   },
+  // });
 
 /*------------------------------------User DashBoard----------------------------------------------*/
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)

@@ -1,5 +1,5 @@
 const conn = require("../config/db");
-const { sendResponse } = require("../helper/generalResponse");
+const { sendResponse } = require("../helper/sendResponse");
 
 /*---------------Employee Attendance(User) i.e Check-in,Break-in,Break-out,Check-out---------------*/
 

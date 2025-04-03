@@ -4,7 +4,7 @@
 
 
 const {db} = require("../config/db");
-const { sendResponse } = require("../helper/generalResponse");
+const { sendResponse } = require("../helper/sendResponse");
 const bcrypt = require("bcrypt");
 const jwt=require("jsonwebtoken");
 const { registrationSchema } = require("../middleware/registrationSchema");
