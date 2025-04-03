@@ -180,10 +180,3 @@ input[type="text"] {
     font-size: 0.7em;
     border: 2px solid var(--green);
 }
-
-/* @media only screen and (max-width: 600px) {
-    .hotline-status {
-        font-size: 15px;
-        font-weight: 600;
-    }
-} */
