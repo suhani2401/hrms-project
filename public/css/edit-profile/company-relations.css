@@ -29,14 +29,23 @@
     font-weight: bold;
 }
 
-.company-relations .div-inner-block span.value{
-    background-color: white;
+.company-relations .div-inner-block input.value{
+    /* background-color: white; */
     border: 1px solid var(--l-blue);
     color: var(--blue);
     font-weight: 500;
     padding: 5px 10px;
     border-radius: 7px;
     /* width: 75%; */
+}
+
+/* .company-relations .div-inner-block input.value:hover{
+    background-color: var(--shadow);
+} */
+
+.company-relations .div-inner-block input.value:focus{
+    outline: none;
+    background-color: var(--shadow);
 }
 
 .company-relations .div-inner-block span.status-active{

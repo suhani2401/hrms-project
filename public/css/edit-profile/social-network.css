@@ -30,8 +30,8 @@
     letter-spacing: 0.8px;
 }
 
-.social-network .div-inner-block span.value{
-    background-color: white;
+.social-network .div-inner-block input.value{
+    /* background-color: white; */
     border: 1px solid var(--l-blue);
     /* color: var(--blue); */
     /* font-weight: 500; */
@@ -43,6 +43,15 @@
     color: var(--link-color);
     text-decoration-thickness: 1px;
     font-weight: normal;
+}
+
+/* .social-network .div-inner-block input.value:hover{
+    background-color: var(--shadow);
+} */
+
+.social-network .div-inner-block input.value:focus{
+    outline: none;
+    background-color: var(--shadow);
 }
 
 .social-network .div-inner-block span.status-active{

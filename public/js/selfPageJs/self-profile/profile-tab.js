@@ -25,6 +25,10 @@ function activateTab(tab){
         tab_contact_info.classList.remove('active');
         tab_documents.classList.remove('active');
         tab_social_network.classList.remove('active');
+
+        document.querySelector('.span-edit-profile').addEventListener('click', function(){
+            window.location.href = './edit-profile';
+        });
     }
     else if(tab == tab_company_relations){
         company_relations.style.display = 'flex';

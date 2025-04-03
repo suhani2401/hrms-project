@@ -29,8 +29,8 @@
     font-weight: bold;
 }
 
-.documents .div-inner-block span.value{
-    background-color: white;
+.documents .div-inner-block input.value{
+    /* background-color: white; */
     border: 1px solid var(--l-blue);
     color: var(--blue);
     font-weight: 500;
@@ -39,7 +39,16 @@
     /* width: 75%; */
 }
 
-.documents .div-inner-block span.value.link{
+/* .documents .div-inner-block input.value:hover{
+    background-color: var(--shadow);
+} */
+
+.documents .div-inner-block input.value:focus{
+    outline: none;
+    background-color: var(--shadow);
+}
+
+.documents .div-inner-block input.value.link{
     text-decoration: underline;
     cursor: pointer;
     color: var(--link-color);

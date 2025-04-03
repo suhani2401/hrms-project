@@ -27,7 +27,7 @@
     border-radius: 10px 10px 0 0;
 }
 
-.basic-info .div-left span.span-edit-profile{
+.basic-info .div-left span.span-upload-img{
     align-items: center;
     justify-content: center;
     background-color: var(--blue);
@@ -68,14 +68,23 @@
     font-weight: bold;
 }
 
-.basic-info .div-right .div-inner-block span.value{
-    background-color: white;
+.basic-info .div-right .div-inner-block input.value{
+    /* background-color: white; */
     border: 1px solid var(--l-blue);
     color: var(--blue);
     font-weight: 500;
     padding: 5px 10px;
     border-radius: 7px;
     /* width: 75%; */
+}
+
+/* .basic-info .div-right .div-inner-block input.value:hover{
+    background-color: var(--shadow);
+} */
+
+.basic-info .div-right .div-inner-block input.value:focus{
+    outline: none;
+    background-color: var(--shadow);
 }
 
 .basic-info .div-right .div-inner-block span.status-active{
