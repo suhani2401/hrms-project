@@ -42,3 +42,6 @@ exports.hr_expense_claims = (req,res)=>{
 exports.hr_teams = (req,res)=>{
     res.render("./managerPages/teams");
 }
+exports.hr_resignation = (req,res)=>{
+    res.render("./managerPages/resignation");
+}
