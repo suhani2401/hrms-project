@@ -1,6 +1,3 @@
-// exports.homePage = (req,res)=>{
-//     res.send("hello...")
-// }
 
 const db = require("../config/db");
 const { sendResponse } = require("../helper/sendResponse");
@@ -10,9 +7,7 @@ const { registrationSchema } = require("../middleware/registrationSchema");
 const { func } = require("joi");
 const fs = require("fs");
 
-// function homePage(req, res) {
-//   res.send("hello");
-// }
+
 
 // -------------------  VALIDATING USER -------------------
 
@@ -520,6 +515,7 @@ async function fetchProfileData(req, res, next) {
 
 async function editProfile(req, res) {
   try {
+    console.log("inside edit  profile..");
     let user_id = req.cookies.user_id;
     // let user_id=2;
     const {
@@ -735,11 +731,17 @@ async function changePassword(req, res) {
 
 async function removeFile(req, res) {
   try {
+
     let user_id = req.cookies.user_id;
+    // let user_id=3;
     let file_name = req.query.doc_name;
+    console.log("file: ",file_name);
     let get_doc_name_sql = `SELECT ${file_name} FROM employee_documents WHERE user_id = ${user_id}`;
+    console.log(get_doc_name_sql);
+
     const [doc_name] = await db.query(get_doc_name_sql);
-    fs.unlink(doc_name, (err) => {
+    console.log("document name: ",doc_name);
+    fs.unlink(doc_name[0].pan_file, (err) => {
       if (err) {
         console.log(`error in deleting document using fs module`, err);
       } else {
