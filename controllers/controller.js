@@ -6,6 +6,7 @@ const jwt = require("jsonwebtoken");
 const { registrationSchema } = require("../middleware/registrationSchema");
 const { func } = require("joi");
 const fs = require("fs");
+// import * as fs from 'node:fs'
 
 
 
@@ -516,8 +517,8 @@ async function fetchProfileData(req, res, next) {
 async function editProfile(req, res) {
   try {
     console.log("inside edit  profile..");
-    let user_id = req.cookies.user_id;
-    // let user_id=2;
+    // let user_id = req.cookies.user_id;
+    let user_id=6;
     const {
       fname,
       lname,
@@ -541,13 +542,11 @@ async function editProfile(req, res) {
       pf_number,
       esic_number,
       aadhar_password,
-      driving_license_file,
-      pan_file,
-      aadhar_file,
-      voter_id_file,
-      school_leaving_file,
-      marksheet_file,
+    
     } = req.body;
+    // console.log(req.files.marksheet_file[0].filename);
+
+
 
     //updating basic info................................................
     let update_basic_info = `UPDATE employee_bd SET fname=?,lname=?,dob=?,marital_status=?,email=?,gender=?,bio=? WHERE user_id=${user_id}`;
@@ -607,6 +606,7 @@ async function editProfile(req, res) {
 
     let documents_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}`;
     const [documents] = await db.query(documents_sql);
+    // console.log(documents,"documents.......");
     if (
       driving_license_number == "" &&
       pan_number == "" &&
@@ -624,8 +624,14 @@ async function editProfile(req, res) {
     ) {
       //nothing to do
     } else {
+
+
+      // all fields are required from user side
+      // send other fields in hidden
+
       if (documents.length) {
         let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=? WHERE user_id=${user_id}`;
+        console.log(update_document_sql);
         await db.query(update_document_sql, [
           driving_license_number,
           pan_number,
@@ -634,12 +640,13 @@ async function editProfile(req, res) {
           pf_number,
           esic_number,
           aadhar_password,
-          driving_license_file,
-          pan_file,
-          aadhar_file,
-          voter_id_file,
-          school_leaving_file,
-          marksheet_file,
+          req.files.driving_license_file[0].filename,
+          req.files.pan_file[0].filename,
+          req.files.aadhar_file[0].filename,
+          req.files.voter_id_file[0].filename,
+          req.files.school_leaving_file[0].filename,
+          req.files.marksheet_file[0].filename,
+          
         ]);
         console.log(`documents updated`);
       } else {
@@ -653,12 +660,12 @@ async function editProfile(req, res) {
           pf_number,
           esic_number,
           aadhar_password,
-          driving_license_file,
-          pan_file,
-          aadhar_file,
-          voter_id_file,
-          school_leaving_file,
-          marksheet_file,
+          req.files.driving_license_file[0].filename,
+          req.files.pan_file[0].filename,
+          req.files.aadhar_file[0].filename,
+          req.files.voter_id_file[0].filename,
+          req.files.school_leaving_file[0].filename,
+          req.files.marksheet_file[0].filename,
         ]);
         console.log(`documents inserted`);
       }
@@ -732,22 +739,72 @@ async function changePassword(req, res) {
 async function removeFile(req, res) {
   try {
 
-    let user_id = req.cookies.user_id;
-    // let user_id=3;
+    // /home/hiren/HRMS_3Apr/public/uploads/userundefined_aadhar_file_Fri Apr 04 2025 10:38:29 GMT+0530 (India Standard Time).pdf
+
+    // let user_id = req.cookies.user_id;
+    let user_id=6;
+
     let file_name = req.query.doc_name;
     console.log("file: ",file_name);
     let get_doc_name_sql = `SELECT ${file_name} FROM employee_documents WHERE user_id = ${user_id}`;
     console.log(get_doc_name_sql);
 
     const [doc_name] = await db.query(get_doc_name_sql);
-    console.log("document name: ",doc_name);
-    fs.unlink(doc_name[0].pan_file, (err) => {
+    console.log("document name: ",doc_name[0]);
+
+    // -----------------------------------------------------------------
+    var join = require( 'path' ).join;
+    let userObj=doc_name[0];
+    console.log(userObj);
+
+    let dbkeys=["driving_license_file","pan_file","aadhar_file","voter_id_file","school_leaving_file","marksheet_file","profile_pic"];
+
+
+    let myKey=Object.keys(userObj)
+
+    console.log("given userObj: ",userObj);
+    
+    dbkeys.forEach(async(key)=>{
+      if(myKey.includes(key)){
+        var fpath = join( 'public', 'uploads', `${userObj[key]}` );
+        console.log("file path for delete:",fpath);
+
+
+    fs.unlink(fpath, (err) => {
       if (err) {
         console.log(`error in deleting document using fs module`, err);
       } else {
         console.log(`document has been succesfully from the device`);
       }
     });
+
+      }
+    
+    })
+    
+
+    // var fpath = join( __dirname, 'public', 'uploads', `${doc_name[0]}` );
+    // console.log("file path for delete: ",fpath);
+
+    // fs.unlink(fpath, (err) => {
+    //   if (err) {
+    //     console.log(`error in deleting document using fs module`, err);
+    //   } else {
+    //     console.log(`document has been succesfully from the device`);
+    //   }
+    // });
+
+
+
+  
+
+    
+
+//     var err = unlink.sync( fpath );
+// if ( err instanceof Error ) {
+//     throw err;
+// }
+  
     let delete_sql = `UPDATE employee_documents SET ${file_name} = "" WHERE user_id = ${user_id}`;
     const [result] = await db.query(delete_sql);
     console.log(`file deleted from data base`);
@@ -756,6 +813,18 @@ async function removeFile(req, res) {
     console.log("error from remove file:", error);
     sendResponse(res, 500, `error from remove file: ${error}`);
   }
+}
+
+
+// ---------------------- LISTING OF LEAVE -----------------------------
+
+async function getLives(req,res) {
+  console.log("get all lives ");
+  
+  let sql=`select * from employee_leaves`;
+  let [result,index]=await db.query(sql);
+  console.log("all employee leaves:",result);
+
 }
 
 function homePage(req, res) {
@@ -806,6 +875,8 @@ module.exports = {
   logOut,
   changePassword,
   removeFile,
+  getLives,
+
 
   loginPage,
   setPASS,
