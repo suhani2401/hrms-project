@@ -69,3 +69,23 @@
 .documents .div-inner-block span.status-active i{
     padding: 0 10px;
 }
+
+.span-driving-license{
+    display: none;
+}
+
+.span-pan-id {
+    display: none;
+}
+.span-aadhar-id{
+    display: none;
+}
+.span-voter-id{
+    display: none;
+}
+.span-school-leaving-certi{
+    display: none;
+}
+.span-marksheet{
+    display: none;
+}
