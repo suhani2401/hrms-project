@@ -12,7 +12,7 @@ function showMsg(title, msg){
     div_msg.style.padding = '10px';
     div_msg.style.borderRadius = '10px';
     div_msg.style.gap = '10px';
-    div_msg.style.width = '250px';
+    div_msg.style.maxWidth = '250px';
 
     const span_title = document.createElement('span');
     span_title.innerText = title;
@@ -26,6 +26,7 @@ function showMsg(title, msg){
     const span_msg = document.createElement('span');
     span_msg.innerText = msg;
     span_msg.style.color = 'var(--blue)';
+    span_msg.style.marginBottom = '10px';
 
     const div_line = document.createElement('div');
     div_line.style.width = '100%';
@@ -33,16 +34,23 @@ function showMsg(title, msg){
     div_line.style.bottom = '0';
     div_line.style.left = '0';
 
-    const span_line = document.createElement('span');
-    span_line.style.backgroundColor = 'var(--blue)';
-    span_line.style.width = '0';
+    const blue_line = document.createElement('div');
+    blue_line.style.backgroundColor = 'var(--blue)';
+    blue_line.style.width = '0';
+    blue_line.style.height = '7px';
+    blue_line.style.borderRadius = '0 0 0 10px';
+
+    div_line.appendChild(blue_line);
 
     let perct = 0;
 
-    setInterval(()=>{
-        perct += 20;
-        span_line.style.width = `${perct}%`;
-    }, 1000);
+    const interval = setInterval(()=>{
+        perct += 10;
+        blue_line.style.width = `${perct}%`;
+        if(perct == 100){
+            blue_line.style.borderRadius = '0 0 10px 10px';
+        }
+    }, 500);
 
     div_msg.appendChild(span_title);
     div_msg.appendChild(span_msg);
@@ -52,5 +60,6 @@ function showMsg(title, msg){
 
     setTimeout(()=>{
         document.body.removeChild(div_msg);
-    }, 5000);
+        clearInterval(interval);
+    }, 5500);
 }

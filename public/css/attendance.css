@@ -82,7 +82,7 @@
 .filter {
     position: absolute;
     right: 0;
-    top: 9%;
+    top: 10%;
     display: flex;
     justify-content: flex-end;
     width: calc(100% - 264.266px);

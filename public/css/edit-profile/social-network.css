@@ -51,7 +51,7 @@
 
 .social-network .div-inner-block input.value:focus{
     outline: none;
-    background-color: var(--shadow);
+    border: 2px solid var(--blue);
 }
 
 .social-network .div-inner-block span.status-active{
