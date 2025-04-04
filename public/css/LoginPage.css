@@ -32,22 +32,21 @@
   top: 305px;
   left: 145px;
 }
-#msg h2{
+#msg h2 {
   margin-top: 0;
 }
 #msg p {
   margin-top: 25px;
 }
 
-h2.Welcome{
-  background-image: url('https://www.esparkinfo.com/wp-content/themes/espark/images/title-line.svg');
+h2.Welcome {
+  background-image: url("https://www.esparkinfo.com/wp-content/themes/espark/images/title-line.svg");
   background-repeat: no-repeat;
   background-size: 150px;
-  background-position:bottom center;
+  background-position: bottom center;
 }
 
 body {
- 
   background-color: #f0f0f0;
   margin: 0;
   padding: 0px;
@@ -57,6 +56,9 @@ body {
   justify-content: center;
 }
 
+input:focus {
+  border: 3px solid var(--blue);
+}
 .loginform {
   visibility: hidden;
   opacity: 0;
@@ -76,7 +78,7 @@ body {
   visibility: visible;
   opacity: 1;
 }
-#logindata{
+#logindata {
   gap: 20px;
 }
 
@@ -94,7 +96,6 @@ form {
 }
 
 form input.ip-txt {
- 
   width: 100%;
   padding: 10px;
   border: 1px solid var(--l-blue);
@@ -140,7 +141,7 @@ a {
 
 .pass input[type="checkbox"] {
   cursor: pointer;
-  accent-color:var(--blue);
+  accent-color: var(--blue);
 }
 
 .pass label {
@@ -151,7 +152,6 @@ a {
   color: var(--l-black);
 }
 
-#show{
+#show {
   cursor: pointer;
 }
-

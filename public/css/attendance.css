@@ -4,7 +4,7 @@
     position: fixed;
     left: 269.266px;
     top: 160px;
-    height: calc(100% - 160px);
+    height: calc(100% - 160px); 
     width: calc(100% - 264.266px);
     gap: 20px;
     padding: 20px;
@@ -80,10 +80,9 @@
 }
 
 .filter {
-    /* position: fixed;
-    left: 269.266px;
-    top: 220px; */
-    grid-column: 1/span 2;
+    position: absolute;
+    right: 0;
+    top: 10%;
     display: flex;
     justify-content: flex-end;
     width: calc(100% - 264.266px);
@@ -103,16 +102,16 @@
 }
 
 .today-attendance-data {
-    position: fixed;
-    left: 269.266px;
-    top: 280px;
+    position: absolute;
+    right: 0;
+    top: 20%;
     overflow: auto;
     display: flex;
     flex-direction: column;
-    height: 60%;
+    height: 70%;
     gap: 30px;
     margin: 10px;
-    width: calc(100% - 285px);
+    width: calc(100% - 20px);
     padding: 10px;
 }
 
@@ -184,3 +183,4 @@ td {
     border: 0.5px solid var(--l-black);
     background-color: var(--tab-bg);
 }
+
