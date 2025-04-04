@@ -147,7 +147,107 @@ function makeCalendar(mon){
             count = 1;
         }
         if(count == 1 || count == 7){
-            elem.style.color = 'var(--d-red)';
+            elem.style.color = 'var(--d-red)';elem.addEventListener('click', function(){
+                if(Array.from(btn_birthday.classList).includes('active') && elem.innerText != ''){
+                    showList(this, [
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                    ]);
+                }
+            });
+        }
+        else{
+            elem.addEventListener('click', function(){
+                if(elem.innerText != ''){
+                    showList(this, [
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                    ]);
+                }
+            });
         }
         count++;
     });
@@ -189,3 +289,103 @@ btn_next_month.addEventListener('click', function(){
     }
 });
 
+function nth(n){
+    if(n.slice(-1) == '1'){
+        return `${n}st`;
+    }
+    if(n.slice(-1) == '2'){
+        return `${n}nd`;
+    }
+    if(n.slice(-1) == '3'){
+        return `${n}rd`;
+    }
+    return `${n}th`;
+}
+
+function showList(date_elem, list_of_names){
+
+    const div_list = document.createElement('div');
+    div_list.style.display = 'flex';
+    div_list.style.flexDirection = 'column';
+    div_list.style.backgroundColor = 'white';
+    div_list.style.boxShadow = '0 0 2px 2px var(--blue-shadow)';
+    div_list.style.padding = '20px';
+    div_list.style.borderRadius = '20px';
+    div_list.style.position = 'fixed';
+    div_list.style.top = '50%';
+    div_list.style.left = '50%';
+    div_list.style.transform = 'translate(-50%, -50%)';
+    div_list.style.alignItems = 'center';
+    div_list.style.justifyContent = 'center';
+    div_list.style.gap = '15px';
+    div_list.style.width = '550px';
+    div_list.style.height = '50%';
+    div_list.style.zIndex = '100';
+    div_list.classList.add('div-calendar-date');
+
+    const span_close = document.createElement('span');
+    span_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+    span_close.style.position = 'absolute';
+    span_close.style.top = '0';
+    span_close.style.right = '10px';
+    span_close.style.borderRadius = '50%';
+    span_close.style.color = 'white';
+    span_close.style.zIndex = '100';
+    span_close.style.fontSize = '2em';
+    span_close.style.cursor = 'pointer';
+
+    span_close.addEventListener('click', function(){
+        document.body.removeChild(div_list);
+    });
+
+    const span_date = document.createElement('span');
+    span_date.style.backgroundColor = 'var(--blue)';
+    span_date.style.color = 'white';
+    span_date.style.fontWeight = 'bold';
+    span_date.style.fontSize = '1.2em';
+    span_date.style.position = 'absolute';
+    span_date.style.top = '0';
+    span_date.style.left = '0';
+    span_date.style.width = '100%';
+    span_date.style.padding = '10px';
+    span_date.style.borderRadius = '20px 20px 0 0';
+    span_date.style.textAlign = 'center';
+
+    const title = Array.from(btn_birthday.classList).includes('active') ? 'Birthdays on ' : 'Leaves applied on ';
+
+    span_date.innerText = `${title} ${nth(date_elem.innerText)} ${cur_month}, ${year}`;
+
+    const div_list_container = document.createElement('div');
+    div_list_container.style.display = 'flex';
+    div_list_container.style.flexWrap = 'wrap';
+    div_list_container.style.alignItems = 'center';
+    div_list_container.style.justifyContent = 'center';
+    div_list_container.style.gap = '10px';
+    div_list_container.style.marginTop = '45px';
+    div_list_container.style.overflow = 'auto';
+
+    list_of_names.forEach(name=>{
+        const span_name = document.createElement('span');
+        span_name.style.backgroundColor = 'var(--blue)';
+        span_name.style.color = 'white';
+        span_name.style.padding = '5px';
+        span_name.style.paddingRight = '10px';
+        span_name.style.cursor = 'pointer';
+        span_name.style.borderRadius = '5px';
+        span_name.innerText = name;
+        div_list_container.appendChild(span_name);
+    });
+
+    div_list.appendChild(span_close);
+    div_list.appendChild(span_date);
+    div_list.appendChild(div_list_container);
+
+    // console.log(div_list.style.display);
+
+    document.querySelectorAll(`.div-calendar-date`).forEach(elem=>{
+        console.log(elem);
+        document.body.removeChild(elem);
+    });
+
+    document.body.appendChild(div_list);
+}

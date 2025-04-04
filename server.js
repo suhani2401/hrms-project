@@ -20,12 +20,10 @@ app.use(express.json());
 app.set("view engine","ejs");
 const port = 3000;
 
-
 app.use('/', routes);
 app.use('/emp/', page_routes);
 app.use('/manager/', manager_page_routes);
 
 app.listen(port, () => {
-    console.log(`app listening on port: ${port}`)
     console.log(`http://localhost:${port}`);
 });
