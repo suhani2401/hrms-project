@@ -13,6 +13,8 @@ nav_attendance.classList.remove('active-nav-item');
 nav_dashboard.classList.remove('active-nav-item');
 nav_expense_claims.classList.remove('active-nav-item');
 nav_teams.classList.remove('active-nav-item');
+nav_resignation.classList.remove('active-nav-item')
+
 
 
 const current_month = document.querySelector('.current-month');

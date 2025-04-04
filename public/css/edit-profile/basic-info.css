@@ -21,13 +21,27 @@
     height: fit-content;
 }
 
+.basic-info .div-left span.btn-remove{
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+    background-color: var(--d-red);
+    cursor: pointer;
+}
+
 .basic-info .div-left img{
     border: 1px solid var(--blue);
     padding: 7px;
     border-radius: 10px 10px 0 0;
 }
 
-.basic-info .div-left span.span-upload-img{
+.basic-info .div-left input.hidden{
+    display: none;
+}
+
+.basic-info .div-left label.span-upload-img{
     align-items: center;
     justify-content: center;
     background-color: var(--blue);
@@ -63,13 +77,25 @@
     column-gap: 5px;
 }
 
-.basic-info .div-right .div-inner-block span.title{
+.basic-info .div-right .div-inner-block label.title{
     color: var(--blue);
     font-weight: bold;
 }
 
-.basic-info .div-right .div-inner-block input.value{
-    /* background-color: white; */
+.basic-info .div-right .div-inner-block .div-gender input.radio{
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.basic-info .div-right .div-inner-block .div-gender label{
+    color: var(--blue);
+    cursor: pointer;
+}
+
+.basic-info .div-right .div-inner-block input.value,
+.basic-info .div-right .div-inner-block textarea.value,
+.basic-info .div-right .div-inner-block select.value{
+    background-color: white;
     border: 1px solid var(--l-blue);
     color: var(--blue);
     font-weight: 500;
@@ -78,13 +104,22 @@
     /* width: 75%; */
 }
 
-/* .basic-info .div-right .div-inner-block input.value:hover{
+.basic-info .div-right .div-inner-block textarea.value{
+    height: 120px;
+    resize: none;
+}
+
+/* .basic-info .div-right .div-inner-block input.value:hover,
+/* .basic-info .div-right .div-inner-block textarea.value:hover,
+/* .basic-info .div-right .div-inner-block select.value:hover{
     background-color: var(--shadow);
 } */
 
-.basic-info .div-right .div-inner-block input.value:focus{
+.basic-info .div-right .div-inner-block input.value:focus,
+.basic-info .div-right .div-inner-block textarea.value:focus,
+.basic-info .div-right .div-inner-block select.value:focus{
     outline: none;
-    background-color: var(--shadow);
+    border: 2px solid var(--blue);
 }
 
 .basic-info .div-right .div-inner-block span.status-active{
