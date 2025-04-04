@@ -254,7 +254,7 @@ exports.attendanceSummary = async(req, res) => {
             productivityRatio : productivityRatio + ' %'
         }
 
-        console.log(result);
+        //console.log(result);
         
         const totalPages = Math.ceil(result.length / 5);
         const { currentPage } = req.body.data || 1;
