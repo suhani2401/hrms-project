@@ -27,4 +27,17 @@ document.addEventListener("DOMContentLoaded",()=>{
         document.getElementById("leave-form").style.display = "none"
     })
 
+    document.getElementById("submit").addEventListener("click",()=>{
+        const isHalfChecked = document.getElementById("form-leave").querySelector('input[name="is_half"]').checked;
+        let formdata = new FormData(document.getElementById("form-leave"));
+        formdata.append('half', isHalfChecked ? '1': '0'); 
+        console.log(formdata);
+
+        if(generalFetchPost('/submitLeave',formdata)){
+            document.getElementById("leave-main-div").classList.toggle("blured");
+        document.getElementById("leave-form").style.display = "none"
+        }
+        
+    })
+
 })

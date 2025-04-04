@@ -64,6 +64,7 @@ const uploadExpense=multer({
 
 const Docsstorage = multer.diskStorage({
   destination: (req, file, cb) => {
+    console.log("inside multer");
     console.log(file);
     if (file.fieldname === "profile_pic") {
       if (file.mimetype === "image/jpeg") {

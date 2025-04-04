@@ -4,8 +4,8 @@
         <button class="add-btn" id="add_btn"> + New</button>
     </div>
 
-    <div class="list-of-teams">
-        <div class="team-card">
+    <div class="list-of-teams" id="list-of-teams">
+        <!-- <div class="team-card">
             <img src="/assets/vk.jpeg" alt="">
             <div class="details">
                 <p>Team Name : Roar lions</p>
@@ -72,7 +72,7 @@
                     <button class="delete-team" id="delete-team-5">Delete</button>
                 </div>
             </div>
-        </div>
+        </div> -->
 
     </div>
 
@@ -95,18 +95,18 @@
 
             <div id="memberDiv" class="formdiv">
                 <div id="dynamic-field">
-                    <input type="text" name="member_emp_id[]" id="member_id" placeholder="Employee ID">
-                    <input type="text" name="member_name[]" id="member_name" placeholder="Member Name">
-                    <input type="text" name="role[]" id="role" placeholder="Member Role">
+                    <input type="text" name="member_emp_id" id="member_id" placeholder="Employee ID">
+                    <input type="text" name="member_name" id="member_name" placeholder="Member Name">
+                    <input type="text" name="role" id="role" placeholder="Member Role">
                     <button type="button" class="add-button" onclick="addMember()"><i
                             class="fa-solid fa-plus"></i></button>
                 </div>
             </div>
-            <div class="btns"> 
-                <button type="button" id="create-team">Create</button>
-                <button type="button" id="cancel">Cancel</button>
-            </div>
         </form>
+        <div class="btns"> 
+            <button type="button" id="create-team">Create</button>
+            <button type="button" id="cancel">Cancel</button>
+        </div>
 
 
     </div>

@@ -10,7 +10,10 @@ const page_routes = require('./routes/render-page');
 const manager_page_routes = require('./routes/manager-page');
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin : '*',
+    credentials :true
+}));
 
 app.use(express.static(path.join(__dirname,'public')));
 app.use(bodyParser.json());

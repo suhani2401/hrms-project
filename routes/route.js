@@ -1,5 +1,5 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLives } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
@@ -49,9 +49,9 @@ routes.get('/',homePage);
 
 routes.post('/sendData',uploadCv.single("cvFile"),validateUserData,newRegistration)
 
-routes.post("/resetPassword",validateToken,upload.none(),resetPassValidation,resetPassword)
+routes.post("/resetPassword",upload.none(),resetPassword)
 
-routes.get("/validateLogin",upload.none(),validateLogin)
+routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
@@ -59,7 +59,7 @@ routes.post("/submitLeave",validateToken,upload.none(),submitLeave)
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",validateToken,uploadExpense.single("expenseFile"),submitExpense)
+routes.post("/submitExpense",validateToken,uploadExpense.single("bill"),submitExpense)
 
 
 
@@ -80,7 +80,7 @@ routes.get("/getFile",getFile)
 routes.get("/fetchProfileData", upload.none(), fetchProfileData);
 
 routes.post(
-  "/editProfile",
+  "/edit-profile",
   uploadDocs.fields([
     { name: "profile_pic", maxCount: 1 },
     { name: "driving_license_file", maxCount: 1 },
@@ -93,12 +93,24 @@ routes.post(
 );
 
 
+routes.get("/logOut",logOut)
+
+routes.post("/changePassword",upload.none(),changePassword)
+
+// insert query parameter...
+routes.post("/removeFile",validateToken,removeFile);
+
+routes.get("/getLives",validateToken,getLives);
+// getLives
 
 routes.get('/login',loginPage);
 routes.post('/login-handle',loginuser);
 routes.get('/set-password',setPassword);
 routes.post('/setPass',setPASS);
 
+routes.get("/logOut",logOut)
+
+// routes.post("/changePassword",upload.none(),changePassword)
 
 
 
@@ -125,7 +137,7 @@ routes.get('/hr/filter-comment-name',onCommentName);
 routes.post('/hr/update-onboard',uploadNothing,updateOnboard);
  
 // on reject update & send mail
-routes.get('/hr/onreject',onReject);
+routes.post('/hr/onreject',uploadNothing,onReject);
 
 // for reset password page
 // routes.get('/hr/reset-password-page',resetPage);
@@ -235,7 +247,7 @@ const {forget_password, forget_reset_password} = require("../controllers/hr-cont
 
 // scheduling mail
 
-routes.post('/schedule_mail', schedule_mail);
+routes.post('/hr/schedule_mail', uploadNothing,schedule_mail);
 
 //employee expenses
 
@@ -287,9 +299,9 @@ routes.post('/search_by_dept', uploadNothing,search_by_dept);
 //teams
 
 
-routes.get('/teams', teams);
-routes.post('/newTeam', uploadNothing,newTeam);
-routes.post('/endTeam', uploadNothing,endTeam);
+routes.get('/hr/teams', teams);
+routes.post('/hr/newTeam', uploadNothing,newTeam);
+routes.post('/hr/endTeam', uploadNothing,endTeam);
 
 //forget password
 
