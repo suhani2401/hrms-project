@@ -7,6 +7,8 @@ const { sendResponse } = require("../helper/sendResponse");
 exports.getBirthdayOfAll = async (req, res) => {
   try {
     const today = new Date();
+    let formattedToday = today.toLocaleTimeString("en-GB",{day : '2-digit',month : 'short'})
+    // console.log(formattedToday.split(',')[0]);
 
     // SQL query to get upcoming birthdays within the next 30 days
     let sql = `
@@ -42,11 +44,19 @@ exports.getBirthdayOfAll = async (req, res) => {
     if (result.length === 0) {
       return sendResponse(res,200,"No upcoming birthdays",[])
     }
+    
+    let string;
+    if(formattedToday.split(',')[0] == result[0].short_dob){
+      string = "has a Birthday Today";
+    }else{
+      string = result[0].short_dob
+    }
+
     let resData = {
       fname: result[0].fname,
       lname: result[0].lname,
       dept: result[0].dept,
-      short_dob: result[0].short_dob,
+      short_dob:  string,
       curr_date: today.toISOString().split("T")[0],
     };
 
