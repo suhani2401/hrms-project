@@ -38,4 +38,16 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("filename").innerHTML = `${file.name} uploaded`;
         };
     });
+
+
+
+    document.getElementById("submit").addEventListener("click",()=>{
+        let formdata = new FormData(document.getElementById("expenses-claim-form"));
+        console.log(formdata);
+        
+        if(generalFetchPost('/submitExpense',formdata)){
+            document.getElementById("dashboard-main").classList.toggle('blured');
+            document.getElementById("expenses-claim-div").style.display = "none";
+        }
+    })
 })

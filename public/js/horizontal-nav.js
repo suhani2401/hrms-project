@@ -8,11 +8,11 @@ function setCSS(span) {
     span.style.zIndex = '3';
     span.style.padding = '10px';
     span.style.borderRadius = '10px';
-    
+
     span.addEventListener('mouseover', function () {
         span.style.backgroundColor = 'var(--tab-bg)';
     });
-    
+
     span.addEventListener('mouseout', function () {
         span.style.backgroundColor = 'white';
     });
@@ -42,7 +42,7 @@ user_box.addEventListener('click', function (event) {
 
     const span_title_profile = document.createElement('span');
     setCSS(span_title_profile);
-    span_title_profile.addEventListener('click', function(){
+    span_title_profile.addEventListener('click', function () {
         window.location.href = './profile';
     });
     span_title_profile.innerHTML = '<i class="fa-regular fa-user"></i> Profile';
@@ -59,7 +59,13 @@ user_box.addEventListener('click', function (event) {
 
     const span_log_out = document.createElement('span');
     setCSS(span_log_out);
-    span_log_out.innerHTML = '<i class="fa-solid fa-right-from-bracket"></i> Log Out';
+    span_log_out.innerHTML = '<i class="fa-solid fa-right-from-bracket" ></i> Log Out';
+
+    span_log_out.addEventListener("click", async() => {
+       await generalFetch('/logOut')
+         window.location.href = "/login";
+        
+    })
 
     const span_up_arr = document.createElement('span');
     span_up_arr.innerHTML = '<i class="fa-solid fa-up-long"></i>';
