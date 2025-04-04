@@ -58,6 +58,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .list-applicant {
   overflow: auto;
+  height: 70vh;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(6, auto);
@@ -203,7 +204,7 @@ h2{
 }
 
 
-#submit,#send{
+.submit,.send{
   padding:6px 15px;
   border-radius: 10px;
   background-color: var(--blue);
@@ -214,7 +215,7 @@ h2{
   font-size: 1.2em;
 }
 
-#submit,#send{
+.submit:hover,.send:hover{
   background-color: var(--green);
   color: white;
 }
@@ -238,3 +239,29 @@ h2{
   filter: blur(3px);
 } */
 
+a{
+  text-decoration-thickness: 1px;
+}
+select {
+  -webkit-appearance: none;
+}
+
+select {
+  outline: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+input {
+  position: relative;
+}
