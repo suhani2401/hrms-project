@@ -235,34 +235,34 @@ const {forget_password, forget_reset_password} = require("../controllers/hr-cont
 
 // scheduling mail
 
-routes.post('/schedule_mail', schedule_mail);
+routes.post('/schedule_mail', uploadNothing,schedule_mail);
 
 //employee expenses
 
 
 routes.get('/show_expenses', show_expenses);
-routes.post('/approve', approve);
-routes.post('/search_by_category', search_by_category);
-routes.post('/search_by_expname', search_by_expname);
+routes.post('/approve', uploadNothing,approve);
+routes.post('/search_by_category', uploadNothing,search_by_category);
+routes.post('/search_by_expname', uploadNothing,search_by_expname);
 
 //hotline
 
 
 routes.get('/hotline', hotline2);
-routes.post('/status', status);
-routes.post('/search_by_dept', search_by_dept);
+routes.post('/status', uploadNothing,status);
+routes.post('/search_by_dept', uploadNothing,search_by_dept);
 
 //teams
 
 
 routes.get('/teams', teams);
-routes.post('/newTeam', newTeam);
-routes.post('/endTeam', endTeam);
+routes.post('/newTeam', uploadNothing,newTeam);
+routes.post('/endTeam', uploadNothing,endTeam);
 
 //forget password
 
-routes.post('/forget_password', forget_password);
-routes.post('/forget_reset_password',forget_reset_password);
+routes.post('/forget_password', uploadNothing,forget_password);
+routes.post('/forget_reset_password',uploadNothing,forget_reset_password);
 
 
 
