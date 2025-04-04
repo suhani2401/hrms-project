@@ -223,6 +223,9 @@ routes.get('/attendance/summary/:userId', attendanceSummary)
 module.exports = routes;  
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
+// const express = require("express");
+// const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
+
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
 const {show_expenses, approve, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
@@ -260,6 +263,38 @@ routes.post('/endTeam', endTeam);
 
 routes.post('/forget_password', forget_password);
 routes.post('/forget_reset_password',forget_reset_password);
+
+
+
+module.exports = routes;
+routes.post('/schedule_mail', uploadNothing,schedule_mail);
+
+//employee expenses
+
+
+routes.get('/show_expenses', show_expenses);
+routes.post('/approve', uploadNothing,approve);
+routes.post('/search_by_category', uploadNothing,search_by_category);
+routes.post('/search_by_expname', uploadNothing,search_by_expname);
+
+//hotline
+
+
+routes.get('/hotline', hotline2);
+routes.post('/status', uploadNothing,status);
+routes.post('/search_by_dept', uploadNothing,search_by_dept);
+
+//teams
+
+
+routes.get('/teams', teams);
+routes.post('/newTeam', uploadNothing,newTeam);
+routes.post('/endTeam', uploadNothing,endTeam);
+
+//forget password
+
+routes.post('/forget_password', uploadNothing,forget_password);
+routes.post('/forget_reset_password',uploadNothing,forget_reset_password);
 
 
 
