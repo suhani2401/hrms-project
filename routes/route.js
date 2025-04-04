@@ -218,7 +218,7 @@ routes.post('/break-out/:userId',upload.any(), breakOutTime)
 routes.post('/comment/:userId',upload.any(), comment)
 
 routes.get('/attendance/:userId',attendance)
-routes.get('/attendance/summary/:userId', attendanceSummary)
+routes.get('/attendance/summary/:userId/:duration', attendanceSummary)
 
 module.exports = routes;  
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
