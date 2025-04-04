@@ -20,7 +20,7 @@ const memstorage = multer.memoryStorage();
 
 // const upload = multer({ storage: memstorage });
 
-const newMulter = (req,res)=>{
+// const newMulter = (req,res)=>{
     const uploadFile = multer({
         storage: memstorage,
         fileFilter: async function (req, file, cb) {
@@ -34,7 +34,7 @@ const newMulter = (req,res)=>{
         }
     })
     
-}
+// }
 
 const uploadResume = (req, res, next) => {
     const uploader = uploadFile.single('resume-file')
@@ -58,12 +58,4 @@ const uploadNothing = (req, res, next) => {
 
 
 
-
-
-
-
-
-
-
-
-module.exports = { uploadResume, uploadNothing,newMulter };
+module.exports = { uploadResume, uploadNothing };

@@ -14,9 +14,13 @@ try {
         let querypending = `select employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='pending' and employee_leaves.date like '${year}%'`
         let [result2,index2] = await db.query(querypending);
         console.log(result2);
+        let queryreject = `select employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='rejected' and employee_leaves.date like '${year}%'`
+
+        let [result3] = await db.query(queryreject)
         sendResponse(res,200,"leaves data retrieved",{
         approved : result1,
-        pending : result2
+        pending : result2,
+        rejected : result3
     })
 } catch (error) {
     console.log(error);
