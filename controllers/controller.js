@@ -135,7 +135,7 @@ async function newRegistration(req, res) {
       zip_code,
       expt_ctc,
       marital_status,
-    
+
     ]);
 
     console.log("result from employee basic details : ", result1);
@@ -215,7 +215,7 @@ async function resetPassword(req, res) {
 
     // let email_id = 16;
     // let user_id=req.cookies.user_id
-    let email=req.query.email
+    let email = req.query.email
 
     let password = req.body.password;
 
@@ -294,18 +294,18 @@ async function validateLogin(req, res) {
         let sql2 = `select user_id from employee_bd where email="${email_id}"`;
         let [result2, index2] = await db.query(sql2);
         console.log(result2);
-        
-        let token=jwt.sign({user_id:result2[0].user_id,email:email_id},process.env.SECRET_KEY,{expiresIn:'1h'});
-        console.log("this is my token: ",token);
+
+        let token = jwt.sign({ user_id: result2[0].user_id, email: email_id }, process.env.SECRET_KEY, { expiresIn: '1h' });
+        console.log("this is my token: ", token);
 
         // let decode=jwt.verify(token,process.env.SECRET_KEY);
         // console.log(decode);
 
         // setting cookie
-        
-        res.cookie("user_id",result2[0].user_id)
+
+        res.cookie("user_id", result2[0].user_id)
         res.cookie("email_id", req.body.email);
-        res.cookie("token",token)
+        res.cookie("token", token)
         // res.json("password validated...");
         return sendResponse(res, 200, "login successful");
       } else {
@@ -333,7 +333,7 @@ async function logOut(req, res) {
   res.clearCookie("token");
   res.clearCookie("email_id");
   res.clearCookie("user_id");
-  sendResponse(res, 200, "logout successfull" , true);
+  sendResponse(res, 200, "logout successfull", true);
   res.end();
   // console.log("this is cookie: ",req.cookies);
 }
@@ -533,7 +533,7 @@ async function editProfile(req, res) {
   try {
     console.log("inside edit  profile..");
     // let user_id = req.cookies.user_id;
-    let user_id=6;
+    let user_id = 6;
     const {
       fname,
       lname,
@@ -557,7 +557,7 @@ async function editProfile(req, res) {
       pf_number,
       esic_number,
       aadhar_password,
-    
+
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
 
@@ -661,7 +661,7 @@ async function editProfile(req, res) {
           req.files.voter_id_file[0].filename,
           req.files.school_leaving_file[0].filename,
           req.files.marksheet_file[0].filename,
-          
+
         ]);
         console.log(`documents updated`);
       } else {
@@ -693,19 +693,19 @@ async function editProfile(req, res) {
   }
 }
 
-async function logOut(req, res) {
-  console.log("inside logout...");
-  let user_id = req.cookies.user_id;
-  console.log("this is user id: ", user_id);
+// async function logOut(req, res) {
+//   console.log("inside logout...");
+//   let user_id = req.cookies.user_id;
+//   console.log("this is user id: ", user_id);
 
-  // removing token
-  // req.setCookie("token","")
-  console.log("before: ", req.cookies);
-  res.clearCookie("token");
-  sendResponse(res, 200, "logout successfull");
-  res.end();
-  // console.log("this is cookie: ",req.cookies);
-}
+//   // removing token
+//   // req.setCookie("token","")
+//   console.log("before: ", req.cookies);
+//   res.clearCookie("token");
+//   sendResponse(res, 200, "logout successfull");
+//   res.end();
+//   // console.log("this is cookie: ",req.cookies);
+// }
 
 async function changePassword(req, res) {
   console.log("inside change password..");
@@ -757,46 +757,46 @@ async function removeFile(req, res) {
     // /home/hiren/HRMS_3Apr/public/uploads/userundefined_aadhar_file_Fri Apr 04 2025 10:38:29 GMT+0530 (India Standard Time).pdf
 
     // let user_id = req.cookies.user_id;
-    let user_id=6;
+    let user_id = 6;
 
     let file_name = req.query.doc_name;
-    console.log("file: ",file_name);
+    console.log("file: ", file_name);
     let get_doc_name_sql = `SELECT ${file_name} FROM employee_documents WHERE user_id = ${user_id}`;
     console.log(get_doc_name_sql);
 
     const [doc_name] = await db.query(get_doc_name_sql);
-    console.log("document name: ",doc_name[0]);
+    console.log("document name: ", doc_name[0]);
 
     // -----------------------------------------------------------------
-    var join = require( 'path' ).join;
-    let userObj=doc_name[0];
+    var join = require('path').join;
+    let userObj = doc_name[0];
     console.log(userObj);
 
-    let dbkeys=["driving_license_file","pan_file","aadhar_file","voter_id_file","school_leaving_file","marksheet_file","profile_pic"];
+    let dbkeys = ["driving_license_file", "pan_file", "aadhar_file", "voter_id_file", "school_leaving_file", "marksheet_file", "profile_pic"];
 
 
-    let myKey=Object.keys(userObj)
+    let myKey = Object.keys(userObj)
 
-    console.log("given userObj: ",userObj);
-    
-    dbkeys.forEach(async(key)=>{
-      if(myKey.includes(key)){
-        var fpath = join( 'public', 'uploads', `${userObj[key]}` );
-        console.log("file path for delete:",fpath);
+    console.log("given userObj: ", userObj);
+
+    dbkeys.forEach(async (key) => {
+      if (myKey.includes(key)) {
+        var fpath = join('public', 'uploads', `${userObj[key]}`);
+        console.log("file path for delete:", fpath);
 
 
-    fs.unlink(fpath, (err) => {
-      if (err) {
-        console.log(`error in deleting document using fs module`, err);
-      } else {
-        console.log(`document has been succesfully from the device`);
+        fs.unlink(fpath, (err) => {
+          if (err) {
+            console.log(`error in deleting document using fs module`, err);
+          } else {
+            console.log(`document has been succesfully from the device`);
+          }
+        });
+
       }
-    });
 
-      }
-    
     })
-    
+
 
     // var fpath = join( __dirname, 'public', 'uploads', `${doc_name[0]}` );
     // console.log("file path for delete: ",fpath);
@@ -811,15 +811,15 @@ async function removeFile(req, res) {
 
 
 
-  
 
-    
 
-//     var err = unlink.sync( fpath );
-// if ( err instanceof Error ) {
-//     throw err;
-// }
-  
+
+
+    //     var err = unlink.sync( fpath );
+    // if ( err instanceof Error ) {
+    //     throw err;
+    // }
+
     let delete_sql = `UPDATE employee_documents SET ${file_name} = "" WHERE user_id = ${user_id}`;
     const [result] = await db.query(delete_sql);
     console.log(`file deleted from data base`);
@@ -833,12 +833,12 @@ async function removeFile(req, res) {
 
 // ---------------------- LISTING OF LEAVE -----------------------------
 
-async function getLives(req,res) {
+async function getLives(req, res) {
   console.log("get all lives ");
-  
-  let sql=`select * from employee_leaves`;
-  let [result,index]=await db.query(sql);
-  console.log("all employee leaves:",result);
+
+  let sql = `select * from employee_leaves`;
+  let [result, index] = await db.query(sql);
+  console.log("all employee leaves:", result);
 
 }
 
@@ -888,7 +888,10 @@ module.exports = {
   fetchProfileData,
   editProfile,
 
-logOut,
+  logOut,
+  changePassword,
+  removeFile,
+  getLives,
 
   loginPage,
   setPASS,

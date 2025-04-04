@@ -6,13 +6,16 @@ document.addEventListener("DOMContentLoaded", () => {
             let formdata = new FormData(document.getElementById("logindata"));
             // console.log(window.location.search)
             console.log();
-            
-            generalFetchPost(`/validateLogin`,formdata)
 
-                window.location.href = "/emp/dashboard"
-            
+            await generalFetchPost(`/validateLogin`, formdata)
 
-            
+
+            window.location.href = "/emp/dashboard"
+
+            // }
+
+
+
         });
 
 })

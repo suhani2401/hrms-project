@@ -6,6 +6,7 @@ async function generalFetch(url) {
         console.log(data);
         // generateListOfCandidate(data.data);
         if(response.ok){
+            // showMsg("jumd6tjyujhnykmy ", "reygtrhythys5 tshys657j5u7tj kyj 5d6yn44dj675h64h5")
             return data.data;
         }else{
             return false;
