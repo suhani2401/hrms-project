@@ -1,6 +1,7 @@
 const db = require("../../config/db");
 const { sendResponse } = require("../../helper/sendResponse");
-const { sendMail } = require("../../config/mailer");
+// const { sendMail } = require("../../config/mailer");
+const sendMail = require("../nodemailer");
 
 const listData = async (req, res) => {
   try {
@@ -82,7 +83,6 @@ const updateOnboard = async (req, res) => {
     sendMail(
       `${req.body.email}`,
       "onboarded now set Password",
-      `set paswword here`,
       `<h1>Hello<a href='${link}'>${link}</a></h1>`
     );
     sendResponse(res, 200, "on board update", {

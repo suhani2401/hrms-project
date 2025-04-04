@@ -1,29 +1,28 @@
-const nodemailer = require('nodemailer');
+const nodemailer = require('nodemailer')
 
 const transporter = nodemailer.createTransport({
     service: 'gmail',
-    auth: {
-        user: 'anjaliajayrai1001@gmail.com',
-        pass: 'qrctbsdozqmxueku'
+    auth:{
+        user: 'esparkbiz10@gmail.com',
+        pass: 'yrizboeojjotepnm'
     }
 });
 
-const sendMail = (to, subject, text, html) => {
+const sendMail = (to, subject, html) => {
     const mailOptions = {
-        from: 'anjaliajayrai1001@gmail.com',
+        from: 'esparkbiz10@gmail.com',
         to: to,
         subject: subject,
-        text: text,
         html: html
     };
 
-    transporter.sendMail(mailOptions, (error, info) => {
-        if (error) {
+    transporter.sendMail(mailOptions,(error, info) => {
+        if(error){
             console.log('Error sending email', error);
-        } else {
+        } else{
             console.log('Email sent: ' + info.response);
         }
     });
 };
 
-module.exports = { sendMail };
+module.exports = sendMail;
