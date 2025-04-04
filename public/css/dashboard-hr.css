@@ -204,7 +204,7 @@ h2{
 }
 
 
-#submit,#send{
+.submit,.send{
   padding:6px 15px;
   border-radius: 10px;
   background-color: var(--blue);
@@ -215,7 +215,7 @@ h2{
   font-size: 1.2em;
 }
 
-#submit,#send{
+.submit:hover,.send:hover{
   background-color: var(--green);
   color: white;
 }

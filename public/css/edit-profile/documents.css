@@ -89,3 +89,8 @@
 .span-marksheet{
     display: none;
 }
+
+label{
+    cursor: pointer;
+    color: var(--blue);
+}
