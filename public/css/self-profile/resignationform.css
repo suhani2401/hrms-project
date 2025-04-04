@@ -1,0 +1,97 @@
+.blured > *:not(#resignation-form) {
+  filter: blur(10px);
+  pointer-events: none;
+  user-select: none;
+}
+
+
+#resignation-form {
+  align-items: center;
+  top: 50%;
+  position: fixed;
+  background-color: white;
+  border-radius: 20px;
+  transform: translate(-50%, -50%);
+  display: none;
+  width: 60%;
+  left: 60%;
+  /* z-index: 100; */
+  border: 1px solid var(--blue);
+}
+
+h2 {
+  text-align: center;
+  background-color: var(--blue);
+  color: white;
+  font-size: 1.2em;
+  padding: 10px;
+  margin-top: 0;
+  border-radius: 17px 17px 0px 0px;
+}
+
+.commondiv {
+  display: flex;
+  align-items: center;
+  justify-content: center   ;
+}
+
+input {
+  width:20%;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 0px 9px;
+  outline: none;
+  border: 1px solid var(--l-blue);
+  background-color: white;
+}
+input:focus,
+textarea:focus {
+  border: 3px solid var(--blue);
+}
+
+#resignation {
+  margin: 20px;
+  display: grid;
+  row-gap: 30px;
+}
+textarea {
+  width: 80%;
+  padding: 12px 20px;
+  margin: 8px 5px;
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  box-sizing: border-box;
+  resize: none;
+  grid-column: span 2;
+  outline: none;
+}
+.btns {
+  display: flex;
+  justify-content: center;
+}
+
+#submit {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--blue);
+  border: none;
+  cursor: pointer;
+  margin: 5px 5px;
+  color: white;
+  font-size: 1.2em;
+}
+
+#submit {
+  background-color: var(--green);
+  color: white;
+}
+#cancel {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: var(--red);
+  border: none;
+  cursor: pointer;
+  margin: 5px 5px;
+  color: white;
+  font-size: 1.2em;
+}

@@ -5,18 +5,15 @@ const db = mysql.createConnection({
     host : process.env.HOST,
     user : process.env.USER,
     password : process.env.PASSWORD,
-    database : "hrms_project",
-    timezone : "+05:30"
+    database : "hrms_project" 
 }).promise();
 
-db.connect()
-
-    .then(() => {
-        console.log('Database Connected.');
-    })
-
-    .catch((err) => {
-        console.log("Error while db connection: ", err);
-    })
+db.connect((err)=>{
+    if(err){
+        console.log(err); 
+    }else{
+        console.log("db connected");
+    }
+})
 
 module.exports = db;
