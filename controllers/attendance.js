@@ -15,21 +15,21 @@ exports.attendance = async(req, res) => {
         //const month = 3;
 
         //check-in time and check-out time difference in time
-        const checkInOutDiffQuery = `SELECT DAY(ECI.checkin_time) AS dayList,ECI.checkin_time AS checkInTime,IFNULL(ECI.checkout_time,"-") AS checkOutTime,
-                                    IFNULL(timediff(ECI.checkout_time,ECI.checkin_time),0) as checkInOutDiff from employee_checkin AS ECI 
-                                    where ECI.user_id=${userId} AND MONTH(ECI.checkin_time) = ${month} AND YEAR(ECI.checkin_time) = ${year}
+        const checkInOutDiffQuery = `SELECT DAY(checkin_time) AS dayList,checkin_time AS checkInTime,IFNULL(checkout_time,"-") AS checkOutTime,
+                                    IFNULL(timediff(checkout_time,checkin_time),0) as checkInOutDiff from employee_checkin AS ECI 
+                                    where user_id=${userId} AND MONTH(checkin_time) = ${month} AND YEAR(checkin_time) = ${year}
                                     order by dayList DESC` 
         
         const [checkInOutDiffResult] = await db.query(checkInOutDiffQuery);
         console.log(checkInOutDiffResult);
 
         //break-in time and break-out time difference in minute day vise 
-        const breakInOutDIffQuery = `SELECT DAY(EBI.breakin_time) AS dayList, CONCAT(sum(hour(timediff(EBI.breakout_time,EBI.breakin_time)))*60 +
-                                    sum(minute(timediff(EBI.breakout_time,EBI.breakin_time))) +
-                                    sum(second(timediff(EBI.breakout_time,EBI.breakin_time)))*1/60) AS finalSum 
+        const breakInOutDIffQuery = `SELECT DAY(breakin_time) AS dayList, CONCAT(sum(hour(timediff(breakout_time,breakin_time)))*60 +
+                                    sum(minute(timediff(breakout_time,breakin_time))) +
+                                    sum(second(timediff(breakout_time,breakin_time)))*1/60) AS finalSum 
                                     from employee_breakin AS EBI
-                                    where EBI.user_id=${userId} AND MONTH(EBI.breakin_time) = ${month} AND YEAR(EBI.breakin_time) = ${year}
-                                    group by DAY(EBI.breakin_time)
+                                    where user_id=${userId} AND MONTH(breakin_time) = ${month} AND YEAR(breakin_time) = ${year}
+                                    group by DAY(breakin_time)
                                     order by dayList DESC;`
 
         const [breakInOutDiffResult] = await db.query(breakInOutDIffQuery);
@@ -143,12 +143,19 @@ exports.attendance = async(req, res) => {
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const workingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
 
+        let isEmployeeNotCheckOut = 0;
+
+        if(todayWorkedMinutes/60 > 24){
+            isEmployeeNotCheckOut = 1;
+        }
+        
         const data = {
             attendance : attendanceCount + ' Days',
             late : lateCount + ' Days',
             absent : leaveCount + ' Days',
             halfDays : halfDayLeaveCount + ' Days',
-            workedHours : workingTime
+            workedHours : workingTime,
+            isEmployeeNotCheckOut : isEmployeeNotCheckOut
         }
 
         console.log("the data",data);

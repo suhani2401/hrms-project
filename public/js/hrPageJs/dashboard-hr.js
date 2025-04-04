@@ -66,7 +66,7 @@ async function generalFetchPost(url, empdata) {
         const data = await response.json();
         console.log(data);
 
-        return data.data;
+        // return data.data;
     } catch (error) {
         console.log(error);
 
@@ -138,7 +138,8 @@ async function generateListOfCandidate(data) {
                     <input type="datetime-local" name="interview_date" id="interview_date" placeholder="Interview Date">
                     <!-- <input type="text" name="interview_time" id="interview_time" placeholder="Interview Time"> -->
                     <input type="text" name="interviewer" id="interviewer" placeholder="Interviewer name">
-                    <div id="formbtns"> <button type="button" id="submit_${candidate.user_id}"> Submit </button>
+                    <div id="formbtns"> <button type="button" class="submit"
+                     id="submit_${candidate.user_id}"> Submit </button>
                         <button type="button" id="cancel">Cancel</button>
                     </div>
                 </form>`
@@ -151,7 +152,12 @@ async function generateListOfCandidate(data) {
                     formdata.append("user_id", candidate.email);
                     console.log(formdata);
 
-                    generalFetchPost("/hr/update-onboard", formdata);
+                    // generalFetchPost("/hr/update-onboard", formdata);
+                })
+
+                document.getElementById(`cancel`).addEventListener("click",()=>{
+                    document.getElementById("dashboard-main").classList.toggle("blured")
+                    document.getElementById("scheduleForm").style.display = "none";
                 })
 
             })

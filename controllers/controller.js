@@ -3,7 +3,7 @@
 // }
 
 
-const {db} = require("../config/db");
+const db = require("../config/db");
 const { sendResponse } = require("../helper/sendResponse");
 const bcrypt = require("bcrypt");
 const jwt=require("jsonwebtoken");
@@ -134,11 +134,8 @@ async function newRegistration(req, res) {
       dob,
       zip_code,
       expt_ctc,
-      marital_status
-      // qualification,
-      // board,
-      // passing_year,
-      // percentage
+      marital_status,
+    
     ]);
 
     console.log("result from employee basic details : ", result1);

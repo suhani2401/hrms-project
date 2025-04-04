@@ -1,5 +1,5 @@
 const con = require("../../config/db");
-const {sendResponse} = require("../../helper/generalResponse");
+const {sendResponse} = require("../../helper/sendResponse");
 
 exports.teams = async(req,res) => {
     try{

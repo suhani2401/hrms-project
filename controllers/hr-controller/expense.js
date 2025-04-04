@@ -1,6 +1,6 @@
 const con = require("../../config/db");
 // const sendMail = require("../controllers/nodemailer");
-const {sendResponse} = require("../../helper/generalResponse");
+const {sendResponse} = require("../../helper/sendResponse");
 
 // exports.expense_create = async(req,res) => {
 //     try{
