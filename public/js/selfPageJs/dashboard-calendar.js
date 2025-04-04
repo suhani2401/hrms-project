@@ -380,10 +380,7 @@ function showList(date_elem, list_of_names){
     div_list.appendChild(span_date);
     div_list.appendChild(div_list_container);
 
-    // console.log(div_list.style.display);
-
     document.querySelectorAll(`.div-calendar-date`).forEach(elem=>{
-        console.log(elem);
         document.body.removeChild(elem);
     });
 
