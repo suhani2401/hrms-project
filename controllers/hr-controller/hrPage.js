@@ -6,7 +6,7 @@ const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd `;
+    let getDataQuery = `select * from employee_bd order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
 
@@ -29,7 +29,7 @@ const onReject = async (req, res) => {
     let query = `update employee_bd set is_employee=0 where user_id=${user_id}`
     let [result, index] = await db.query(query);
     sendMail(
-      `${req.body.email}`,
+      `akshay.sangani@esparkbizmail.com`,
       "rejection mail",
       `<h1>Hello</h1>`
     );
@@ -78,12 +78,13 @@ const updateOnboard = async (req, res) => {
     let [updateRes, index3] = await db.query(updateQuery2);
 
     console.log(updateRes);
-    let link = "http://localhost:3000/hr/reset-password-page";
+    let link = "192.168.22.138:3000/set-password";
     sendMail(
       `${req.body.email}`,
-      "onboarded now set Password",
-      `set paswword here`,
-      `<h1>Hello<a href='${link}'>${link}</a></h1>`
+      "Hello, Congratulations  for selection",
+      `<h1>Welcome to the team click here to set Password<a href='http://${link}/?email=${req.body.email}'>
+        <p>set paswword here</p>
+      ${link}</a></h1>`
     );
     sendResponse(res, 200, "on board update", {
       result1: result2,

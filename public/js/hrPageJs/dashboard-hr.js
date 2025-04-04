@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 // async function generalFetchPost(url, empdata) {
 //     // console.log(empdata);
-    
+
 //     try {
 //         const response = await fetch(url, {
 //             // headers :{ "Content-Type" : "application/json"},
@@ -107,12 +107,12 @@ async function generateListOfCandidate(data) {
         <span class="header right-top">
             Action
         </span>`
-
+    let i = 1;
     data.forEach(candidate => {
         rowHtml += `
-                   <span class="candidate   candidate-id">${candidate.user_id}</span>
+                   <span class="candidate   candidate-id">${i}</span>
         <span class="candidate  candidate-name">${candidate.fname} ${candidate.lname}</span>
-        <span class="candidate  candidate-contact">${candidate.contact}</span>
+        <span class="candidate  candidate-contact">${candidate.phone}</span>
         <span class="candidate  candidate-email">${candidate.email}</span>
         <span class="candidate  candidate-cv"><a href="#">link</a></span>
         <span class="candidate  candidate-action">
@@ -121,6 +121,7 @@ async function generateListOfCandidate(data) {
             <i id="reject_${candidate.user_id}" class="fa-solid fa-xmark reject"></i>
         </span>
             `
+        i++;
     });
     div.innerHTML = rowHtml;
 
@@ -134,7 +135,7 @@ async function generateListOfCandidate(data) {
                 // const res = await fetch(`/onboard/${candidate.user_id}`)
                 let html = ``;
 
-                html+= `<h2>Schedule interview</h2>
+                html += `<h2>Schedule interview</h2>
                 <form id="schedule-interview">
                     <input type="text" name="interview_venue" id="interview_venue" placeholder="Interview Venue">
                     <input type="date" name="interview_date" id="interview_date" placeholder="Interview Date">
@@ -145,11 +146,11 @@ async function generateListOfCandidate(data) {
                         <button type="button" id="cancel">Cancel</button>
                     </div>
                 </form>`
-                
+
 
                 document.getElementById("scheduleForm").innerHTML = html;
 
-                document.getElementById(`submit_${candidate.user_id}`).addEventListener("click",()=>{
+                document.getElementById(`submit_${candidate.user_id}`).addEventListener("click", () => {
                     let formdata = new FormData(document.getElementById("schedule-interview"));
                     formdata.append("email", candidate.email);
                     console.log(formdata);
@@ -157,7 +158,7 @@ async function generateListOfCandidate(data) {
                     generalFetchPost("/hr/schedule_mail", formdata);
                 })
 
-                document.getElementById(`cancel`).addEventListener("click",()=>{
+                document.getElementById(`cancel`).addEventListener("click", () => {
                     document.getElementById("dashboard-main").classList.toggle("blured")
                     document.getElementById("scheduleForm").style.display = "none";
                 })
@@ -202,9 +203,14 @@ async function generateListOfCandidate(data) {
                     let formdata = new FormData(document.getElementById("employee-details"));
                     formdata.append("user_id", candidate.user_id);
                     formdata.append("email", candidate.email);
+                    formdata.append("fname", candidate.fname);
+                    formdata.append("lname", candidate.lname);
                     console.log(formdata);
 
                     generalFetchPost("/hr/update-onboard", formdata);
+
+                    document.getElementById("approve-form").style.display = "none";
+                    document.getElementById("dashboard-main").classList.toggle("blured")
                 })
                 document.getElementById("cancel_details").addEventListener("click", () => {
                     document.getElementById("approve-form").style.display = "none";
@@ -212,13 +218,13 @@ async function generateListOfCandidate(data) {
                 })
             })
 
-            document.getElementById(`reject_${candidate.user_id}`).addEventListener("click",async()=>{
+            document.getElementById(`reject_${candidate.user_id}`).addEventListener("click", async () => {
                 let formdata = new FormData();
-                formdata.append("user_id",candidate.user_id)
-                formdata.append("email",candidate.email);
+                formdata.append("user_id", candidate.user_id)
+                formdata.append("email", candidate.email);
                 console.log(formdata);
-                
-                generalFetchPost('/hr/onreject',formdata);
+
+                generalFetchPost('/hr/onreject', formdata);
             })
         })
     }, 1000)

@@ -41,6 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
         getTeams();
         let formdata = new FormData(document.getElementById("team-add-form"));
         generalFetchPost("/hr/newTeam", formdata);
+        document.getElementById("teams-main").classList.toggle("blured")
+        document.getElementById("add-team-div").style.display = "none";
     })
 
     async function getTeams() {

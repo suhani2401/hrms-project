@@ -1,7 +1,7 @@
 const express = require("express");
 const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer");
-const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
+const { submitdata ,loginPage,loginuser,setPassword,setPASS,logOut} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
 
@@ -49,9 +49,9 @@ routes.get('/',homePage);
 
 routes.post('/sendData',uploadCv.single("cvFile"),validateUserData,newRegistration)
 
-routes.post("/resetPassword",validateToken,upload.none(),resetPassValidation,resetPassword)
+routes.post("/resetPassword",upload.none(),resetPassword)
 
-routes.get("/validateLogin",upload.none(),validateLogin)
+routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
@@ -59,7 +59,7 @@ routes.post("/submitLeave",validateToken,upload.none(),submitLeave)
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",validateToken,uploadExpense.single("expenseFile"),submitExpense)
+routes.post("/submitExpense",validateToken,uploadExpense.single("bill"),submitExpense)
 
 
 
@@ -99,6 +99,9 @@ routes.post('/login-handle',loginuser);
 routes.get('/set-password',setPassword);
 routes.post('/setPass',setPASS);
 
+routes.get("/logOut",logOut)
+
+// routes.post("/changePassword",upload.none(),changePassword)
 
 
 

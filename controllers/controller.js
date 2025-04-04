@@ -208,8 +208,8 @@ async function newRegistration(req, res) {
 async function resetPassword(req, res) {
   try {
     console.log("inside the reset password....");
-    console.log("password data: ", req.body);
-    console.log("cookie data: ",req.cookies);
+    console.log("password data: ", req.query);
+    // console.log("cookie data: ",req.cookies);
 
     //  ----------------------------------------------------------------------------
     //  we will use cookies for storing the data
@@ -219,7 +219,7 @@ async function resetPassword(req, res) {
 
     // let email_id = 16;
     // let user_id=req.cookies.user_id
-    let email=req.body.email
+    let email=req.query.email
 
     let password = req.body.password;
 
@@ -242,23 +242,23 @@ async function resetPassword(req, res) {
 }
 
 // --------------       VALIDATION FOR  RESET PASSWORD      --------------------------
-async function resetPassValidation(req, res, next) {
-  console.log("inside the resetPassValidation....");
+// async function resetPassValidation(req, res, next) {
+//   console.log("inside the resetPassValidation....");
 
-  // we need user id from here
-  // according to that we will store the password
-  // let assume id=1;
+//   // we need user id from here
+//   // according to that we will store the password
+//   // let assume id=1;
 
-  console.log("data: ", req.body);
+//   console.log("data: ", req.body);
 
-  if (req.body.password == req.body.confrm_password) {
-    console.log("password validated...");
-    next();
+//   if (req.body.password == req.body.confrm_password) {
+//     console.log("password validated...");
+//     next();
 
-  } else {
-    console.log("password does not matched...");
-  }
-}
+//   } else {
+//     console.log("password does not matched...");
+//   }
+// }
 
 // -----------          LOGIN       ------------------------
 async function validateLogin(req, res) {
@@ -269,7 +269,7 @@ async function validateLogin(req, res) {
     console.log("data for login validation: ", req.body);
     let userPassword = req.body.password;
 
-    let email_id = req.body.email_id;
+    let email_id = req.body.email;
     console.log("id for login: ", email_id);
 
     let sql = `select * from employee_bd where email="${email_id}"`;
@@ -300,7 +300,7 @@ async function validateLogin(req, res) {
         let [result2,index2]=await db.query(sql2);
         console.log(result2);
         
-        let token=jwt.sign({user_id:result2[0].user_id,email:"abc@gmail.com"},process.env.SECRET_KEY,{expiresIn:'1h'});
+        let token=jwt.sign({user_id:result2[0].user_id,email:email_id},process.env.SECRET_KEY,{expiresIn:'1h'});
         console.log("this is my token: ",token);
 
         // let decode=jwt.verify(token,process.env.SECRET_KEY);
@@ -310,7 +310,7 @@ async function validateLogin(req, res) {
         // setting cookie
         
         res.cookie("user_id",result2[0].user_id)
-        res.cookie("email_id", req.body.email_id);
+        res.cookie("email_id", req.body.email);
         res.cookie("token",token)
         // res.json("password validated...");
         return sendResponse(res,200,"login successful");
@@ -325,6 +325,25 @@ async function validateLogin(req, res) {
     return sendResponse(res,500,"something went wrong");
   }
 }
+
+
+// --------------------- logout ----------------------------
+async function logOut(req, res) {
+  console.log("inside logout...");
+  let user_id = req.cookies.user_id;
+  console.log("this is user id: ", user_id);
+
+  // removing token
+  // req.setCookie("token","")
+  console.log("before: ", req.cookies);
+  res.clearCookie("token");
+  res.clearCookie("email_id");
+  res.clearCookie("user_id");
+  sendResponse(res, 200, "logout successfull" , true);
+  res.end();
+  // console.log("this is cookie: ",req.cookies);
+}
+
 
 // -----------------    CHECKING COOKIE   ----------------------------
 async function getCookie(req, res) {
@@ -365,10 +384,10 @@ async function submitLeave(req, res) {
     // let user_id="35";
 
 
-    let { leave_type, leave_reason, date, status } = req.body;
+    let { leave_type, leave_reason, date, half } = req.body;
 
     let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,date,is_half) values 
-    ("${user_id}","${leave_type}","${leave_reason}","${date}","${is_half}")`;
+    ("${user_id}","${leave_type}","${leave_reason}","${date}","${half}")`;
 
     let [result2, index2] = await db.query(sql);
     console.log("data inserted into leave table: ", result2);
@@ -751,7 +770,7 @@ module.exports = {
   homePage,
   validateUserData,
   resetPassword,
-  resetPassValidation,
+  // resetPassValidation,
   validateLogin,
   getCookie,
   submitLeave,
@@ -762,7 +781,7 @@ module.exports = {
   fetchProfileData,
   editProfile,
 
-
+logOut,
 
   loginPage,
   setPASS,
