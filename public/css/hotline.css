@@ -99,7 +99,7 @@
 .filter select {
     border-radius: 10px;
     width: 15vw;
-    border: none;
+    border: 1px solid var(--l-blue);
     padding: 10px;
 }
 
@@ -111,7 +111,7 @@ input[type="text"] {
 .filter input[type="text"] {
     padding: 10px;
     width: 12vw;
-    border: none;
+    border: 1px solid var(--l-blue);
     border-radius: 10px;
     background-color: #ebebeb;
 }

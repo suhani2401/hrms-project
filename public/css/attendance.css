@@ -91,9 +91,9 @@
 }
 
 .filter select {
+    border: 1px solid var(--l-blue);
     border-radius: 10px;
     width: 12vw;
-    border: none;
     padding: 10px;
 }
 
