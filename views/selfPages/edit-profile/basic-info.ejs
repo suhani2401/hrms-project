@@ -21,17 +21,25 @@
 
         <div class="div-inner-block">
             <span class="title">Gender: </span>
-            <input type="text" class="value span-gender" />
+
+            <label for="male">Male</label>
+            <input type="radio" name="gender" id="male" class="value span-gender" />
+
+            <label for="male">Female</label>
+            <input type="radio" name="gender" id="female" class="value span-gender" />
         </div>
 
         <div class="div-inner-block">
             <span class="title">Date of Birth: </span>
-            <input type="text" class="value span-dob" />
+            <input type="date" class="value span-dob" />
         </div>
 
         <div class="div-inner-block">
             <span class="title">Marital Status: </span>
-            <input type="text" class="value span-marital-status" />
+            <select class="value span-marital-status">
+                <option value="Married">Married</option>
+                <option value="Unmarried">Unmarried</option>
+            </select>
         </div>
 
         <div class="div-inner-block">
