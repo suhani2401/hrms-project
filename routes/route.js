@@ -214,16 +214,16 @@ routes.get('/expense/filter-expenseAmount-sorting',upload.none(),expenseAmountSo
 routes.get('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSorting)
 
 
-routes.post('/check-in/:userId',upload.any(),checkInTime)
-routes.post('/check-out/:userId',upload.any(),checkOutTime)
+routes.post('/check-in/:userId',upload.none(),checkInTime)
+routes.post('/check-out/:userId',upload.none(),checkOutTime)
 
 routes.post('/break-in/:userId', breakInTime)
-routes.post('/break-out/:userId',upload.any(), breakOutTime)
+routes.post('/break-out/:userId',upload.none(), breakOutTime)
 
-routes.post('/comment/:userId',upload.any(), comment)
+routes.post('/comment/:userId',upload.none(), comment)
 
 routes.get('/attendance/:userId',attendance)
-routes.get('/attendance/summary/:userId', attendanceSummary)
+routes.get('/attendance/summary/:userId', upload.none(), attendanceSummary)
 
 module.exports = routes;  
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
