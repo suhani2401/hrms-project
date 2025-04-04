@@ -284,7 +284,7 @@ routes.post('/schedule_mail', uploadNothing,schedule_mail);
 //employee expenses
 
 
-routes.get('/show_expenses', show_expenses);
+routes.get('/hr/show_expenses', show_expenses);
 routes.post('/approve', uploadNothing,approve);
 routes.post('/search_by_category', uploadNothing,search_by_category);
 routes.post('/search_by_expname', uploadNothing,search_by_expname);
