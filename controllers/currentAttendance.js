@@ -7,6 +7,7 @@ const { sendResponse } = require("../helper/sendResponse");
 exports.currentAttendance = async(req,res)=>{
     try {
       const userId = req.body.userId;
+      // const userId=req.cookies.user_id;
       console.log("User Id is : ",userId);
   
       // SQL query for user attendance
