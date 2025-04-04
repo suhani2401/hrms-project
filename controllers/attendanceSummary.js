@@ -256,8 +256,17 @@ exports.attendanceSummary = async(req, res) => {
 
         console.log(result);
         console.log("the data",data);
-        
-        sendResponse(res,200,"attendance data fetched");
+        const totalPages = Math.ceil(result.length/5);
+        const {currentPage} = req.body || 1;
+
+        const startIndex = (currentPage - 1) * 5;
+        const endIndex = (currentPage*5)
+
+        const currentData = result.slice(startIndex,endIndex)
+        console.log("current data", currentData);
+
+        console.log("total Pages: ",totalPages);
+        sendResponse(res,200,"attendance data fetched",{currentData,data});
 
     }
     catch(err) {
