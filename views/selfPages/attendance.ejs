@@ -65,8 +65,8 @@
             </select>
         </div>
 
-        <div class="today-attendance-data">
-            <table>
+        <div class="today-attendance-data" id="today-attendance-data">
+            <table id="attendance-data">
                 <tr>
                     <th style="border-radius: 10px 0 0 0;">Date</th>
                     <th>Entry Time</th>
@@ -74,7 +74,7 @@
                     <th>Exit Time</th>
                     <th style="border-radius: 0 10px 0 0;">Working Hours</th>
                 </tr>
-                <tr>
+                <!-- <tr>
                     <td>28-03-2025</td>
                     <td>9:20</td>
                     <td>0:59</td>
@@ -112,15 +112,9 @@
                     <td>01:09</td>
                     <td>7:15</td>
                     <td style="border-radius: 0 0 10px 0;"><div class="working-hours-late"><i class="fa-solid fa-circle" style="color: var(--red); font-size: 0.7em;"></i>8hr 46min</div></td>
-                </tr>
+                </tr> -->
             </table>
-            <div class="pagination">    
-                <div class="button"><<</div>
-                <div class="button"><</div>
-                <div class="button">1</div>
-                <div class="button">></div>
-                <div class="button">>></div>
-            </div>
+            
         </div>
 
         
@@ -128,5 +122,6 @@
     <script src="/js/selfPageJs/vertical-nav.js"></script>
     <script src="/js/self.js"></script>
     <script src="/js/selfPageJs/attendance.js"></script>
+    <script src="/js/generalfetch.js"></script>
 </body>
 </html>
