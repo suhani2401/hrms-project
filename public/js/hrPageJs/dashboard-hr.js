@@ -66,7 +66,7 @@ async function generalFetchPost(url, empdata) {
         const data = await response.json();
         console.log(data);
 
-        return data.data;
+        // return data.data;
     } catch (error) {
         console.log(error);
 
@@ -152,7 +152,7 @@ async function generateListOfCandidate(data) {
                     formdata.append("user_id", candidate.email);
                     console.log(formdata);
 
-                    generalFetchPost("/hr/update-onboard", formdata);
+                    // generalFetchPost("/hr/update-onboard", formdata);
                 })
 
                 document.getElementById(`cancel`).addEventListener("click",()=>{

@@ -49,12 +49,12 @@ const onboardForm = async (req, res) => {
 };
 
 const updateOnboard = async (req, res) => {
-  console.log("here");
+  // console.log("here");
   
   let user_id = req.body.user_id;
   let data = req.body;
-  // console.log(data);
-  // console.log(user_id);
+  console.log(req.body);
+  console.log(user_id);
   try {
     let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}',is_employee=1 where user_id = '${user_id}'`;
     let [result, index] = await db.query(updateQuery);
@@ -93,6 +93,8 @@ const updateOnboard = async (req, res) => {
 
   } catch (error) {
     console.log(error);
+    console.log("here");
+    
     //   res.status(200).json(sendResponse(result, "successfully data updated"));
     sendResponse(res, 500, "on board update", error);
 

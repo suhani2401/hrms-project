@@ -6,7 +6,7 @@ const routes = require('./routes/route');
 const db = require('./config/db');
 const cors=require("cors")
 const conn = require("./config/db");
-const express_fileupload = require('express-fileupload');
+// const express_fileupload = require('express-fileupload');
 
 const page_routes = require('./routes/render-page');
 const manager_page_routes = require('./routes/manager-page');
@@ -18,7 +18,7 @@ app.use(express.static(path.join(__dirname,'public')));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname,'public')));
-app.use(express_fileupload());
+// app.use(express_fileupload());
 app.use(express.json());
 app.set("view engine","ejs");
 const port = 3000;
