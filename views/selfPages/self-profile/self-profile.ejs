@@ -9,17 +9,20 @@
     <link rel="stylesheet" href="/css/vertical-nav.css">
     <link rel="stylesheet" href="/css/horizontal-nav.css">
     <link rel="stylesheet" href="/css/self-profile/profile-tab.css">
+    <link rel="stylesheet" href="/css/self-profile/resignationform.css">
 </head>
 <body>
     <%- include('../../horizontal-nav'); %>
     <%- include('../../selfPages/vertical-nav'); %>
+    <div id="user-profile" id="user-profile">
     <%- include('profile-tab'); %>
     <%- include('basic-info'); %>
     <%- include('company-relations'); %>
     <%- include('contact-info'); %>
     <%- include('documents'); %>
     <%- include('social-network'); %>
-
+</div>
+<%- include('resignation_form'); %>
     
 
     <script src="/js/selfPageJs/vertical-nav.js"></script>
