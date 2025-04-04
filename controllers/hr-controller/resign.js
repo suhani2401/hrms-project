@@ -32,5 +32,14 @@ const resignApprove = async(req,res)=>{
     }
 }
 
+const resignSearch = async(req,res)=>{
+    try {
+        let name = req.body;
+        let sql = `select * from employee_resign where employee_name like '${name}%'`
+        let [result] = await db.query(sql)
+    } catch (error) {
+        
+    }
+}
 
 module.exports = {resignListing,resignApprove}

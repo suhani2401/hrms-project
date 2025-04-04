@@ -42,11 +42,6 @@ const cookieParser=require("cookie-parser");
 routes.use(cookieParser())
     
 
-
-
-
-
-
 routes.get('/',homePage);
 
 routes.post('/',uploadCv.single("cvFile"),validateUserData,newRegistration)
