@@ -6,11 +6,11 @@ const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd where is_employee is null`;
+    let getDataQuery = `select * from employee_bd `;
 
     let [result, index] = await db.query(getDataQuery);
 
-    console.log(result);
+    // console.log(result);
     sendResponse(res, 200, "list data of pending state", result);
   } catch (error) {
     // console.log(error);
@@ -24,12 +24,12 @@ const listData = async (req, res) => {
 
 const onReject = async (req, res) => {
   try {
-    let user_id = req.query.id;
-    console.log(user_id);
+    let user_id = req.body.user_id;
+    console.log(req.body);
     let query = `update employee_bd set is_employee=0 where user_id=${user_id}`
     let [result, index] = await db.query(query);
     sendMail(
-      "parmita.upadhyay@esparkbizmail.com",
+      `${req.body.email}`,
       "rejection mail",
       `<h1>Hello</h1>`
     );
@@ -80,7 +80,7 @@ const updateOnboard = async (req, res) => {
     console.log(updateRes);
     let link = "http://localhost:3000/hr/reset-password-page";
     sendMail(
-      "parmita.upadhyay@esparkbizmail.com",
+      `${req.body.email}`,
       "onboarded now set Password",
       `set paswword here`,
       `<h1>Hello<a href='${link}'>${link}</a></h1>`
