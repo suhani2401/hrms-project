@@ -1,5 +1,5 @@
 const page_title = document.getElementById('page-title');
-
+// const {generalFetch,generalFetchPost}  = require('../generalfetch')
 page_title.innerText = 'Dashboard';
 
 // i_dashboard.classList.add('active-nav-item');
@@ -42,36 +42,38 @@ document.addEventListener("DOMContentLoaded", async () => {
 })
 
 
-async function generalFetch(url) {
-    try {
-        const response = await fetch(url);
-        const data = await response.json();
-        console.log(data);
-        // generateListOfCandidate(data.data);
-        return data.data;
-    } catch (error) {
-        console.log(error);
+// async function generalFetch(url) {
+//     try {
+//         const response = await fetch(url);
+//         const data = await response.json();
+//         console.log(data);
+//         // generateListOfCandidate(data.data);
+//         return data.data;
+//     } catch (error) {
+//         console.log(error);
 
-    }
-}
+//     }
+// }
 
-async function generalFetchPost(url, empdata) {
-    try {
-        const response = await fetch(url, {
-            // headers :{ "Content-Type" : "application/json"},
-            body: empdata,
-            method: "post"
+// async function generalFetchPost(url, empdata) {
+//     // console.log(empdata);
+    
+//     try {
+//         const response = await fetch(url, {
+//             // headers :{ "Content-Type" : "application/json"},
+//             method: "post",
+//             body: empdata,
 
-        });
-        const data = await response.json();
-        console.log(data);
+//         });
+//         const data = await response.json();
+//         console.log(data);
 
-        // return data.data;
-    } catch (error) {
-        console.log(error);
+//         // return data.data;
+//     } catch (error) {
+//         console.log(error);
 
-    }
-}
+//     }
+// }
 
 async function generateListOfCandidate(data) {
     // data.forEach(candidate => {
@@ -135,8 +137,8 @@ async function generateListOfCandidate(data) {
                 html+= `<h2>Schedule interview</h2>
                 <form id="schedule-interview">
                     <input type="text" name="interview_venue" id="interview_venue" placeholder="Interview Venue">
-                    <input type="datetime-local" name="interview_date" id="interview_date" placeholder="Interview Date">
-                    <!-- <input type="text" name="interview_time" id="interview_time" placeholder="Interview Time"> -->
+                    <input type="date" name="interview_date" id="interview_date" placeholder="Interview Date">
+                   <input type="text" name="interview_time" id="interview_time" placeholder="Interview Time"> 
                     <input type="text" name="interviewer" id="interviewer" placeholder="Interviewer name">
                     <div id="formbtns"> <button type="button" class="submit"
                      id="submit_${candidate.user_id}"> Submit </button>
@@ -149,10 +151,10 @@ async function generateListOfCandidate(data) {
 
                 document.getElementById(`submit_${candidate.user_id}`).addEventListener("click",()=>{
                     let formdata = new FormData(document.getElementById("schedule-interview"));
-                    formdata.append("user_id", candidate.email);
+                    formdata.append("email", candidate.email);
                     console.log(formdata);
 
-                    // generalFetchPost("/hr/update-onboard", formdata);
+                    generalFetchPost("/hr/schedule_mail", formdata);
                 })
 
                 document.getElementById(`cancel`).addEventListener("click",()=>{
@@ -199,6 +201,7 @@ async function generateListOfCandidate(data) {
                 document.getElementById(`send_${candidate.user_id}`).addEventListener("click", () => {
                     let formdata = new FormData(document.getElementById("employee-details"));
                     formdata.append("user_id", candidate.user_id);
+                    formdata.append("email", candidate.email);
                     console.log(formdata);
 
                     generalFetchPost("/hr/update-onboard", formdata);
@@ -209,14 +212,14 @@ async function generateListOfCandidate(data) {
                 })
             })
 
-
-
-
-
-
-
-
-
+            document.getElementById(`reject_${candidate.user_id}`).addEventListener("click",async()=>{
+                let formdata = new FormData();
+                formdata.append("user_id",candidate.user_id)
+                formdata.append("email",candidate.email);
+                console.log(formdata);
+                
+                generalFetchPost('/hr/onreject',formdata);
+            })
         })
     }, 1000)
 

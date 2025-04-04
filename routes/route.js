@@ -125,7 +125,7 @@ routes.get('/hr/filter-comment-name',onCommentName);
 routes.post('/hr/update-onboard',uploadNothing,updateOnboard);
  
 // on reject update & send mail
-routes.get('/hr/onreject',onReject);
+routes.post('/hr/onreject',uploadNothing,onReject);
 
 // for reset password page
 // routes.get('/hr/reset-password-page',resetPage);
@@ -235,7 +235,7 @@ const {forget_password, forget_reset_password} = require("../controllers/hr-cont
 
 // scheduling mail
 
-routes.post('/schedule_mail', schedule_mail);
+routes.post('/hr/schedule_mail', uploadNothing,schedule_mail);
 
 //employee expenses
 
@@ -287,9 +287,9 @@ routes.post('/search_by_dept', uploadNothing,search_by_dept);
 //teams
 
 
-routes.get('/teams', teams);
-routes.post('/newTeam', uploadNothing,newTeam);
-routes.post('/endTeam', uploadNothing,endTeam);
+routes.get('/hr/teams', teams);
+routes.post('/hr/newTeam', uploadNothing,newTeam);
+routes.post('/hr/endTeam', uploadNothing,endTeam);
 
 //forget password
 
