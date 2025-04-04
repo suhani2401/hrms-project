@@ -1,6 +1,5 @@
 const con = require("../config/db");
-const {sendResponse} = require("../helper/generalResponse");
-// const sendResponse = require("../helper/generalResponse");
+const {sendResponse} = require("../helper/sendResponse");
 
 
 exports.user_profile = async(req,res) => {

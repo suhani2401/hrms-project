@@ -1,8 +1,6 @@
 const con = require("../../config/db");
 const sendMail = require("../nodemailer");
-const {sendResponse} = require("../../helper/generalResponse");
-
-
+const {sendResponse} = require("../../helper/sendResponse");
 
 
 exports.schedule_mail = async(req,res)=> {
