@@ -15,14 +15,9 @@ nav_expense_claims.classList.remove('active-nav-item');
 nav_teams.classList.remove('active-nav-item');
 nav_resignation.classList.remove('active-nav-item')
 
-
-
 const current_month = document.querySelector('.current-month');
 const btn_prev_month = document.querySelector('.btn-prev-month');
 const btn_next_month = document.querySelector('.btn-next-month');
-const btn_leave = document.querySelector('.btn-leave');
-const btn_birthday = document.querySelector('.btn-birthday');
-
 
 const today = new Date();
 
@@ -157,6 +152,38 @@ function makeCalendar(mon){
         if(count == 1 || count == 7){
             elem.style.color = 'var(--d-red)';
         }
+        else{
+            elem.addEventListener('click', function(){
+                if(elem.innerText != ''){
+                    showList(this, [
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                        'Anjali Rai',
+                        'Suhani Patel',
+                        'Parmita Upadhyay',
+                        'Parth Bhavsar',
+                        'Akshay Sangani',
+                        'Swapnil Singh',
+                        'Hiren Parmar',
+                        'Sagar Dihora',
+                        'Nitesh Bind',
+                    ]);
+                }
+            });
+        }
         count++;
     });
 
@@ -197,6 +224,128 @@ btn_next_month.addEventListener('click', function(){
     }
 });
 
+function nth(n){
+    if(n > 3 && n < 21){
+        return `${n}th`;
+    }
+    else if(n.slice(-1) == '1'){
+        return `${n}st`;
+    }
+    if(n.slice(-1) == '2'){
+        return `${n}nd`;
+    }
+    if(n.slice(-1) == '3'){
+        return `${n}rd`;
+    }
+    return `${n}th`;
+}
+
+function showList(date_elem, list_of_names){
+
+    const div_list = document.createElement('div');
+    div_list.style.display = 'flex';
+    div_list.style.flexDirection = 'column';
+    div_list.style.backgroundColor = 'white';
+    div_list.style.boxShadow = '0 0 3px 3px var(--shadow)';
+    div_list.style.padding = '20px';
+    div_list.style.borderRadius = '20px';
+    div_list.style.position = 'fixed';
+    div_list.style.top = '50%';
+    div_list.style.left = '50%';
+    div_list.style.transform = 'translate(-50%, -50%)';
+    div_list.style.alignItems = 'center';
+    div_list.style.justifyContent = 'center';
+    div_list.style.gap = '15px';
+    div_list.style.width = '550px';
+    div_list.style.height = '50%';
+    div_list.style.zIndex = '100';
+    div_list.classList.add('div-calendar-date');
+
+    const span_close = document.createElement('span');
+    span_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+    span_close.style.position = 'absolute';
+    span_close.style.top = '0';
+    span_close.style.right = '10px';
+    span_close.style.borderRadius = '50%';
+    span_close.style.color = 'white';
+    span_close.style.zIndex = '100';
+    span_close.style.fontSize = '2em';
+    span_close.style.cursor = 'pointer';
+
+    span_close.addEventListener('click', function(){
+        document.body.removeChild(div_list);
+        document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem=>{
+            elem.style.filter = 'blur(0)';
+            elem.style.pointerEvents = 'initial';
+            elem.style.userSelect = 'default';
+        });
+
+        document.body.removeChild(document.querySelector('.div-leave-info'));
+    });
+
+    const span_date = document.createElement('span');
+    span_date.style.backgroundColor = 'var(--blue)';
+    span_date.style.color = 'white';
+    span_date.style.fontWeight = 'bold';
+    span_date.style.fontSize = '1.2em';
+    span_date.style.position = 'absolute';
+    span_date.style.top = '0';
+    span_date.style.left = '0';
+    span_date.style.width = '100%';
+    span_date.style.padding = '10px';
+    span_date.style.borderRadius = '20px 20px 0 0';
+    span_date.style.textAlign = 'center';
+
+    const date_to_be_shown = `${nth(date_elem.innerText)} ${cur_month}, ${year}`;
+    span_date.innerText = `Leaves applied on ${date_to_be_shown}`;
+
+    const div_list_container = document.createElement('div');
+    div_list_container.style.display = 'flex';
+    div_list_container.style.flexWrap = 'wrap';
+    div_list_container.style.alignItems = 'center';
+    div_list_container.style.justifyContent = 'center';
+    div_list_container.style.gap = '10px';
+    div_list_container.style.marginTop = '45px';
+    div_list_container.style.overflow = 'auto';
+
+    list_of_names.forEach(name=>{
+        const span_name = document.createElement('span');
+        span_name.style.backgroundColor = 'var(--blue)';
+        span_name.style.color = 'white';
+        span_name.style.padding = '5px';
+        span_name.style.paddingRight = '10px';
+        span_name.style.cursor = 'pointer';
+        span_name.style.borderRadius = '5px';
+        span_name.innerText = name;
+        span_name.addEventListener('click', function(){
+            showLeaveInfo({
+                'Employee ID': '1',
+                'Employee Name': span_name.innerText,
+                'Date': date_to_be_shown,
+                'Leave Type': 'Full Day Leave',
+                'Reason': 'Family Function',
+                'Status': 'Pending'
+            });
+        });
+        div_list_container.appendChild(span_name);
+    });
+
+    div_list.appendChild(span_close);
+    div_list.appendChild(span_date);
+    div_list.appendChild(div_list_container);
+
+    document.querySelectorAll(`.div-calendar-date`).forEach(elem=>{
+        document.body.removeChild(elem);
+    });
+
+    document.body.appendChild(div_list);
+
+    document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem=>{
+        elem.style.filter = 'blur(3px)';
+        elem.style.pointerEvents = 'none';
+        elem.style.userSelect = 'none';
+    });
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("add_btn").addEventListener("click", () => {
@@ -233,3 +382,62 @@ fileInput.addEventListener("change", () => {
         document.getElementById("filename").innerHTML = `${file.name} &nbsp; uploaded`;
     };
 });
+
+function showLeaveInfo(obj){
+    console.log(obj);
+
+    const div_leave_info = document.createElement('div');
+    div_leave_info.style.display = 'grid';
+    div_leave_info.style.gridTemplateColumns = 'repeat(2, auto)';
+    div_leave_info.style.backgroundColor = 'white';
+    div_leave_info.style.boxShadow = '0 0 3px 3px var(--shadow)';
+    div_leave_info.style.padding = '22px';
+    div_leave_info.style.borderRadius = '20px';
+    div_leave_info.style.position = 'fixed';
+    div_leave_info.style.top = '50%';
+    div_leave_info.style.left = '50%';
+    div_leave_info.style.transform = 'translate(83%, -50%)';
+    div_leave_info.style.alignItems = 'center';
+    // div_leave_info.style.justifyContent = 'center';
+    div_leave_info.style.gap = '15px';
+    div_leave_info.style.width = '350px';
+    div_leave_info.style.zIndex = '100';
+    div_leave_info.style.float = 'right';
+    div_leave_info.classList.add('div-leave-info');
+
+    const left_arrow = document.createElement('span');
+    left_arrow.innerHTML = '<i class="fa-solid fa-left-long"></i>';
+    left_arrow.style.position = 'absolute';
+    left_arrow.style.top = '20px';
+    left_arrow.style.left = '-11px';
+    left_arrow.style.color = 'white';
+    left_arrow.style.fontSize = '2em';
+
+    div_leave_info.appendChild(left_arrow);
+
+    for (const key in obj) {
+        // console.log(key, obj[key]);
+
+        const key_elem = document.createElement('span');
+        key_elem.innerText = key + ':';
+        key_elem.style.color = 'var(--l-black)';
+
+        
+        const val = document.createElement('span');
+        val.innerText = obj[key];
+
+        // if(key == 'Status'){
+        //     if(obj[key] == 'Pending')
+        // }
+        
+        div_leave_info.appendChild(key_elem);
+        div_leave_info.appendChild(val);
+    }
+
+    document.querySelectorAll(`.div-leave-info`).forEach(elem=>{
+        document.body.removeChild(elem);
+    });
+
+    document.body.appendChild(div_leave_info);
+
+}

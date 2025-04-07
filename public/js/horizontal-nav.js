@@ -1,4 +1,9 @@
 const user_box = document.querySelector('.user-box');
+const nav_logo = document.getElementById('nav-logo');
+
+nav_logo.addEventListener('click', function(){
+    window.location.href = './dashboard';
+});
 
 function setCSS(span) {
     span.style.display = 'flex';
