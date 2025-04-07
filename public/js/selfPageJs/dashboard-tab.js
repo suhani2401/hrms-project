@@ -45,7 +45,7 @@ function activateTab(tab){
         tab_more.classList.remove('active');
     }
     else{
-        dashboard_more.style.display = 'block';
+        dashboard_more.style.display = 'flex';
         dashboard_activities.style.display = 'none';
         dashboard_calendar.style.display = 'none';
         dashboard_main.style.display = 'none';

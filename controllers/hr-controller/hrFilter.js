@@ -74,7 +74,7 @@ const checkin = async(req,res)=>{
         let sql = `select c.user_id,e.fname,e.lname,c.checkin_time,c.checkout_time from employee_bd as e inner join employee_checkin as c on e.user_id = c.user_id where c.checkin_time like '${date}%' and c.checkout_time is null`
         let [result,index] = await db.query(sql);
         console.log(result);
-    sendResponse(res,200,"filtering through date done",{
+        sendResponse(res,200,"filtering through date done",{
         result:result,
         date:date
     });

@@ -1,19 +1,23 @@
 
 async function generalFetch(url) {
     try {
-        
         const response = await fetch(url);
-        
         const data = await response.json();
         console.log(data);
         // generateListOfCandidate(data.data);
-        return data.data;
+        if(response.ok){
+            // showMsg("jumd6tjyujhnykmy ", "reygtrhythys5 tshys657j5u7tj kyj 5d6yn44dj675h64h5")
+            return data.data;
+        }else{
+            return false;
+        }
     } catch (error) {
         console.log(error);
+
     }
 }
 
-async function generalFetchPost(url, empdata) {
+async function generalFetchPost(url, empdata=null) {
     // console.log(empdata);
     
     try {
@@ -27,6 +31,11 @@ async function generalFetchPost(url, empdata) {
         console.log(data);
 
         // return data.data;
+        if(response.ok){    
+            return true;
+        }else{
+            return false;
+        }
     } catch (error) {
         console.log(error);
 

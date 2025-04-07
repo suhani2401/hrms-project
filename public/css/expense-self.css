@@ -120,6 +120,8 @@ p {
 }
 
 #expenses-claim-div {
+  overflow: auto;
+  height: 70vh;
   text-align: center;
   align-items: center;
   top: 58%;
