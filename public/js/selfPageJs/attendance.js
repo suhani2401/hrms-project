@@ -54,7 +54,6 @@ async function loadAttendanceData(page) {
         }
 
         const result = await getData('/emp/attendance', {
-            userId: 1,
             dateDuration: '01/03/2025 - 03/04/2025',
             currentPage: page
         });
@@ -73,7 +72,7 @@ async function loadAttendanceData(page) {
         let employeeStatsParent = document.getElementById('attendance-emp-status-tab');
 
         employeeStatsParent.innerHTML = `
-            <div class="days">
+            <div class="days">               
                 <div class="attendance-status">
                     <span class="status-name">Days</span>
                     <span class="status-count">${employeeStats.attendance}</span>

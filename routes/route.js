@@ -14,7 +14,7 @@ const { checkInTime } = require("../controllers/checkInTime");
 const { checkOutTime } = require("../controllers/checkOutTime");
 const { breakInTime } = require("../controllers/breakInTime");
 const { breakOutTime } = require("../controllers/breakOutTime");
-const { comment } = require("../controllers/comment");
+const { comment, getComments, addComment } = require("../controllers/comment");
 const { attendance } = require("../controllers/attendance");
 const { attendanceSummary } = require("../controllers/attendanceSummary");
 // const upload = multer()
@@ -221,15 +221,16 @@ routes.get('/expense/filter-expense-type',upload.none(),filterExpensesByType)
 routes.get('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
 routes.get('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
 
-routes.post('/check-in/:userId',upload.none(),checkInTime)
-routes.post('/check-out/:userId',upload.none(),checkOutTime)
+routes.get('/check-in',upload.none(),checkInTime)
+routes.get('/check-out',upload.none(),checkOutTime)
 
-routes.post('/break-in/:userId', breakInTime)
-routes.post('/break-out/:userId',upload.none(), breakOutTime)
+routes.get('/break-in', breakInTime)
+routes.get('/break-out',upload.none(), breakOutTime)
 
-routes.post('/comment/:userId',upload.none(), comment)
+routes.post('/comment/add',upload.none(), addComment)
+routes.get('/comment/view',getComments)
 
-routes.get('/attendance/:userId',attendance)
+routes.get('/attendance',attendance)
 routes.post('/emp/attendance', attendanceSummary)
 
 module.exports = routes;  

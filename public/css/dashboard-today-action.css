@@ -90,21 +90,6 @@
     cursor: pointer;
 }
 
-.dashboard-main .dashboard-box.today-action .action-btn span.white-font.btn-check-in{
-    background-color: var(--green);
-}
-
-.dashboard-main .dashboard-box.today-action .action-btn span.white-font.btn-check-out{
-    background-color: var(--red);
-}
-
-.dashboard-main .dashboard-box.today-action .action-btn span.white-font.btn-break-in{
-    background-color: var(--blue);
-}
-
-.dashboard-main .dashboard-box.today-action .action-btn span.white-font.btn-break-out{
-    background-color: var(--l-blue);
-}
 
 .dashboard-main .dashboard-box.attendance .inner-attendance{
     overflow: auto;
@@ -216,7 +201,7 @@
     padding: 5px;
     border-radius: 10px;
     color: white;
-    width: calc(100% / 3.125);
+    width: calc(100% / 2.125);
     font-size: 0.8em;
     text-align: center;
 }

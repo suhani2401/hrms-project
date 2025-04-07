@@ -10,7 +10,7 @@ exports.breakOutTime = async (req, res) => {
         let currentDate = new Date();
         let currentTimestamp = getISTTime(currentDate);
 
-        const {userId} = req.params;
+        const userId = parseInt(req.cookies.user_id);
 
         const breakOutIdQuery = `SELECT id FROM employee_breakin 
                                 where user_id=${userId}

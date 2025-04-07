@@ -10,7 +10,7 @@ exports.checkOutTime = async (req,res) => {
         let currentDate = new Date();
         let currentTimestamp = getISTTime(currentDate);
 
-        const {userId} = req.params;
+        const userId = parseInt(req.cookies.user_id);
 
         //if user forgot to checkout
         const {checkOutTime} = req.body;
