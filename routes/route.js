@@ -230,7 +230,7 @@ routes.post('/break-out/:userId',upload.none(), breakOutTime)
 routes.post('/comment/:userId',upload.none(), comment)
 
 routes.get('/attendance/:userId',attendance)
-routes.get('/attendance/summary/:userId', upload.none(), attendanceSummary)
+routes.post('/emp/attendance', attendanceSummary)
 
 module.exports = routes;  
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
@@ -259,10 +259,10 @@ routes.post('/search_by_expname', search_by_expname);
 
 //hotline
 
-routes.get('/hotline', hotline_page)
-routes.post('/hotline', hotline2);
-routes.post('/status', status);
-routes.post('/search_by_dept', search_by_dept);
+// routes.get('/hotline', hotline_page)
+// routes.post('/hotline', hotline2);
+// routes.post('/status', status);
+// routes.post('/search_by_dept', search_by_dept);
 
 //teams
 
