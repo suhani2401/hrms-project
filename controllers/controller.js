@@ -6,7 +6,7 @@ const jwt = require("jsonwebtoken");
 const { registrationSchema } = require("../middleware/registrationSchema");
 const { func } = require("joi");
 const fs = require("fs");
-// import * as fs from 'node:fs'
+
 
 
 
@@ -816,16 +816,20 @@ async function removeFile(req, res) {
 }
 
 
-// ---------------------- LISTING OF LEAVE -----------------------------
+// ----------------------  LISTING OF LEAVE -----------------------------
 
-async function getLives(req,res) {
-  console.log("get all lives ");
-  
-  let sql=`select * from employee_leaves`;
-  let [result,index]=await db.query(sql);
-  console.log("all employee leaves:",result);
+    async function getLives(req,res) {
+      console.log("get all lives ");
+      
+      let sql=`select * from employee_leaves`;
+      let [result,index]=await db.query(sql);
+      console.log("all employee leaves:",result);
 
-}
+    }
+
+//--------------------  LISTING OF LEAVES ------------------------------ 
+
+
 
 function homePage(req, res) {
   res.render("Candidate_form");
