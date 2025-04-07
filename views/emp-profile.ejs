@@ -8,11 +8,61 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="/css/vertical-nav.css">
     <link rel="stylesheet" href="/css/horizontal-nav.css">
-    <!-- <link rel="stylesheet" href="/css/dashboard-tab.css"> -->
+    <link rel="stylesheet" href="/css/emp-profile.css">
 </head>
 <body>
     <%- include('./horizontal-nav'); %>
     <%- include('./selfPages/vertical-nav'); %>
+
+    <div class="emp-profile-container">
+        <div class="div-img">
+            <img src="/assets/pexels-bess-hamiti-83687-36487.jpg" alt="Employee Profile"/>
+        </div>
+        <div class="div-basic-contact-info">
+            <div class="div-basic-info">
+                <span class="div-title">Basic Information</span>
+                <span class="title">Employee ID: </span>
+                <span class="value emp-id">Lorem Ipsum</span>
+                <span class="title">DOB: </span>
+                <span class="value dob">01-01-1970</span>
+                <span class="title">Status: </span>
+                <span class="value status">Active</span>
+                <span class="title">Allowed WFH: </span>
+                <span class="value allowed-wfh">No</span>
+                <span class="title">Work Duration: </span>
+                <span class="value work-duration">2 years, 2 months, 2 days ago</span>
+                <span class="title">Emergency Contact :</span>
+                <span class="value emergency-contact">1234567890</span>
+            </div>
+            <div class="div-contact-info">
+                <span class="div-title">Contact Information</span>
+                <span class="icon-title"><i class="fa-solid fa-phone"></i></span>
+                <span class="value phone">1234567890</span>
+                <span class="icon-title"><i class="fa-solid fa-envelope"></i></span>
+                <span class="value email">lorem@email.com</span>
+                <span class="icon-title"><i class="fa-brands fa-linkedin-in"></i></span>
+                <span class="value linked-in">link</span>
+                <span class="icon-title"><i class="fa-brands fa-x-twitter"></i></span>
+                <span class="value x-twitter">link</span>
+                <span class="icon-title"><i class="fa-brands fa-facebook-f"></i></span>
+                <span class="value facebook">link</span>
+            </div>
+        </div>
+        <div class="emp-info">
+            <div class="div-top">
+                <span class="user-name">Lorem Ipsum</span>
+                <span class="user-designation">SDE-2025</span>
+            </div>
+            <div class="div-bottom">
+                <span class="title-bio">Bio</span>
+                <div class="div-bio-txt">
+                    <p class="p-bio-txt">
+                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sed provident consequuntur quod culpa nobis officiis porro, et minus inventore deleniti dignissimos omnis sunt suscipit voluptatibus? Fugit voluptate sequi, facilis error, placeat unde culpa voluptas a debitis ipsum veniam eligendi eum ad! Illum, asperiores numquam? Quaerat, incidunt atque ullam nisi repudiandae necessitatibus deleniti esse suscipit! Adipisci praesentium nulla, nam alias autem quidem non quia eos facere esse, molestiae quasi provident aut similique pariatur voluptas vitae, sapiente voluptatem ad. Eos, soluta aut! Officia minima eaque, ipsa amet molestias voluptatibus suscipit sequi nihil minus qui ducimus ad cum, perspiciatis fuga saepe ipsam quidem esse.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="/js/selfPageJs/vertical-nav.js"></script>
     <script src="/js/emp-profile.js"></script>

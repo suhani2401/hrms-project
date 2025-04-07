@@ -1,0 +1,67 @@
+@import url(./main.css);
+
+.emp-profile-container{
+    position: fixed;
+    left: 264.266px;
+    top: 95px;
+    height: calc(100% - 95px - 40px);
+    width: calc(100% - 264.266px - 40px);
+    gap: 1.7vw;
+    padding: 20px;
+    overflow: auto;
+    display: flex;
+    background-color: var(--tab-bg);
+    margin: 20px;
+    border-radius: 20px;
+    /* justify-content: center; */
+    /* align-items: center; */
+}
+
+.emp-profile-container .div-img img{
+    width: 350px;
+    border-radius: 20px;
+    height: 100%;
+    overflow: auto;
+}
+
+.emp-profile-container .div-basic-contact-info{
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    gap: 20px;
+}
+
+.emp-profile-container .div-basic-contact-info .div-basic-info,
+.emp-profile-container .div-basic-contact-info .div-contact-info{
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px;
+    width: 350px;
+    height: 50%;
+    overflow: auto;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    row-gap: 10px;
+    column-gap: 5px;
+    align-items: center;
+}
+
+.emp-profile-container .div-basic-contact-info .div-basic-info span.div-title,
+.emp-profile-container .div-basic-contact-info .div-contact-info span.div-title{
+    grid-column: 1/span 2;
+    border-bottom: 1px solid var(--blue);
+    padding-bottom: 0;
+}
+
+.emp-profile-container .div-basic-contact-info .div-basic-info span.title{
+    color: var(--l-black);
+    font-size: 0.8em;
+}
+
+.emp-profile-container .emp-info{
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px;
+    height: 100%;
+    /* overflow: auto; */
+}
