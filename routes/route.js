@@ -4,7 +4,7 @@ const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer")
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
-const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert } = require("../controllers/hr-controller/resign");
+const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
 // const multer = require('multer');
 // const upload = multer();
 
@@ -169,9 +169,11 @@ routes.get('/hr/birthdays',birthdays)
 // const multer = require('multer');
 
 // resignation routes /////////////////
-routes.post('/hr/resign',uploadNothing,resignInsert)
+routes.get('/getInfoResignation',basicInforesignation)
+routes.post('/resign',uploadNothing,resignInsert)
 routes.get('/hr/resign-listing',resignListing)
-routes.get('/hr/resign-approve',resignApprove)
+routes.post('/hr/resign-approve',resignApprove)
+routes.post('/hr/resign-reject',resignReject)
 routes.get('/hr/resign-search-filter',resignSearchFilter)
 routes.get('/hr/resign-date-filter',resignDateFilter)
 

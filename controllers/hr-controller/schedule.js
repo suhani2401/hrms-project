@@ -20,11 +20,10 @@ exports.schedule_mail = async (req, res) => {
         await con.query(query2, values)
         console.log(query2);
         const subject = "interview schedule"
-        const text = "Good morning"
         const html = `<h2>below given is your interview schedule please be prepared</h2><h4>Interview date: ${body.interview_date}</h4><h4>Interview time: ${body.interview_time}</h4><h4>Interview venue: ${body.interview_venue}</h4><h4>Interviewer: ${body.interviewer}</h4>`
         console.log(text);
 
-        sendMail(body.email, subject, text, html)
+        sendMail(body.email, subject, html)
         console.log(subject);
 
 
