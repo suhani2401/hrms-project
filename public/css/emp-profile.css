@@ -8,7 +8,7 @@
     width: calc(100% - 264.266px - 40px);
     gap: 1.7vw;
     padding: 20px;
-    overflow: auto;
+    /* overflow: auto; */
     display: flex;
     background-color: var(--tab-bg);
     margin: 20px;
@@ -35,13 +35,13 @@
 .emp-profile-container .div-basic-contact-info .div-contact-info{
     background-color: white;
     border-radius: 20px;
-    padding: 20px;
+    padding: 10px 20px;
     width: 350px;
     height: 50%;
     overflow: auto;
     display: grid;
     grid-template-columns: repeat(2, auto);
-    row-gap: 10px;
+    row-gap: 7px;
     column-gap: 5px;
     align-items: center;
 }
@@ -51,17 +51,62 @@
     grid-column: 1/span 2;
     border-bottom: 1px solid var(--blue);
     padding-bottom: 0;
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 1.1em;
 }
 
 .emp-profile-container .div-basic-contact-info .div-basic-info span.title{
     color: var(--l-black);
-    font-size: 0.8em;
+    font-size: 0.9em;
+}
+
+.emp-profile-container .div-basic-contact-info .div-contact-info span.icon-title{
+    background-color: var(--l-blue);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.emp-profile-container .div-basic-contact-info .div-basic-info span.value{
+    font-size: 0.9em;
 }
 
 .emp-profile-container .emp-info{
     background-color: white;
     border-radius: 20px;
-    padding: 20px;
+    padding: 15px 20px;
     height: 100%;
     /* overflow: auto; */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.emp-profile-container .emp-info .div-top{
+    display: flex;
+    flex-direction: column;
+}
+
+.emp-profile-container .emp-info .div-top span.user-name,
+    .emp-profile-container .emp-info .div-bottom span.title-bio{
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.emp-profile-container .emp-info .div-top span.user-designation{
+    color: var(--l-black);
+}
+
+.emp-profile-container .emp-info .div-bottom span.span-bio-txt{
+    height: 54.5vh;
+    overflow: auto;
+    display: block;
+    text-align: justify;
 }
