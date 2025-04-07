@@ -228,6 +228,7 @@ input:focus {
 }
 
 h2 {
+    text-align: center;
     background-color: var(--blue);
     color: white;
     font-size: 1.2em;

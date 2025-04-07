@@ -188,7 +188,7 @@
 
 .dashboard-main .dashboard-box.comment .input-controls input.ip-comment:hover,
 .dashboard-main .dashboard-box.comment .input-controls input.ip-comment:focus{
-    background-color: white;
+    border: 3px solid var(--blue);
     outline: none;
 }
 
@@ -220,3 +220,4 @@
     font-size: 0.8em;
     text-align: center;
 }
+

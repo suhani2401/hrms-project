@@ -32,12 +32,13 @@
 input:focus {
   border: 3px solid var(--blue);
 }
+
 input[type="date"]:hover {
   border: 3px solid var(--blue);
 }
 
 ::placeholder {
-  font-size: 1.2em;
+  font-size: 1.1em;
   color: var(--black);
 }
 

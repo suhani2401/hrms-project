@@ -42,9 +42,9 @@ input[type="date"]:hover {
 }
 
 ::placeholder {
-  font-size: 1.2em;
+  font-size: 1.1em;
   text-align: left;
-  color: var(--l-black);
+  color: var(--black);
 }
 
 input {
