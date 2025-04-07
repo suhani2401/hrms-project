@@ -850,7 +850,7 @@ async function getLives(req, res) {
   let sql = `select * from employee_leaves`;
   let [result, index] = await db.query(sql);
   console.log("all employee leaves:", result);
-
+}
 
 function homePage(req, res) {
   res.render("Candidate_form");
