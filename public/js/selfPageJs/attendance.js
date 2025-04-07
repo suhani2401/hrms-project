@@ -15,97 +15,164 @@ nav_leaves.classList.remove('active-nav-item');
 nav_expense_claims.classList.remove('active-nav-item');
 let currentPage = 1;
 
-// document.addEventListener("DOMContentLoaded", async () => {
-//     const page_no = 1
-//     const result = await getData('/emp/attendance',
-//         { userId: 1, dateDuration: '01/03/2025 - 03/04/2025', currentPage: currentPage}
-//     );
-//     const info = result.data.currentData;
+document.addEventListener("DOMContentLoaded", () => {
+    loadAttendanceData(currentPage);
 
-//     const table = document.getElementById('attendance-data');
+    // Add event listeners to pagination buttons after they're created
+    document.addEventListener('click', (e) => {
 
-//     info.forEach(ele => {
-//         // console.log(ele);
-//         const tr = `  <tr>
-//                     <td>${ele.date}</td>
-//                     <td>${ele.entryTime}</td>
-//                     <td>${ele.breakTime}</td>
-//                     <td>${ele.exitTime}</td>
-//                     <td><div class="working-hours"><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>${ele.workingTime}
-//                     </div></td>
-//                 </tr>`;
-//         // console.log(tr);
-//         table.innerHTML += tr;
-//     });
+        const target = e.target;
+        if (target.classList.contains('button')) {
 
-//     const page = document.getElementById('today-attendance-data');
+            const pageNoElement = document.getElementById('page_no');
+            let newPage = parseInt(pageNoElement.innerHTML);
 
-//     const pagination = `<div class="pagination">    
-//                 <div class="button" onclick="document.getElementById('page_no').innerHTML = 1"><<</div>
-//                 <div class="button" onclick="document.getElementById('page_no').innerHTML = ${currentPage--}"><</div>
-//                 <div class="button" id="page_no">${currentPage}</div>
-//                 <div class="button" onclick="document.getElementById('page_no').innerHTML = ${currentPage++}">></div>
-//                 <div class="button" onclick="document.getElementById('page_no').innerHTML = ${result.data.totalPages}">>></div>
-//             </div>`;
-//     page.innerHTML += pagination;
+            if (target.id === '<<') {
+                newPage = 1;
+            } else if (target.id === '<') {
+                newPage = Math.max(1, newPage - 1);
+            } else if (target.id === '>') {
+                newPage = newPage + 1; 
+            } else if (target.id === '>>') {
+                newPage = 'last';
 
-//     console.log(currentPage);
-        
-// })
+            }
 
+            if (newPage !== currentPage) {
+                currentPage = newPage;
+                loadAttendanceData(currentPage);
+            }
+        }
+    });
+});
 
-document.addEventListener("DOMContentLoaded", async () => {
-    let currentPage = 1; // Initialize currentPage
+async function loadAttendanceData(page) {
+    try {
 
-    // Function to fetch and display data
-    const fetchData = async (page) => {
+        if(page == 'last'){
+            page = localStorage.getItem('totalPages')
+        }
+
         const result = await getData('/emp/attendance', {
             userId: 1,
             dateDuration: '01/03/2025 - 03/04/2025',
             currentPage: page
         });
-        const info = result.data.currentData;
+        
+        
 
+        const info = result.data.currentData;
+        const totalPages = result.data.totalPages;
+
+        if(page == totalPages){
+            currentPage = totalPages;
+        }
+
+        localStorage.setItem('totalPages',totalPages)
+        const employeeStats = result.data.data;
+        let employeeStatsParent = document.getElementById('attendance-emp-status-tab');
+
+        employeeStatsParent.innerHTML = `
+            <div class="days">
+                <div class="attendance-status">
+                    <span class="status-name">Days</span>
+                    <span class="status-count">${employeeStats.attendance}</span>
+                </div>
+            </div>
+            <div class="late">
+                <div class="attendance-status">
+                    <span class="status-name">Late</span>
+                    <span class="status-count">${employeeStats.late}</span>
+                </div>
+            </div>
+            <div class="absent">
+                <div class="attendance-status">
+                    <span class="status-name">Absent</span>
+                    <span class="status-count">${employeeStats.absent}</span>
+                </div>
+            </div>
+            <div class="half-days">
+                <div class="attendance-status"> 
+                    <span class="status-name">Half Days</span>
+                    <span class="status-count">${employeeStats.halfDays}</span>
+                </div>
+            </div>
+            <div class="total-office">
+                <div class="attendance-status">
+                    <span class="status-name">Total Office</span>
+                    <span class="status-count">${employeeStats.totalOffice}</span>
+                </div>
+            </div>
+            <div class="total-worked">
+                <div class="attendance-status">
+                    <span class="status-name">Total Worked</span>
+                    <span class="status-count">${employeeStats.workedHours}</span>
+                </div>
+            </div>
+            <div class="productivity-ratio">
+                <div class="attendance-status">
+                    <span class="status-name">Productivity Ratio</span>
+                    <span class="status-count">${employeeStats.productivityRatio}</span>
+                </div>
+            </div>
+        `
+
+        // Update table content
         const table = document.getElementById('attendance-data');
-        // table.innerHTML = ''; // Clear previous data
+        // Clear existing rows except header
+        while (table.rows.length > 1) {
+            table.deleteRow(1);
+        }
 
         info.forEach(ele => {
-            const tr = `<tr>
-                        <td>${ele.date}</td>
-                        <td>${ele.entryTime}</td>
-                        <td>${ele.breakTime}</td>
-                        <td>${ele.exitTime}</td>
-                        <td><div class="working-hours"><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>${ele.workingTime}</div></td>
-                    </tr>`;
-            table.innerHTML += tr;
+            const tr = document.createElement('tr');
+
+            if(parseInt((ele.workingTime).split(' ')[0]) > 9){
+                tr.innerHTML = `
+                <td>${ele.date}</td>
+                <td>${ele.entryTime}</td>
+                <td>${ele.breakTime}</td>
+                <td>${ele.exitTime}</td>
+                <td><div class="working-hours" id='workingTime'><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>${ele.workingTime}</div></td>
+            `;
+                table.appendChild(tr);
+            }
+            else{
+                tr.innerHTML = `
+                <td>${ele.date}</td>
+                <td>${ele.entryTime}</td>
+                <td>${ele.breakTime}</td>
+                <td>${ele.exitTime}</td>
+                <td><div class="working-hours-late" id='workingTime'><i class="fa-solid fa-circle" style="color: var(--red); font-size: 0.7em;"></i>${ele.workingTime}</div></td>
+            `;
+                table.appendChild(tr);
+            }
         });
 
         // Update pagination
-        updatePagination(result.data.totalPages, page);
-    };
+        let paginationDiv = document.querySelector('.pagination');
+        if (!paginationDiv) {
+            paginationDiv = document.createElement('div');
+            paginationDiv.className = 'pagination';
+            document.getElementById('today-attendance-data').appendChild(paginationDiv);
+        }
 
-    // Function to update pagination
-    const updatePagination = (totalPages, currentPage) => {
-        const page = document.getElementById('today-attendance-data');
-        page.innerHTML = ''; // Clear previous pagination
+        paginationDiv.innerHTML = `
+            <button class="button" id='<<'><<</button>
+            <button class="button" id='<'><</button>
+            <div class="button" id="page_no">${currentPage}</div>
+            <button class="button" id='>'>></button>
+            <button class="button" id='>>'>>></button>
+        `;
+        
+        // Disable buttons if at first or last page
+        document.getElementById('<<').style.pointerEvents = currentPage === 1 ? 'none' : 'auto';
+        document.getElementById('<').style.pointerEvents = currentPage === 1 ? 'none' : 'auto';
+        document.getElementById('>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
+        document.getElementById('>>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
+        
 
-        const pagination = `<div class="pagination">    
-                    <div class="button" onclick="changePage(1)"><<</div>
-                    <div class="button" onclick="changePage(${currentPage - 1})"><</div>
-                    <div class="button" id="page_no">${currentPage}</div>
-                    <div class="button" onclick="changePage(${currentPage + 1})">></div>
-                    <div class="button" onclick="changePage(${totalPages})">>></div>
-                </div>`;
-        page.innerHTML += pagination;
-    };
-
-    // Function to change page
-    window.changePage = async (page) => {
-        if (page < 1 || page > totalPages) return; // Prevent out of bounds
-        currentPage = page; // Update currentPage
-        await fetchData(currentPage); // Fetch new data
-    };
-
-    // Initial data fetch
-    await fetchData(currentPage);
-});
+    } catch (error) {
+        console.error('Error loading attendance data:', error);
+    }
+}
