@@ -23,6 +23,10 @@ app.use(express.json());
 app.set("view engine","ejs");
 const port = 3000;
 
+// app.get('/hr',(req,res)=>{
+//     res.render('hrpr');
+// })
+
 app.use('/', routes);
 app.use('/emp/', page_routes);
 app.use('/manager/', manager_page_routes);

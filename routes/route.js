@@ -259,10 +259,10 @@ routes.post('/search_by_expname', search_by_expname);
 
 //hotline
 
-routes.get('/hotline', hotline_page)
-routes.post('/hotline', hotline2);
-routes.post('/status', status);
-routes.post('/search_by_dept', search_by_dept);
+// routes.get('/hotline', hotline_page)
+// routes.post('/hotline', hotline2);
+// routes.post('/status', status);
+// routes.post('/search_by_dept', search_by_dept);
 
 //teams
 

@@ -122,10 +122,10 @@ exports.hotline2 = async(req, res) => {
     // array = array.concat(array4);
     // array = array.concat(array5);
     console.log(array)
-    offline.length += array.length
+    // offline.length += array.length
 
     const query18 = `update employee_bd set cur_status = 'Offline' where user_id not in (${array})`
-    await con.query(query18)
+    // await con.query(query18)
 
     // res.json({allUserData});
 
@@ -138,7 +138,9 @@ exports.hotline2 = async(req, res) => {
         onWFH_length
     })
     }
-    catch(error){
+    catch (error) {
+        console.log(error);
+        
         sendResponse(res,500,"error in updating status",error)
     }
 
