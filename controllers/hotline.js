@@ -43,16 +43,36 @@ exports.hotline2 = async(req, res) => {
 
         
     //online
-    const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) and eb.user_id not in(${array2})`
+    var array1 =[];
 
-    const [OnlineData] = await con.query(query11)
+    if(array2.length != 0){
+        const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) and eb.user_id not in(${array2})`
+        
 
-    const array1 = [];
+        const [OnlineData] = await con.query(query11)
 
-     OnlineData.forEach(item => {
-            array1.push(item.user_id);
-        })
-        console.log(array1);
+        // const array1 = [];
+
+        OnlineData.forEach(item => {
+                array1.push(item.user_id);
+            })
+            console.log(array1);
+
+    }
+    else{
+        const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) `
+        
+
+        const [OnlineData] = await con.query(query11)
+
+        // const array1 = [];
+
+        OnlineData.forEach(item => {
+                array1.push(item.user_id);
+            })
+            console.log(array1);
+    }
+    console.log('length of array1', array1.length);
 
     if(array1.length != 0){
         // array = array.concat(array1)
@@ -67,7 +87,7 @@ exports.hotline2 = async(req, res) => {
 
 
     //Offline
-    const query14 = `select distinct(eb.user_id) from employee_bd eb left join employee_checkin ec on eb.user_id = ec.user_id left join employee_leaves el on eb.user_id = el.user_id where (checkout_time is not null and date(checkin_time) = curdate())or (leave_type != 'wfh' and status = 'approved' and date = curdate());`
+    const query14 = `select distinct(eb.user_id) from employee_bd eb left join employee_checkin ec on eb.user_id = ec.user_id left join employee_leaves el on eb.user_id = el.user_id where (checkout_time is not null and date(checkin_time) = curdate())or (leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate());`
     
     const [offlineData] = await con.query(query14)
 
@@ -85,11 +105,12 @@ exports.hotline2 = async(req, res) => {
     }
 
     let offline_length = array4.length;
+    console.log('length of array1', array4);
 
 
 
     //On Leave
-    const query15 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type != 'wfh' and status = 'approved' and date = curdate();`
+    const query15 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate();`
     
     const [onLeaveData] = await con.query(query15);
 
@@ -106,7 +127,7 @@ exports.hotline2 = async(req, res) => {
 
     const onLeave_length = array5.length;
 
-    const query17 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id left join employee_documents ed on eb.user_id = ed.user_id where leave_type = 'wfh' and status = 'approved' and date = curdate();`
+    const query17 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id left join employee_documents ed on eb.user_id = ed.user_id where leave_type = 'wfh' and status = 'approved' and date(leave_date) = curdate();`
     const [onWFHData] = await con.query(query17);
     
     const array6 = [];
@@ -115,11 +136,6 @@ exports.hotline2 = async(req, res) => {
     })
     const onWFH_length = array6.length;
 
-
-    const query16 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id`
-    const [allUserData] = await con.query(query16)
-
-    
     var array = [];
     array = array.concat(array1);
     array = array.concat(array2);
@@ -147,6 +163,13 @@ exports.hotline2 = async(req, res) => {
     console.log('length', offline_length);
     // res.json({allUserData});
 
+
+
+    const query16 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where cur_status = 'Online'`
+    const [allUserData] = await con.query(query16)
+
+    
+    
     sendResponse(res,200,"status updated successfully", {
         allUserData,
         online_length,
@@ -169,26 +192,28 @@ exports.hotline2 = async(req, res) => {
 exports.status = async(req,res) => {
 
     try{
-    const status = req.body.name;
+    const status = req.body.data.c_status;
+    console.log('status is', req.body.data.c_status);
 
     if(status == 'OnWFH'){
-        let query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id left join employee_documents ed on eb.user_id = ed.user_id where leave_type = 'wfh' and status = 'approved' and date = curdate();`
-        const [requiredData1] = await con.query(query1)
+        let query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id left join employee_documents ed on eb.user_id = ed.user_id where leave_type = 'wfh' and status = 'approved' and date(leave_date) = curdate();`
+        const [requiredData] = await con.query(query1)
         // res.json({requiredData1})
-        sendResponse(res,200,"current status data fetched successfully", requiredData1)
+        sendResponse(res,200,"current status data fetched successfully", requiredData)
     }
 
     else{
         let query2 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where cur_status = '${status}'`; 
-        const [requiredData2] = await con.query(query2)   
+        const [requiredData] = await con.query(query2)   
         // res.json({requiredData2})
-        sendResponse(res,200,"current status data fetched successfully", requiredData2)
+        sendResponse(res,200,"current status data fetched successfully", requiredData)
     }
 
     
 
     }
-    catch{
+    catch(error){
+        console.log(error);
         sendResponse(res,500,"error in fetching current status data")
     }   
 }
@@ -198,9 +223,12 @@ exports.status = async(req,res) => {
 exports.search_by_dept = async(req,res) => {
 
     try{
-    const dept = req.body.dept ? req.body.dept : '%%';
-    const designation = req.body.designation ? req.body.designation : '%%';
-    const name = req.body.name ? req.body.dept : '%%';
+
+        console.log(req.body)
+    const dept = req.body.data.dept ? req.body.data.dept : '%%';
+    const designation = req.body.data.designation ? req.body.data.designation : '%%';
+    const name = req.body.data.name ? req.body.data.name : '';
+
     
 
     const query1 = `select user_id, fname, lname, dept, designation, cur_status from employee_bd where (dept = '${dept}') and (fname like '%${name}%' or fname like '%${name}%') and (designation like '${designation}')`

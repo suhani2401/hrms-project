@@ -260,7 +260,7 @@ routes.post('/search_by_expname', uploadNothing,search_by_expname);
 //hotline
 
 
-routes.get('/hr/hotline', hotline2);
+routes.get('/hotline', hotline2);
 routes.post('/status', uploadNothing,status);
 routes.post('/search_by_dept', uploadNothing,search_by_dept);
 
