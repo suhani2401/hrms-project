@@ -492,13 +492,13 @@ async function fetchProfileData(req, res, next) {
   // let email = req.cookies.userId;
   let user_id = req.cookies.user_id;
   // let user_id=1;
-  let company_relations_sql = `SELECT dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = ${user_id} `;
+  let company_relations_sql = `SELECT batch,dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = ${user_id} `;
 
   let work_duration_sql = `SELECT TIMESTAMPDIFF(YEAR, dob, CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, dob, CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(dob, INTERVAL TIMESTAMPDIFF(YEAR, dob, CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
 
-  let basic_info_sql = `SELECT fname,lname,emp_id,email,gender,DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB,marital_status,is_employee,allowed_wfh FROM employee_bd  WHERE user_id = ${user_id} `;
+  let basic_info_sql = `SELECT cur_status,fname,lname,emp_id,email,gender,DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB,marital_status,is_employee,allowed_wfh FROM employee_bd  WHERE user_id = ${user_id} `;
 
-  let contact_info_sql = `SELECT phone,emergency_phone,emergency_contact_person,address ,permanent_address FROM employee_bd WHERE user_id=${user_id}`;
+  let contact_info_sql = `SELECT * FROM employee_bd WHERE user_id=${user_id}`;
 
   let document_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}                
                                                                                     `;

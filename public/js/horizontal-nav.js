@@ -101,3 +101,5 @@ function handleOutsideClick(event) {
         removeProfileMenu();
     }
 }
+
+

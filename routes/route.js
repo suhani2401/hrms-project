@@ -235,7 +235,7 @@ routes.post('/break-out/:userId',upload.none(), breakOutTime)
 routes.post('/comment/:userId',upload.none(), comment)
 
 routes.get('/attendance/:userId',attendance)
-routes.get('/attendance/summary/:userId', upload.none(), attendanceSummary)
+routes.post('/emp/attendance', attendanceSummary)
 
 module.exports = routes;  
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
@@ -289,7 +289,7 @@ routes.post('/schedule_mail', uploadNothing,schedule_mail);
 //employee expenses
 
 
-routes.get('/show_expenses', show_expenses);
+routes.get('/hr/show_expenses', show_expenses);
 routes.post('/approve', uploadNothing,approve);
 routes.post('/search_by_category', uploadNothing,search_by_category);
 routes.post('/search_by_expname', uploadNothing,search_by_expname);
