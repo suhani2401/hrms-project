@@ -417,7 +417,7 @@ async function submitExpense(req, res) {
       amount,
       bill_date,
       payment_method,
-      approve_status,
+
     } = req.body;
 
     let path = req.file.path.split("/");
@@ -426,8 +426,8 @@ async function submitExpense(req, res) {
     let expenseFilePath = path.join("/");
     console.log("new path: ", expenseFilePath);
 
-    let sql2 = `insert into employee_expenses (user_id,title,category,description,amount,bill_date,payment_method,approve_status,expenseFile) 
-    values ("${user_id}","${title}","${category}","${description}","${amount}","${bill_date}","${payment_method}","${approve_status}","${expenseFilePath}")`;
+    let sql2 = `insert into employee_expenses (user_id,title,category,description,amount,bill_date,payment_method,expenseFile) 
+    values ("${user_id}","${title}","${category}","${description}","${amount}","${bill_date}","${payment_method}","${expenseFilePath}")`;
 
     let [result2, index2] = await db.query(sql2);
 
