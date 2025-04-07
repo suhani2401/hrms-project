@@ -14,10 +14,11 @@ function showMsg(title, msg){
     div_msg.style.gap = '10px';
     div_msg.style.maxWidth = '250px';
     div_msg.style.zIndex = '101';
+    div_msg.classList.add('div-show-msg-box');
 
     const span_title = document.createElement('span');
     span_title.innerText = title;
-    span_title.style.color = 'var(--green)';
+    span_title.style.color = 'var(--blue)';
     span_title.style.fontWeight = 'bold';
     span_title.style.textDecoration = 'underline';
     span_title.style.textDecorationColor = 'var(--l-blue)';
@@ -56,6 +57,10 @@ function showMsg(title, msg){
     div_msg.appendChild(span_title);
     div_msg.appendChild(span_msg);
     div_msg.appendChild(div_line);
+
+    document.querySelectorAll('.div-show-msg-box').forEach(elem=>{
+        document.body.removeChild(elem);
+    })
 
     document.body.appendChild(div_msg);
 
