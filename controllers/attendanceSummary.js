@@ -6,15 +6,15 @@ exports.attendanceSummary = async(req, res) => {
 
     try{
 
-        const {userId} = req.params;
-
+        const { userId } = req.body.data;
+        
         const d = new Date();
         const date = d.getDate();
         const month = d.getMonth()+1;
         const year = d.getFullYear();
 
-        const {dateDuration} = req.body;
-
+        const { dateDuration } = req.body.data;
+        
         const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
         const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
         //const month = 3;
@@ -225,7 +225,7 @@ exports.attendanceSummary = async(req, res) => {
                 day : checkInOutDiff[i].dayList,
                 date : date,
                 entryTime : entryTime,
-                existTime : existTime,
+                exitTime : existTime,
                 breakTime : breakTime,
                 workingTime : workingTime
             }
@@ -254,10 +254,17 @@ exports.attendanceSummary = async(req, res) => {
             productivityRatio : productivityRatio + ' %'
         }
 
-        console.log(result);
-        console.log("the data",data);
+        //console.log(result);
         
-        sendResponse(res,200,"attendance data fetched");
+        const totalPages = Math.ceil(result.length / 5);
+        const { currentPage } = req.body.data || 1;
+
+        const startIndex = (currentPage - 1) * 5;
+        const endIndex = (currentPage * 5)
+
+        const currentData = result.slice(startIndex, endIndex)
+
+        sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages });
 
     }
     catch(err) {
