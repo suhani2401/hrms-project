@@ -125,7 +125,7 @@ exports.hotline2 = async(req, res) => {
     // offline.length += array.length
 
     const query18 = `update employee_bd set cur_status = 'Offline' where user_id not in (${array})`
-    await con.query(query18)
+    // await con.query(query18)
 
     // res.json({allUserData});
 
