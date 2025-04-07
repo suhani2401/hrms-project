@@ -21,9 +21,29 @@ exports.user_profile = async(req,res) => {
 exports.hotline2 = async(req, res) => {
     try{
 
-        var array = []
+
+        //On Break
+    const query12 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on eb.user_id = ec.user_id where checkout_time is null and breakout_time is null and date(checkin_time) = curdate();`
+    
+    const [OnBreakData] = await con.query(query12)
+
+    const array2 = [];
+    OnBreakData.forEach(item => {
+        array2.push(item.user_id);
+    })
+
+    if(array2.length != 0){
+        // array = array.concat(array2)
+    const query22 = `update employee_bd set cur_status = 'OnBreak' where user_id in (${array2})`
+    await con.query(query22);
+    }
+
+    const onBreak_length = array2.length;
+    
+
+        
     //online
-    const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where checkout_time is null and breakout_time is not null and date(checkin_time) = (select curdate());`
+    const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) and eb.user_id not in(${array2})`
 
     const [OnlineData] = await con.query(query11)
 
@@ -35,7 +55,7 @@ exports.hotline2 = async(req, res) => {
         console.log(array1);
 
     if(array1.length != 0){
-        array = array.concat(array1)
+        // array = array.concat(array1)
     const query21 = `update employee_bd set cur_status = 'Online' where user_id in (${array1})` 
     await con.query(query21);
     }
@@ -43,23 +63,6 @@ exports.hotline2 = async(req, res) => {
     const online_length = array1.length;
     
     
-    //On Break
-    const query12 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where checkout_time is null and breakout_time is null and date(checkin_time) = (select curdate());`
-    
-    const [OnBreakData] = await con.query(query12)
-
-    const array2 = [];
-    OnBreakData.forEach(item => {
-        array2.push(item.user_id);
-    })
-
-    if(array2.length != 0){
-        array = array.concat(array2)
-    const query22 = `update employee_bd set cur_status = 'OnBreak' where user_id in (${array2})`
-    await con.query(query22);
-    }
-
-    const onBreak_length = array2.length;
     
 
 
@@ -76,12 +79,12 @@ exports.hotline2 = async(req, res) => {
     // console.log(array4);
 
     if(array4.length != 0){
-        array = array.concat(array4)
+        // array = array.concat(array4)
     const query24 = `update employee_bd set cur_status = 'Offline' where user_id in (${array4})`
     await con.query(query24);
     }
 
-    const offline_length = array4.length;
+    let offline_length = array4.length;
 
 
 
@@ -96,7 +99,7 @@ exports.hotline2 = async(req, res) => {
     })
 
     if(array5.length != 0){
-        array = array.concat(array5)
+        // array = array.concat(array5)
     const query25 = `update employee_bd set cur_status = 'OnLeave' where user_id in (${array5})`
     await con.query(query25);
     }
@@ -116,17 +119,32 @@ exports.hotline2 = async(req, res) => {
     const query16 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id`
     const [allUserData] = await con.query(query16)
 
-    // const array = [];
-    // array = array.concat(array1);
-    // array = array.concat(array2);
-    // array = array.concat(array4);
-    // array = array.concat(array5);
-    // console.log(array)
-    // offline_length += array.length
-
-    const query18 = `update employee_bd set cur_status = 'Offline' where user_id not in (${array})`
-    await con.query(query18)
-
+    
+    var array = [];
+    array = array.concat(array1);
+    array = array.concat(array2);
+    array = array.concat(array4);
+    array = array.concat(array5);
+    console.log('hello');
+    console.log(array.length)
+    
+    if(array.length == 0){
+        const query19 = `update employee_bd set cur_status = 'Offline'`
+        await con.query(query19)
+    }
+    else{
+        const query18 = `update employee_bd set cur_status = 'Offline' where user_id not in (${array})`
+        await con.query(query18)
+    }
+    
+    const query20 = `select count(*) as count from employee_bd`
+    const [totalCount] = await con.query(query20)
+    
+    console.log(totalCount[0].count);
+    let final_offline_length = totalCount[0].count - array.length
+    
+    offline_length += final_offline_length
+    console.log('length', offline_length);
     // res.json({allUserData});
 
     sendResponse(res,200,"status updated successfully", {
@@ -139,6 +157,7 @@ exports.hotline2 = async(req, res) => {
     })
     }
     catch(error){
+        console.log(error)
         sendResponse(res,500,"error in updating status",error)
     }
 
