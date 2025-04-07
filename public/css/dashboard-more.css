@@ -7,162 +7,118 @@
     top: 160px;
     height: calc(100% - 160px);
     width: calc(100% - 264.266px);
-    gap: 20px;
+    gap: 1.7vw;
     padding: 20px;
     overflow: auto;
-    display: grid;
-    grid-template-columns: 49% 49%;
-}
-.container{
     display: flex;
-    margin: 5px;
+    /* justify-content: center; */
+    /* align-items: center; */
 }
-.upcoming-bday{
-   width : 30%;
-   background-color:  #f6f1f1;
-   border-radius: 10px;
-   margin: 15px;
-   display: flex;
-   flex-direction: column;
-   
 
-} 
-.small-container{
-    display: flex;
-   flex-direction: column;
-   align-items: center;
-}
-.upcoming-bday img{
-    width: 200px;
-    height: 200px;
-    margin: 10px;
-    
-}
-.upcoming-bday p{
-    /* margin: 5px; */
-    /* align-items: ; */
-    color: rgb(42, 41, 41);
-    font-weight: 500;
-    font-size: 16px;
-}
-.name-container p{
+.dashboard-more .div-upcoming-birthday{
     display: flex;
     flex-direction: column;
-    /* margin-left: -3%; */
-  }
+    padding: 20px;
+    background-color: var(--tab-bg);
+    width: fit-content;
+    gap: 4.1vh;
+    border-radius: 20px;
+    height: fit-content;
+    /* height: 72vh; */
+    overflow: auto;
+    /* align-items: center; */
+    justify-content: center;
+}
 
-.upcoming-bday .btn{
-    display: flex;
-    margin-left: 55%;
+.dashboard-more .div-upcoming-birthday img{
+    max-width: 300px;
 }
-.upcoming-bday button{
 
-    height: 25px;
-    width: 25px;
-    background-color:  rgb(66, 66, 66);
-    border: 1px solid  rgb(66, 66, 66);
-   border-radius:50%;
-   margin: 15px;
-   color: white;
+.dashboard-more .div-upcoming-birthday span.user-name{
+    font-size: 1.5em;
 }
-#bday-name{
-   font-size: 25px;
-   /* color: gray; */
- } 
- #bday-dept{
-    font-size: 20px;
-    color: rgb(59, 58, 58);
-    /* color: gray; */
-  } 
-  #date{
-    font-size: 15px;
-    /* color: gray; */
-    color: rgb(94, 93, 93);
-  } 
-.holidays{
-    width: 70%;
-   background-color:  #f6f1f1;
-   border-radius: 10px;
-    /* margin: 10px; */
-    display: flex;
-    flex-direction: column;
-    margin: 15px;
-}     
 
-.holidays img{
-    height: 400px;
-    width: 95%;
-    filter: blur(5px);
-    margin: 15px;
+.dashboard-more .div-upcoming-birthday span.dept{
+    font-size: 1.2em;
+}
 
+.dashboard-more .div-upcoming-birthday span.show-date{
+    font-size: 1em;
 }
-.holidays #hname{
- 
-  position: absolute;
-  top: 48%;
-  left: 64%;
-  color:#f6f1f1;
-  transform: translate(-50%, -50%);
-  font-size: 25px;
-  z-index: 2;
-  font-weight: 550;
-  /* width: 30%; */
-  
-}
-.holidays #hdate{
-    position: absolute;
-    top: 55%;
-    left: 64%;
-    color:#f6f1f1;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    font-size: 25px;
-    font-weight: 550;
-    /* width: 30%; */
-}
-.line{
-    height: 2px;
-    width: 100%;
-    background-color: rgb(210, 206, 206);
-}
-  .holidays .btn{
+.dashboard-more .div-holidays .btn-container{
     display: flex;
     justify-content: space-between;
 }
-  .holidays .btn .change{
+
+.dashboard-more .div-upcoming-birthday .btn-container,
+.dashboard-more .div-holidays .btn-container .inner-btn-container{
     display: flex;
-    margin: 15px;
-    
+    justify-content: flex-end;
+    gap: 15px;
 }
-/*  .holidays .btn .change button{
-    margin: 10px;
+
+.dashboard-more .div-holidays .btn-container span.btn-view-all{
+    background-color: var(--blue);
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
 }
- .holidays .btn button:first-child{
-width: 87px;
+
+.dashboard-more .div-upcoming-birthday .btn-container span.btn,
+.dashboard-more .div-holidays .btn-container .inner-btn-container span.btn{
+    background-color: var(--icon-color);
+    padding: 15px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+}
+
+/* .dashboard-more .div-upcoming-birthday span.user-name,
+.dashboard-more .div-upcoming-birthday span.dept,
+.dashboard-more .div-upcoming-birthday span.show-date{
+    text-align: center;
 } */
 
-#view{
-    width: 105px;
-    height: 40px;
-    background-color: rgb(161, 175, 192);
-    border-radius: 10px;
-    margin-left: 5px;
-}
-.change button{
-    height: 25px;
-    width: 25px;
-    background-color: rgb(66, 66, 66);
-    border: 1px solid  rgb(66, 66, 66);
-   border-radius:50%;
-   margin-right: 20px;
+.dashboard-more .div-upcoming-birthday span.title,
+.dashboard-more .div-holidays span.title{
+    border-bottom: 1px solid var(--blue);
+    font-size: 1.2em;
 }
 
-.change button i{
-    color: white;
+.dashboard-more .div-holidays{
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: var(--tab-bg);
+    width: fit-content;
+    gap: 3.6vh;
+    border-radius: 20px;
+    height: fit-content;
+    /* height: 72vh; */
+    overflow: auto;
 }
-.holidays p{
-    color: rgb(42, 41, 41);
-    
-    font-weight: 500;
-    font-size: 16px;
+
+.dashboard-more .div-holidays .img{
+    width: 51vw;
+    height: 350px;
+    background-image: url(../assets/pexels-bess-hamiti-83687-36487.jpg);
+    background-repeat: no-repeat;
+    background-size: 100%;
+}
+
+.dashboard-more .div-holidays .img .holiday-info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    width: 100%;
+    height: 100%;
+    color: white;
+    font-size: 1.5em;
 }

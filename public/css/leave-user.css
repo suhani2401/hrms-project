@@ -10,7 +10,6 @@
   flex-direction: column;
   gap: 20px;
   padding: 20px;
-  background-color: var(--tab-bg);
   margin: 20px;
   border-radius: 20px;
   text-align: center;
@@ -27,9 +26,11 @@ select {
   width: 15%;
   border-radius: 10px;
   height: 50px;
-  text-align: center;
+  padding: 10px;
+  text-align: left;
   outline: none;
   border: 1px solid var(--l-blue);
+  background-color: var(--tab-bg);
 }
 
 input:focus,
@@ -42,19 +43,21 @@ input[type="date"]:hover {
 
 ::placeholder {
   font-size: 1.2em;
+  text-align: left;
   color: var(--l-black);
 }
 
 input {
   position: relative;
 }
-select {
+
+/* select {
   -webkit-appearance: none;
-}
+} */
 
 input[type="date"]::-webkit-calendar-picker-indicator {
-  background: transparent;
   bottom: 0;
+  background: transparent;
   color: transparent;
   cursor: pointer;
   height: auto;
@@ -71,6 +74,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   display: grid;
   grid-template-columns: repeat(4, auto);
   border: 1px solid var(--l-blue);
+  background-color: var(--tab-bg);
   border-radius: 20px;
 }
 
@@ -269,10 +273,8 @@ input:checked + .slider:before {
   gap: 10px;
   align-items: center;
   justify-content: center;
-  
   /* justify-content: space-between; */
 }
-
 
 input {
   /* width: 80%; */
@@ -280,6 +282,7 @@ input {
   border-radius: 10px;
   margin: 0px 2px;
   outline: none;
+  /* text-align: left; */
   border: 1px solid var(--l-blue);
 }
 
@@ -298,9 +301,11 @@ textarea {
   grid-column: span 2;
   outline: none;
 }
-select {
+
+#leave_type {
   background-color: white;
 }
+
 .chekin {
   grid-column: 1 / span 2;
 }
@@ -309,20 +314,15 @@ select {
   display: flex;
 }
 
-
 #submit:hover{
   background-color: green;
 }
-
 
 .blured>*:not(#leave-form){
   filter: blur(10px);
   pointer-events: none;
   user-select: none;
 }
-
-
-
 
 h2 {
   background-color: var(--blue);

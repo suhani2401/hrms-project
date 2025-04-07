@@ -92,19 +92,19 @@
                     <option value=""></option>
                 </select>
 
-                <label for="">Leave Date:&nbsp;</label>
-                <input type="date" name="" id="">
+                <label for="date">Leave Date:&nbsp;</label>
+                <input type="date" name="date" id="date">
 
                 <label for="">Half Day:&nbsp;</label>
                 <label class="switch">
-                    <input type="checkbox" checked>
+                    <input type="checkbox" name="is_half"> 
                     <span class="slider round"></span>
                 </label>
             </div>
 
             <div class="first-row">
-                <label for="">Reason:&nbsp;     </label>
-                <textarea name="" id="" placeholder="Reason of your leave"></textarea>
+                <label for="leave_reason">Reason:&nbsp;  </label>
+                <textarea name="leave_reason" id="leave_reason" placeholder="Reason of your leave"></textarea>
             </div>
             <div class="btns">
                 <button type="button" id="submit">Apply</button>
@@ -112,4 +112,5 @@
             </div>
         </form>
     </div>
+    <script src="/js/generalfetch.js"></script>
 </div>
