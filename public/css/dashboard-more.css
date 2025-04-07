@@ -108,7 +108,7 @@
     height: 350px;
     background-image: url(../assets/pexels-bess-hamiti-83687-36487.jpg);
     background-repeat: no-repeat;
-    background-size: 100%;
+    background-size: 100% 100%;
 }
 
 .dashboard-more .div-holidays .img .holiday-info{
