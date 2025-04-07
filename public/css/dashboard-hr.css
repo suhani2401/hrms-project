@@ -61,7 +61,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .list-applicant {
   overflow: auto;
-  height: 70vh;
+  height: 65vh;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(6, auto);
@@ -78,6 +78,26 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .list-applicant span.right-top {
   border-radius: 0 17px 0 0;
+}
+
+.dashboard-main .top-bar-dashboard-hr-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.dashboard-main .top-bar-dashboard-hr-right span.btn {
+  border: 1px solid var(--blue);
+  padding: 5px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.dashboard-main .top-bar-dashboard-hr-right span.btn.active {
+  background-color: var(--blue);
+  color: white;
+  /* border: none; */
 }
 
 .list-applicant .header {
@@ -106,7 +126,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 }
 .schedule-btn:hover{
-  background-color: var(--green);
+  background-color: var(--blue);
 }
 .candidate {
   padding: 10px 0px;
