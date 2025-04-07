@@ -160,7 +160,7 @@ function generateBasic(data){
 
         <div class="div-inner-block">
             <span class="title">Status: </span>
-            <span class="value span-status status-active"><i class="fa-solid fa-check"></i>${data.cur_status}</span>
+            <span class="value span-status status-active"><i class="fa-solid fa-check"></i>${data.is_employee == 1 ? "Active" : "Inactive"}</span>
         </div>
 
         <div class="div-inner-block">

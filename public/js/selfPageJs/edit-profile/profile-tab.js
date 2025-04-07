@@ -72,3 +72,11 @@ tab_documents.addEventListener('click', function(){
 tab_social_network.addEventListener('click', function(){
     activateTab(tab_social_network);
 });
+getProfileData()
+async function getProfileData() {
+    const data = await generalFetch("/fetchProfileData");
+    console.log(data);
+
+    
+
+}

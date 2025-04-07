@@ -7,6 +7,7 @@ const jwt = require("jsonwebtoken");
 const { registrationSchema } = require("../middleware/registrationSchema");
 const { func } = require("joi");
 const fs = require("fs");
+const { profile } = require("console");
 // import * as fs from 'node:fs'
 
 
@@ -219,6 +220,8 @@ async function resetPassword(req, res) {
 
     let password = req.body.password;
 
+    let query = `update employee_bd set is_employee = 1`
+    
     //generating the bcrypt password
     const saltRounds = 10;
     const hashPassword = bcrypt.hashSync(password, saltRounds);
@@ -226,7 +229,7 @@ async function resetPassword(req, res) {
     console.log("hash password: ", hashPassword);
 
     let sql1 = `update  employee_bd set password="${hashPassword}" where email="${email}"`;
-
+    await db.query(query)
     let [result1, index1] = await db.query(sql1);
 
     console.log(result1);
@@ -496,7 +499,7 @@ async function fetchProfileData(req, res, next) {
 
   let work_duration_sql = `SELECT TIMESTAMPDIFF(YEAR, joining_date  , CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, joining_date , CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(joining_date  , INTERVAL TIMESTAMPDIFF(YEAR, joining_date , CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
 
-  let basic_info_sql = `SELECT cur_status,fname,lname,emp_id,email,gender,DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB,marital_status,is_employee,allowed_wfh FROM employee_bd  WHERE user_id = ${user_id} `;
+  let basic_info_sql = `SELECT is_employee,fname,lname,emp_id,email,gender,DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB,marital_status,is_employee,allowed_wfh FROM employee_bd  WHERE user_id = ${user_id} `;
 
   let contact_info_sql = `SELECT * FROM employee_bd WHERE user_id=${user_id}`;
 
@@ -655,12 +658,13 @@ async function editProfile(req, res) {
           pf_number,
           esic_number,
           aadhar_password,
-          req.files.driving_license_file[0].filename,
-          req.files.pan_file[0].filename,
-          req.files.aadhar_file[0].filename,
-          req.files.voter_id_file[0].filename,
-          req.files.school_leaving_file[0].filename,
-          req.files.marksheet_file[0].filename,
+          req.files.profile_pic[0].path,
+          req.files.driving_license_file[0].path,
+          req.files.pan_file[0].path,
+          req.files.aadhar_file[0].path,
+          req.files.voter_id_file[0].path,
+          req.files.school_leaving_file[0].path,
+          req.files.marksheet_file[0].path,
 
         ]);
         console.log(`documents updated`);
