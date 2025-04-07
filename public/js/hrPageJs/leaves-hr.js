@@ -220,3 +220,16 @@ document.addEventListener("DOMContentLoaded", () => {
     })
 
 })
+const fileInput = document.getElementById("holiday-image");
+fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+    console.log(file);
+
+    const reader = new FileReader();
+
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+        document.getElementById('label-holiday').innerHTML = '<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;';
+        document.getElementById("filename").innerHTML = `${file.name} &nbsp; uploaded`;
+    };
+});
