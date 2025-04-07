@@ -28,13 +28,17 @@ exports.holidays = async(req,res)=>{
 // localhost:3000/holidaysAll?page=1
 exports.getHolidays = async(req,res)=>{
   try {
+    let sqlCnt = `select count(*) as holidayCnt from holidays where is_deleted = false;`;
     let sql = `select id, holiday,DATE_FORMAT(date, '%d/%m/%Y') AS FormattedDate, holiday_image from holidays where is_deleted = false limit 1 offset ?;`
 
+    let[countResult] = await conn.query(sqlCnt)
+    let totalHoliday = countResult[0].holidayCnt;
+
     let page = parseInt(req.query.page) || 1;
-    let offset = page - 1;
+    let offset = page - 1 % totalHoliday;
 
     let [holidayAllResult] = await conn.query(sql,[offset]);
-    return sendResponse(res,200,"All public holidays get successfully",holidayAllResult)
+    return sendResponse(res,200,"All public holidays get successfully",{holidayAllResult,totalHoliday})
   } catch (error) {
     return sendResponse(res,500,"Internal Server Error")
   }
