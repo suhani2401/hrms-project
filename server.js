@@ -6,6 +6,7 @@ const routes = require('./routes/route');
 const db = require('./config/db');
 const cors=require("cors")
 const conn = require("./config/db");
+const {cloudinaryConnect} = require('./middleware/cloudinaryMidd')
 const page_routes = require('./routes/render-page');
 const manager_page_routes = require('./routes/manager-page');
 
@@ -22,6 +23,12 @@ app.use(express.static(path.join(__dirname,'public')));
 app.use(express.json());
 app.set("view engine","ejs");
 const port = 3000;
+cloudinaryConnect();
+app.get('/hr',(req,res)=>{
+    res.render('hrpr');
+})
+
+
 
 // app.get('/hr',(req,res)=>{
 //     res.render('hrpr');

@@ -14,18 +14,27 @@ const storage = multer.diskStorage({
     },
 })
 
-const uploadFile = multer({
-    storage: storage,
-    fileFilter: async function (req, file, cb) {
-        // console.log(file);
-        // console.log("file",file);
-        if (file.mimetype != 'image/jpeg' && file.mimetype != 'image/png' && file.mimetype != 'image/jpg' && file.mimetype != 'image/gif' ) {
-            req.fileValidationError = "Not allowed file";
-            return cb(null, false, req.fileValidationError);
+
+
+const memstorage = multer.memoryStorage();
+
+// const upload = multer({ storage: memstorage });
+
+// const newMulter = (req,res)=>{
+    const uploadFile = multer({
+        storage: memstorage,
+        fileFilter: async function (req, file, cb) {
+            // console.log(file);
+            // console.log("file",file);
+            if (file.mimetype != 'image/jpeg' && file.mimetype != 'image/png' && file.mimetype != 'image/jpg' && file.mimetype != 'image/gif' ) {
+                req.fileValidationError = "Not allowed file";
+                return cb(null, false, req.fileValidationError);
+            }
+            cb(null, true)
         }
-        cb(null, true)
-    }
-})
+    })
+    
+// }
 
 const uploadResume = (req, res, next) => {
     const uploader = uploadFile.single('resume-file')
@@ -46,7 +55,6 @@ const uploadNothing = (req, res, next) => {
         next();
     })
 }
-
 
 
 

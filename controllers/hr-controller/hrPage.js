@@ -30,7 +30,7 @@ const onReject = async (req, res) => {
     let query = `update employee_bd set is_employee=0 where user_id=${user_id}`
     let [result, index] = await db.query(query);
     sendMail(
-      `akshay.sangani@esparkbizmail.com`,
+      `${req.body.email}`,
       "rejection mail",
       `<h1>Hello</h1>`
     );
@@ -51,14 +51,20 @@ const onboardForm = async (req, res) => {
 
 const updateOnboard = async (req, res) => {
   // console.log("here");
+
   
   let user_id = req.body.user_id;
   let data = req.body;
   console.log(req.body);
   console.log(user_id);
   try {
+
     let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}',is_employee=1 where user_id = '${user_id}'`;
     let [result, index] = await db.query(updateQuery);
+    let insertDocs = `insert into employee_documents(user_id)  values(${req.body.user_id})` ;
+    await db.query(insertDocs);
+    let employee_social_network = `insert into employee_social_network (user_id) values(${req.body.user_id})` ;
+    await db.query(employee_social_network);
 
     let curr_date = new Date();
     //    console.log(curr_date.getFullYear());

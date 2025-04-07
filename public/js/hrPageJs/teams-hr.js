@@ -92,7 +92,12 @@ function createHTMLofTeams(teamdata) {
 
 }
 
+})  
 
+function removeField(button) {
+    const fieldContainer = button.parentElement;
+    fieldContainer.remove();
+}
 function addMember() {
 
     const memdiv = document.getElementById("memberDiv");
@@ -109,11 +114,3 @@ function addMember() {
 
     memdiv.insertAdjacentHTML('beforeend', newTeam);
 }
-
-function removeField(button) {
-    const fieldContainer = button.parentElement;
-    fieldContainer.remove();
-}
-
-
-})  
