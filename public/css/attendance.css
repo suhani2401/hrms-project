@@ -118,7 +118,7 @@
 table {
     border-radius: 10px;
     border-spacing: 0;
-    border: 0.5px solid var(--l-black);
+    border: 1px solid var(--l-blue);
 }
 
 th {
@@ -135,7 +135,7 @@ td {
     text-align: center;
     width: 80vw;
     padding: 12px;
-    border-top: 0.5px solid var(--l-black);
+    border-top: 1px solid var(--l-blue);
     color: var(--icon-color);
     background-color: var(--tab-bg);
 }
