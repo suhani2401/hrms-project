@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         document.getElementById("leave-form").style.display = "block"
     })
     document.getElementById("cancel").addEventListener("click",()=>{
-                document.getElementById("leave-main-div").classList.toggle("blured");
+        document.getElementById("leave-main-div").classList.toggle("blured");
         document.getElementById("leave-form").style.display = "none"
     })
 

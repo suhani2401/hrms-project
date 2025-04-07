@@ -123,6 +123,7 @@ async function loadAttendanceData(page) {
         while (table.rows.length > 1) {
             table.deleteRow(1);
         }
+        
 
         info.forEach(ele => {
             const tr = document.createElement('tr');
@@ -148,6 +149,19 @@ async function loadAttendanceData(page) {
                 table.appendChild(tr);
             }
         });
+
+        
+        //border radius in last row
+        const last_tr = table.lastElementChild;
+        // console.log('lastchild', last_tr);
+
+        const first_td = last_tr.firstElementChild;
+        first_td.style.borderRadius = "0 0 0 10px";
+
+        const last_td = last_tr.lastElementChild;
+        last_td.style.borderRadius = "0 0 10px 0"
+
+
 
         // Update pagination
         let paginationDiv = document.querySelector('.pagination');
