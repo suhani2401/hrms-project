@@ -19,10 +19,12 @@
 }
 
 .search-input > input {
-  width: 20%;
+  width: 15%;
   border-radius: 10px;
   height: 50px;
-  text-align: center;
+  text-align: left;
+  padding: 10px;
+  background-color: var(--tab-bg);
   outline: none;
   border: 1px solid var(--l-blue);
 }
@@ -62,9 +64,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(6, auto);
-  margin: 15px;
+  margin: 15px 0;
   text-align: center;
   border: 1px solid var(--l-blue);
+  background-color: var(--tab-bg);
   border-radius: 20px;
 }
 

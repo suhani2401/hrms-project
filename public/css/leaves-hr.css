@@ -1,9 +1,30 @@
 @import url(./main.css);
 
+span.btn-new-holiday{
+    position: fixed;
+    left: 269.266px;
+    top: 95px;
+    background-color: var(--blue);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-left: 25px;
+    margin-top: 20px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+span.btn-new-holiday:hover{
+    background-color: var(--green);
+    color: white;
+}
+
 .dashboard-calendar{
     position: fixed;
     left: 269.266px;
-    top: 100px;
+    top: 160px;
     height: calc(100% - 160px - 40px);
     width: calc(100% - 264.266px - 40px);
     display: flex;
