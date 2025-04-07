@@ -197,3 +197,26 @@ btn_next_month.addEventListener('click', function(){
     }
 });
 
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("add_btn").addEventListener("click", () => {
+        document.getElementById("dashboard-calendar").classList.toggle("blured");
+        document.getElementById("holiday-form-hr").style.display = "block"
+    })
+    document.getElementById("cancel").addEventListener("click", () => {
+        document.getElementById("dashboard-calendar").classList.toggle("blured");
+        document.getElementById("holiday-form-hr").style.display = "none"
+    })
+
+    document.getElementById("submit").addEventListener("click", () => {
+        let formdata = new FormData(document.getElementById("holiday-form"));
+        console.log(formdata);
+
+        if (generalFetchPost('/publicHolidays', formdata)) {
+            document.getElementById("dashboard-calendar").classList.toggle("blured");
+            document.getElementById("holiday-form-hr").style.display = "none"
+        }
+
+    })
+
+})
