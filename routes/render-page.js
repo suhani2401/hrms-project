@@ -6,7 +6,8 @@ const { dashboard,
         expense_claims,
         manager,
         self_profile,
-        edit_profile
+        edit_profile,
+        emp_profile
     } = require("../controllers/page-controller");
 const page_routes = express.Router();
     
@@ -17,6 +18,7 @@ page_routes.get('/leaves', leaves);
 page_routes.get('/expense-claims', expense_claims);
 page_routes.get('/manager-panel', manager);
 page_routes.get('/profile', self_profile);
+page_routes.get('/:id', emp_profile);
 page_routes.get('/edit-profile', edit_profile);
 
 module.exports = page_routes;
