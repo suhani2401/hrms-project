@@ -6,6 +6,7 @@ const {
 const manager_page_routes = express.Router();
 
 
+
 manager_page_routes.get('/dashboard', hr_dashboard);
 manager_page_routes.get('/attendance', hr_attendance);
 manager_page_routes.get('/leaves', hr_leaves);

@@ -49,9 +49,9 @@ routes.get('/',homePage);
 
 routes.post('/sendData',uploadCv.single("cvFile"),validateUserData,newRegistration)
 
-routes.post("/resetPassword",upload.none(),resetPassValidation,resetPassword)
+routes.post("/resetPassword",upload.none(),resetPassword)
 
-routes.get("/validateLogin",upload.none(),validateLogin)
+routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
@@ -59,7 +59,7 @@ routes.post("/submitLeave",validateToken,upload.none(),submitLeave)
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",validateToken,uploadExpense.single("expenseFile"),submitExpense)
+routes.post("/submitExpense",validateToken,uploadExpense.single("bill"),submitExpense)
 
 
 
@@ -108,6 +108,9 @@ routes.post('/login-handle',loginuser);
 routes.get('/set-password',setPassword);
 routes.post('/setPass',setPASS);
 
+routes.get("/logOut",logOut)
+
+// routes.post("/changePassword",upload.none(),changePassword)
 
 
 
@@ -134,7 +137,7 @@ routes.get('/hr/filter-comment-name',onCommentName);
 routes.post('/hr/update-onboard',uploadNothing,updateOnboard);
  
 // on reject update & send mail
-routes.get('/hr/onreject',onReject);
+routes.post('/hr/onreject',uploadNothing,onReject);
 
 // for reset password page
 // routes.get('/hr/reset-password-page',resetPage);
@@ -218,20 +221,23 @@ routes.get('/expense/filter-expense-type',upload.none(),filterExpensesByType)
 routes.get('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
 routes.get('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
 
-routes.post('/check-in/:userId',upload.any(),checkInTime)
-routes.post('/check-out/:userId',upload.any(),checkOutTime)
+routes.post('/check-in/:userId',upload.none(),checkInTime)
+routes.post('/check-out/:userId',upload.none(),checkOutTime)
 
 routes.post('/break-in/:userId', breakInTime)
-routes.post('/break-out/:userId',upload.any(), breakOutTime)
+routes.post('/break-out/:userId',upload.none(), breakOutTime)
 
-routes.post('/comment/:userId',upload.any(), comment)
+routes.post('/comment/:userId',upload.none(), comment)
 
 routes.get('/attendance/:userId',attendance)
-routes.get('/attendance/summary/:userId', attendanceSummary)
+routes.post('/emp/attendance', attendanceSummary)
 
 module.exports = routes;  
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
+// const express = require("express");
+// const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
+
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
 const {show_expenses, approve, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
@@ -241,7 +247,7 @@ const {forget_password, forget_reset_password} = require("../controllers/hr-cont
 
 // scheduling mail
 
-routes.post('/schedule_mail', schedule_mail);
+routes.post('/hr/schedule_mail', uploadNothing,schedule_mail);
 
 //employee expenses
 
@@ -269,6 +275,38 @@ routes.post('/endTeam', endTeam);
 
 routes.post('/forget_password', forget_password);
 routes.post('/forget_reset_password',forget_reset_password);
+
+
+
+module.exports = routes;
+routes.post('/schedule_mail', uploadNothing,schedule_mail);
+
+//employee expenses
+
+
+routes.get('/hr/show_expenses', show_expenses);
+routes.post('/approve', uploadNothing,approve);
+routes.post('/search_by_category', uploadNothing,search_by_category);
+routes.post('/search_by_expname', uploadNothing,search_by_expname);
+
+//hotline
+
+
+routes.get('/hotline', hotline2);
+routes.post('/status', uploadNothing,status);
+routes.post('/search_by_dept', uploadNothing,search_by_dept);
+
+//teams
+
+
+routes.get('/hr/teams', teams);
+routes.post('/hr/newTeam', uploadNothing,newTeam);
+routes.post('/hr/endTeam', uploadNothing,endTeam);
+
+//forget password
+
+routes.post('/forget_password', uploadNothing,forget_password);
+routes.post('/forget_reset_password',uploadNothing,forget_reset_password);
 
 
 

@@ -6,11 +6,11 @@ const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd where is_employee is null`;
+    let getDataQuery = `select * from employee_bd order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
 
-    console.log(result);
+    // console.log(result);
     sendResponse(res, 200, "list data of pending state", result);
   } catch (error) {
     // console.log(error);
@@ -24,12 +24,12 @@ const listData = async (req, res) => {
 
 const onReject = async (req, res) => {
   try {
-    let user_id = req.query.id;
-    console.log(user_id);
+    let user_id = req.body.user_id;
+    console.log(req.body);
     let query = `update employee_bd set is_employee=0 where user_id=${user_id}`
     let [result, index] = await db.query(query);
     sendMail(
-      "parmita.upadhyay@esparkbizmail.com",
+      `akshay.sangani@esparkbizmail.com`,
       "rejection mail",
       `<h1>Hello</h1>`
     );
@@ -49,12 +49,12 @@ const onboardForm = async (req, res) => {
 };
 
 const updateOnboard = async (req, res) => {
-  console.log("here");
+  // console.log("here");
   
   let user_id = req.body.user_id;
   let data = req.body;
-  // console.log(data);
-  // console.log(user_id);
+  console.log(req.body);
+  console.log(user_id);
   try {
     let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}',is_employee=1 where user_id = '${user_id}'`;
     let [result, index] = await db.query(updateQuery);
@@ -78,12 +78,13 @@ const updateOnboard = async (req, res) => {
     let [updateRes, index3] = await db.query(updateQuery2);
 
     console.log(updateRes);
-    let link = "http://localhost:3000/hr/reset-password-page";
+    let link = "192.168.22.138:3000/set-password";
     sendMail(
-      "parmita.upadhyay@esparkbizmail.com",
-      "onboarded now set Password",
-      `set paswword here`,
-      `<h1>Hello<a href='${link}'>${link}</a></h1>`
+      `${req.body.email}`,
+      "Hello, Congratulations  for selection",
+      `<h1>Welcome to the team click here to set Password<a href='http://${link}/?email=${req.body.email}'>
+        <p>set paswword here</p>
+      ${link}</a></h1>`
     );
     sendResponse(res, 200, "on board update", {
       result1: result2,
@@ -93,6 +94,8 @@ const updateOnboard = async (req, res) => {
 
   } catch (error) {
     console.log(error);
+    console.log("here");
+    
     //   res.status(200).json(sendResponse(result, "successfully data updated"));
     sendResponse(res, 500, "on board update", error);
 

@@ -14,49 +14,8 @@
     <%- include('../horizontal-nav'); %>
     <%- include('../selfPages/vertical-nav'); %>
     <section class="attendance-main">
-        <div class="attendance-emp-status-tab">
-            <div class="days">
-                <div class="attendance-status">
-                    <span class="status-name">Days</span>
-                    <span class="status-count">16</span>
-                </div>
-            </div>
-            <div class="late">
-                <div class="attendance-status">
-                    <span class="status-name">Late</span>
-                    <span class="status-count">0 Days</span>
-                </div>
-            </div>
-            <div class="absent">
-                <div class="attendance-status">
-                    <span class="status-name">Absent</span>
-                    <span class="status-count">0 Days</span>
-                </div>
-            </div>
-            <div class="half-days">
-                <div class="attendance-status">
-                    <span class="status-name">Half Days</span>
-                    <span class="status-count">0</span>
-                </div>
-            </div>
-            <div class="total-office">
-                <div class="attendance-status">
-                    <span class="status-name">Total Office</span>
-                    <span class="status-count">144 hrs</span>
-                </div>
-            </div>
-            <div class="total-worked">
-                <div class="attendance-status">
-                    <span class="status-name">Total Worked</span>
-                    <span class="status-count">140 hrs 5 min</span>
-                </div>
-            </div>
-            <div class="productivity-ratio">
-                <div class="attendance-status">
-                    <span class="status-name">Productivity Ratio</span>
-                    <span class="status-count">97.28%</span>
-                </div>
-            </div>
+        <div class="attendance-emp-status-tab" id="attendance-emp-status-tab">
+            
         </div>
 
         <div class="filter">
@@ -65,8 +24,8 @@
             </select>
         </div>
 
-        <div class="today-attendance-data">
-            <table>
+        <div class="today-attendance-data" id="today-attendance-data">
+            <table id="attendance-data">
                 <tr>
                     <th style="border-radius: 10px 0 0 0;">Date</th>
                     <th>Entry Time</th>
@@ -74,53 +33,8 @@
                     <th>Exit Time</th>
                     <th style="border-radius: 0 10px 0 0;">Working Hours</th>
                 </tr>
-                <tr>
-                    <td>28-03-2025</td>
-                    <td>9:20</td>
-                    <td>0:59</td>
-                    <td>---</td>
-                    <td>---</td>
-                </tr>
-                <tr>
-                    <td>27-03-2025</td>
-                    <td>9:20</td>
-                    <td>0:59</td>
-                    <td>7:30</td>
-                    <td><div class="working-hours"><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>9hr 46min
-                    </div></td>
-                </tr>
-                <tr>
-                    <td>26-03-2025</td>
-                    <td>9:20</td>
-                    <td>0:59</td>
-                    <td>7:30</td>
-                    <td><div class="working-hours"><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>9hr 46min
-                    </div></td>
-                </tr>
-                <tr>
-                    <td>24-03-2025</td>
-                    <td>9:20</td>
-                    <td>0:59</td>
-                    <td>7:30</td>
-                    <td><div class="working-hours"><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>9hr 46min
-                    </div></td>
-                </tr>
-                
-                <tr>
-                    <td style="border-radius: 0 0 0 10px;">19-03-2025</td>
-                    <td>9:10</td>
-                    <td>01:09</td>
-                    <td>7:15</td>
-                    <td style="border-radius: 0 0 10px 0;"><div class="working-hours-late"><i class="fa-solid fa-circle" style="color: var(--red); font-size: 0.7em;"></i>8hr 46min</div></td>
-                </tr>
             </table>
-            <div class="pagination">    
-                <div class="button"><<</div>
-                <div class="button"><</div>
-                <div class="button">1</div>
-                <div class="button">></div>
-                <div class="button">>></div>
-            </div>
+            
         </div>
 
         
@@ -128,5 +42,6 @@
     <script src="/js/selfPageJs/vertical-nav.js"></script>
     <script src="/js/self.js"></script>
     <script src="/js/selfPageJs/attendance.js"></script>
+    <script src="/js/generalfetch.js"></script>
 </body>
 </html>

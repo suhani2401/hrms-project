@@ -13,6 +13,7 @@ function showMsg(title, msg){
     div_msg.style.borderRadius = '10px';
     div_msg.style.gap = '10px';
     div_msg.style.maxWidth = '250px';
+    div_msg.style.zIndex = '101';
 
     const span_title = document.createElement('span');
     span_title.innerText = title;
