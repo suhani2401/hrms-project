@@ -147,7 +147,7 @@ td {
     gap: 5px;
     justify-content: space-around;
     padding: 4px;
-    width: 6vw;
+    width: 8vw;
     align-items: center;
     color: var(--red);
     border-radius: 20px;
@@ -161,7 +161,7 @@ td {
     gap: 5px;
     justify-content: space-around;
     padding: 4px;
-    width: 6vw;
+    width: 8vw;
     align-items: center;
     color: var(--green);
     border-radius: 20px;

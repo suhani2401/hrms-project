@@ -126,14 +126,27 @@ async function loadAttendanceData(page) {
 
         info.forEach(ele => {
             const tr = document.createElement('tr');
-            tr.innerHTML = `
+
+            if(parseInt((ele.workingTime).split(' ')[0]) > 9){
+                tr.innerHTML = `
                 <td>${ele.date}</td>
                 <td>${ele.entryTime}</td>
                 <td>${ele.breakTime}</td>
                 <td>${ele.exitTime}</td>
-                <td><div class="working-hours"><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>${ele.workingTime}</div></td>
+                <td><div class="working-hours" id='workingTime'><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>${ele.workingTime}</div></td>
             `;
-            table.appendChild(tr);
+                table.appendChild(tr);
+            }
+            else{
+                tr.innerHTML = `
+                <td>${ele.date}</td>
+                <td>${ele.entryTime}</td>
+                <td>${ele.breakTime}</td>
+                <td>${ele.exitTime}</td>
+                <td><div class="working-hours-late" id='workingTime'><i class="fa-solid fa-circle" style="color: var(--red); font-size: 0.7em;"></i>${ele.workingTime}</div></td>
+            `;
+                table.appendChild(tr);
+            }
         });
 
         // Update pagination
