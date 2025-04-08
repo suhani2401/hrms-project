@@ -196,7 +196,6 @@ document.getElementById("resign").addEventListener("click",async()=>{
     // document.getElementById("emp_id").value = data[0].emp_id;
     document.getElementById("user-profile").classList.toggle("blured");
     document.getElementById("resignation-form").style.display = "block";
-    
 })
 document.getElementById("cancel").addEventListener("click",()=>{
     document.getElementById("user-profile").classList.toggle("blured");
@@ -422,8 +421,34 @@ function generateDocuments(data){
 }
 
 function socialNetwork(data){
-let html = ``
-html+= ` <div class="div-inner-block">
+
+let html = ``;
+if(data.slack_username === "-" || !data.slack_username){
+    html+= ` <div class="div-inner-block">
+    <span class="title">Slack: </span>
+    <span class="value span-slack">-</span>
+</div>
+
+<div class="div-inner-block">
+    <span class="title">Facebook: </span>
+    <span class="value span-facebook">-</span>
+</div>
+
+<div class="div-inner-block">
+    <span class="title">Twitter: </span>
+    <span class="value span-twitter">-</span>
+</div>
+
+<div class="div-inner-block">
+    <span class="title">LinkedIn: </span>
+    <span class="value span-linked-in">-</span>
+</div>
+`
+
+
+document.getElementById('social-network').innerHTML = html
+}else{
+    html+= ` <div class="div-inner-block">
         <span class="title">Slack: </span>
         <span class="value span-slack">${data.slack_username}</span>
     </div>
@@ -444,6 +469,8 @@ html+= ` <div class="div-inner-block">
     </div>
     `
     document.getElementById('social-network').innerHTML = html
+}
+
 }
 
 

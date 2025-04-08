@@ -123,46 +123,53 @@ async function generateListOfCandidate(data) {
 
     let rowHtml = ``;
     let div = document.getElementById("list-applicant");
-    rowHtml += `
-            <span class="header left-top">
-            Candidate id
-        </span>
-        <span class="header">
-            Candidate name
-        </span>
-        <span class="header">
-            Contact
-        </span>
-        <span class="header">
-            Email
-        </span>
-        <span class="header">
-            CV
-        </span>
-        <span class="header right-top">
-            Action
-        </span>`
-    let i = 1;
-    data.forEach(candidate => {
+
+    if(data.length == 0 ){
+        rowHtml += `<h1>No requests for interview</h1>`
+    }else{
         rowHtml += `
-                   <span class="candidate   candidate-id">${i}</span>
-        <span class="candidate  candidate-name">${candidate.fname} ${candidate.lname}</span>
-        <span class="candidate  candidate-contact">${candidate.phone}</span>
-        <span class="candidate  candidate-email">${candidate.email}</span>
-        <span class="candidate  candidate-cv"><a href="#">link</a></span>
-        <span class="candidate  candidate-action">
-            <button id="schedule_${candidate.user_id}" class="schedule-btn">Schedule</button>
-            <i id="onboard_${candidate.user_id}" class="fa-solid fa-check onboard"></i>
-            <i id="reject_${candidate.user_id}" class="fa-solid fa-xmark reject"></i>
-        </span>
-            `
-        i++;
-    });
-    div.innerHTML = rowHtml;
+        <span class="header left-top">
+        Candidate id
+    </span>
+    <span class="header">
+        Candidate name
+    </span>
+    <span class="header">
+        Contact
+    </span>
+    <span class="header">
+        Email
+    </span>
+    <span class="header">
+        CV
+    </span>
+    <span class="header right-top">
+        Action
+    </span>`
+let i = 1;
+data.forEach(candidate => {
+    rowHtml += `
+               <span class="candidate   candidate-id">${i}</span>
+    <span class="candidate  candidate-name">${candidate.fname} ${candidate.lname}</span>
+    <span class="candidate  candidate-contact">${candidate.phone}</span>
+    <span class="candidate  candidate-email">${candidate.email}</span>
+    <span class="candidate  candidate-cv"><a href="#">link</a></span>
+    <span class="candidate  candidate-action">
+        <button id="schedule_${candidate.user_id}" class="schedule-btn">Schedule</button>
+        <i id="onboard_${candidate.user_id}" class="fa-solid fa-check onboard"></i>
+        <i id="reject_${candidate.user_id}" class="fa-solid fa-xmark reject"></i>
+    </span>
+        `
+    i++;
+});
+div.innerHTML = rowHtml;
+    }
+
+   
 
 
 
-    setTimeout(() => {
+
         data.forEach(candidate => {
             document.getElementById(`schedule_${candidate.user_id}`).addEventListener("click", async () => {
                 document.getElementById("dashboard-main").classList.toggle("blured")
@@ -262,6 +269,6 @@ async function generateListOfCandidate(data) {
                 generalFetchPost('/hr/onreject', formdata);
             })
         })
-    }, 1000)
+ 
 
 }

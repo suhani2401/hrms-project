@@ -1,6 +1,6 @@
 const db = require("../../config/db");
 const { sendResponse } = require("../../helper/sendResponse");
-const { sendMail } = require("../../config/mailer");
+const  sendMail  = require("../../config/mailer");
 // const {dateFormat} = require('./hrFilter')
 
 const resignInsert = async (req, res) => {
@@ -22,6 +22,8 @@ const resignInsert = async (req, res) => {
 }
 const resignListing = async (req, res) => {
     try {
+        console.log("inside resign listing");
+        
         let sql = `select * from employee_resign where is_approve is null`
         let [result] = await db.query(sql);
         sendResponse(res, 200, "listing of resign", result);
