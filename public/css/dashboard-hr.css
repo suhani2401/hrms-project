@@ -59,7 +59,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: auto;
 }
 
-.list-applicant {
+.list-applicant, .employee-list-hr {
   overflow: auto;
   height: 65vh;
   display: grid;
@@ -72,15 +72,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-radius: 20px;
 }
 
-.list-applicant span.left-top {
+.list-applicant span.left-top,
+.employee-list-hr span.left-top {
   border-radius: 17px 0 0 0;
 }
 
-.list-applicant span.right-top {
+.list-applicant span.right-top, 
+.employee-list-hr span.right-top {
   border-radius: 0 17px 0 0;
 }
 
-.dashboard-main .top-bar-dashboard-hr-right {
+.dashboard-main .top-bar-dashboard-hr-right{
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -100,13 +102,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   /* border: none; */
 }
 
-.list-applicant .header {
+.list-applicant .header, 
+.employee-list-hr .header{
   /* border-right: 1px solid var(--bLUE); */
   color: white;
   font-weight: 600;
   padding: 15px;
   background-color: var(--blue);
 }
+
 .candidate-action {
   display: flex;
   justify-content: center;

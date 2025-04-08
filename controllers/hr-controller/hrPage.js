@@ -6,7 +6,25 @@ const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd order by user_id desc`;
+    let getDataQuery = `select * from employee_bd where is_employee is null order by user_id desc`;
+
+    let [result, index] = await db.query(getDataQuery);
+
+    // console.log(result);
+    sendResponse(res, 200, "list data of pending state", result);
+  } catch (error) {
+    // console.log(error);
+
+    sendResponse(res, 500, "list data not retreived", error);
+  }
+};
+
+//onboarded employees
+const listEmployee = async (req, res) => {
+  try {
+    console.log("hr list");
+
+    let getDataQuery = `select * from employee_bd where is_employee = 1 order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
 
@@ -301,6 +319,7 @@ const setData = async (req, res) => {
 
 module.exports = {
   listData,
+  listEmployee,
   onReject,
   onboardForm,
   updateOnboard,

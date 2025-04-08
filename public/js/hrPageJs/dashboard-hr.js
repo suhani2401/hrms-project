@@ -6,7 +6,7 @@ const btn_employee = document.querySelector('.btn-employee');
 const employee_list_hr = document.querySelector('.employee-list-hr');
 
 const btn_candidate = document.querySelector('.btn-candidate');
-const list_applicant = document.querySelector('#list-applicant');
+const list_applicant = document.querySelector('.list-applicant');
 
 btn_employee.classList.add('active');
 
@@ -15,7 +15,7 @@ activateTab(btn_employee);
 function activateTab(tab) {
     if (tab == btn_employee) {
         list_applicant.style.display = "none"
-        employee_list_hr.style.display = "flex"
+        employee_list_hr.style.display = "grid"
         btn_candidate.classList.remove('active');
         btn_employee.classList.add('active'); 
     }
@@ -66,8 +66,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     //         // document.getElementById("scheduleForm").style.opacity = 1;
     //     })
     // }
+    let list_of_employee = await generalFetch('/hr/list-employee');
+    console.log(list_of_employee);
+    generateListOfEmployee(list_of_employee);
 
-    let list_of_candidate = await generalFetch("/hr/list-data");
+    let list_of_candidate = await generalFetch("/hr/list-data");    
     // getListOfCandidates()
 
     console.log(list_of_candidate);
@@ -264,4 +267,44 @@ async function generateListOfCandidate(data) {
         })
     }, 1000)
 
+}
+
+
+async function generateListOfEmployee(data) {
+    let rowHtml = ``;
+    let div = document.getElementById("employee-list-hr");
+    rowHtml += `
+            <span class="header left-top">
+            Employee id
+        </span>
+        <span class="header">
+            Employee name
+        </span>
+        <span class="header">
+            Contact
+        </span>
+        <span class="header">
+            Email
+        </span>
+        <span class="header">
+            CV
+        </span>
+        <span class="header right-top">
+            Permissions
+        </span>`
+    let i = 1;
+    data.forEach(employee => {
+        rowHtml += `
+                   <span class="candidate   candidate-id">${i}</span>
+        <span class="candidate  candidate-name">${employee.fname} ${employee.lname}</span>
+        <span class="candidate  candidate-contact">${employee.phone}</span>
+        <span class="candidate  candidate-email">${employee.email}</span>
+        <span class="candidate  candidate-cv"><a href="#">link</a></span>
+        <span class="candidate  candidate-action">
+            <button id="schedule_${employee.user_id}" class="schedule-btn">Edit</button>
+        </span>
+            `
+        i++;
+    });
+    div.innerHTML = rowHtml;
 }

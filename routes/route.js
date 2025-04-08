@@ -3,7 +3,7 @@ const { newRegistration, homePage, validateUserData, resetPassword, resetPassVal
 const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
-const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
+const { listData, listEmployee, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
 const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
 // const multer = require('multer');
 // const upload = multer();
@@ -116,7 +116,9 @@ routes.get("/logOut",logOut)
 
 // hr page routes
 //for listing
-routes.get('/hr/list-data',listData);
+routes.get('/hr/list-data', listData);
+routes.get('/hr/list-employee', listEmployee)
+
 // filter routes
 // routes.get('/onboard:id',)
 routes.post('/hr/filter-dashboard-name',uploadNothing,filterName)
@@ -144,7 +146,7 @@ routes.post('/hr/onreject',uploadNothing,onReject);
 
 
 // for update password
-routes.post('/hr/reset-password-update',uploadNothing,validatePassword,updatePassword);
+routes.post('/hr/reset-password-update', uploadNothing, validatePassword, updatePassword);
 
 
 // leaves
