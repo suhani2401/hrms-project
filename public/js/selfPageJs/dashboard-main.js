@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded',async() => {
 
     let commentBox = document.querySelector('.show-comment-box');
 
-
+    commentBox.innerHTML = '';
     for(let i=0; i<Object.keys(commentsResult).length; i++){
 
         const element = `<span class="comment-txt">${commentsResult[i].comment}</span>`
@@ -67,7 +67,16 @@ document.addEventListener('DOMContentLoaded',async() => {
 
     let breakIn = 0;
     let breakOut = 0;
-    for(let i=0; i<Object.keys(currentAttendance).length; i++){
+
+    let length;
+    if(currentAttendance == null){
+        length = 0;
+    }
+    else{
+        length = Object.keys(currentAttendance).length;
+    }
+
+    for(let i=0; i<length; i++){
 
         let activity = `${currentAttendance[i].activity}`
         let time = `${currentAttendance[i].time}`
@@ -104,13 +113,24 @@ document.addEventListener('DOMContentLoaded',async() => {
 
 async function addComment() {
     
-    const comment = document.querySelector('.ip-comment').value;
-    
-    if(comment !== ' '){
+    let comment = document.querySelector('.ip-comment').value;
+
+    if(comment.trim() !== ''){
         
         const result = await getData('/comment/add',comment);
         let commentBox = document.querySelector('.show-comment-box');
-        commentBox.innerHTML += `<span class="comment-txt">${comment}</span>`
+        
+        const commentsResult = await generalFetch('/comment/view');
+
+        commentBox.innerHTML = '';
+        for(let i=0; i<Object.keys(commentsResult).length; i++){
+
+            const element = `<span class="comment-txt">${commentsResult[i].comment}</span>`
+            commentBox.innerHTML += element;
+
+        }
+
+        //commentBox.innerHTML += `<span class="comment-txt">${comment}</span>`
 
         document.querySelector('.ip-comment').value = " "
     }
