@@ -1,6 +1,7 @@
 const db = require("../../config/db");
 const { sendResponse } = require("../../helper/sendResponse");
-const { sendMail } = require("../../config/mailer");
+// const { sendMail } = require("../../config/mailer");
+const sendMail = require("../nodemailer");
 
 const listData = async (req, res) => {
   try {
@@ -104,6 +105,7 @@ const updateOnboard = async (req, res) => {
 
     let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}', is_employee=1 where user_id = '${user_id}'`;
     let [result, index] = await db.query(updateQuery);
+    
     let insertDocs = `insert into employee_documents(user_id)  values(${req.body.user_id})` ;
     await db.query(insertDocs);
     let employee_social_network = `insert into employee_social_network (user_id) values(${req.body.user_id})` ;

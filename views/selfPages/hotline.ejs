@@ -22,16 +22,20 @@
 
                 <div class="filter">
                     <select name="department" id="department">
-                        <option value="Select Department">Select Department</option>
+                        <option value="" selected>--Select Department--</option>
+                        <option value="development">development</option>
+                        <option value="Hr">Hr</option>
+                        <option value="seo">seo</option>
                     </select>
 
                     <select name="designation" id="designation">
-                        <option value="Select Designation">Select Designation</option>
+                        <option value="" selected>--Select Designation--</option>
+                        <option value="sde">sde</option>
                     </select>
 
-                    <input type="text" name="search" id="search" placeholder="Search">
+                    <input type="text" name="name" id="name" placeholder="Search" >
 
-                    <span class="btn-refresh-emp-activity"><i class="fa-solid fa-rotate"></i></span>
+                    <span class="btn-refresh-emp-activity" id="refresh"><i class="fa-solid fa-rotate"></i></span>
                 </div>
 
                 <div class="hotline-cards-list" id="hotline-cards-list"></div>
