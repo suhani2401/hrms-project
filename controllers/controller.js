@@ -883,8 +883,8 @@ async function removeFile(req, res) {
 async function getLeaves(req, res) {
   console.log("get all lives ");
 
-  // let user_id = req.cookies.user_id;
-  let user_id=1;
+  let user_id = req.cookies.user_id;
+  // let user_id=1;
   console.log("user id for leaves: ",user_id);
   let sql = `select * from employee_leaves where user_id='${user_id}' `;
   let [result, index] = await db.query(sql);
