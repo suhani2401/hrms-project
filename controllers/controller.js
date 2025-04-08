@@ -656,35 +656,35 @@ async function editProfile(req, res) {
         profile_pic;
       ////////////////////////////////////////////////////////
       if (req.files.driving_license_file == undefined) {
-        dl_file = documents.driving_license_file;
+        dl_file = documents[0].driving_license_file;
       } else {
         dl_file = req.files.driving_license_file[0].path;
       }
       // console.log("dilufile : ", dl_file);
       ///////////////////////////////////////////////////////////////////////////
       if (req.files.pan_file == undefined) {
-        pan_file = documents.pan_file;
+        pan_file = documents[0].pan_file;
       } else {
         pan_file = req.files.pan_file[0].path;
       }
       // console.log("panfile : ", pan_file);
       //////////////////////////////////////////////////////////////
       if (req.files.aadhar_file == undefined) {
-        aadhar_file = documents.aadhar_file;
+        aadhar_file = documents[0].aadhar_file;
       } else {
         aadhar_file = req.files.aadhar_file[0].path;
       }
       // console.log("aadhar_file : ", aadhar_file);
       ////////////////////////////////////////////////////////////////////////
       if (req.files.voter_id_file == undefined) {
-        voter_id_file = documents.voter_id_file;
+        voter_id_file = documents[0].voter_id_file;
       } else {
         voter_id_file = req.files.voter_id_file[0].path;
       }
       // console.log("voter_id_file : ", voter_id_file);
       ////////////////////////////////////////////////////////////////////
       if (req.files.school_leaving_file == undefined) {
-        school_leaving_file = documents.school_leaving_file;
+        school_leaving_file = documents[0].school_leaving_file;
       } else {
         school_leaving_file = req.files.school_leaving_file[0].path;
       }
@@ -692,7 +692,7 @@ async function editProfile(req, res) {
       ///////////////////////////////////////////////////////////////////////////
 
       if (req.files.marksheet_file == undefined) {
-        marksheet_file = documents.marksheet_file;
+        marksheet_file = documents[0].marksheet_file;
       } else {
         marksheet_file = req.files.marksheet_file[0].path;
       }
@@ -701,7 +701,7 @@ async function editProfile(req, res) {
       ///////////////////////////////////////////////////////////////////////////
 
       if (req.files.profile_pic == undefined) {
-        profile_pic = documents.profile_pic;
+        profile_pic = documents[0].profile_pic;
       } else {
         profile_pic = req.files.profile_pic[0].path;
       }
