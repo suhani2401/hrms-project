@@ -6,6 +6,8 @@ exports.attendance = async(req, res) => {
 
     try{
 
+        console.log("attendace: ",req.cookies);
+
         const {userId} = req.params;
 
         const d = new Date();
