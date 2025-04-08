@@ -1,17 +1,70 @@
-const multer = require("multer");
-const path = require("path");
-// const db = require("./db");
-// var employee_id;
-// async function fetchEmployeeID (){
+const multer=require("multer");
+const path=require("path")
 
-//   const [result]=await db.query(`SELECT emp_id FROM employee_bd where user_id=1`)
-//   console.log(result,"i am result");
-//   employee_id=result;
-// }
-// fetchEmployeeID();
-// console.log(employee_id,"i am ");
-const storage = multer.diskStorage({
+const upload = multer({ dest: './public/photo' })
+
+const multerStorageForCv=multer.diskStorage({
+  destination:(req,file,cb)=>{
+    cb(null,"./public/cvFile")
+  },
+  filename:(req,file,cb)=>{
+    // console.log(req);
+    console.log("This is my File; ",file);
+    console.log("this is file type",file.mimetype);
+    let fileType=file.mimetype.split("/")[1];
+    console.log("file type:",fileType);
+    
+    if(fileType=="pdf"){
+      const fileName=`${req.body.fname}${Date.now()}${path.extname(file.originalname)}`;
+      console.log(fileName);
+      cb(null,fileName)
+    }else{
+      cb(new Error("Please upload pdf file"))
+    }
+
+  }
+})
+
+const uploadCv=multer({
+  storage:multerStorageForCv
+})
+
+
+
+const multerStorageForExpense=multer.diskStorage({
+  destination:(req,file,cb)=>{
+    cb(null,"./public/expense")
+  },
+  filename:(req,file,cb)=>{
+    // console.log(req);
+    // console.log(req.cookies);
+    // let id=req.cookies.user_id
+    console.log("This is my File; ",file);
+    console.log("this is file type",file.mimetype);
+    let fileType=file.mimetype.split("/")[1];
+    console.log("file type:",fileType);
+    
+    if(fileType=="pdf"){
+      const fileName=`${req.cookies.user_id}_${Date.now()}${path.extname(file.originalname)}`;
+      console.log(fileName);
+      cb(null,fileName)
+    }else{
+      cb(new Error("Please upload pdf file"))
+    }
+
+  }
+})
+
+const uploadExpense=multer({
+  storage:multerStorageForExpense
+})
+
+
+// for storing the documents
+
+const Docsstorage = multer.diskStorage({
   destination: (req, file, cb) => {
+    console.log("inside multer");
     console.log(file);
     if (file.fieldname === "profile_pic") {
       if (file.mimetype === "image/jpeg") {
@@ -36,16 +89,20 @@ const storage = multer.diskStorage({
     // console.log(new Date());
     cb(
       null,
-      `user${req.cookies.userId}_${file.fieldname}_${new Date()}${path.extname(
+      `user${req.cookies.user_id}_${file.fieldname}_${new Date()}${path.extname(
         file.originalname
       )}`
     );
   },
 });
 
-const upload = multer({
-  storage: storage,
+const uploadDocs = multer({
+  storage: Docsstorage,
   limits: { fileSize: 5 * 1024 * 1024 },
 });
 
-module.exports = upload;
+
+
+
+module.exports={upload,uploadCv,uploadExpense,uploadDocs};
+                      

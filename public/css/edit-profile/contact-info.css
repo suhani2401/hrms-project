@@ -1,0 +1,70 @@
+.contact-info{
+    position: fixed;
+    left: 269.266px;
+    top: 160px;
+    height: calc(100% - 160px - 40px);
+    width: calc(100% - 264.266px - 40px);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow: auto;
+    background-color: var(--tab-bg);
+    margin: 20px;
+    border-radius: 20px;
+    row-gap: 20px;
+    /* justify-content: center; */
+    border: 1px solid var(--blue);
+}
+
+.contact-info .div-inner-block{
+    display: grid;
+    grid-template-columns: auto 75%;
+    align-items: center;
+    /* row-gap: 40px; */
+    column-gap: 5px;
+}
+
+.contact-info .div-inner-block span.title{
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.contact-info .div-inner-block input.value,
+.contact-info .div-inner-block textarea.value{
+    /* background-color: white; */
+    border: 1px solid var(--l-blue);
+    color: var(--blue);
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 7px;
+    /* width: 75%; */
+}
+
+.contact-info .div-inner-block textarea.value{
+    height: 120px;
+    resize: none;
+}
+
+/* .contact-info .div-inner-block input.value:hover{
+    background-color: var(--shadow);
+} */
+
+.contact-info .div-inner-block input.value:focus,
+.contact-info .div-inner-block textarea.value:focus{
+    outline: none;
+    border: 2px solid var(--blue);
+}
+
+.contact-info .div-inner-block span.status-active{
+    background-color: var(--green);
+    /* border: 1px solid var(--l-blue); */
+    color: white;
+    font-weight: bold;
+    /* padding: 5px;
+    border-radius: 7px;
+    width: 75%; */
+}
+
+.contact-info .div-inner-block span.status-active i{
+    padding: 0 10px;
+}

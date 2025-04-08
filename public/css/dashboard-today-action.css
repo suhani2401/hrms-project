@@ -1,0 +1,208 @@
+@import url(./main.css);
+
+.dashboard-main{
+    position: fixed;
+    left: 269.266px;
+    top: 160px;
+    height: calc(100% - 160px);
+    width: calc(100% - 264.266px);
+    display: grid;
+    grid-template-columns: 49% 49%;
+    gap: 20px;
+    padding: 20px;
+    overflow: auto;
+}
+
+.dashboard-main .dashboard-box.upper-box{
+    height: 42vh;
+    overflow: auto;
+}
+
+.dashboard-main .dashboard-box.lower-box{
+    height: 27vh;
+    overflow: auto;
+}
+
+.dashboard-main .dashboard-box{
+    background-color: var(--tab-bg);
+    border-radius: 20px;
+    /* gap: 20px; */
+    padding: 10px 20px;
+}
+
+.dashboard-main .dashboard-box span.box-title{
+    border-bottom: 1px solid var(--l-blue);
+    font-size: 1.2em;
+}
+
+.dashboard-main .dashboard-box span.inner-title{
+    text-align: center;
+}
+
+.dashboard-main .dashboard-box span.dynamic-data{
+    color: var(--l-black);
+    text-align: center;
+}
+
+.dashboard-main .dashboard-box.today-action{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    /* height: fit-content; */
+}
+
+.dashboard-main .dashboard-box.attendance{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dashboard-main .dashboard-box.attendance .inner-attendance{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 10px;
+    padding-bottom: 10px;
+}
+
+.dashboard-main .dashboard-box.today-action .current-date-time{
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    column-gap: 30px;
+}
+
+.dashboard-main .dashboard-box.today-action .action-btn{
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 20px;
+}
+
+.dashboard-main .dashboard-box.today-action .action-btn i{
+    padding-right: 10px;
+}
+
+.dashboard-main .dashboard-box.today-action .action-btn span.white-font{
+    color: white;
+    font-size: 1.1em;
+    padding: 10px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+}
+
+
+.dashboard-main .dashboard-box.attendance .inner-attendance{
+    overflow: auto;
+    height: 35vh;
+}
+
+.dashboard-main .dashboard-box.attendance .inner-attendance span.white-font{
+    text-align: center;
+    padding: 10px;
+    border-radius: 15px;
+    color: white;
+}
+
+.dashboard-main .dashboard-box.attendance .inner-attendance span.white-font.check-in-time{
+    background-color: var(--green);
+}
+
+.dashboard-main .dashboard-box.attendance .inner-attendance span.white-font.check-out-time{
+    background-color: var(--red);
+}
+
+.dashboard-main .dashboard-box.attendance .inner-attendance span.white-font.break-in-time{
+    background-color: var(--blue);
+}
+
+.dashboard-main .dashboard-box.attendance .inner-attendance span.white-font.break-out-time{
+    background-color: var(--l-blue);
+}
+
+.dashboard-main .dashboard-box.monthly-record{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dashboard-main .dashboard-box.monthly-record .top-monthly-record{
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+}
+
+.dashboard-main .dashboard-box.monthly-record .top-monthly-record span{
+    text-align: left;
+}
+
+.dashboard-main .dashboard-box.monthly-record .bottom-monthly-record span{
+    text-align: left;
+}
+
+.dashboard-main .dashboard-box.monthly-record .bottom-monthly-record{
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    column-gap: 13px;
+}
+
+.dashboard-main .dashboard-box.monthly-record .bottom-monthly-record span.worked-hours-title,
+.dashboard-main .dashboard-box.monthly-record .bottom-monthly-record span.worked-hours{
+    grid-column: 2/span 2;
+}
+
+.dashboard-main .dashboard-box.comment{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* width: 25vw; */
+}
+
+.dashboard-main .dashboard-box.comment .input-controls{
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+}
+    
+.dashboard-main .dashboard-box.comment .input-controls input.ip-comment{
+    border: 1px solid var(--blue);
+    background-color: var(--tab-bg);
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+}
+
+.dashboard-main .dashboard-box.comment .input-controls input.ip-comment:hover,
+.dashboard-main .dashboard-box.comment .input-controls input.ip-comment:focus{
+    border: 3px solid var(--blue);
+    outline: none;
+}
+
+.dashboard-main .dashboard-box.comment .input-controls span.btn-add-comment{
+    background-color: var(--blue);
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.dashboard-main .dashboard-box.comment .show-comment-box{
+    display: flex;
+    flex-wrap: wrap;
+    /* height: 30%; */
+    overflow: auto;
+    gap: 10px;
+    width: 100%;
+    /* justify-content: center; */
+
+}
+
+.dashboard-main .dashboard-box.comment .show-comment-box span.comment-txt{
+    background-color: var(--l-blue);
+    padding: 5px;
+    border-radius: 10px;
+    color: white;
+    width: calc(100% / 2.125);
+    font-size: 0.8em;
+    text-align: center;
+}
+

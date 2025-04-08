@@ -1,0 +1,40 @@
+<section class="dashboard-main">
+    <div class="today-action dashboard-box upper-box">
+        <span class="box-title">Today's Action</span>
+        <div class="current-date-time">
+            <span class="inner-title">Current Date</span>
+            <span class="inner-title">Current Time</span>
+            <span class="current-date dynamic-data">...</span>
+            <span class="current-time dynamic-data">...</span>
+        </div>
+        <div class="action-btn">
+            <span class="btn-check-in white-font" onclick="checkIn()"><i class="fa-solid fa-door-open"></i> Check In</span>
+            <span class="btn-break-in white-font" onclick="breakIn()"><i class="fa-solid fa-mug-hot"></i> Break In</span>
+            <span class="btn-check-out white-font" onclick="checkOut()"><i class="fa-solid fa-door-closed"></i> Check Out</span>
+            <span class="btn-break-out white-font" onclick="breakOut()"><i class="fa-solid fa-share-from-square"></i> Break Out</span>
+        </div>
+    </div>
+
+    <div class="attendance dashboard-box upper-box">
+        <span class="box-title">Attendance</span>
+        <div class="inner-attendance">
+
+        </div>
+    </div>
+
+    <div class="monthly-record dashboard-box lower-box">
+        
+    </div>
+
+    <div class="comment dashboard-box lower-box">
+        <span class="box-title">Add Comment</span>
+        <div class="input-controls">
+            <input type="text" name="txt_comment" placeholder="Type Here" class="ip-comment"/>
+            <span class="btn-add-comment" onclick="addComment()">Comment</span>
+        </div>
+        <div class="show-comment-box">
+
+        </div>
+    </div>
+    <script src="/js/generalfetch.js"></script>
+</section>

@@ -24,24 +24,35 @@ const registrationSchema = joi.object({
   expt_ctc: joi
     .string()
     .required()
-    .regex(/^[0-9]{6,10}$/),
+    .regex(/^[0-9]$/),
   marital_status: joi.string().required(),
   qualification: joi.array().items(joi.string().required()).required(),
   board: joi
     .array()
     .items(joi.string().required())
-    
     .required(),
   passing_year: joi
     .array()
-    .items(joi.string().required())
-    
+    .items(joi.number().required())
     .required(),
   percentage: joi
     .array()
     .items(joi.string().required())
-    
     .required(),
+
+
+  company_name: joi.array().items(joi.string()),
+  from_date: joi
+    .array()
+    .items(joi.number()),
+  to_date: joi
+    .array()
+    .items(joi.number())
+  ,
+  percentage: joi
+    .array()
+    .items(joi.string())
+  ,
 });
 
 module.exports = { registrationSchema };

@@ -1,0 +1,157 @@
+@import url("/css/main.css");
+
+.sidebar {
+  position: fixed;
+  left: -30%;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 30%;
+  gap: 25px;
+  background: linear-gradient(
+    to left,
+    var(--green-shadow) 25%,
+    var(--blue-shadow)
+  );
+  transition: left 0.5s ease-in-out;
+}
+.sidebar.show {
+  left: 0;
+}
+
+#msg {
+  text-align: center;
+  margin: 0px 60px;
+}
+.line {
+  width: 30%;
+  position: absolute;
+  top: 305px;
+  left: 145px;
+}
+#msg h2 {
+  margin-top: 0;
+}
+#msg p {
+  margin-top: 25px;
+}
+
+h2.Welcome {
+  background-image: url("https://www.esparkinfo.com/wp-content/themes/espark/images/title-line.svg");
+  background-repeat: no-repeat;
+  background-size: 150px;
+  background-position: bottom center;
+}
+
+body {
+  background-color: #f0f0f0;
+  margin: 0;
+  padding: 0px;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+input:focus {
+  border: 3px solid var(--blue);
+}
+.loginform {
+  visibility: hidden;
+  opacity: 0;
+  transition: visibility 0.3s linear, opacity 0.3s linear;
+  margin: 0;
+  /* padding: 5px; */
+  background-color: #ffffff;
+  border-radius: 10px;
+  margin-left: 400px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  width: 350px;
+  text-align: center;
+}
+
+.loginform.show {
+  visibility: visible;
+  opacity: 1;
+}
+#logindata {
+  gap: 20px;
+}
+
+#login {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+form {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+form input.ip-txt {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--l-blue);
+  border-radius: 5px;
+  /* width: calc(100% - 22px); */
+  outline: none;
+}
+
+input:focus {
+  border: 2px solid var(--blue);
+}
+
+form input[type="button"] {
+  background-color: var(--blue);
+  width: 100%;
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 5px;
+  outline: none;
+}
+
+form input[type="button"]:hover {
+  background-color: var(--green);
+  width: 100%;
+}
+
+a {
+  color: black;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.pass {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pass input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: var(--blue);
+}
+
+.pass label {
+  font-size: 14px;
+}
+
+::placeholder {
+  color: var(--l-black);
+}
+
+#show {
+  cursor: pointer;
+}

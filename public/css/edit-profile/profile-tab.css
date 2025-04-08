@@ -1,0 +1,31 @@
+@import url(./../main.css);
+@import url(./basic-info.css);
+@import url(./contact-info.css);
+@import url(./documents.css);
+@import url(./social-network.css);
+
+.profile-tab{
+    position: fixed;
+    left: 269.266px;
+    top: 99px;
+    display: flex;
+    width: calc(100% - 264.266px);
+    gap: 20px;
+    padding: 20px;
+}
+
+.profile-tab span.profile-tab-item{
+    background-color: var(--tab-bg);
+    padding: 10px 15px;
+    border-radius: 100px;
+    /* width: 128.578px; */
+    text-align: center;
+}
+
+.profile-tab span.profile-tab-item.active,
+.profile-tab span.profile-tab-item:hover{
+    background-color: var(--l-green);
+    color: var(--green-font);
+    /* color: white; */
+    cursor: pointer;
+}

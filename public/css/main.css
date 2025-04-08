@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+
+body {
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Mona Sans", sans-serif;
+}
+
+:root{
+    --l-green: #8CD092;
+    --blue: #3F738D;
+    --l-blue: #779BAD;
+    --green: #419E2D;
+    --red: #FD8181;
+    --d-red: #f84a4a;
+    --shadow: #e3e3e3;
+    --l-black: #7a7a7a;
+    --icon-color: #2e2e2e;
+    --green-shadow: #e0f5e0;
+    --blue-shadow: #d6d6f0;
+    --dark-green: #1d8207;
+    --green-font: #0d4401;
+    --tab-bg: #e4e8ea;
+    --tab-font: rgb(47, 47, 47);
+    --highlight: #779bad54;
+    --orange : #bd6f2f;
+    --link-color: #bb1abb;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ::-webkit-scrollbar{
+    width: 5px;
+    background-color: #aaa;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background: var(--l-blue);
+    border-radius: 10px;
+    cursor: pointer;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background: var(--blue);
+} */
+
+/* select{
+    -webkit-appearance: none;
+} */
+
+::selection{
+    background-color: var(--l-blue);
+    color: white;
+}

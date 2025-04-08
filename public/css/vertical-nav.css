@@ -1,0 +1,58 @@
+@import url(./main.css);
+
+nav.vertical-nav{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    height: calc(100% - 94px);
+    position: fixed;
+    left: 0;
+    top: 94px;
+    z-index: 1;
+    padding: 20px 20px 0 20px;
+    overflow: auto;
+    background: linear-gradient(to left, var(--green-shadow) 25%, var(--blue-shadow));
+}
+
+nav.vertical-nav i{
+    font-size: 1.7em;
+    color: var(--icon-color);
+    width: 40px;
+    text-align: center;
+}
+
+nav.vertical-nav div.nav-item{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+}
+
+nav.vertical-nav span.nav-title{
+    /* transition: opacity 0.8s ease-in-out,
+                visibility 0.8s ease-in-out; */
+    /* opacity: 0;
+    visibility: hidden; */
+    font-weight: 600;
+    color: var(--icon-color);
+    font-size: 1.2em;
+}
+
+.nav-item:hover, .nav-item.active-nav-item{
+    background-color: var(--l-green);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.nav-item.active-nav-item > i,
+.nav-item.active-nav-item > span.nav-title,
+i.fa-solid.active-nav-item{
+    color: var(--green-font);
+}
+
+.nav-item:hover > i,
+.nav-item:hover > span.nav-title{
+    color: var(--green-font);
+    transition: 0.5s;
+}

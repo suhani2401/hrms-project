@@ -1,0 +1,187 @@
+@import url("/css/main.css");
+
+.attendance-main {
+    position: fixed;
+    left: 269.266px;
+    top: 160px;
+    height: calc(100% - 160px); 
+    width: calc(100% - 264.266px);
+    gap: 20px;
+    padding: 20px;
+    overflow: auto;
+    display: grid;
+    grid-template-columns: 49% 49%;
+}
+
+.attendance-emp-status-tab {
+    position: fixed;
+    left: 269.266px;
+    top: 99px;
+    display: flex;
+    height: fit-content;
+    width: calc(100% - 264.266px);
+    gap: 20px;
+    padding: 20px;
+}
+
+.days,
+.late,
+.absent,
+.half-days,
+.total-office,
+.total-worked,
+.productivity-ratio {
+    display: flex;
+    border-radius: 20px;
+    width: calc(100% - 264.266px);
+    height: 12vh;
+    padding: 12px;
+    gap: 20px;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.attendance-status {
+    font-size: 2.5vh;
+    font-weight: 600;
+    color: var(--tab-font);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.days {
+    background: linear-gradient(270deg, var(--green) 0.06%, white 178.21%);
+}
+
+.late {
+    background: linear-gradient(270deg, var(--red) -0.16%, white 185.48%);
+}
+
+.absent {
+    background: linear-gradient(270deg, rgba(253, 126, 15, 0.79) 0%, white 152.65%);
+}
+
+.half-days {
+    background: linear-gradient(270deg, var(--l-blue) -0.16%, white 182.68%);
+}
+
+.total-office {
+    background: linear-gradient(269.28deg, var(--l-green) 11.34%, white 200.52%);
+}
+
+.total-worked {
+    background: linear-gradient(270deg, rgba(37, 81, 24, 0.75) -0.16%, white 142.35%);
+}
+
+.productivity-ratio {
+    background: linear-gradient(270deg, var(--blue) 0%, white 181.94%);
+}
+
+.filter {
+    position: absolute;
+    right: 0;
+    top: 10%;
+    display: flex;
+    justify-content: flex-end;
+    width: calc(100% - 264.266px);
+    gap: 20px;
+    padding: 20px;
+}
+
+.filter select {
+    border: 1px solid var(--l-blue);
+    border-radius: 10px;
+    width: 12vw;
+    padding: 10px;
+}
+
+.filter select:focus {
+    outline: none;
+    border: 3px solid var(--blue);
+}
+
+.today-attendance-data {
+    position: absolute;
+    right: 0;
+    top: 20%;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    height: 77%;
+    gap: 30px;
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin: 10px;
+}
+
+table {
+    border-radius: 10px;
+    border-spacing: 0;
+    border: 1px solid var(--l-blue);
+}
+
+th {
+    border-spacing: 0;
+    text-align: center;
+    width: 80vw;
+    padding: 10px;
+    color: white;
+    background-color: var(--blue);
+}
+
+td {
+    border-spacing: 0;
+    text-align: center;
+    width: 80vw;
+    padding: 12px;
+    border-top: 1px solid var(--l-blue);
+    color: var(--icon-color);
+    background-color: var(--tab-bg);
+}
+
+.working-hours-late {
+    margin: auto;
+    display: flex;
+    font-size: 1.7vh;
+    gap: 5px;
+    justify-content: space-around;
+    padding: 4px;
+    width: 8vw;
+    align-items: center;
+    color: var(--red);
+    border-radius: 20px;
+    border: 1px solid var(--red);
+}
+
+.working-hours {
+    margin: auto;
+    display: flex;
+    font-size: 1.7vh;
+    gap: 5px;
+    justify-content: space-around;
+    padding: 4px;
+    width: 8vw;
+    align-items: center;
+    color: var(--green);
+    border-radius: 20px;
+    border: 1px solid var(--green);
+}
+
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.button {
+    padding: 7px;
+    width: 2vw;
+    color: var(--tab-font);
+    text-align: center;
+    border-radius: 7px;
+    border: 0.5px solid var(--l-black);
+    background-color: var(--tab-bg);
+}
+
