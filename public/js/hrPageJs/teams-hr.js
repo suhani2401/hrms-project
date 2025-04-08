@@ -59,86 +59,292 @@ async function getTeams() {
 }
 
 function createHTMLofTeams(teamdata) {
-    console.log("here");
+    console.log(teamdata);
 
     let rowhtml = ``;
+    if(teamdata.length === 0){
+        rowhtml+= `<h1>No Teams to Display</h1>`
+        document.getElementById("list-of-teams").innerHTML = rowhtml;
+    }else{
+        teamdata.forEach(team => {
 
-    teamdata.forEach(team => {
-
-        rowhtml += ` <div class="team-card">
-                    <img src="/assets/vk.jpeg" alt="">
-                    <div class="details">
-                        <p>Team Name : ${team.team_name}</p>
-                        <p>Created At : ${team.start_date}</p>
-                        <p>Lead Name : ${team.name}</p>
-                        <p>Members : ${team.no_of_members}</p>
-                        <div class="btns">
-                            <button class="edit-team" id="edit-team-${team.team_id}">Edit</button>
-                            <button class="delete-team" id="delete-team-${team.team_id}">Delete</button>
+            rowhtml += ` <div class="team-card">
+                        <img src="/assets/vk.jpeg" alt="">
+                        <div class="details">
+                            <p>Team Name : ${team.team_name}</p>
+                            <p>Created At : ${team.start_date}</p>
+                            <p>Lead Name : ${team.name}</p>
+                            <p>Members : ${team.no_of_members}</p>
+                            <div class="btns">
+                                <button class="edit-team" id="edit-team-${team.team_id}">Edit</button>
+                                <button class="delete-team" id="delete-team-${team.team_id}">Delete</button>
+                            </div>
                         </div>
-                    </div>
-                </div>`
-    });
-
-    document.getElementById("list-of-teams").innerHTML = rowhtml;
-
-
-    teamdata.forEach(team => {
-        document.getElementById(`delete-team-${team.team_id}`).addEventListener("click", async () => {
-            let formdata = new FormData();
-            formdata.append("team_id", team.team_id)
-            await generalFetchPost('/hr/endTeam', formdata);
-            await getTeams();
+                    </div>`
+        });
+    
+        document.getElementById("list-of-teams").innerHTML = rowhtml;
+        teamdata.forEach(team => {
+            document.getElementById(`delete-team-${team.team_id}`).addEventListener("click", async () => {
+                let formdata = new FormData();
+                formdata.append("team_id", team.team_id)
+                await generalFetchPost('/hr/endTeam', formdata);
+                await getTeams();
+            })
         })
-    })
+    }
+
+
+
 
 }
 
 function showTeamInfo(team){
-    console.log(team);
+    // console.log(team);
 
-    // const div_team_info = document.createElement('div');
-    // div_team_info.style.display = 'grid';
-    // div_team_info.style.gridTemplateColumns = 'repeat(2, auto)';
-    // div_team_info.style.backgroundColor = 'white';
-    // div_team_info.style.boxShadow = '0 0 3px 3px var(--shadow)';
-    // div_team_info.style.padding = '22px';
-    // div_team_info.style.borderRadius = '20px';
-    // div_team_info.style.position = 'fixed';
-    // div_team_info.style.top = '50%';
-    // div_team_info.style.left = '50%';
-    // div_team_info.style.transform = 'translate(-50%, -50%)';
-    // div_team_info.style.alignItems = 'center';
-    // div_team_info.style.gap = '15px';
-    // div_team_info.style.width = '350px';
-    // div_team_info.style.zIndex = '100';
-    // div_team_info.style.float = 'right';
-    // div_team_info.classList.add('div-team-info');
+    const team_info = team.querySelectorAll('.details > p');
 
-    // for (const key in obj) {
-    //     // console.log(key, obj[key]);
+    // console.log(team_info);
 
-    //     const key_elem = document.createElement('span');
-    //     key_elem.innerText = key + ':';
-    //     key_elem.style.color = 'var(--l-black)';
+    const team_name = team_info[0].innerHTML.split(': ')[1];
+    const lead_name = team_info[2].innerHTML.split(': ')[1];
+
+    // console.log(lead_name);
+
+    const div_team_info = document.createElement('div');
+    div_team_info.style.display = 'grid';
+    div_team_info.style.gridTemplateColumns = 'repeat(2, auto)';
+    div_team_info.style.backgroundColor = 'white';
+    div_team_info.style.boxShadow = '0 0 3px 3px var(--shadow)';
+    div_team_info.style.padding = '22px';
+    div_team_info.style.borderRadius = '20px';
+    div_team_info.style.position = 'fixed';
+    div_team_info.style.top = '50%';
+    div_team_info.style.left = '50%';
+    div_team_info.style.transform = 'translate(-50%, -50%)';
+    div_team_info.style.alignItems = 'center';
+    div_team_info.style.gap = '15px';
+    div_team_info.style.width = 'fit_content';
+    div_team_info.style.zIndex = '100';
+    div_team_info.classList.add('div-team-info');
+
+    const lbl_team_name = document.createElement('span');
+    lbl_team_name.innerText = 'Team Name: ';
+    lbl_team_name.style.color = 'var(--l-black)';
+    
+    const span_team_name = document.createElement('span');
+    span_team_name.innerText = team_name;
+
+    const lbl_lead_name = document.createElement('span');
+    lbl_lead_name.innerText = 'Team Lead: ';
+    lbl_lead_name.style.color = 'var(--l-black)';
+    
+    const span_lead_name = document.createElement('span');
+    span_lead_name.innerText = lead_name;
+    
+    div_team_info.appendChild(lbl_team_name);
+    div_team_info.appendChild(span_team_name);
+    div_team_info.appendChild(lbl_lead_name);
+    div_team_info.appendChild(span_lead_name);
+
+    const res_arr = [
+        {
+            "id": 96,
+            "team_id": 38,
+            "emp_id": "2025development4",
+            "name": "anjali",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+        {
+            "id": 96,
+            "team_id": 38,
+            "emp_id": "2025development4",
+            "name": "anjali",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+        {
+            "id": 96,
+            "team_id": 38,
+            "emp_id": "2025development4",
+            "name": "anjali",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+        {
+            "id": 96,
+            "team_id": 38,
+            "emp_id": "2025development4",
+            "name": "anjali",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+    ];
+
+    const div_member_table = document.createElement('div');
+    div_member_table.style.display = 'grid';
+    div_member_table.style.gridTemplateColumns = 'repeat(3, auto)';
+    div_member_table.style.borderRadius = '20px';
+    div_member_table.style.alignItems = 'center';
+    div_member_table.style.width = '100%';
+    div_member_table.style.gridColumn = '1/span 2';
+    div_member_table.style.maxHeight = '300px';
+    div_member_table.style.overflow = 'auto';
+    div_member_table.style.borderBottom = '1px solid var(--l-blue)';
+    div_member_table.style.borderRadius = '15px';
+    // div_member_table.style.backgroundColor = 'var(--blue)';
+    // div_member_table.style.gap = '1px';
+
+    const lbl_emp_id = document.createElement('span');
+    lbl_emp_id.innerText = `Employee Id`;
+    lbl_emp_id.style.color = 'white';
+    lbl_emp_id.style.padding = '10px';
+    lbl_emp_id.style.backgroundColor = 'var(--blue)';
+    lbl_emp_id.style.textAlign = 'center';
+    lbl_emp_id.style.borderRadius = '15px 0 0 0';
+    lbl_emp_id.style.position = 'sticky';
+    lbl_emp_id.style.top = '0';
+    lbl_emp_id.style.width = '1fr';
+    lbl_emp_id.style.borderRight = '1px solid white';
+
+    const lbl_emp_name = document.createElement('span');
+    lbl_emp_name.innerText = `Employee Name`;
+    lbl_emp_name.style.color = 'white';
+    lbl_emp_name.style.padding = '10px';
+    lbl_emp_name.style.backgroundColor = 'var(--blue)';
+    lbl_emp_name.style.textAlign = 'center';
+    lbl_emp_name.style.position = 'sticky';
+    lbl_emp_name.style.top = '0';
+    lbl_emp_name.style.width = '1fr';
+    lbl_emp_name.style.borderRight = '1px solid white';
+
+    const lbl_emp_role = document.createElement('span');
+    lbl_emp_role.innerText = `Employee Role`;
+    lbl_emp_role.style.color = 'white';
+    lbl_emp_role.style.padding = '10px';
+    lbl_emp_role.style.backgroundColor = 'var(--blue)';
+    lbl_emp_role.style.textAlign = 'center';
+    lbl_emp_role.style.borderRadius = '0 15px 0 0';
+    lbl_emp_role.style.position = 'sticky';
+    lbl_emp_role.style.top = '0';
+    lbl_emp_role.style.width = '1fr';
+
+    div_member_table.appendChild(lbl_emp_id);
+    div_member_table.appendChild(lbl_emp_name);
+    div_member_table.appendChild(lbl_emp_role);
+
+    let last_row_emp_id;
+    let last_row_emp_role;
+
+    for (const member of res_arr) {
+        const emp_id = document.createElement('span');
+        emp_id.style.padding = '10px';
+        emp_id.style.border = '1px solid var(--l-blue)';
+        emp_id.style.textAlign = 'center';
+        // emp_id.style.backgroundColor = 'white';
+        emp_id.innerText = member.emp_id;
+        last_row_emp_id = emp_id;
+
+
+        const emp_name = document.createElement('span');
+        emp_name.style.padding = '10px';
+        emp_name.style.border = '1px solid var(--l-blue)';
+        emp_name.style.textAlign = 'center';
+        // emp_name.style.backgroundColor = 'white';
+        emp_name.innerText = member.name;
+
+
+        const emp_role = document.createElement('span');
+        emp_role.style.padding = '10px';
+        emp_role.style.border = '1px solid var(--l-blue)';
+        emp_role.style.textAlign = 'center';
+        // emp_role.style.backgroundColor = 'white';
+        emp_role.innerText = member.role;
+        last_row_emp_role = emp_role;
 
         
-    //     const val = document.createElement('span');
-    //     val.innerText = obj[key];
+        div_member_table.appendChild(emp_id);
 
-    //     // if(key == 'Status'){
-    //     //     if(obj[key] == 'Pending')
-    //     // }
-        
-    //     div_team_info.appendChild(key_elem);
-    //     div_team_info.appendChild(val);
-    // }
+        div_member_table.appendChild(emp_name);
 
-    // document.querySelectorAll(`.div-team-info`).forEach(elem=>{
-    //     document.body.removeChild(elem);
-    // });
+        div_member_table.appendChild(emp_role);
+    }
 
-    // document.body.appendChild(div_team_info);
+    last_row_emp_id.style.borderRadius = '0 0 0 15px';
+    last_row_emp_role.style.borderRadius = '0 0 15px 0';
+
+    document.querySelectorAll(`.div-team-info`).forEach(elem=>{
+        document.body.removeChild(elem);
+    });
+
+    div_team_info.appendChild(div_member_table);
+
+    const icon_close = document.createElement('span');
+    icon_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+    icon_close.style.position = 'absolute';
+    icon_close.style.top = '4px';
+    icon_close.style.cursor = 'pointer';
+    icon_close.style.right = '10px';
+    icon_close.style.fontSize = '2em';
+    icon_close.style.color = 'var(--blue)';
+
+    icon_close.addEventListener('click', function(){
+        document.body.removeChild(div_team_info);
+
+        document.querySelectorAll('body > *:not(.div-team-info)').forEach(elem=>{
+            elem.style.filter = 'blur(0)';
+            elem.style.pointerEvents = 'initial';
+            elem.style.userSelect = 'initial';
+        });
+    });
+
+    div_team_info.appendChild(icon_close);
+    document.body.appendChild(div_team_info);
+
+    document.querySelectorAll('body > *:not(.div-team-info)').forEach(elem=>{
+        elem.style.filter = 'blur(3px)';
+        elem.style.pointerEvents = 'none';
+        elem.style.userSelect = 'none';
+    });
 
 }
 

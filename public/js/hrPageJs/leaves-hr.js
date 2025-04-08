@@ -277,7 +277,7 @@ function showList(date_elem, list_of_names){
         document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem=>{
             elem.style.filter = 'blur(0)';
             elem.style.pointerEvents = 'initial';
-            elem.style.userSelect = 'default';
+            elem.style.userSelect = 'initial';
         });
 
         document.body.removeChild(document.querySelector('.div-leave-info'));
@@ -361,10 +361,10 @@ document.addEventListener("DOMContentLoaded", () => {
         let formdata = new FormData(document.getElementById("holiday-form"));
         console.log(formdata);
 
-        if (generalFetchPost('/publicHolidays', formdata)) {
+        generalFetchPost('/publicHolidays', formdata)
             document.getElementById("dashboard-calendar").classList.toggle("blured");
             document.getElementById("holiday-form-hr").style.display = "none"
-        }
+        
 
     })
 
@@ -402,7 +402,6 @@ function showLeaveInfo(obj){
     div_leave_info.style.gap = '15px';
     div_leave_info.style.width = '350px';
     div_leave_info.style.zIndex = '100';
-    div_leave_info.style.float = 'right';
     div_leave_info.classList.add('div-leave-info');
 
     const left_arrow = document.createElement('span');

@@ -45,6 +45,7 @@ input:focus {
   display: grid;
   margin: 0px;
   align-items: center;
+  background-color: var(--tab-bg);
   grid-template-columns: repeat(4, 25%);
 }
 
@@ -68,6 +69,7 @@ img {
 }
 #add_btn {
   background-color: var(--l-blue);
+  height: 50px;
   color: white;
   text-align: center;
   border: none;
@@ -100,7 +102,9 @@ img {
   pointer-events: none;
   user-select: none;
 }
-
+H1{
+  text-align: center;
+}
 h2 {
   padding: 15px;
   margin-top: 0px;

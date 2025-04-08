@@ -1,3 +1,5 @@
+// const { json } = require("body-parser");
+
 let employeeActivityParent = document.getElementById('emp-activity-list')
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -29,3 +31,24 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     })
 })
+
+let searchData = document.getElementById('filter-with-name').value
+console.log("hiii");
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById('filter-with-name').addEventListener('input',async(e)=>{
+
+        let formdata = new FormData();
+        console.log(e.target.value);
+        let str = " "
+        str += e.target.value;
+        console.log('str is', str);
+
+        formdata.append("name", str)
+
+        console.log('1111111',formdata);
+
+        let data = await generalFetchPost('/searchEmployeeeActivitiesByName',formdata)
+        console.log(data);
+    })
+})
+
