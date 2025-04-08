@@ -55,7 +55,13 @@
     font-weight: normal;
     text-decoration-thickness: 1px;
 }
-
+.link{
+    text-decoration: underline;
+    cursor: pointer;
+    color: var(--link-color);
+    font-weight: normal;
+    text-decoration-thickness: 1px;
+}
 .documents .div-inner-block span.status-active{
     background-color: var(--green);
     /* border: 1px solid var(--l-blue); */
