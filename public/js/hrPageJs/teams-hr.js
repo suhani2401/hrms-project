@@ -29,13 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("teams-main").classList.toggle("blured")
         document.getElementById("add-team-div").style.display = "none";
     })
-    // for (let i = 1; i < 6; i++) {
-    //     document.getElementById(`edit-team-${i}`).addEventListener("click", () => {
-    //         document.getElementById("teams-main").classList.toggle("blured")
-    //         document.getElementById("add-team-div").style.display = "block";
-    //     })
-
-    // }
 
     document.getElementById("create-team").addEventListener("click", () => {
         getTeams();
@@ -43,18 +36,27 @@ document.addEventListener("DOMContentLoaded", () => {
         generalFetchPost("/hr/newTeam", formdata);
         document.getElementById("teams-main").classList.toggle("blured")
         document.getElementById("add-team-div").style.display = "none";
-    })
+    });   
+    
+});
 
-    async function getTeams() {
-        console.log("here");
-        
-        let teamdata = await generalFetch("/hr/teams");
-        createHTMLofTeams(teamdata)
-    }
-    // console.log(teamdata);
+async function getTeams() {
+    // console.log("here");
+    
+    let teamdata = await generalFetch("/hr/teams");
+    createHTMLofTeams(teamdata);
 
-
-
+    document.querySelectorAll('.team-card > img, .team-card > .details > p').forEach(card=>{
+        card.addEventListener('click', function(){
+            if(card.outerHTML.startsWith('<p>')){
+                showTeamInfo(card.parentNode.parentNode);
+            }
+            else{
+                showTeamInfo(card.parentElement);
+            }
+        });
+    });
+}
 
 function createHTMLofTeams(teamdata) {
     console.log("here");
@@ -92,7 +94,53 @@ function createHTMLofTeams(teamdata) {
 
 }
 
-})  
+function showTeamInfo(team){
+    console.log(team);
+
+    // const div_team_info = document.createElement('div');
+    // div_team_info.style.display = 'grid';
+    // div_team_info.style.gridTemplateColumns = 'repeat(2, auto)';
+    // div_team_info.style.backgroundColor = 'white';
+    // div_team_info.style.boxShadow = '0 0 3px 3px var(--shadow)';
+    // div_team_info.style.padding = '22px';
+    // div_team_info.style.borderRadius = '20px';
+    // div_team_info.style.position = 'fixed';
+    // div_team_info.style.top = '50%';
+    // div_team_info.style.left = '50%';
+    // div_team_info.style.transform = 'translate(-50%, -50%)';
+    // div_team_info.style.alignItems = 'center';
+    // div_team_info.style.gap = '15px';
+    // div_team_info.style.width = '350px';
+    // div_team_info.style.zIndex = '100';
+    // div_team_info.style.float = 'right';
+    // div_team_info.classList.add('div-team-info');
+
+    // for (const key in obj) {
+    //     // console.log(key, obj[key]);
+
+    //     const key_elem = document.createElement('span');
+    //     key_elem.innerText = key + ':';
+    //     key_elem.style.color = 'var(--l-black)';
+
+        
+    //     const val = document.createElement('span');
+    //     val.innerText = obj[key];
+
+    //     // if(key == 'Status'){
+    //     //     if(obj[key] == 'Pending')
+    //     // }
+        
+    //     div_team_info.appendChild(key_elem);
+    //     div_team_info.appendChild(val);
+    // }
+
+    // document.querySelectorAll(`.div-team-info`).forEach(elem=>{
+    //     document.body.removeChild(elem);
+    // });
+
+    // document.body.appendChild(div_team_info);
+
+}
 
 function removeField(button) {
     const fieldContainer = button.parentElement;
@@ -104,12 +152,11 @@ function addMember() {
 
     console.log(memdiv);
 
-    const newTeam = `   <div id="dynamic-field">
+    const newTeam = `<div id="dynamic-field">
         <input type="text" name="member_emp_id[]" id="member_id" placeholder="Employee ID">
         <input type="text" name="member_name[]" id="member_name" placeholder="Member Name">
         <input type="text" name="role[]" id="role" placeholder="Member Role">
         <button type="button" class="remove-button" onclick="removeField(this)"><i class="fa-solid fa-minus" style="color: white;"></i></button>
-
         </div> `
 
     memdiv.insertAdjacentHTML('beforeend', newTeam);
