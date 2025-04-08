@@ -7,7 +7,7 @@ const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd order by user_id desc`;
+    let getDataQuery = `select * from employee_bd where is_employee is null order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
 
@@ -19,6 +19,50 @@ const listData = async (req, res) => {
     sendResponse(res, 500, "list data not retreived", error);
   }
 };
+
+//onboarded employees
+const listEmployee = async (req, res) => {
+  try {
+    console.log("hr list");
+
+    let getDataQuery = `select * from employee_bd where is_employee = 1 order by user_id desc`;
+
+    let [result, index] = await db.query(getDataQuery);
+
+    // console.log(result);
+    sendResponse(res, 200, "list data of pending state", result);
+  } catch (error) {
+    // console.log(error);
+
+    sendResponse(res, 500, "list data not retreived", error);
+  }
+};
+
+const permissionEdit = async (req, res) => {
+  try {
+    console.log(req.body);
+
+    const batch_time = (req.body.batch_time == "--Select Batch--") ? null : req.body.batch_time;
+    console.log(batch_time);
+
+    let allowed_wfh = '';
+    if (req.body.WFH_allow == 'No') { allowed_wfh = 0 }
+    else if (req.body.WFH_allow == 'Yes') { allowed_wfh = 1 }
+    else { allowed_wfh = null }
+    console.log(allowed_wfh);
+    
+    let UpdatePermissionQuery = `update employee_bd set batch = '${batch_time}', allowed_wfh = ${allowed_wfh} where email = '${req.body.email}'`;
+
+    let [result, index] = await db.query(UpdatePermissionQuery);
+
+    // console.log(result);
+    sendResponse(res, 200, "list data of pending state", result);
+  } catch (error) {
+    // console.log(error);
+
+    sendResponse(res, 500, "list data not retreived", error);
+  }
+}
 
 // search filter with name 
 
@@ -59,7 +103,7 @@ const updateOnboard = async (req, res) => {
   console.log(user_id);
   try {
 
-    let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}' where user_id = '${user_id}'`;
+    let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}', is_employee=1 where user_id = '${user_id}'`;
     let [result, index] = await db.query(updateQuery);
     
     let insertDocs = `insert into employee_documents(user_id)  values(${req.body.user_id})` ;
@@ -303,6 +347,8 @@ const setData = async (req, res) => {
 
 module.exports = {
   listData,
+  listEmployee,
+  permissionEdit,
   onReject,
   onboardForm,
   updateOnboard,
