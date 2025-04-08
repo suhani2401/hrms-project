@@ -218,6 +218,8 @@ async function resetPassword(req, res) {
 
     let password = req.body.password;
 
+    let query = `update employee_bd set is_employee = 1`;
+
     //generating the bcrypt password
     const saltRounds = 10;
     const hashPassword = bcrypt.hashSync(password, saltRounds);
@@ -225,7 +227,7 @@ async function resetPassword(req, res) {
     console.log("hash password: ", hashPassword);
 
     let sql1 = `update  employee_bd set password="${hashPassword}" where email="${email}"`;
-
+    await db.query(query);
     let [result1, index1] = await db.query(sql1);
 
     console.log(result1);
@@ -381,10 +383,10 @@ async function submitLeave(req, res) {
     let user_id = req.cookies.user_id;
     // let user_id="43";
 
-    let { leave_type, leave_reason, leave_date, is_half } = req.body;
+    let { leave_type, leave_reason, date, half } = req.body;
 
     let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,leave_date,is_half) values 
-    ("${user_id}","${leave_type}","${leave_reason}","${leave_date}","${is_half}")`;
+    ("${user_id}","${leave_type}","${leave_reason}","${date}","${half}")`;
 
     let [result2, index2] = await db.query(sql);
     console.log("data inserted into leave table: ", result2);
@@ -414,15 +416,8 @@ async function submitExpense(req, res) {
 
     console.log("Data from expense form: ", req.body);
 
-    let {
-      title,
-      category,
-      description,
-      amount,
-      bill_date,
-      payment_method,
-      approve_status,
-    } = req.body;
+    let { title, category, description, amount, bill_date, payment_method } =
+      req.body;
 
     let path = req.file.path.split("/");
     console.log("new path: ", path);
@@ -430,8 +425,8 @@ async function submitExpense(req, res) {
     let expenseFilePath = path.join("/");
     console.log("new path: ", expenseFilePath);
 
-    let sql2 = `insert into employee_expenses (user_id,title,category,description,amount,bill_date,payment_method,approve_status,expenseFile) 
-    values ("${user_id}","${title}","${category}","${description}","${amount}","${bill_date}","${payment_method}","${approve_status}","${expenseFilePath}")`;
+    let sql2 = `insert into employee_expenses (user_id,title,category,description,amount,bill_date,payment_method,expenseFile) 
+    values ("${user_id}","${title}","${category}","${description}","${amount}","${bill_date}","${payment_method}","${expenseFilePath}")`;
 
     let [result2, index2] = await db.query(sql2);
 
@@ -495,12 +490,12 @@ async function getFile(req, res) {
 async function fetchProfileData(req, res, next) {
   // let email = req.cookies.userId;
   let user_id = req.cookies.user_id;
-  // let user_id=1;
+  // let user_id=83;
   let company_relations_sql = `SELECT batch,dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = ${user_id} `;
 
-  let work_duration_sql = `SELECT TIMESTAMPDIFF(YEAR, dob, CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, dob, CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(dob, INTERVAL TIMESTAMPDIFF(YEAR, dob, CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
+  let work_duration_sql = `SELECT TIMESTAMPDIFF(YEAR, joining_date  , CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, joining_date , CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(joining_date  , INTERVAL TIMESTAMPDIFF(YEAR, joining_date , CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
 
-  let basic_info_sql = `SELECT cur_status,fname,lname,emp_id,email,gender,DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB,marital_status,is_employee,allowed_wfh FROM employee_bd  WHERE user_id = ${user_id} `;
+  let basic_info_sql = `SELECT is_employee,bio,fname,lname,emp_id,email,gender,DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB , DATE_FORMAT(dob, '%Y-%m-%d') as editDob ,marital_status,is_employee,allowed_wfh FROM employee_bd  WHERE user_id = ${user_id} `;
 
   let contact_info_sql = `SELECT * FROM employee_bd WHERE user_id=${user_id}`;
 
@@ -513,14 +508,14 @@ async function fetchProfileData(req, res, next) {
   const [contact_info] = await db.query(contact_info_sql);
   const [document] = await db.query(document_sql);
   const [social_network] = await db.query(social_network_sql);
-  console.log(
-    basic_info,
-    company_relations,
-    work_duration,
-    contact_info,
-    document,
-    social_network
-  );
+  // console.log(
+  //   basic_info,
+  //   company_relations,
+  //   work_duration,
+  //   contact_info,
+  //   document,
+  //   social_network
+  // );
 
   // return sendResponse(res, 200, "profile data..",{basic_info:basic_info,company_relations:company_relations,work_duration:work_duration,contact_info:contact_info,document:document,social_network:social_network});
   return sendResponse(res, 200, "profile data..", {
@@ -536,14 +531,14 @@ async function fetchProfileData(req, res, next) {
 async function editProfile(req, res) {
   try {
     console.log("inside edit  profile..");
-    // let user_id = req.cookies.user_id;
-    let user_id = 6;
+    let user_id = req.cookies.user_id;
+    // let user_id = ;
     const {
       fname,
       lname,
       dob,
       marital_status,
-      email,
+
       gender,
       bio,
       address,
@@ -561,29 +556,33 @@ async function editProfile(req, res) {
       pf_number,
       esic_number,
       aadhar_password,
+
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
 
+
+
     //updating basic info................................................
-    let update_basic_info = `UPDATE employee_bd SET fname=?,lname=?,dob=?,marital_status=?,email=?,gender=?,bio=? WHERE user_id=${user_id}`;
+    let update_basic_info = `UPDATE employee_bd SET fname=?,lname=?,dob=?,marital_status=?,gender=?,bio=? WHERE user_id=${user_id}`;
     await db.query(update_basic_info, [
       fname,
       lname,
       dob,
       marital_status,
-      email,
+
       gender,
       bio,
     ]);
     console.log(`basic info updated`);
 
     //updating contact info...............................................
-    let update_contact_info = `UPDATE employee_bd SET address=?,phone=?,emergency_phone=?,emergency_contact_person=? WHERE user_id=${user_id}`;
+    let update_contact_info = `UPDATE employee_bd SET address=?,phone=?,emergency_phone=?,permanent_address=?,emergency_contact_person=? WHERE user_id=${user_id}`;
     await db.query(update_contact_info, [
       address,
       phone,
       emergency_phone,
       emergency_contact_person,
+      permanent_address,
     ]);
     console.log(`contact info updated`);
 
@@ -617,7 +616,8 @@ async function editProfile(req, res) {
         ]);
       }
     }
-
+    console.log("social updated...");
+    // console.log(req.files);
     //updating documents...............................................
 
     let documents_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}`;
@@ -640,6 +640,8 @@ async function editProfile(req, res) {
     ) {
       //nothing to do
     } else {
+
+
       // all fields are required from user side
       // send other fields in hidden
 
@@ -660,28 +662,98 @@ async function editProfile(req, res) {
           req.files.voter_id_file[0].filename,
           req.files.school_leaving_file[0].filename,
           req.files.marksheet_file[0].filename,
+
         ]);
         console.log(`documents updated`);
       } else {
-        let insert_document_sql = `INSERT INTO employee_documents (user_id,driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
-        await db.query(insert_document_sql, [
-          user_id,
-          driving_license_number,
-          pan_number,
-          voterid_number,
-          uan_number,
-          pf_number,
-          esic_number,
-          aadhar_password,
-          req.files.driving_license_file[0].filename,
-          req.files.pan_file[0].filename,
-          req.files.aadhar_file[0].filename,
-          req.files.voter_id_file[0].filename,
-          req.files.school_leaving_file[0].filename,
-          req.files.marksheet_file[0].filename,
-        ]);
-        console.log(`documents inserted`);
+        dl_file = req.files.driving_license_file[0].path;
       }
+      console.log("dilufile : ", dl_file);
+      ///////////////////////////////////////////////////////////////////////////
+      if (req.files.pan_file == undefined) {
+        pan_file = documents[0].pan_file;
+      } else {
+        pan_file = req.files.pan_file[0].path;
+      }
+      console.log("panfile : ", pan_file);
+      //////////////////////////////////////////////////////////////
+      if (req.files.aadhar_file == undefined) {
+        aadhar_file = documents[0].aadhar_file;
+      } else {
+        aadhar_file = req.files.aadhar_file[0].path;
+      }
+      console.log("aadhar_file : ", aadhar_file);
+      ////////////////////////////////////////////////////////////////////////
+      if (req.files.voter_id_file == undefined) {
+        voter_id_file = documents[0].voter_id_file;
+      } else {
+        voter_id_file = req.files.voter_id_file[0].path;
+      }
+      console.log("voter_id_file : ", voter_id_file);
+      ////////////////////////////////////////////////////////////////////
+      if (req.files.school_leaving_file == undefined) {
+        school_leaving_file = documents[0].school_leaving_file;
+      } else {
+        school_leaving_file = req.files.school_leaving_file[0].path;
+      }
+      console.log("school_leaving_file : ", school_leaving_file);
+      ///////////////////////////////////////////////////////////////////////////
+
+      if (req.files.marksheet_file == undefined) {
+        marksheet_file = documents[0].marksheet_file;
+      } else {
+        marksheet_file = req.files.marksheet_file[0].path;
+      }
+      console.log("marksheet_file : ", marksheet_file);
+
+      ///////////////////////////////////////////////////////////////////////////
+
+      if (req.files.profile_pic == undefined) {
+        profile_pic = documents[0].profile_pic;
+      } else {
+        profile_pic = req.files.profile_pic[0].path;
+      }
+      console.log("profile_pic : ", profile_pic);
+
+      await db.query(update_document_sql, [
+        driving_license_number,
+        pan_number,
+        voterid_number,
+        uan_number,
+        pf_number,
+        esic_number,
+        aadhar_password,
+        // req.files.profile_pic[0].path,
+        dl_file,
+        pan_file,
+        aadhar_file,
+        voter_id_file,
+        school_leaving_file,
+        marksheet_file,
+        aadhar_number,
+        profile_pic,
+      ]);
+      console.log(`documents updated`);
+    // } else {
+    //   let insert_document_sql = `INSERT INTO employee_documents (user_id,driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+    //   await db.query(insert_document_sql, [
+    //     user_id,
+    //     driving_license_number,
+    //     pan_number,
+    //     voterid_number,
+    //     uan_number,
+    //     pf_number,
+    //     esic_number,
+    //     aadhar_password,
+    //     req.files.driving_license_file[0].filename,
+    //     req.files.pan_file[0].filename,
+    //     req.files.aadhar_file[0].filename,
+    //     req.files.voter_id_file[0].filename,
+    //     req.files.school_leaving_file[0].filename,
+    //     req.files.marksheet_file[0].filename,
+    //   ]);
+    //   console.log(`documents inserted`);
+      // }
     }
 
     return sendResponse(res, 200, "profile info updated ");
@@ -830,11 +902,14 @@ async function getExpense(req, res) {
 
   let user_id = req.cookies.user_id;
   console.log(user_id);
-  let sql = `select * from employee_expenses where user_id=${user_id} `;
-  let [result, index] = await db.query(sql);
-  console.log(" employee expenses:", result);
+  let sql=`select * from employee_expenses where user_id=${user_id} `;
+  let [result,index]=await db.query(sql);
+  console.log(" employee expenses:",result);
 
-  return sendResponse(res, 200, "leaves", result);
+  return sendResponse(res,200,"leaves",result)
+
+
+  
 }
 
 async function getAttendance(req, res) {
@@ -867,7 +942,7 @@ async function getAttendance(req, res) {
 
   // ------------------------   for checkin  -------------------------------------------------
 
-  let sql1 = `SELECT employee_bd.user_id, employee_bd.fname, employee_checkin.checkin_time
+  let sql1=`SELECT employee_bd.user_id, employee_bd.fname, employee_checkin.checkin_time
             FROM employee_bd
             INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
             WHERE DATE(employee_checkin.checkin_time) = Date(now()); `;
@@ -884,8 +959,9 @@ async function getAttendance(req, res) {
 
   var leave_arr = [];
 
-  for (i = 0; i < Rsql21.length; i++) {
-    let sql22 = `select employee_bd.fname,employee_checkin.checkout_time
+              for(i=0;i<Rsql21.length;i++){
+              
+                let sql22=`select employee_bd.fname,employee_checkin.checkout_time
                 from employee_checkin
                 inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
                 WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
@@ -911,9 +987,10 @@ async function getAttendance(req, res) {
     // current date
     let [rsql32, index32] = await db.query(sql32);
 
-    if (rsql31.length == 0 && rsql32.length == 0) {
-      // console.log("inside...");
-      let sql33 = `SELECT employee_bd.user_id, employee_bd.fname, employee_checkin.checkout_time
+        if(rsql31.length==0 && rsql32.length==0){
+
+          // console.log("inside...");
+          let sql33=`SELECT employee_bd.user_id, employee_bd.fname, employee_checkin.checkout_time
                       FROM employee_bd
                     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
                     WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;

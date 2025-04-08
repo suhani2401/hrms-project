@@ -9,6 +9,10 @@ exports.filterExpensesByType = async(req,res)=>{
         let sql = `select * from employee_expenses where user_id = ${userId} and title like '%${expenseType}%' order by bill_date desc;`
         // console.log(sql);
         let [expenseTypeResult] = await conn.query(sql)
+
+        if(expenseTypeResult.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
         return sendResponse(res,200,"Expense Type filtered Scuccessfully",expenseTypeResult)
     } catch (error) {
         return sendResponse(res,500,"Internal Server Error")
@@ -28,6 +32,7 @@ exports.filterExpenseByStatus = async(req,res)=>{
         }
         console.log(sql);
         let [expenseStatusResult] = await conn.query(sql)
+
         if(expenseStatusResult.length == 0){
             return sendResponse(res,200,"No Record Found")
         }
@@ -38,8 +43,135 @@ exports.filterExpenseByStatus = async(req,res)=>{
 }
 
 exports.filterExpenseByBillDate = async(req,res)=>{
+    const {userId, dateSearch,from_date,to_date} = req.body;
+    console.log(userId,dateSearch,from_date,to_date);
     try {
-        return sendResponse(res,200,"Expense By Bill Date filtered Scuccessfully")
+        let sql ;
+        if(dateSearch == 'today'){
+            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) = curdate();`
+        }
+        else if(dateSearch == 'yesterday'){
+            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) = date(adddate(now(),interval -1 day)) order by bill_date desc;`
+        }
+        else if(dateSearch == 'last 7 days')[
+            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) >= date(adddate(now(),interval -7 day)) order by bill_date desc;`
+        ]
+        else if(dateSearch == 'last 30 days'){
+            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) >= date(adddate(now(),interval -30 day)) order by bill_date desc;`
+        }
+        else if(dateSearch == 'this month'){
+            sql = `select * from employee_expenses where user_id = ${userId} and month(bill_date) = month(now());`
+        }
+        else if(dateSearch == 'last month'){
+            sql = `select * from employee_expenses where user_id = ${userId} and month(bill_date) = month(adddate(now(), interval -1 month)) order by bill_date desc;`
+        }
+        else{
+            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) between '${from_date}' and '${to_date}' order by bill_date desc;`
+        }
+        // console.log(sql);
+        let[expenseBillResult] = await conn.query(sql)
+
+        if(expenseBillResult.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
+        return sendResponse(res,200,"Expense By Bill Date filtered Scuccessfully",expenseBillResult)
+    } catch (error) {
+        return sendResponse(res,500,"Internal Server Error")
+    }
+}
+
+/*-----------------------------Sorting Section of Filter Expense----------------------------- */
+exports.expenseTypeSorting = async(req,res)=>{
+    const {userId,inputFlag} = req.body;
+    console.log(userId,inputFlag);
+    try {
+        let sql;
+        //input flag will come from button id.
+        if(inputFlag == 0){
+            sql = `select * from employee_expenses where user_id = ${userId} order by title;`
+        }
+        else{
+            sql = `select * from employee_expenses where user_id = ${userId} order by title desc;`
+        }
+        // console.log(sql);
+        let [expenseTypeSortingResult] = await conn.query(sql)
+
+        if(expenseTypeSortingResult.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
+        return sendResponse(res,200,"Expense Sorting By Type Successfully",expenseTypeSortingResult)
+    } catch (error) {
+        return sendResponse(res,500,"Internal Server Error")
+    }
+}
+
+exports.expenseCategorySorting = async(req,res)=>{
+    const {userId,inputFlag} = req.body;
+    console.log(userId,inputFlag);
+    try {
+        let sql;
+        //input flag will come from button id.
+        if(inputFlag == 0){
+            sql = `select * from employee_expenses where user_id = ${userId} order by category;`
+        }
+        else{
+            sql = `select * from employee_expenses where user_id = ${userId} order by category desc;`
+        }
+        console.log(sql);
+        let [expenseCatSortingResult] = await conn.query(sql)
+        
+        if(expenseCatSortingResult.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
+        return sendResponse(res,200,"Expense Sorting By Category Successfully",expenseCatSortingResult)
+    } catch (error) {
+        return sendResponse(res,500,"Internal Server Error")
+    }
+}
+
+exports.expenseAmountSorting = async(req,res)=>{
+    const {userId,inputFlag} = req.body;
+    console.log(userId,inputFlag);
+    try {
+        let sql;
+        //input flag will come from button id.
+        if(inputFlag == 0){
+            sql = `select * from employee_expenses where user_id = ${userId} order by amount + 0 ;`
+        }
+        else{
+            sql = `select * from employee_expenses where user_id = ${userId} order by amount + 0 desc;`
+        }
+        // console.log(sql);
+        let [expenseAmountSortingResult] = await conn.query(sql)
+        
+        if(expenseAmountSortingResult.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
+        return sendResponse(res,200,"Expense Sorting By Amount Successfully",expenseAmountSortingResult)
+    } catch (error) {
+        return sendResponse(res,500,"Internal Server Error")
+    }
+}
+
+exports.expenseBillSorting = async(req,res)=>{
+    const {userId,inputFlag} = req.body;
+    console.log(userId,inputFlag);
+    try {
+        let sql;
+        //input flag will come from button id.
+        if(inputFlag == 0){
+            sql = `select * from employee_expenses where user_id = ${userId} order by bill_date;`
+        }
+        else{
+            sql = `select * from employee_expenses where user_id = ${userId} order by bill_date desc;`
+        }
+        // console.log(sql);
+        let [expenseBillSortingResult] = await conn.query(sql)
+        
+        if(expenseBillSortingResult.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
+        return sendResponse(res,200,"Expense Sorting By Bill Date Successfully",expenseBillSortingResult)
     } catch (error) {
         return sendResponse(res,500,"Internal Server Error")
     }

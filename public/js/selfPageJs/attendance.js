@@ -54,7 +54,6 @@ async function loadAttendanceData(page) {
         }
 
         const result = await getData('/emp/attendance', {
-            userId: 1,
             dateDuration: '01/03/2025 - 03/04/2025',
             currentPage: page
         });
@@ -73,7 +72,7 @@ async function loadAttendanceData(page) {
         let employeeStatsParent = document.getElementById('attendance-emp-status-tab');
 
         employeeStatsParent.innerHTML = `
-            <div class="days">
+            <div class="days">               
                 <div class="attendance-status">
                     <span class="status-name">Days</span>
                     <span class="status-count">${employeeStats.attendance}</span>
@@ -123,6 +122,7 @@ async function loadAttendanceData(page) {
         while (table.rows.length > 1) {
             table.deleteRow(1);
         }
+        
 
         info.forEach(ele => {
             const tr = document.createElement('tr');
@@ -148,6 +148,19 @@ async function loadAttendanceData(page) {
                 table.appendChild(tr);
             }
         });
+
+        
+        //border radius in last row
+        const last_tr = table.lastElementChild;
+        // console.log('lastchild', last_tr);
+
+        const first_td = last_tr.firstElementChild;
+        first_td.style.borderRadius = "0 0 0 10px";
+
+        const last_td = last_tr.lastElementChild;
+        last_td.style.borderRadius = "0 0 10px 0"
+
+
 
         // Update pagination
         let paginationDiv = document.querySelector('.pagination');

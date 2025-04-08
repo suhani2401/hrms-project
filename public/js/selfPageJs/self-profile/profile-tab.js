@@ -1,3 +1,4 @@
+
 const basic_info = document.querySelector('.basic-info');
 const company_relations = document.querySelector('.company-relations');
 const contact_info = document.querySelector('.contact-info');
@@ -111,7 +112,7 @@ tab_social_network.addEventListener('click', function(){
 document.addEventListener('DOMContentLoaded',async()=>{
     const data = await generalFetch("/fetchProfileData");
     console.log(data.company_relations[0]);
-    generateBasic(data.basic_info[0]);
+    generateBasic(data.basic_info[0],data.document[0]);
     generateCompanyRelation(data.company_relations[0],data.work_duration[0])
     generateContactInfo(data.contact_info[0])
     generateDocuments(data.document[0])
@@ -119,10 +120,13 @@ document.addEventListener('DOMContentLoaded',async()=>{
     
 })
 
-function generateBasic(data){
+function generateBasic(data,photo){
+    console.log(photo);
+    
     let rowhtml = ``
     rowhtml += ` <div class="div-left">
-        <img src="/assets/pexels-bess-hamiti-83687-36487.jpg" alt="Profile" />
+        <img id="profile_pic" alt="Profile" src="/assets/user_icon.png"
+         />
         <span class="span-edit-profile"><i class="fa-solid fa-pencil"></i> Edit Profile</span>
         <span class="btn-resign" id="resign">Apply for Resignation</span>
     </div>
@@ -160,7 +164,7 @@ function generateBasic(data){
 
         <div class="div-inner-block">
             <span class="title">Status: </span>
-            <span class="value span-status status-active"><i class="fa-solid fa-check"></i>${data.cur_status}</span>
+            <span class="value span-status status-active"><i class="fa-solid fa-check"></i>${data.is_employee == 1 ? "Active" : "Inactive"}</span>
         </div>
 
         <div class="div-inner-block">
@@ -175,9 +179,21 @@ document.getElementById("basic-info").innerHTML = rowhtml;
 
 document.querySelector('.span-edit-profile').addEventListener('click', function(){
     window.location.href = './edit-profile';
+    
 });
+if(photo.profile_pic){
+    document.getElementById("profile_pic").setAttribute("src",photo.profile_pic.substring(6))
+}   
 
-document.getElementById("resign").addEventListener("click",()=>{
+document.getElementById("resign").addEventListener("click",async()=>{
+   const data  = await generalFetch('/getInfoResignation');
+   console.log(data);
+   
+    document.getElementById("emp_id").value = data[0].emp_id;
+    document.getElementById("emp_name").value = data[0].fname;
+    document.getElementById("contact").value = data[0].phone;
+    document.getElementById("email").value = data[0].email;
+    // document.getElementById("emp_id").value = data[0].emp_id;
     document.getElementById("user-profile").classList.toggle("blured");
     document.getElementById("resignation-form").style.display = "block";
     
@@ -289,42 +305,151 @@ function generateDocuments(data){
     </div>
 
     <div class="div-inner-block">
-        <span class="title">Driving License: </span>
-        <span class="value span-driving-license">${data.driving_license_file}</span>
+        <span class="title">Driving License: </span> 
+        <span class="value span-driving-license link"  id="dl-span">        <div id="dl_link">  <a  class="link" id="dl_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">PAN ID: </span>
-        <span class="value span-pan-id link">${data.pan_file}</span>
+        <span class="value span-pan-id link"  id="pan-span">          <div id="pan_link">  <a  class="link" id="pan_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">Aadhar ID: </span>
-        <span class="value span-aadhar-id link">${data.aadhar_file}</span>
+        <span class="value span-aadhar-id link" id="aadhar-span">        <div id="aadhar_link">  <a  class="link" id="aadhar_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">Voter ID: </span>
-        <span class="value span-voter-id link">${data.voter_id_file}</span>
+        <span class="value span-voter-id link"  id="voter-span">        <div id="voter_link">  <a  class="link" id="voter_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">School Leaving Certificate: </span>
-        <span class="value span-school-leaving-certi link">${data.school_leaving_file}</span>
+        <span class="value span-school-leaving-certi link"  id="leaving-span">        <div id="leaving_link">  <a  class="link" id="leaving_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">Marksheet: </span>
-        <span class="value span-marksheet link">${data.marksheet_file}</span>
+        <span class="value span-marksheet link" id="marksheet-span">         <div id="marksheet_link">  <a  class="link" id="marksheet_pdf">MyPDF</a></div>
+</span>
     </div>
     `
 
     document.getElementById("documents").innerHTML = html
+
+
+    if (data.marksheet_file === "-" || !data.marksheet_file) {
+        document.getElementById("marksheet_link").style.display = "none";
+        document.getElementById("marksheet-span").innerHTML = "-";
+        document.getElementById("marksheet-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("marksheet_pdf").addEventListener("click", () => {
+            window.open(data.marksheet_file.substring(6));
+            return false;
+        })
+    }
+
+
+    if (data.driving_license_file === "-" || !data.driving_license_file) {
+        document.getElementById("dl_link").style.display = "none";
+        document.getElementById("dl-span").innerHTML = "-";
+        document.getElementById("dl-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("dl_pdf").addEventListener("click", () => {
+            window.open(data.driving_license_file.substring(6));
+            return false;
+        })
+    }
+
+
+    if (data.pan_file === "-" || !data.pan_file) {
+        document.getElementById("pan_link").style.display = "none";
+        document.getElementById("pan-span").innerHTML = "-";
+        document.getElementById("pan-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("pan_pdf").addEventListener("click", () => {
+            window.open(data.pan_file.substring(6));
+            return false;
+        })
+    }
+
+
+    if (data.aadhar_file === "-" || !data.aadhar_file) {
+        document.getElementById("aadhar_link").style.display = "none";
+        document.getElementById("aadhar-span").innerHTML = "-";
+        document.getElementById("aadhar-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("aadhar_pdf").addEventListener("click", () => {
+            window.open(data.aadhar_file.substring(6));
+            return false;
+        })
+    }
+
+
+    if (data.voter_file === "-" || !data.voter_file) {
+        document.getElementById("voter_link").style.display = "none";
+        document.getElementById("voter-span").innerHTML = "-";
+        document.getElementById("voter-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("voter_pdf").addEventListener("click", () => {
+            window.open(data.voter_file.substring(6));
+            return false;
+        })
+    }
+
+    if (data.school_leaving_file === "-" || !data.school_leaving_file) {
+        document.getElementById("leaving_link").style.display = "none";
+        document.getElementById("leaving-span").innerHTML = "-";
+        document.getElementById("leaving-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("leaving_pdf").addEventListener("click", () => {
+            window.open(data.school_leaving_file.substring(6));
+            return false;
+        })
+    }
 }
 
 function socialNetwork(data){
-let html = ``
-html+= ` <div class="div-inner-block">
+
+let html = ``;
+if(data.slack_username === "-" || !data.slack_username){
+    html+= ` <div class="div-inner-block">
+    <span class="title">Slack: </span>
+    <span class="value span-slack">-</span>
+</div>
+
+<div class="div-inner-block">
+    <span class="title">Facebook: </span>
+    <span class="value span-facebook">-</span>
+</div>
+
+<div class="div-inner-block">
+    <span class="title">Twitter: </span>
+    <span class="value span-twitter">-</span>
+</div>
+
+<div class="div-inner-block">
+    <span class="title">LinkedIn: </span>
+    <span class="value span-linked-in">-</span>
+</div>
+`
+
+
+document.getElementById('social-network').innerHTML = html
+}else{
+    html+= ` <div class="div-inner-block">
         <span class="title">Slack: </span>
         <span class="value span-slack">${data.slack_username}</span>
     </div>
@@ -346,3 +471,18 @@ html+= ` <div class="div-inner-block">
     `
     document.getElementById('social-network').innerHTML = html
 }
+
+}
+
+
+
+
+
+document.getElementById('submit').addEventListener("click",async()=>{
+    let formdata = new FormData(document.getElementById("resignation"));
+    await generalFetchPost('/resign',formdata);
+        document.getElementById("user-profile").classList.toggle("blured");
+        document.getElementById("resignation-form").style.display = "none";
+        location.href = "/emp/profile"
+        
+})

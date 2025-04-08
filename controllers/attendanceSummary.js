@@ -6,7 +6,9 @@ exports.attendanceSummary = async(req, res) => {
 
     try{
 
-        const { userId } = req.body.data;
+        // const { userId } = req.body.data;
+        console.log(req.body);
+        const userId = parseInt(req.cookies.user_id);
         
         const d = new Date();
         const date = d.getDate();
@@ -14,6 +16,7 @@ exports.attendanceSummary = async(req, res) => {
         const year = d.getFullYear();
 
         const { dateDuration } = req.body.data;
+        console.log(dateDuration);
         
         const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
         const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
@@ -40,21 +43,21 @@ exports.attendanceSummary = async(req, res) => {
         
         //leave count till current date for current month
         const leaveCountQuery = `SELECT COUNT(*) AS leaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND is_half = 0`
+                                WHERE user_id = ${userId} AND leave_date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND is_half = 0`
 
         const [leaveCountResult] = await db.query(leaveCountQuery);
         const leaveCount = leaveCountResult[0]?.leaveCount;
 
         //half day leave count 
         const halfDayLeaveCountQuery = `SELECT COUNT(*) AS halfLeaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND is_half = 1`
+                                WHERE user_id = ${userId} AND leave_date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND is_half = 1`
 
         const [halfDayLeaveCountResult] = await db.query(halfDayLeaveCountQuery);                        
         const halfDayLeaveCount = halfDayLeaveCountResult[0]?.halfLeaveCount;
 
         //unpaid leave count for total office hours 
         const unpaidLeaveCountQuery = `SELECT COUNT(*) AS unpaidLeaveCount FROM employee_leaves 
-                                        WHERE user_id = ${userId} AND date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND leave_type = 'UPL';`
+                                        WHERE user_id = ${userId} AND leave_date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND leave_type = 'UPL';`
 
         const [unpaidLeaveCountResult] = await db.query(unpaidLeaveCountQuery);
         const unpaidLeaveCount = unpaidLeaveCountResult[0]?.unpaidLeaveCount;
@@ -263,6 +266,9 @@ exports.attendanceSummary = async(req, res) => {
         const endIndex = (currentPage * 5)
 
         const currentData = result.slice(startIndex, endIndex)
+        console.log("current data", currentData);
+
+        console.log("total Pages: ", totalPages);
 
         sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages });
 

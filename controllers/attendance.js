@@ -6,10 +6,8 @@ exports.attendance = async(req, res) => {
 
     try{
 
-        console.log("attendace: ",req.cookies);
-
-        const {userId} = req.params;
-
+        const userId = parseInt(req.cookies.user_id);
+ 
         const d = new Date();
         const date = d.getDate();
         const month = d.getMonth()+1;
@@ -23,7 +21,6 @@ exports.attendance = async(req, res) => {
                                     order by dayList DESC` 
         
         const [checkInOutDiffResult] = await db.query(checkInOutDiffQuery);
-        console.log(checkInOutDiffResult);
 
         //break-in time and break-out time difference in minute day vise 
         const breakInOutDIffQuery = `SELECT DAY(breakin_time) AS dayList, CONCAT(sum(hour(timediff(breakout_time,breakin_time)))*60 +
@@ -37,14 +34,14 @@ exports.attendance = async(req, res) => {
         const [breakInOutDiffResult] = await db.query(breakInOutDIffQuery);
 
         const leaveCountQuery = `SELECT COUNT(*) AS leaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND DAY(date) < ${date} AND MONTH(date) = ${month} AND YEAR(date) = ${year} AND status = 'approved'`
+                                WHERE user_id = ${userId} AND DAY(leave_date) < ${date} AND MONTH(leave_date) = ${month} AND YEAR(leave_date) = ${year} AND status = 'approved'`
 
         const [leaveCountResult] = await db.query(leaveCountQuery);
         const leaveCount = leaveCountResult[0].leaveCount;
 
         //half day leave count 
         const halfDayLeaveCountQuery = `SELECT COUNT(*) AS halfLeaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND DAY(date) < ${date} AND MONTH(date) = ${month} AND YEAR(date) = ${year} AND status = 'approved' AND is_half = 1`
+                                WHERE user_id = ${userId} AND DAY(leave_date) < ${date} AND MONTH(leave_date) = ${month} AND YEAR(leave_date) = ${year} AND status = 'approved' AND is_half = 1`
 
         const [halfDayLeaveCountResult] = await db.query(halfDayLeaveCountQuery);                        
         const halfDayLeaveCount = halfDayLeaveCountResult[0]?.halfLeaveCount;
@@ -59,6 +56,20 @@ exports.attendance = async(req, res) => {
         let isEmployeeOnBreak = isEmployeeOnBreakresult[0]?.onBreak;
         let breakInTimeOnBreak = isEmployeeOnBreakresult[0]?.breakInTime;
 
+        const isEmployeeNotCheckedOutQuery = `select checkout_time AS isEmployeeCheckedOut from employee_checkin
+                                         where user_id = ${userId} AND MONTH(checkin_time) = ${month} AND YEAR(checkin_time) = ${year} AND DAY(checkin_time) = ${date}
+                                         order by checkin_time
+                                         limit 1;`
+
+        const [isEmployeeCheckedOutResult] = await db.query(isEmployeeNotCheckedOutQuery)
+        let isEmpCheckOut;
+        if(isEmployeeCheckedOutResult[0]?.isEmployeeCheckedOut == null){
+            isEmpCheckOut = 0
+        }
+        else{
+            isEmpCheckOut = 1
+        }
+        
         let checkInOutDiff = [];
         let lateCount = 0;
         let attendanceCount = 0;
@@ -145,10 +156,10 @@ exports.attendance = async(req, res) => {
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const workingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
 
-        let isEmployeeNotCheckOut = 0;
+        let isEmployeeLateCheckOut = 0;
 
         if(todayWorkedMinutes/60 > 24){
-            isEmployeeNotCheckOut = 1;
+            isEmployeeLateCheckOut = 1;
         }
         
         const data = {
@@ -157,11 +168,12 @@ exports.attendance = async(req, res) => {
             absent : leaveCount + ' Days',
             halfDays : halfDayLeaveCount + ' Days',
             workedHours : workingTime,
-            isEmployeeNotCheckOut : isEmployeeNotCheckOut
+            isEmployeeLateCheckOut : isEmployeeLateCheckOut,
+            isEmpCheckOut : isEmpCheckOut
         }
 
         console.log("the data",data);
-        sendResponse(res,200,"attendance data fetched");
+        sendResponse(res,200,"attendance data fetched",data);
 
     }
     catch(err) {

@@ -12,8 +12,7 @@
   flex-direction: column;
   gap: 20px;
   padding: 20px;
-  overflow: auto;
-  background-color: var(--tab-bg);
+  /* overflow: auto; */
   margin: 20px;
   border-radius: 20px;
   text-align: center;
@@ -30,8 +29,10 @@ select {
   width: 15%;
   border-radius: 10px;
   height: 50px;
-  text-align: center;
+  text-align: left;
+  padding: 10px;
   outline: none;
+  background-color: var(--tab-bg);
   border: 1px solid var(--l-blue);
 }
 
@@ -39,13 +40,14 @@ input:focus,
 select:focus {
   border: 3px solid var(--blue);
 }
+
 input[type="date"]:hover {
   border: 3px solid var(--blue);
 }
 
 ::placeholder {
-  text-align: center;
-  font-size: 1.2em;
+  text-align: left;
+  font-size: 1.1em;
   color: var(--black);
 }
 
@@ -67,6 +69,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .emp-list-attendance {
+  overflow: auto;
+  height: fit-content;
   display: grid;
   grid-template-columns: repeat(4, auto);
   border: 1px solid var(--l-blue);
@@ -74,6 +78,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .emp-list-attendance .header {
+  /* position: fixed; */
   color: white;
   font-weight: 600;
   padding: 20px;
@@ -120,6 +125,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   align-items: center;
   justify-content: center;
   border-top: 1px solid var(--blue);
+  background-color: var(--tab-bg);
 }
 
 .emp-list-attendance-edit .header {
@@ -129,11 +135,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background-color: var(--blue);
 }
 .search-input-edit > input {
-  width: 20%;
+  width: 15%;
   border-radius: 10px;
   height: 50px;
   text-align: center;
   outline: none;
+  background-color: var(--tab-bg);
   border: 1px solid var(--l-blue);
 }
 
@@ -150,7 +157,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .edit-btn:hover {
   background-color: var(--green);
 }
-
+.leave{
+  background-color: var(--d-red);
+}
 #editForm {
   top: 50%;
   position: fixed;
@@ -173,7 +182,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   display: flex;
   flex-direction: column;
   margin: 20px;
- 
   row-gap: 25px;
 }
 label{
@@ -204,9 +212,9 @@ input {
 input:focus {
   border: 3px solid var(--blue);
 }
-select {
+/* select {
   background-color: white;
-}
+} */
 .chekin {
   grid-column: 1 / span 2;
 }
@@ -278,9 +286,10 @@ h2 {
   margin: 0px;
 }
 
+/* 
 select {
   -webkit-appearance: none;
-}
+} */
 
 select {
   outline: none;

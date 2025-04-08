@@ -31,7 +31,6 @@
     height: 13vh;
     padding: 12px;
     gap: 20px;
-    /* justify-content: space-between; */
     align-items: center;
 }
 
@@ -53,7 +52,7 @@
 }
 
 .hotline-status {
-    font-size: 20px;
+    font-size: 2.5vh;
     font-weight: 600;
     color: var(--tab-font);
     display: flex;
@@ -67,29 +66,29 @@
 }
 
 .online {
-    background: linear-gradient(270deg, #419E2D 0.06%, #FFFFFF 178.21%);
+    background: linear-gradient(270deg, var(--green) 0.06%, white 178.21%);
 }
 
 .on-break {
-    background: linear-gradient(270deg, #3F738D 0%, #FFFFFF 181.94%);
+    background: linear-gradient(270deg, var(--blue) 0%, white 181.94%);
 }
 
 .on-wfh {
-    background: linear-gradient(269.28deg, #8CD092 11.34%, #FFFFFF 200.52%);
+    background: linear-gradient(269.28deg, var(--l-green) 11.34%, white 200.52%);
 }
 
 .offline {
-    background: linear-gradient(270deg, #779BAD -0.16%, #FFFFFF 182.68%);
+    background: linear-gradient(270deg, var(--l-blue) -0.16%, white 182.68%);
 }
 
 .on-leave {
-    background: linear-gradient(270deg, #FD8181 -0.16%, #FFFFFF 185.48%);
+    background: linear-gradient(270deg, var(--red) -0.16%, white 185.48%);
 }
 
 .filter {
-    position: fixed;
-    left: 269.266px;
-    top: 225px;
+    position: absolute;
+    right: 0;
+    top: 20%;
     display: flex;
     justify-content: flex-end;
     width: calc(100% - 264.266px);
@@ -100,32 +99,33 @@
 .filter select {
     border-radius: 10px;
     width: 15vw;
-    border: none;
+    border: 1px solid var(--l-blue);
     padding: 10px;
 }
 
 .filter select:focus,
-input[type="text"] {
+.filter input[type="text"]:focus {
     outline: none;
+    border: 3px solid var(--blue)       
 }
 
 .filter input[type="text"] {
     padding: 10px;
     width: 12vw;
-    border: none;
+    border: 1px solid var(--l-blue);
     border-radius: 10px;
     background-color: #ebebeb;
 }
 
-.filter input[type="text"]::placeholder {
-    color: black;
+::placeholder {
+    color: var(--black);
 }
 
 .filter span.btn-refresh-emp-activity {
     border-radius: 10px;
     color: white;
     width: 2.6vw;
-    height: auto;
+    height: 5.3vh;
     padding-top: 5px;
     font-size: 1.2em;
     background-color: var(--blue);
@@ -135,27 +135,24 @@ input[type="text"] {
 
 .hotline-cards-list {
     overflow: auto;
-    position: fixed;
-    left: 269.266px;
-    top: 290px;
+    position: absolute;
+    top: 30%;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    /* justify-content: space-evenly; */
+    justify-content: space-evenly;
     gap: 30px;
-    margin: 10px;
-    height: 55%;
-    width: calc(100% - 290px);
-    padding: 10px;
+    height: 77%;
+    width: calc(100% - 40px);
+    padding: 20px 0;
+    margin: 10px 0;
 }
 
 .hotline-card {
+    box-shadow: 0 0px 8px rgba(0, 0, 0, 0.5);
     background-color: var(--tab-bg);
     text-align: center;
     border-radius: 10px;
     font-size: 1.2em;
-}
-
-.designation { 
     padding-bottom: 10px;
 }
 
