@@ -41,7 +41,10 @@ async function getList() {
 
 function generateListHtml(data){
     let html = ``;
-    html += ` <span class="header left-top">Employee id</span>
+    if(data.length == 0){
+        html += `<h1>No data found</h1>`
+    }else{
+        html += ` <span class="header left-top">Employee id</span>
         <span class="header">Employee Name</span>
         <span class="header">Date</span>
         <span class="header right-top">Time</span>`;
@@ -84,4 +87,6 @@ function generateListHtml(data){
 
 
     document.getElementById("emp-list-attendance").innerHTML = html
+    }
+  
 }

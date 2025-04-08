@@ -59,38 +59,43 @@ async function getTeams() {
 }
 
 function createHTMLofTeams(teamdata) {
-    console.log("here");
+    console.log(teamdata);
 
     let rowhtml = ``;
+    if(teamdata.length === 0){
+        rowhtml+= `<h1>No Teams to Display</h1>`
+        document.getElementById("list-of-teams").innerHTML = rowhtml;
+    }else{
+        teamdata.forEach(team => {
 
-    teamdata.forEach(team => {
-
-        rowhtml += ` <div class="team-card">
-                    <img src="/assets/vk.jpeg" alt="">
-                    <div class="details">
-                        <p>Team Name : ${team.team_name}</p>
-                        <p>Created At : ${team.start_date}</p>
-                        <p>Lead Name : ${team.name}</p>
-                        <p>Members : ${team.no_of_members}</p>
-                        <div class="btns">
-                            <button class="edit-team" id="edit-team-${team.team_id}">Edit</button>
-                            <button class="delete-team" id="delete-team-${team.team_id}">Delete</button>
+            rowhtml += ` <div class="team-card">
+                        <img src="/assets/vk.jpeg" alt="">
+                        <div class="details">
+                            <p>Team Name : ${team.team_name}</p>
+                            <p>Created At : ${team.start_date}</p>
+                            <p>Lead Name : ${team.name}</p>
+                            <p>Members : ${team.no_of_members}</p>
+                            <div class="btns">
+                                <button class="edit-team" id="edit-team-${team.team_id}">Edit</button>
+                                <button class="delete-team" id="delete-team-${team.team_id}">Delete</button>
+                            </div>
                         </div>
-                    </div>
-                </div>`
-    });
-
-    document.getElementById("list-of-teams").innerHTML = rowhtml;
-
-
-    teamdata.forEach(team => {
-        document.getElementById(`delete-team-${team.team_id}`).addEventListener("click", async () => {
-            let formdata = new FormData();
-            formdata.append("team_id", team.team_id)
-            await generalFetchPost('/hr/endTeam', formdata);
-            await getTeams();
+                    </div>`
+        });
+    
+        document.getElementById("list-of-teams").innerHTML = rowhtml;
+        teamdata.forEach(team => {
+            document.getElementById(`delete-team-${team.team_id}`).addEventListener("click", async () => {
+                let formdata = new FormData();
+                formdata.append("team_id", team.team_id)
+                await generalFetchPost('/hr/endTeam', formdata);
+                await getTeams();
+            })
         })
-    })
+    }
+
+
+
 
 }
 

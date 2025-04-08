@@ -46,10 +46,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.log(formdata);
 
         generalFetchPost('/submitExpense', formdata)
-            document.getElementById("dashboard-main").classList.toggle('blured');
-            document.getElementById("expenses-claim-div").style.display = "none";
-            getList();
-        
+        document.getElementById("dashboard-main").classList.toggle('blured');
+        document.getElementById("expenses-claim-div").style.display = "none";
+        getList();
+
     })
     await getList();
 })
@@ -61,47 +61,53 @@ async function getList() {
     generateListOfHtml(data)
 }
 
-function generateListOfHtml(data){
+function generateListOfHtml(data) {
     let html = ``;
-
-    html += ` <span class="header left-top">
-            Title
-        </span>
-        <span class="header">
-            Category
-        </span>
-        <span class="header">
-            Ammount
-        </span>
-        <span class="header">
-            Bill Date
-        </span>
-        <span class="header right-top">
-            Status
-        </span>`
-
-    data.forEach(expense => {
-        html += `
-             <span class="expenses employee-title">${expense.title}</span>
-        <span class="expenses employee-category">${expense.category}</span>
-        <span class="expenses employee-ammount">${expense.amount}</span>
-        <span class="expenses employee-bill-date">${expense.bill_date.substring(0,10)}</span>
-        <span class="expenses employee-action "> `
-        if (expense.approve_status == "pending") {
-            html += `            <p class="pending"> ${expense.approve_status}</p>
-`
-        }
-        if (expense.approve_status == "approved") {
-            html += `            <p class="approved"> ${expense.approve_status}</p>
-`
-        }
-        if (expense.approve_status == "rejected") {
-            html += `            <p class="rejected"> ${expense.approve_status}</p>
-`
-        }
-     
-        html += ` </span>`
-
+    if (data.length == 0) {
+        html += `<h1>No Expense Claims Yet!!</h1>`
         document.getElementById("list-applicant").innerHTML = html;
-    });
+
+    } else {
+        html += ` <span class="header left-top">
+        Title
+    </span>
+    <span class="header">
+        Category
+    </span>
+    <span class="header">
+        Ammount
+    </span>
+    <span class="header">
+        Bill Date
+    </span>
+    <span class="header right-top">
+        Status
+    </span>`
+
+        data.forEach(expense => {
+            html += `
+         <span class="expenses employee-title">${expense.title}</span>
+    <span class="expenses employee-category">${expense.category}</span>
+    <span class="expenses employee-ammount">${expense.amount}</span>
+    <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
+    <span class="expenses employee-action "> `
+            if (expense.approve_status == "pending") {
+                html += `            <p class="pending"> ${expense.approve_status}</p>
+`
+            }
+            if (expense.approve_status == "approved") {
+                html += `            <p class="approved"> ${expense.approve_status}</p>
+`
+            }
+            if (expense.approve_status == "rejected") {
+                html += `            <p class="rejected"> ${expense.approve_status}</p>
+`
+            }
+
+            html += ` </span>`
+
+            document.getElementById("list-applicant").innerHTML = html;
+        });
+    }
+
 }

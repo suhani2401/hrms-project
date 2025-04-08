@@ -34,11 +34,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.log(formdata);
 
         generalFetchPost('/submitLeave', formdata)
-            document.getElementById("leave-main-div").classList.toggle("blured");
-            document.getElementById("leave-form").style.display = "none"
-            getList()
+        document.getElementById("leave-main-div").classList.toggle("blured");
+        document.getElementById("leave-form").style.display = "none"
+        getList()
 
-        
+
 
     })
 
@@ -52,47 +52,53 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function getList() {
     let data = await generalFetch("/getLeaves")
     console.log(data);
-    
+
 
     generateListOfHtml(data)
 }
 
 function generateListOfHtml(data) {
     console.log(data);
-    
+
     let html = ``;
+    if (data.length == 0) {
+        html += `No Leaves applied yet!`
+        document.getElementById("leave-list-attendance").innerHTML = html;
 
-    html += `<span class="header left-top">Leave Type</span>
-        <span class="header">Date</span>
-        <span class="header right-top">Status</span>`
+    } else {
+        html += `<span class="header left-top">Leave Type</span>
+    <span class="header">Date</span>
+    <span class="header right-top">Status</span>`
 
-    data.forEach(leave => {
-        html += `
-        <span class="leave leave-type ">${leave.leave_type}</span>
-        <span class="leave leave-date ">${leave.leave_date.substring(0,10)}</span>
-        <span class="leave leave-action "> `
+        data.forEach(leave => {
+            html += `
+    <span class="leave leave-type ">${leave.leave_type}</span>
+    <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
+    <span class="leave leave-action "> `
 
-        if (leave.status == "pending") {
-            html += `            <p class="pending"> ${leave.status}</p>
+            if (leave.status == "pending") {
+                html += `            <p class="pending"> ${leave.status}</p>
 `
-        }
-        if (leave.status == "approved") {
-            html += `            <p class="approved"> ${leave.status}</p>
+            }
+            if (leave.status == "approved") {
+                html += `            <p class="approved"> ${leave.status}</p>
 `
-        }
-        if (leave.status == "rejected") {
-            html += `            <p class="rejected"> ${leave.status}</p>
+            }
+            if (leave.status == "rejected") {
+                html += `            <p class="rejected"> ${leave.status}</p>
 `
-        }
-        if (leave.status == "wfh") {
-            html += `            <p class="wfh"> ${leave.status}</p>
+            }
+            if (leave.status == "wfh") {
+                html += `            <p class="wfh"> ${leave.status}</p>
 `
-        }
+            }
 
-        html += ` </span>`
+            html += ` </span>`
 
-    });
+        });
 
-    document.getElementById("leave-list-attendance").innerHTML = html;
+        document.getElementById("leave-list-attendance").innerHTML = html;
+    }
+
 
 }

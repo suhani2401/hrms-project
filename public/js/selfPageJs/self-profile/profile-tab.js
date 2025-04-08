@@ -196,7 +196,6 @@ document.getElementById("resign").addEventListener("click",async()=>{
     // document.getElementById("emp_id").value = data[0].emp_id;
     document.getElementById("user-profile").classList.toggle("blured");
     document.getElementById("resignation-form").style.display = "block";
-    
 })
 document.getElementById("cancel").addEventListener("click",()=>{
     document.getElementById("user-profile").classList.toggle("blured");
