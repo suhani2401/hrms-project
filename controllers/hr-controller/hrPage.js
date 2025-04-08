@@ -1,6 +1,7 @@
 const db = require("../../config/db");
 const { sendResponse } = require("../../helper/sendResponse");
-const { sendMail } = require("../../config/mailer");
+// const { sendMail } = require("../../config/mailer");
+const sendMail = require("../nodemailer");
 
 const listData = async (req, res) => {
   try {

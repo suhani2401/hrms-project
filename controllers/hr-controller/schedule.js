@@ -32,6 +32,7 @@ exports.schedule_mail = async (req, res) => {
         sendResponse(res, 200, "interview scheduled successfully")
     }
     catch (error) {
+        console.log(error);
         sendResponse(res, 500, "error in interview scheduling", error)
     }
 }
