@@ -221,7 +221,7 @@ async function resetPassword(req, res) {
     let password = req.body.password;
 
     let query = `update employee_bd set is_employee = 1`
-    
+
     //generating the bcrypt password
     const saltRounds = 10;
     const hashPassword = bcrypt.hashSync(password, saltRounds);
@@ -493,9 +493,9 @@ async function getFile(req, res) {
 
 async function fetchProfileData(req, res, next) {
   // let email = req.cookies.userId;
-  let user_id=req.cookies.user_id;
+  let user_id = req.cookies.user_id;
   // let user_id=83;
-  let company_relations_sql = `SELECT dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = ${user_id} `;
+  let company_relations_sql = `SELECT batch,dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = ${user_id} `;
 
   let work_duration_sql = `SELECT TIMESTAMPDIFF(YEAR, joining_date  , CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, joining_date , CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(joining_date  , INTERVAL TIMESTAMPDIFF(YEAR, joining_date , CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
 
@@ -560,12 +560,12 @@ async function editProfile(req, res) {
       pf_number,
       esic_number,
       aadhar_password,
-      permanent_address,aadhar_number
+      permanent_address, aadhar_number
 
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
     // console.log(req.body);
-    
+
 
 
 
@@ -650,65 +650,78 @@ async function editProfile(req, res) {
 
 
     //   // all fields are required from user side
-      // send other fields in hidden
-      // console.log(documents);
+    // send other fields in hidden
+    // console.log(documents);
+
+    if (documents.length) {
+      let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=?,aadhar_number=?,profile_pic=? WHERE user_id=${user_id}`;
+     // console.log(update_document_sql);
+      console.log(req.files,'req.files......................................');
+     console.log(req.files.driving_license_file==undefined);
       
-      if (documents.length) {
-        let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=?,aadhar_number=?,profile_pic=? WHERE user_id=${user_id}`;
-        console.log(update_document_sql);
 
-        
-        let dl_file = req.files.driving_license_file ? req.files.driving_license_file[0].path : documents.driving_license_file;
-        console.log("dilufile : ",dl_file);
-        
-        let pan_file = req.files.pan_file ? req.files.pan_file[0].path : documents.pan_file;
-        console.log(pan_file);
-        
-        let aadhar_file = req.files.aadhar_file ? req.files.aadhar_file[0].path : documents.aadhar_file;
-        let voter_id_file = req.files.voter_id_file ? req.files.voter_id_file[0].path : documents.voter_id_file;
-        let school_leaving_file = req.files.school_leaving_file ? req.files.school_leaving_file[0].path : documents.school_leaving_file;
-        let marksheet_file = req.files.marksheet_file ? req.files.marksheet_file[0].path : documents.marksheet_file;
-        let profile_pic = req.files.profile_pic ? req.files.profile_pic[0].path : documents.profile_pic;
+      let dl_file = req.files.driving_license_file == undefined ? documents.driving_license_file : req.files.driving_license_file[0].path 
+    //  console.log("dilufile : ", dl_file);
 
-        await db.query(update_document_sql, [
-          driving_license_number,
-          pan_number,
-          voterid_number,
-          uan_number,
-          pf_number,
-          esic_number,
-          aadhar_password,
-          // req.files.profile_pic[0].path,
-          dl_file,
-          pan_file,
-          aadhar_file,
-          voter_id_file,
-          school_leaving_file,
-          marksheet_file,
-          aadhar_number,
-          profile_pic,
+      let pan_file = req.files.pan_file == undefined ?documents.pan_file : req.files.pan_file[0].path 
+     // console.log(pan_file);
 
-        ]);
-        console.log(`documents updated`);
-      } else {
-        let insert_document_sql = `INSERT INTO employee_documents (user_id,driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
-        await db.query(insert_document_sql, [
-          user_id,
-          driving_license_number,
-          pan_number,
-          voterid_number,
-          uan_number,
-          pf_number,
-          esic_number,
-          aadhar_password,
-          req.files.driving_license_file[0].filename,
-          req.files.pan_file[0].filename,
-          req.files.aadhar_file[0].filename,
-          req.files.voter_id_file[0].filename,
-          req.files.school_leaving_file[0].filename,
-          req.files.marksheet_file[0].filename,
-        ]);
-        console.log(`documents inserted`);
+      let aadhar_file = req.files.aadhar_file ? req.files.aadhar_file[0].path : documents.aadhar_file;
+     // console.log(aadhar_file);
+
+      let voter_id_file = req.files.voter_id_file ? req.files.voter_id_file[0].path : documents.voter_id_file;
+    //  console.log(voter_id_file);
+     // console.log(req.files.school_leaving_file);
+      
+      let school_leaving_file = req.files.school_leaving_file ? req.files.school_leaving_file[0].path : documents.school_leaving_file;
+     // console.log(school_leaving_file);
+
+      let marksheet_file = req.files.marksheet_file ? req.files.marksheet_file[0].path : documents.marksheet_file;
+     // console.log(marksheet_file);
+
+      let profile_pic = req.files.profile_pic ? req.files.profile_pic[0].path : documents.profile_pic;
+     // console.log(profile_pic);
+
+
+      await db.query(update_document_sql, [
+        driving_license_number,
+        pan_number,
+        voterid_number,
+        uan_number,
+        pf_number,
+        esic_number,
+        aadhar_password,
+        // req.files.profile_pic[0].path,
+        dl_file,
+        pan_file,
+        aadhar_file,
+        voter_id_file,
+        school_leaving_file,
+        marksheet_file,
+        aadhar_number,
+        profile_pic,
+
+      ]);
+      console.log(`documents updated`);
+    } else {
+      let insert_document_sql = `INSERT INTO employee_documents (user_id,driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+      await db.query(insert_document_sql, [
+        user_id,
+        driving_license_number,
+        pan_number,
+        voterid_number,
+        uan_number,
+        pf_number,
+        esic_number,
+        aadhar_password,
+        req.files.driving_license_file[0].filename,
+        req.files.pan_file[0].filename,
+        req.files.aadhar_file[0].filename,
+        req.files.voter_id_file[0].filename,
+        req.files.school_leaving_file[0].filename,
+        req.files.marksheet_file[0].filename,
+      ]);
+      console.log(`documents inserted`);
       // }
     }
 

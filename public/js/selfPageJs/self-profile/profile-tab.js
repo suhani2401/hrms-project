@@ -111,7 +111,7 @@ tab_social_network.addEventListener('click', function(){
 document.addEventListener('DOMContentLoaded',async()=>{
     const data = await generalFetch("/fetchProfileData");
     console.log(data.company_relations[0]);
-    generateBasic(data.basic_info[0]);
+    generateBasic(data.basic_info[0],data.document[0]);
     generateCompanyRelation(data.company_relations[0],data.work_duration[0])
     generateContactInfo(data.contact_info[0])
     generateDocuments(data.document[0])
@@ -119,10 +119,13 @@ document.addEventListener('DOMContentLoaded',async()=>{
     
 })
 
-function generateBasic(data){
+function generateBasic(data,photo){
+    console.log(photo);
+    
     let rowhtml = ``
     rowhtml += ` <div class="div-left">
-        <img src="/assets/pexels-bess-hamiti-83687-36487.jpg" alt="Profile" />
+        <img id="profile_pic" alt="Profile" src="/assets/user_icon.png"
+         />
         <span class="span-edit-profile"><i class="fa-solid fa-pencil"></i> Edit Profile</span>
         <span class="btn-resign" id="resign">Apply for Resignation</span>
     </div>
@@ -175,7 +178,11 @@ document.getElementById("basic-info").innerHTML = rowhtml;
 
 document.querySelector('.span-edit-profile').addEventListener('click', function(){
     window.location.href = './edit-profile';
+    
 });
+if(photo.profile_pic){
+    document.getElementById("profile_pic").setAttribute("src",photo.profile_pic.substring(6))
+}   
 
 document.getElementById("resign").addEventListener("click",async()=>{
    const data  = await generalFetch('/getInfoResignation');
@@ -298,7 +305,7 @@ function generateDocuments(data){
 
     <div class="div-inner-block">
         <span class="title">Driving License: </span>
-        <span class="value span-driving-license">${data.driving_license_file}</span>
+        <span class="value span-driving-license link">${data.driving_license_file}</span>
     </div>
 
     <div class="div-inner-block">
