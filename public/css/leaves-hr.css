@@ -148,13 +148,13 @@ span.btn-new-holiday:hover{
     border-radius: 20px;
     transform: translate(-50%, -50%);
     display: none;
-    width: 30%;
+    width: 25%;
     left: 60%;
     /* z-index: 100; */
     border: 1px solid var(--blue);
 }
 
-#holiday-leave {
+#holiday-form {
     margin: 20px;
     display: grid;
     row-gap: 15px;
@@ -228,6 +228,7 @@ input:focus {
 }
 
 h2 {
+    text-align: center;
     background-color: var(--blue);
     color: white;
     font-size: 1.2em;

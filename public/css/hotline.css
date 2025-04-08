@@ -104,8 +104,9 @@
 }
 
 .filter select:focus,
-input[type="text"] {
+.filter input[type="text"]:focus {
     outline: none;
+    border: 3px solid var(--blue)       
 }
 
 .filter input[type="text"] {
@@ -116,15 +117,15 @@ input[type="text"] {
     background-color: #ebebeb;
 }
 
-.filter input[type="text"]::placeholder {
-    color: black;
+::placeholder {
+    color: var(--black);
 }
 
 .filter span.btn-refresh-emp-activity {
     border-radius: 10px;
     color: white;
     width: 2.6vw;
-    height: auto;
+    height: 5.3vh;
     padding-top: 5px;
     font-size: 1.2em;
     background-color: var(--blue);

@@ -2,6 +2,41 @@ const page_title = document.getElementById('page-title');
 // const {generalFetch,generalFetchPost}  = require('../generalfetch')
 page_title.innerText = 'Dashboard';
 
+const btn_employee = document.querySelector('.btn-employee');
+const employee_list_hr = document.querySelector('.employee-list-hr');
+
+const btn_candidate = document.querySelector('.btn-candidate');
+const list_applicant = document.querySelector('#list-applicant');
+
+btn_employee.classList.add('active');
+
+activateTab(btn_employee);
+
+function activateTab(tab) {
+    if (tab == btn_employee) {
+        list_applicant.style.display = "none"
+        employee_list_hr.style.display = "flex"
+        btn_candidate.classList.remove('active');
+        btn_employee.classList.add('active'); 
+    }
+    else if (tab == btn_candidate) {
+        list_applicant.style.display = "grid"
+        employee_list_hr.style.display = "none"
+        btn_candidate.classList.add('active');
+        btn_employee.classList.remove('active');
+    }
+
+}
+
+btn_employee.addEventListener('click', function () {
+    activateTab(btn_employee);
+});
+
+btn_candidate.addEventListener('click', function () {
+    activateTab(btn_candidate);
+});
+
+
 // i_dashboard.classList.add('active-nav-item');
 // i_attendance.classList.remove('active-nav-item');
 // i_hotline.classList.remove('active-nav-item');
