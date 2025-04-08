@@ -1,25 +1,25 @@
 const con = require("../config/db");
-const { sendResponse } = require("../helper/sendResponse");
+const {sendResponse} = require("../helper/sendResponse");
 
 
-exports.user_profile = async (req, res) => {
-    try {
-        const user_id = req.body.user_id
+exports.user_profile = async(req,res) => {
+    try{
+    const user_id = req.body.user_id
 
-        const query1 = `select * from employee_bd where user_id = ${user_id}`;
-        const [data] = await con.query(query1);
+    const query1 = `select * from employee_bd where user_id = ${user_id}`;
+    const [data] = await con.query(query1);
 
-        sendResponse(res, 200, "profile fetched successfully", data)
+    sendResponse(res,200,"profile fetched successfully", data)
     }
-    catch {
-        sendResponse(res, 500, "error in fetching user")
+    catch{
+        sendResponse(res,500,"error in fetching user")
     }
 }
 
 
 
-exports.hotline2 = async (req, res) => {
-    try {
+exports.hotline2 = async(req, res) => {
+    try{
 
 
         //On Break
@@ -91,15 +91,9 @@ exports.hotline2 = async (req, res) => {
     //Offline
     const query14 = `select distinct(eb.user_id) from employee_bd eb left join employee_checkin ec on eb.user_id = ec.user_id left join employee_leaves el on eb.user_id = el.user_id where (checkout_time is not null and date(checkin_time) = curdate())or (leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate());`
     
-    // const [offlineData] = await con.query(query14)
-
-    if (array2.length != 0) {
-        const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) and eb.user_id not in(${array2})`
+    const [offlineData] = await con.query(query14)
 
 
-    const [OnlineData] = await con.query(query11)
-
-            // const array1 = [];
     const array4 = [];
     offlineData.forEach(item => {
         array4.push(item.user_id);
@@ -117,21 +111,17 @@ exports.hotline2 = async (req, res) => {
     console.log('ofline_length', array4);
     // console.log('length of array1', array4);
 
-            OnlineData.forEach(item => {
-                array1.push(item.user_id);
-            })
-            console.log(array1);
 
-        }
-        else {
-            const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) `
 
     //On Leave
     const query15 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate();`
     
     const [onLeaveData] = await con.query(query15);
 
-            const [OnlineData] = await con.query(query11)
+    const array5 = [];
+    onLeaveData.forEach(item => {
+        array5.push(item.user_id);
+    })
 
     if(array5.length != 0){
         // array = array.concat(array5)
@@ -193,7 +183,6 @@ exports.hotline2 = async (req, res) => {
         onWFH_length
     })
     }
-}
     catch(error){
         console.log(error)
         sendResponse(res,500,"error in updating status",error)
@@ -204,7 +193,7 @@ exports.hotline2 = async (req, res) => {
 
 
 
-exports.status = async (req, res) => {
+exports.status = async(req,res) => {
 
     try{
     const status = req.body.data.c_status;
@@ -227,27 +216,18 @@ exports.status = async (req, res) => {
         // console.log('data of other status', requiredData);
     }
 
-
+    
 
     }
-    catch (error) {
+    catch(error){
         console.log(error);
-        sendResponse(res, 500, "error in fetching current status data")
-    }
-    // catch(error){
-    //     console.log(error);
-    //     sendResponse(res,500,"error in fetching current status data")
-    // }   
+        sendResponse(res,500,"error in fetching current status data")
+    }   
 }
 
 
 
-exports.search_by_dept = async (req, res) => {
-
-    // try {
-    //     const dept = req.body.dept ? req.body.dept : '%%';
-    //     const designation = req.body.designation ? req.body.designation : '%%';
-    //     const name = req.body.name ? req.body.dept : '%%';
+exports.search_by_dept = async(req,res) => {
 
     try{
 
@@ -262,11 +242,11 @@ exports.search_by_dept = async (req, res) => {
     console.log(query1);
     const [data] = await con.query(query1)
 
-        sendResponse(res, 200, "search by dept data fetched successfully", data)
+    sendResponse(res,200,"search by dept data fetched successfully", data)
 
     }
-    catch (error) {
-        sendResponse(res, 500, "error in fetching search by dept data", error)
+    catch(error){
+        sendResponse(res,500,"error in fetching search by dept data", error)
     }
 }
 

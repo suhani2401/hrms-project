@@ -89,9 +89,9 @@ document.addEventListener("DOMContentLoaded", myfun2)
         const profile = (ele.profile_pic) ? ele.profile_pic : '/uploads/image.png';
 
         
-        card.innerHTML += `<div class="hotline-card">
+        card.innerHTML += `<div class="hotline-card" id="hotline-${ele.user_id}">
                                 <span class="status" id="${ele.cur_status}${i}"></span>
-                                <img src="${profile}" alt="">
+                                <img src="/uploads/${profile.split('/')[2]}" alt="">
                                 <span class="department">${ele.dept}</span>
                                 <h3>${ele.fname} ${ele.lname}</h3>
                                 <span class="designation">${ele.designation}</span>
