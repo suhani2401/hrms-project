@@ -6,7 +6,7 @@ const { sendResponse } = require("../helper/sendResponse");
 exports.checkInTime = async (req, res) => {
     try{
         
-        const {userId} = req.params;
+        const userId = parseInt(req.cookies.user_id);
 
         let currentDate = new Date();
         let currentTimestamp = getISTTime(currentDate);

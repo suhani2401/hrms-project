@@ -6,7 +6,7 @@ const { sendResponse } = require("../helper/sendResponse");
 //localhost:3000/currentAttendance
 exports.currentAttendance = async(req,res)=>{
     try {
-      const userId = req.body.userId;
+      const userId = parseInt(req.cookies.user_id);
       // const userId=req.cookies.user_id;
       console.log("User Id is : ",userId);
   
