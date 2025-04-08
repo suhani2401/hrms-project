@@ -656,10 +656,6 @@ async function editProfile(req, res) {
         profile_pic;
       ////////////////////////////////////////////////////////
       if (req.files.driving_license_file == undefined) {
-        console.log("here");
-        console.log(documents[0].driving_license_file);
-        
-        
         dl_file = documents[0].driving_license_file;
       } else {
         dl_file = req.files.driving_license_file[0].path;
