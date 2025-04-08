@@ -65,7 +65,7 @@ async function getHoliday(holidaypage) {
         if(holidayData && holidayData.holidayAllResult.length>0){
             totalHoliday = holidayData.totalHoliday;
             document.getElementById("holiday_name").innerHTML = holidayData.holidayAllResult[0].holiday
-            document.getElementById("holiday_date").innerHTML = holidayData.holidayAllResult[0].FormattedDate
+            document.getElementById("holiday_date").innerHTML = holidayData.formattedDate
 
             let string = `${holidayData.holidayAllResult[0].holiday_image}`
             let image = string.slice(6)

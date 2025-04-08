@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", async() => {
             ${data.basic_info[0].email}
         </span>`
         if(data.document[0].profile_pic){
-            document.getElementById('profile-img').innerHTML = data.document[0].profile_pic
+            document.getElementById('profile-img').innerHTML = `<img src="/uploads/${data.document[0].profile_pic.split('/')[2]}"/>`;
         }
 })
 
