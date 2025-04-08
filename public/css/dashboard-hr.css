@@ -59,7 +59,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: auto;
 }
 
-.list-applicant {
+.list-applicant, .employee-list-hr {
   overflow: auto;
   height: 65vh;
   display: grid;
@@ -72,15 +72,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-radius: 20px;
 }
 
-.list-applicant span.left-top {
+.list-applicant span.left-top,
+.employee-list-hr span.left-top {
   border-radius: 17px 0 0 0;
 }
 
-.list-applicant span.right-top {
+.list-applicant span.right-top, 
+.employee-list-hr span.right-top {
   border-radius: 0 17px 0 0;
 }
 
-.dashboard-main .top-bar-dashboard-hr-right {
+.dashboard-main .top-bar-dashboard-hr-right{
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -100,13 +102,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   /* border: none; */
 }
 
-.list-applicant .header {
+.list-applicant .header, 
+.employee-list-hr .header{
   /* border-right: 1px solid var(--bLUE); */
   color: white;
   font-weight: 600;
   padding: 15px;
   background-color: var(--blue);
 }
+
 .candidate-action {
   display: flex;
   justify-content: center;
@@ -178,7 +182,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
-#scheduleForm,#approve-form{
+#scheduleForm,#approve-form,#permission-form{
   text-align: center;
   top: 55%;
   position: fixed;
@@ -192,7 +196,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--blue);
 }
 
-#schedule-interview,#employee-details{
+#schedule-interview,#employee-details,#permission{
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -200,7 +204,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin: 20px;
 }
 
-#schedule-interview input,#employee-details input,select {
+#schedule-interview input,#employee-details input,select, #permission select {
   width: 100%;
   padding: 10px;
   border-radius: 10px;
@@ -210,7 +214,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--l-blue);
 }
 
-#schedule-interview input:focus,#employee-details input:focus{
+#schedule-interview input:focus,#employee-details input:focus, #permission select:focus{
   border: 3px solid var(--blue);
 }
 
@@ -222,7 +226,7 @@ h2{
   background-color: var(--blue);
 }
 
-.blured > *:not(#scheduleForm,#approve-form){
+.blured > *:not(#scheduleForm,#approve-form,#permission-form){
  filter: blur(10px);
  pointer-events: none;
  user-select: none;

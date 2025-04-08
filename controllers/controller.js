@@ -7,9 +7,6 @@ const { func } = require("joi");
 const fs = require("fs");
 const { send } = require("process");
 
-
-
-
 // -------------------  VALIDATING USER -------------------
 
 async function validateUserData(req, res, next) {
@@ -241,6 +238,8 @@ async function resetPassword(req, res) {
   }
 }
 
+
+
 // --------------       VALIDATION FOR  RESET PASSWORD      --------------------------
 // async function resetPassValidation(req, res, next) {
 //   console.log("inside the resetPassValidation....");
@@ -259,6 +258,8 @@ async function resetPassword(req, res) {
 //     console.log("password does not matched...");
 //   }
 // }
+
+
 
 // -----------          LOGIN       ------------------------
 async function validateLogin(req, res) {
@@ -381,7 +382,6 @@ async function submitLeave(req, res) {
     // let user_id=tokenDecode.id
     let user_id = req.cookies.user_id;
     // let user_id="43";
-
 
     let { leave_type, leave_reason, date, half } = req.body;
 
@@ -560,7 +560,8 @@ async function editProfile(req, res) {
       aadhar_number,
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
-    // console.log(req.body);
+
+
 
     //updating basic info................................................
     let update_basic_info = `UPDATE employee_bd SET fname=?,lname=?,dob=?,marital_status=?,gender=?,bio=? WHERE user_id=${user_id}`;
@@ -659,10 +660,6 @@ async function editProfile(req, res) {
         profile_pic;
       ////////////////////////////////////////////////////////
       if (req.files.driving_license_file == undefined) {
-        console.log("here");
-        console.log(documents[0].driving_license_file);
-        
-        
         dl_file = documents[0].driving_license_file;
       } else {
         dl_file = req.files.driving_license_file[0].path;
@@ -761,7 +758,6 @@ async function editProfile(req, res) {
     return sendResponse(res, 500, "something went wrong");
   }
 }
-
 
 async function changePassword(req, res) {
   console.log("inside change password..");
@@ -882,27 +878,25 @@ async function removeFile(req, res) {
   }
 }
 
-
 // ----------------------  LISTING OF LEAVE -----------------------------
 
-async function getLeaves(req,res) {
-      console.log("get all lives ");
-      
-      let user_id=req.cookies.user_id;
-      console.log(user_id);
-      let sql=`select * from employee_leaves where user_id=${user_id} `;
-      let [result,index]=await db.query(sql);
-      console.log(" employee leaves:",result);
+async function getLeaves(req, res) {
+  console.log("get all lives ");
 
-      return sendResponse(res,200,"leaves",result)
+  // let user_id = req.cookies.user_id;
+  let user_id=1;
+  console.log("user id for leaves: ",user_id);
+  let sql = `select * from employee_leaves where user_id='${user_id}' `;
+  let [result, index] = await db.query(sql);
+  console.log(" employee leaves:", result);
 
+  return sendResponse(res, 200, "leaves", result);
 }
 
-async function getExpense(req,res) {
- 
+async function getExpense(req, res) {
   console.log("inside the get expense...");
 
-  let user_id=req.cookies.user_id;
+  let user_id = req.cookies.user_id;
   console.log(user_id);
   let sql=`select * from employee_expenses where user_id=${user_id} order by id desc`;
   let [result,index]=await db.query(sql);
@@ -914,57 +908,33 @@ async function getExpense(req,res) {
   
 }
 
-
-async function getAttendance(req,res) {
-
+async function getAttendance(req, res) {
   console.log("get attendance");
 
   var today = new Date();
-var dd = String(today.getDate()).padStart(2, '0');
-var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
-var yyyy = today.getFullYear();
+  var dd = String(today.getDate()).padStart(2, "0");
+  var mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0!
+  var yyyy = today.getFullYear();
 
-// today = mm + '/' + dd + '/' + yyyy;
+  today = yyyy + "-" + mm + "-" + dd;
 
-today = yyyy + '-' + mm + '-' + dd;
+  console.log(today);
 
-console.log(today);
+  var yesterday = new Date(Date.now() - 1);
+  // console.log(yesterday);
+  let string = String(yesterday);
+  // console.log(string);
 
-// today.setDate(today.getDate() - 1);
-// // console.log( today.getDate());
-// // var Pdd = String((today.getDate())-1).padStart(2, '0');
+  var Ytoday = new Date();
+  var yesterday = new Date(Ytoday);
 
-// var Pdd = String(today.getDate()).padStart(2, '0');
-// var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
-// var yyyy = today.getFullYear();
+  yesterday.setDate(Ytoday.getDate() - 1);
+  // console.log("Original Date : ",yesterday);
 
-// previousDay = yyyy + '-' + mm + '-' + Pdd;  
+  var month = Ytoday.getMonth() + 1;
 
-var yesterday = new Date(Date.now() - 1);
-console.log(yesterday);
-let string=String(yesterday);
-console.log(string);
-
-
-
-var Ytoday = new Date();
-var yesterday = new Date(Ytoday);
-
-yesterday.setDate(Ytoday.getDate() - 1);
-console.log("Original Date : ",yesterday);
-
-var month = Ytoday.getMonth() + 1
-
-yesterday = yesterday.getFullYear() + '-' + month + '-' + yesterday.getDate()
-console.log("Modify Date : ",yesterday);
-
-
-
-
-
-
-
-
+  yesterday = yesterday.getFullYear() + "-" + month + "-" + yesterday.getDate();
+  // console.log("Modify Date : ",yesterday);
 
   // ------------------------   for checkin  -------------------------------------------------
 
@@ -972,98 +942,46 @@ console.log("Modify Date : ",yesterday);
             FROM employee_bd
             INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
             WHERE DATE(employee_checkin.checkin_time) = Date(now()); `;
-  
-  
-  let[checkInResult,index1]=await db.query(sql1);
-  console.log("checkin:  ",checkInResult);
 
-
-// ---------------------------------------
-
-
-
-
-
-
-//-------------------------------    
-
-
-
-
-
+  let [checkInResult, index1] = await db.query(sql1);
+  console.log("checkin:  ", checkInResult);
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
-           
-          let sql21=`select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
+  let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
 
-              let[Rsql21,index21]=await db.query(sql21);
-              console.log("leaveResult:  ",Rsql21);
+  let [Rsql21, index21] = await db.query(sql21);
+  console.log("leaveResult:  ", Rsql21);
 
-
-              var leave_arr=[];
+  var leave_arr = [];
 
               for(i=0;i<Rsql21.length;i++){
               
                 let sql22=`select employee_bd.fname,employee_checkin.checkout_time,employee_bd.emp_id
                 from employee_checkin
                 inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
-                WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`
+                WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
 
+    let [Rsql22, index22] = await db.query(sql22);
+    console.log("leaveResult of 22 :  ", Rsql22[0]);
+    leave_arr.push(Rsql22[0]);
+  }
 
+  console.log("this is final leave array: ", leave_arr);
 
-                  let [Rsql22,index22]=await db.query(sql22);
-                  console.log("leaveResult of 22 :  ",Rsql22[0]);
-                  leave_arr.push(Rsql22[0]);
+  let sql = `select * from employee_bd where is_employee='1'`;
+  let [bdResult, index] = await db.query(sql);
+  console.log(" this is my result: ", bdResult);
 
-               }
+  let forgetCheckin = [];
+  for (i = 0; i < bdResult.length; i++) {
+    let sql31 = `select * from employee_leaves where user_id='${bdResult[i].user_id}' and date(leave_date) = '${today}'`;
+    // current date
+    let [rsql31, index31] = await db.query(sql31);
 
-              console.log("this is final leave array: ",  leave_arr);
-                    console.log();
-
-
-  //  -------------------------------------------------------------------------------
-              
-
-                
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  console.log("---------------------------------------------------------------------");
-
-
-  let sql=`select * from employee_bd where is_employee='1'`
-  let [bdResult,index]=await db.query(sql);
-  console.log(" this is my result: ",bdResult);
-
-
-
-  let forgetCheckin=[];
-  for(i=0;i<bdResult.length;i++){
-
-
-
-  let sql31=`select * from employee_leaves where user_id='${bdResult[i].user_id}' and date(leave_date) = '${today}'`;
-                                                                                                        // current date
-  let[rsql31,index31]=await db.query(sql31);
-  // console.log("forgetCheckin:  ",rsql31.length);
-
-  let sql32=`select * from employee_checkin where user_id="${bdResult[i].user_id}" and date(checkin_time)='${today}'`;
-                                                                                                        // current date
-  let[rsql32,index32]=await db.query(sql32);
-  // console.log("forgetCheckin:  ",rsql32.length);
+    let sql32 = `select * from employee_checkin where user_id="${bdResult[i].user_id}" and date(checkin_time)='${today}'`;
+    // current date
+    let [rsql32, index32] = await db.query(sql32);
 
         if(rsql31.length==0 && rsql32.length==0){
 
@@ -1071,57 +989,23 @@ console.log("Modify Date : ",yesterday);
           let sql33=`SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkout_time
                       FROM employee_bd
                     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
-                    WHERE (DATE(employee_checkin.checkout_time) = '2025-04-07' and employee_bd.user_id = '${bdResult[i].user_id}')`;
-                                                                 // yesterday 
-                    
+                    WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;
+      // yesterday
 
-
-                    let[rsql33,index33]=await db.query(sql33);
-                    console.log("forgetCheckin  ------ :  ",rsql33[0]);
-                    forgetCheckin.push(rsql33[0])
-
-        }
-
-
-
+      let [rsql33, index33] = await db.query(sql33);
+      console.log("forgetCheckin  ------ :  ", rsql33[0]);
+      forgetCheckin.push(rsql33[0]);
+    }
   }
 
-          console.log("final forget checkin result array: ",forgetCheckin);
+  console.log("final forget checkin result array: ", forgetCheckin);
 
-
-          return sendResponse(res,200,"data fetched",{checkInResult,leave_arr,forgetCheckin})
-
-        
-            //  let[forgetCheckin,index3]=await db.query(sql3);
-            //  console.log("forgetCheckin:  ",forgetCheckin);
-           
-            
-
-            // let sql4=`select checkout_time from employee_checkin where ( DATE(checkout_time) = '2025-4-5' AND user_id='83' );`;
-            // let [result,index]=await db.query(sql4);
-            // console.log(result[0].checkout_time);
-
-
-            // let arr=[]
-            // for(i=0;i<forgetCheckin.length;i++){
-
-            //   let sql4=`select checkout_time from employee_checkin where ( DATE(checkout_time) = '2025-4-5' AND user_id='${forgetCheckin.user_id}' );`;
-            //   let [result,index]=await db.query(sql4);
-            //   let cDate=result[0].checkout_time;
-            //   console.log(cDate);
-
-            //     arr.push([]);
-            //     arr[i].push(forgetCheckin.fname);
-            //     arr[i].push(forgetCheckin.user_id);
-            //     arr[i].push(cDate)
-            //  }
-
-
-  // return sendResponse(res,200,"attendance fetched...",{checkInResult,leaveResult})
-
-
+  return sendResponse(res, 200, "data fetched", {
+    checkInResult,
+    leave_arr,
+    forgetCheckin,
+  });
 }
-
 
 function homePage(req, res) {
   res.render("Candidate_form");
@@ -1173,8 +1057,6 @@ module.exports = {
   getLeaves,
   getExpense,
   getAttendance,
-
-
 
   loginPage,
   setPASS,
