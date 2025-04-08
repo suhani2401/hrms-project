@@ -197,7 +197,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 /*------------------------------------User DashBoard----------------------------------------------*/
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
-routes.get('/currentAttendance',upload.none(),currentAttendance)
+routes.get('/currentAttendanceData',upload.none(),currentAttendance)
 routes.post('/publicHolidays',uploadHoliday.single("file"),holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.get('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
@@ -227,7 +227,7 @@ routes.get('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSortin
 
 
 routes.get('/check-in',upload.none(),checkInTime)
-routes.get('/check-out',upload.none(),checkOutTime)
+routes.post('/check-out',upload.none(),checkOutTime)
 
 routes.get('/break-in', breakInTime)
 routes.get('/break-out',upload.none(), breakOutTime)
