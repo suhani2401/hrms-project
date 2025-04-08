@@ -307,4 +307,53 @@ async function generateListOfEmployee(data) {
         i++;
     });
     div.innerHTML = rowHtml;
+
+    setTimeout(() => {
+        data.forEach(employee => {
+            document.getElementById(`schedule_${employee.user_id}`).addEventListener("click", async () => {
+                document.getElementById("dashboard-main").classList.toggle("blured")
+                document.getElementById("permission-form").style.display = "block";
+                // const res = await fetch(`/onboard/${candidate.user_id}`)
+                let html = ``;
+
+                html += `<h2>Permissions</h2>
+                <form id="permission">
+                    <label for="batch_time">Batch Allocation</label>
+                    <select id="batch_time" name="batch_time">
+                        <option value="--Select Batch--">--Select Batch--</option>
+                        <option value="9:30am to 7:30pm">9:30am to 7:30pm</option>
+                        <option value="10:30pm to 8:30am">10:30pm to 8:30am</option>
+                   </select>
+                    <label for="WFH_allow">Permission for WFH</label>
+                   <select id="WFH_allow" name="WFH_allow">
+                        <option value="--Select Permission--">--Select Permission--</option>
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                   </select>
+                    <div id="formbtns"> <button type="button" class="submit"
+                     id="submit_${employee.user_id}"> Submit </button>
+                        <button type="button" id="cancel">Cancel</button>
+                    </div>
+                </form>`
+
+
+                document.getElementById("permission-form").innerHTML = html;
+
+                document.getElementById(`submit_${employee.user_id}`).addEventListener("click", () => {
+                    let formdata = new FormData(document.getElementById("permission"));
+                    formdata.append("email", employee.email);
+                    console.log(formdata);
+
+                    document.getElementById("dashboard-main").classList.toggle("blured")
+                    document.getElementById("permission-form").style.display = "none";
+
+                    generalFetchPost("/hr/permission", formdata);
+                })
+                document.getElementById(`cancel`).addEventListener("click", () => {
+                    document.getElementById("dashboard-main").classList.toggle("blured")
+                    document.getElementById("permission-form").style.display = "none";
+                })
+            })
+        }, 1000)
+    })
 }

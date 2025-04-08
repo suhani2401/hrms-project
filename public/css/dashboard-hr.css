@@ -182,7 +182,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
-#scheduleForm,#approve-form{
+#scheduleForm,#approve-form,#permission-form{
   text-align: center;
   top: 55%;
   position: fixed;
@@ -196,7 +196,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--blue);
 }
 
-#schedule-interview,#employee-details{
+#schedule-interview,#employee-details,#permission{
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -204,7 +204,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin: 20px;
 }
 
-#schedule-interview input,#employee-details input,select {
+#schedule-interview input,#employee-details input,select, #permission select {
   width: 100%;
   padding: 10px;
   border-radius: 10px;
@@ -214,7 +214,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--l-blue);
 }
 
-#schedule-interview input:focus,#employee-details input:focus{
+#schedule-interview input:focus,#employee-details input:focus, #permission select:focus{
   border: 3px solid var(--blue);
 }
 
@@ -226,7 +226,7 @@ h2{
   background-color: var(--blue);
 }
 
-.blured > *:not(#scheduleForm,#approve-form){
+.blured > *:not(#scheduleForm,#approve-form,#permission-form){
  filter: blur(10px);
  pointer-events: none;
  user-select: none;

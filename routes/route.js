@@ -3,7 +3,7 @@ const { newRegistration, homePage, validateUserData, resetPassword, resetPassVal
 const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
-const { listData, listEmployee, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
+const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
 const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
 // const multer = require('multer');
 // const upload = multer();
@@ -139,7 +139,10 @@ routes.get('/hr/filter-comment-name',onCommentName);
 routes.post('/hr/update-onboard',uploadNothing,updateOnboard);
  
 // on reject update & send mail
-routes.post('/hr/onreject',uploadNothing,onReject);
+routes.post('/hr/onreject', uploadNothing, onReject);
+
+//allow WFH and betch allocation
+routes.post('/hr/permission', uploadNothing, permissionEdit);
 
 // for reset password page
 // routes.get('/hr/reset-password-page',resetPage);
