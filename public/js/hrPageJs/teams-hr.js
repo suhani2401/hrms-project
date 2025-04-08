@@ -169,55 +169,55 @@ function showTeamInfo(team){
             "name": "anjali",
             "role": "developer"
         },
-        // {
-        //     "id": 97,
-        //     "team_id": 38,
-        //     "emp_id": "2025development6",
-        //     "name": "parth",
-        //     "role": "developer"
-        // },
-        // {
-        //     "id": 97,
-        //     "team_id": 38,
-        //     "emp_id": "2025development6",
-        //     "name": "parth",
-        //     "role": "developer"
-        // },
-        // {
-        //     "id": 96,
-        //     "team_id": 38,
-        //     "emp_id": "2025development4",
-        //     "name": "anjali",
-        //     "role": "developer"
-        // },
-        // {
-        //     "id": 97,
-        //     "team_id": 38,
-        //     "emp_id": "2025development6",
-        //     "name": "parth",
-        //     "role": "developer"
-        // },
-        // {
-        //     "id": 97,
-        //     "team_id": 38,
-        //     "emp_id": "2025development6",
-        //     "name": "parth",
-        //     "role": "developer"
-        // },
-        // {
-        //     "id": 96,
-        //     "team_id": 38,
-        //     "emp_id": "2025development4",
-        //     "name": "anjali",
-        //     "role": "developer"
-        // },
-        // {
-        //     "id": 97,
-        //     "team_id": 38,
-        //     "emp_id": "2025development6",
-        //     "name": "parth",
-        //     "role": "developer"
-        // },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+        {
+            "id": 96,
+            "team_id": 38,
+            "emp_id": "2025development4",
+            "name": "anjali",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
+        {
+            "id": 96,
+            "team_id": 38,
+            "emp_id": "2025development4",
+            "name": "anjali",
+            "role": "developer"
+        },
+        {
+            "id": 97,
+            "team_id": 38,
+            "emp_id": "2025development6",
+            "name": "parth",
+            "role": "developer"
+        },
     ];
 
     const div_member_table = document.createElement('div');
@@ -244,6 +244,7 @@ function showTeamInfo(team){
     lbl_emp_id.style.position = 'sticky';
     lbl_emp_id.style.top = '0';
     lbl_emp_id.style.width = '1fr';
+    lbl_emp_id.style.borderRight = '1px solid white';
 
     const lbl_emp_name = document.createElement('span');
     lbl_emp_name.innerText = `Employee Name`;
@@ -254,6 +255,7 @@ function showTeamInfo(team){
     lbl_emp_name.style.position = 'sticky';
     lbl_emp_name.style.top = '0';
     lbl_emp_name.style.width = '1fr';
+    lbl_emp_name.style.borderRight = '1px solid white';
 
     const lbl_emp_role = document.createElement('span');
     lbl_emp_role.innerText = `Employee Role`;
@@ -315,7 +317,34 @@ function showTeamInfo(team){
     });
 
     div_team_info.appendChild(div_member_table);
+
+    const icon_close = document.createElement('span');
+    icon_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+    icon_close.style.position = 'absolute';
+    icon_close.style.top = '4px';
+    icon_close.style.cursor = 'pointer';
+    icon_close.style.right = '10px';
+    icon_close.style.fontSize = '2em';
+    icon_close.style.color = 'var(--blue)';
+
+    icon_close.addEventListener('click', function(){
+        document.body.removeChild(div_team_info);
+
+        document.querySelectorAll('body > *:not(.div-team-info)').forEach(elem=>{
+            elem.style.filter = 'blur(0)';
+            elem.style.pointerEvents = 'initial';
+            elem.style.userSelect = 'initial';
+        });
+    });
+
+    div_team_info.appendChild(icon_close);
     document.body.appendChild(div_team_info);
+
+    document.querySelectorAll('body > *:not(.div-team-info)').forEach(elem=>{
+        elem.style.filter = 'blur(3px)';
+        elem.style.pointerEvents = 'none';
+        elem.style.userSelect = 'none';
+    });
 
 }
 

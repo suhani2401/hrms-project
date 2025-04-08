@@ -88,6 +88,6 @@ function removeConfirmBox(div){
     document.querySelectorAll('body > *').forEach(elem=>{
         elem.style.filter = 'blur(0)';
         elem.style.pointerEvents = 'initial';
-        elem.style.userSelect = 'default';
+        elem.style.userSelect = 'initial';
     });
 }
