@@ -12,7 +12,7 @@
   flex-direction: column;
   gap: 20px;
   padding: 20px;
-  overflow: auto;
+  /* overflow: auto; */
   margin: 20px;
   border-radius: 20px;
   text-align: center;
@@ -69,6 +69,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .emp-list-attendance {
+  overflow: auto;
+  height: fit-content;
   display: grid;
   grid-template-columns: repeat(4, auto);
   border: 1px solid var(--l-blue);
@@ -76,6 +78,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .emp-list-attendance .header {
+  /* position: fixed; */
   color: white;
   font-weight: 600;
   padding: 20px;
@@ -154,7 +157,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .edit-btn:hover {
   background-color: var(--green);
 }
-
+.leave{
+  background-color: var(--d-red);
+}
 #editForm {
   top: 50%;
   position: fixed;

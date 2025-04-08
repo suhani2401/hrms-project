@@ -361,10 +361,10 @@ document.addEventListener("DOMContentLoaded", () => {
         let formdata = new FormData(document.getElementById("holiday-form"));
         console.log(formdata);
 
-        if (generalFetchPost('/publicHolidays', formdata)) {
+        generalFetchPost('/publicHolidays', formdata)
             document.getElementById("dashboard-calendar").classList.toggle("blured");
             document.getElementById("holiday-form-hr").style.display = "none"
-        }
+        
 
     })
 

@@ -383,10 +383,10 @@ async function submitLeave(req, res) {
     // let user_id="43";
 
 
-    let { leave_type, leave_reason, leave_date, is_half } = req.body;
+    let { leave_type, leave_reason, date, half } = req.body;
 
     let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,leave_date,is_half) values 
-    ("${user_id}","${leave_type}","${leave_reason}","${leave_date}","${is_half}")`;
+    ("${user_id}","${leave_type}","${leave_reason}","${date}","${half}")`;
 
     let [result2, index2] = await db.query(sql);
     console.log("data inserted into leave table: ", result2);
@@ -904,11 +904,11 @@ async function getExpense(req,res) {
 
   let user_id=req.cookies.user_id;
   console.log(user_id);
-  let sql=`select * from employee_expenses where user_id=${user_id} `;
+  let sql=`select * from employee_expenses where user_id=${user_id} order by id desc`;
   let [result,index]=await db.query(sql);
   console.log(" employee expenses:",result);
 
-  return sendResponse(res,200,"leaves",result)
+  return sendResponse(res,200,"Expenses",result)
 
 
   
@@ -968,7 +968,7 @@ console.log("Modify Date : ",yesterday);
 
   // ------------------------   for checkin  -------------------------------------------------
 
-  let sql1=`SELECT employee_bd.user_id, employee_bd.fname, employee_checkin.checkin_time
+  let sql1=`SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkin_time
             FROM employee_bd
             INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
             WHERE DATE(employee_checkin.checkin_time) = Date(now()); `;
@@ -1005,7 +1005,7 @@ console.log("Modify Date : ",yesterday);
 
               for(i=0;i<Rsql21.length;i++){
               
-                let sql22=`select employee_bd.fname,employee_checkin.checkout_time
+                let sql22=`select employee_bd.fname,employee_checkin.checkout_time,employee_bd.emp_id
                 from employee_checkin
                 inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
                 WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`
@@ -1068,7 +1068,7 @@ console.log("Modify Date : ",yesterday);
         if(rsql31.length==0 && rsql32.length==0){
 
           // console.log("inside...");
-          let sql33=`SELECT employee_bd.user_id, employee_bd.fname, employee_checkin.checkout_time
+          let sql33=`SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkout_time
                       FROM employee_bd
                     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
                     WHERE (DATE(employee_checkin.checkout_time) = '2025-04-07' and employee_bd.user_id = '${bdResult[i].user_id}')`;

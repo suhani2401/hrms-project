@@ -14,7 +14,7 @@ nav_hotline.classList.remove('active-nav-item');
 nav_dashboard.classList.remove('active-nav-item');
 nav_leaves.classList.remove('active-nav-item');
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("add_btn").addEventListener("click", () => {
         document.getElementById("dashboard-main").classList.toggle('blured');
         document.getElementById("expenses-claim-div").style.display = "block";
@@ -41,13 +41,67 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-    document.getElementById("submit").addEventListener("click",()=>{
+    document.getElementById("submit").addEventListener("click", () => {
         let formdata = new FormData(document.getElementById("expenses-claim-form"));
         console.log(formdata);
-        
-        if(generalFetchPost('/submitExpense',formdata)){
+
+        generalFetchPost('/submitExpense', formdata)
             document.getElementById("dashboard-main").classList.toggle('blured');
             document.getElementById("expenses-claim-div").style.display = "none";
-        }
+            getList();
+        
     })
+    await getList();
 })
+
+async function getList() {
+    console.log("exp");
+    let data = await generalFetch("/getExpense")
+    console.log(data);
+    generateListOfHtml(data)
+}
+
+function generateListOfHtml(data){
+    let html = ``;
+
+    html += ` <span class="header left-top">
+            Title
+        </span>
+        <span class="header">
+            Category
+        </span>
+        <span class="header">
+            Ammount
+        </span>
+        <span class="header">
+            Bill Date
+        </span>
+        <span class="header right-top">
+            Status
+        </span>`
+
+    data.forEach(expense => {
+        html += `
+             <span class="expenses employee-title">${expense.title}</span>
+        <span class="expenses employee-category">${expense.category}</span>
+        <span class="expenses employee-ammount">${expense.amount}</span>
+        <span class="expenses employee-bill-date">${expense.bill_date.substring(0,10)}</span>
+        <span class="expenses employee-action "> `
+        if (expense.approve_status == "pending") {
+            html += `            <p class="pending"> ${expense.approve_status}</p>
+`
+        }
+        if (expense.approve_status == "approved") {
+            html += `            <p class="approved"> ${expense.approve_status}</p>
+`
+        }
+        if (expense.approve_status == "rejected") {
+            html += `            <p class="rejected"> ${expense.approve_status}</p>
+`
+        }
+     
+        html += ` </span>`
+
+        document.getElementById("list-applicant").innerHTML = html;
+    });
+}

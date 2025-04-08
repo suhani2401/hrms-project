@@ -21,7 +21,7 @@
   width: 15%;
   background-color: var(--tab-bg);
 }
-
+ammount
 /* select{
   -webkit-appearance: none;
 } */
@@ -55,6 +55,8 @@ textarea:focus {
 
 
 .list-applicant {
+  height: 70vh;
+  overflow: scroll;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(5, auto);
