@@ -25,7 +25,7 @@ const {sendResponse} = require("../../helper/sendResponse");
 
 exports.show_expenses = async(req,res) => {
     try{
-    const query1 = `select * from employee_expenses`
+    const query1 = `select employee_expenses.*,employee_bd.fname,employee_bd.lname from employee_expenses join employee_bd on employee_bd.user_id = employee_expenses.user_id where approve_status IS NULL`
     const [result] = await con.query(query1)
 
     // res.json({result})
@@ -39,21 +39,28 @@ exports.show_expenses = async(req,res) => {
 
 exports.approve = async(req,res) => {
     try{
-    const id = req.body.id
-    const query1 =`update employee_expenses set approve_status = 1 where id = ${id}`
+        console.log(req.body.data);
+    const id = req.body.data.id;
+    const user_id = req.body.data.user_id;
+    
+    const query1 =`update employee_expenses set approve_status = 1 where user_id = ${user_id} and id = ${id}`
     await con.query(query1)
 
     sendResponse(res,200,"expense approved successfully")
     }
     catch(error){
+        console.log(error);
+        
         sendResponse(res,500,"error in approving expense",error)
+        
     }
 }
 
-exports.reject = async(req,res) => {
+exports.expenseReject = async(req,res) => {
     try{
-    const id = req.body.id
-    const query2 = `update employee_expenses set approve_status = 0 where id = ${id}`
+    const id = req.body.data.id
+    const user_id = req.body.data.user_id
+    const query2 = `update employee_expenses set approve_status = 0 where user_id = ${user_id} and id = ${id} `
     await con.query(query2)
 
     sendResponse(res,200,"expense rejected successfully")

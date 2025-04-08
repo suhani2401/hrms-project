@@ -26,6 +26,11 @@ exports.edit_profile = (req,res)=>{
     res.render("./selfPages/edit-profile/edit-profile");
 }
 
+exports.emp_profile = (req,res)=>{
+    console.log(req.params);
+    res.render("./emp-profile");
+}
+
 exports.manager = (req,res)=>{
     res.render("./managerPages/manager");
 }

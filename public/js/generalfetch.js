@@ -30,12 +30,14 @@ async function generalFetchPost(url, empdata=null) {
         const data = await response.json();
         console.log(data);
 
+        return data;
+
         // return data.data;
-        if(response.ok){    
-            return true;
-        }else{
-            return false;
-        }
+        // if(response.ok){    
+        //     return true;
+        // }else{
+        //     return false;
+        // }
     } catch (error) {
         console.log(error);
 

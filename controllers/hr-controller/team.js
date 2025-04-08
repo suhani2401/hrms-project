@@ -26,18 +26,20 @@ exports.newTeam = async(req,res) => {
     const values = [data.emp_id, data.name, data.team_name, data.members]
     
     const [result] = await con.query(query1, values)
-    console.log(result);
+    // console.log(result);
     
     const team_id = result.insertId
-    console.log(query1);
+    // console.log(query1);
         
-    // const members = parseInt(data.members_name.length)
+    const members = parseInt(data.member_name.length)
+    console.log(members);
+    
     // console.log(data.members_name)
     console.log(team_id)
 
     if(data.members > 1){
         console.log("hello")
-        for(let i=0; i<data.members; i++){
+        for(let i=0; i<data.member_emp_id.length; i++){
             console.log("hello again")
             const query2 = `insert into team_member(team_id, emp_id, name, role) values(?,?,?,?)`
             
@@ -98,5 +100,20 @@ exports.search_by_teamName = async(req,res) => {
     catch(error){
         sendResponse(res,500,"error in searching data",error)
     }    
+}
+
+exports.fetch_team_member = async(req,res) => {
+    try{
+        const team_id = req.body.team_id
+
+        const query1 = `select * from team_members where team_id = ${team_id}`
+        const [teamData] = await con.query(query1);
+
+        sendResponse(res,200,"team data fetched successfully",teamData)
+    }
+    catch(error){
+        console.log(error)
+        sendResponse(res,500,"error in fetching team data",error)
+    }
 }
 

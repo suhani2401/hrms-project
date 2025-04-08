@@ -89,7 +89,7 @@ const Docsstorage = multer.diskStorage({
     // console.log(new Date());
     cb(
       null,
-      `user${req.cookies.userId}_${file.fieldname}_${new Date()}${path.extname(
+      `user${req.cookies.user_id}_${file.fieldname}_${new Date()}${path.extname(
         file.originalname
       )}`
     );
@@ -102,7 +102,26 @@ const uploadDocs = multer({
 });
 
 
+const multerStorageForHolidays = multer.diskStorage({
+    destination: (req, imageFile, cb) => {
+      cb(null, "./public/uploads/holiday_image");
+    },
+    filename: (req, imageFile, cb) => {
+      cb(null, imageFile.fieldname + Date.now() + "-" + imageFile.originalname);
+    },
+  });
+
+  const uploadHoliday = multer({
+    storage: multerStorageForHolidays,
+    fileFilter(req, file, cb) {
+      if (!file.originalname.match(/\.(png|jpg|jpeg)$/)) {
+        return cb(new Error("Please upload a Image"));
+      }
+      cb(undefined, true);
+    },
+  });
 
 
-module.exports={upload,uploadCv,uploadExpense,uploadDocs};
+
+module.exports={upload,uploadCv,uploadExpense,uploadDocs,uploadHoliday};
                       

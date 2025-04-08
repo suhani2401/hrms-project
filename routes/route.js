@@ -1,6 +1,6 @@
 const express = require("express");
 const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLives } = require("../controllers/controller");
-const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer");
+const {uploadCv,uploadExpense, uploadDocs, upload, uploadHoliday} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
@@ -173,7 +173,7 @@ const { employeeActivities, searchEmployeeeActivities, searchEmployeeActivitiesB
 const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
 const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../controllers/holidaysAll");
 const { filterLeavesType, filterLeaveStatus, filterLeavesDuration, leaveTypeSorting, byDateSorting } = require("../controllers/filterLeaves");
-const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate } = require("../controllers/filterExpenses");
+const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, expenseTypeSorting, expenseCategorySorting, expenseAmountSorting, expenseBillSorting } = require("../controllers/filterExpenses");
 
 // const storage = multer.diskStorage({
 //     destination: (req, imageFile, cb) => {
@@ -198,7 +198,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate } =
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
 routes.get('/currentAttendance',upload.none(),currentAttendance)
-routes.post('/publicHolidays',upload.single("file"),holidays)
+routes.post('/publicHolidays',uploadHoliday.single("file"),holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.get('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
@@ -220,6 +220,11 @@ routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
 routes.get('/expense/filter-expense-type',upload.none(),filterExpensesByType)
 routes.get('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
 routes.get('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
+routes.get('/expense/filter-expenseType-sorting',upload.none(),expenseTypeSorting)
+routes.get('/expense/filter-expenseCategory-sorting',upload.none(),expenseCategorySorting)
+routes.get('/expense/filter-expenseAmount-sorting',upload.none(),expenseAmountSorting)
+routes.get('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSorting)
+
 
 routes.get('/check-in',upload.none(),checkInTime)
 routes.get('/check-out',upload.none(),checkOutTime)
@@ -248,38 +253,6 @@ const {forget_password, forget_reset_password} = require("../controllers/hr-cont
 
 // scheduling mail
 
-routes.post('/hr/schedule_mail', uploadNothing,schedule_mail);
-
-//employee expenses
-
-routes.get('/show_expenses', expense_page)
-routes.post('/show_expenses', show_expenses);
-routes.post('/approve', approve);
-routes.post('/search_by_category', search_by_category);
-routes.post('/search_by_expname', search_by_expname);
-
-//hotline
-
-routes.get('/hotline', hotline_page)
-routes.post('/hotline', hotline2);
-routes.post('/status', status);
-routes.post('/search_by_dept', search_by_dept);
-
-//teams
-
-routes.get('/teams', teams_page)
-routes.post('/teams', teams);
-routes.post('/newTeam', newTeam);
-routes.post('/endTeam', endTeam);
-
-//forget password
-
-routes.post('/forget_password', forget_password);
-routes.post('/forget_reset_password',forget_reset_password);
-
-
-
-module.exports = routes;
 routes.post('/schedule_mail', uploadNothing,schedule_mail);
 
 //employee expenses

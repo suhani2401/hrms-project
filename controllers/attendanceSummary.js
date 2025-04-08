@@ -6,6 +6,8 @@ exports.attendanceSummary = async(req, res) => {
 
     try{
 
+        // const { userId } = req.body.data;
+        console.log(req.body);
         const userId = parseInt(req.cookies.user_id);
         
         const d = new Date();
@@ -14,6 +16,7 @@ exports.attendanceSummary = async(req, res) => {
         const year = d.getFullYear();
 
         const { dateDuration } = req.body.data;
+        console.log(dateDuration);
         
         const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
         const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
@@ -263,6 +266,9 @@ exports.attendanceSummary = async(req, res) => {
         const endIndex = (currentPage * 5)
 
         const currentData = result.slice(startIndex, endIndex)
+        console.log("current data", currentData);
+
+        console.log("total Pages: ", totalPages);
 
         sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages });
 
