@@ -58,6 +58,7 @@ nav.horizontal-nav .nav-header{
 
 nav.horizontal-nav .nav-header img#nav-logo{
     width: 150px;
+    cursor: pointer;
 }
 
 nav.horizontal-nav .nav-header span.separator{

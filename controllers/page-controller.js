@@ -27,6 +27,7 @@ exports.edit_profile = (req,res)=>{
 }
 
 exports.emp_profile = (req,res)=>{
+    console.log(req.params);
     res.render("./emp-profile");
 }
 

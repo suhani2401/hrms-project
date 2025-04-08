@@ -89,7 +89,7 @@ const Docsstorage = multer.diskStorage({
     // console.log(new Date());
     cb(
       null,
-      `user${req.cookies.userId}_${file.fieldname}_${new Date()}${path.extname(
+      `user${req.cookies.user_id}_${file.fieldname}_${new Date()}${path.extname(
         file.originalname
       )}`
     );

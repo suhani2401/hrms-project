@@ -9,8 +9,12 @@ const conn = require("./config/db");
 const {cloudinaryConnect} = require('./middleware/cloudinaryMidd')
 const page_routes = require('./routes/render-page');
 const manager_page_routes = require('./routes/manager-page');
-
 const app = express();
+
+app.use((error,req,res,next)=>{
+    console.log(error.field);
+    
+})
 app.use(cors({
     origin : '*',
     credentials :true

@@ -72,3 +72,192 @@ tab_documents.addEventListener('click', function(){
 tab_social_network.addEventListener('click', function(){
     activateTab(tab_social_network);
 });
+
+getProfileData()
+async function getProfileData() {
+    const data = await generalFetch("/fetchProfileData");
+    console.log(data);
+    
+    if(data.document[0].profile_pic){
+        document.getElementById('show-img').src = data.document[0].profile_pic.substring(6)
+    }
+
+    document.getElementById('fname').value = data.basic_info[0].fname 
+    document.getElementById("lname").value =  data.basic_info[0].lname;
+    document.getElementById('email').value = data.basic_info[0].email;
+    document.getElementById(`${data.basic_info[0].gender}`).checked = true;
+    document.getElementById('dob').value = data.basic_info[0].editDob;
+    document.getElementById('marital_status').value = data.basic_info[0].marital_status;
+    if(data.basic_info[0].bio){
+
+        document.getElementById('bio').value = data.basic_info[0].bio;
+    }else{
+        document.getElementById('bio').value = "";
+    }
+
+
+
+    document.getElementById("phone").value = data.contact_info[0].phone;
+    document.getElementById("Emergency_phone").value = data.contact_info[0].emergency_phone;
+    if(data.contact_info[0].emergency_contact_person){
+        document.getElementById("emergency_contact_person").value = data.contact_info[0].emergency_contact_person;
+    }else{
+        document.getElementById("emergency_contact_person").value  = "";
+    }
+    document.getElementById("cur-addr").value = data.contact_info[0].address;
+    if(data.contact_info[0].permanent_address){
+        document.getElementById("perm-addr").value = data.contact_info[0].permanent_address;
+    }else{
+        document.getElementById("perm-addr").value = "";
+    }
+
+
+        document.getElementById("driving_license_number").value = data.document[0].driving_license_number;
+        document.getElementById("pan_number").value = data.document[0].pan_number;
+        document.getElementById("aadhar_number").value = data.document[0].aadhar_number;
+        document.getElementById("voterid_number").value = data.document[0].voterid_number;
+
+    // if(data.document[0].marksheet_file === "-"){
+
+    //     document.getElementById("marksheet").value = "";
+    // }else{
+    //     document.getElementById("marksheet").value = data.document[0].marksheet_file;
+    // }
+
+    // if(data.document[0].school_leaving_file === "-"){
+
+    //     document.getElementById("leaving").value = "";
+    // }else{
+    //     document.getElementById("leaving").value = data.document[0].school_leaving_file;
+    // }
+
+    // if(data.document[0].voter_id_file === "-"){
+
+    //     document.getElementById("voterid").value = "";
+    // }else{
+    //     document.getElementById("voterid").value = data.document[0].voter_id_file;
+    // }
+
+    // if(data.document[0].aadhar_file === "-"){
+
+    //     document.getElementById("aadhar").value = "";
+    // }else{
+    //     document.getElementById("aadhar").value = data.document[0].aadhar_file;
+    // }
+
+    // if(data.document[0].driving_license_file === "-"){
+
+    //     document.getElementById("dl").value = "";
+    // }else{
+    //     document.getElementById("dl").value = data.document[0].driving_license_file;
+    // }
+
+    // console.log(data.social_network[0].facebook_username);
+
+        document.getElementById("slack_username").value = data.social_network[0].slack_username;
+        document.getElementById("facebook_username").value = data.social_network[0].facebook_username;
+        document.getElementById("twitter_username").value = data.social_network[0].twitter_username;
+        document.getElementById("linkedin_username").value = data.social_network[0].linkedin_username;
+
+    
+}
+let dl = document.getElementById("dl");
+dl.addEventListener("change", () => {
+    const file = dl.files[0];
+    console.log(file);
+
+    const reader = new FileReader();
+
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+        document.getElementById("dl-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
+        document.getElementById("dl-label").style.color = "var(--green)"
+    };
+  });
+
+let pan = document.getElementById("pan");
+pan.addEventListener("change", () => {
+    const file = pan.files[0];
+    console.log(file);
+
+    const reader = new FileReader();
+
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+        document.getElementById("pan-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
+        document.getElementById("pan-label").style.color = "var(--green)"
+    };
+  });
+
+
+let addhar = document.getElementById("aadhar");
+addhar.addEventListener("change", () => {
+    const file = addhar.files[0];
+    console.log(file);
+
+    const reader = new FileReader();
+
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+        document.getElementById("aadhar-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
+        document.getElementById("aadhar-label").style.color = "var(--green)"
+    };
+  });
+
+
+let voterid = document.getElementById("voterid");
+voterid.addEventListener("change", () => {
+    const file = voterid.files[0];
+    console.log(file);
+
+    const reader = new FileReader();
+
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+        document.getElementById("voter-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
+        document.getElementById("voter-label").style.color = "var(--green)"
+    };
+  });
+
+
+let leaving = document.getElementById("leaving");
+leaving.addEventListener("change", () => {
+    const file = leaving.files[0];
+    console.log(file);
+
+    const reader = new FileReader();
+
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+        document.getElementById("leaving-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
+        document.getElementById("leaving-label").style.color = "var(--green)"
+    };
+  });
+
+
+let marksheet = document.getElementById("marksheet");
+marksheet.addEventListener("change", () => {
+    const file = marksheet.files[0];
+    console.log(file);
+
+    const reader = new FileReader();
+
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+        document.getElementById("marksheet-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
+        document.getElementById("marksheet-label").style.color = "var(--green)"
+    };
+  });
+
+
+
+
+
+
+  document.getElementById("submit").addEventListener("click",async(e)=>{
+    e.preventDefault();
+    let formdata = new FormData(document.getElementById("edit-profile"));
+    console.log(formdata);
+    let result = await generalFetchPost("/edit-profile",formdata)
+    
+  });

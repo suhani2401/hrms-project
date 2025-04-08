@@ -6,7 +6,7 @@ exports.breakInTime = async (req, res) => {
 
     try{
 
-        const {userId} = req.params;
+        const userId = parseInt(req.cookies.user_id);
 
         const breakInQuery = `INSERT INTO employee_breakin (user_id)
                                                     VALUES (${userId})`
