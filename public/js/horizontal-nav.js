@@ -107,4 +107,16 @@ function handleOutsideClick(event) {
     }
 }
 
+document.addEventListener("DOMContentLoaded", async() => {
+    const data = await generalFetch('/fetchProfileData')
+    console.log("data is ",data);
+    if(!data.document[0].profile_pic){
+        document.getElementById('profile-img').innerHTML = data.document[0].profile_pic
+    }else{
+        document.getElementsByClassName('profile-img').innerHTML = `<i class="fa-solid fa-user"></i>`
+    }
+    document.getElementById('user-name').innerHTML = data.basic_info[0].fname+" "+data.basic_info[0].lname
+    document.getElementById('user-email').innerHTML = data.basic_info[0].email
+
+})
 
