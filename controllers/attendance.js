@@ -56,6 +56,20 @@ exports.attendance = async(req, res) => {
         let isEmployeeOnBreak = isEmployeeOnBreakresult[0]?.onBreak;
         let breakInTimeOnBreak = isEmployeeOnBreakresult[0]?.breakInTime;
 
+        const isEmployeeNotCheckedOutQuery = `select checkout_time AS isEmployeeCheckedOut from employee_checkin
+                                         where user_id = ${userId} AND MONTH(checkin_time) = ${month} AND YEAR(checkin_time) = ${year} AND DAY(checkin_time) = ${date}
+                                         order by checkin_time
+                                         limit 1;`
+
+        const [isEmployeeCheckedOutResult] = await db.query(isEmployeeNotCheckedOutQuery)
+        let isEmpCheckOut;
+        if(isEmployeeCheckedOutResult[0]?.isEmployeeCheckedOut == null){
+            isEmpCheckOut = 0
+        }
+        else{
+            isEmpCheckOut = 1
+        }
+        
         let checkInOutDiff = [];
         let lateCount = 0;
         let attendanceCount = 0;
@@ -142,10 +156,10 @@ exports.attendance = async(req, res) => {
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const workingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
 
-        let isEmployeeNotCheckOut = 0;
+        let isEmployeeLateCheckOut = 0;
 
         if(todayWorkedMinutes/60 > 24){
-            isEmployeeNotCheckOut = 1;
+            isEmployeeLateCheckOut = 1;
         }
         
         const data = {
@@ -154,7 +168,8 @@ exports.attendance = async(req, res) => {
             absent : leaveCount + ' Days',
             halfDays : halfDayLeaveCount + ' Days',
             workedHours : workingTime,
-            isEmployeeNotCheckOut : isEmployeeNotCheckOut
+            isEmployeeLateCheckOut : isEmployeeLateCheckOut,
+            isEmpCheckOut : isEmpCheckOut
         }
 
         console.log("the data",data);
