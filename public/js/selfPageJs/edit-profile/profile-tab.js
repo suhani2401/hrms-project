@@ -304,6 +304,10 @@ document.getElementById("submit").addEventListener("click", async (e) => {
     e.preventDefault();
     let formdata = new FormData(document.getElementById("edit-profile"));
     console.log(formdata);
+
     let result = await generalFetchPost("/edit-profile", formdata)
+
+    location.href = "/emp/profile"
+
 
 });

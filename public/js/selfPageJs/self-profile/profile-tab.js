@@ -1,3 +1,4 @@
+
 const basic_info = document.querySelector('.basic-info');
 const company_relations = document.querySelector('.company-relations');
 const contact_info = document.querySelector('.contact-info');
@@ -304,37 +305,120 @@ function generateDocuments(data){
     </div>
 
     <div class="div-inner-block">
-        <span class="title">Driving License: </span>
-        <span class="value span-driving-license link">${data.driving_license_file}</span>
+        <span class="title">Driving License: </span> 
+        <span class="value span-driving-license link"  id="dl-span">        <div id="dl_link">  <a  class="link" id="dl_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">PAN ID: </span>
-        <span class="value span-pan-id link">${data.pan_file}</span>
+        <span class="value span-pan-id link"  id="pan-span">          <div id="pan_link">  <a  class="link" id="pan_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">Aadhar ID: </span>
-        <span class="value span-aadhar-id link">${data.aadhar_file}</span>
+        <span class="value span-aadhar-id link" id="aadhar-span">        <div id="aadhar_link">  <a  class="link" id="aadhar_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">Voter ID: </span>
-        <span class="value span-voter-id link">${data.voter_id_file}</span>
+        <span class="value span-voter-id link"  id="voter-span">        <div id="voter_link">  <a  class="link" id="voter_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">School Leaving Certificate: </span>
-        <span class="value span-school-leaving-certi link">${data.school_leaving_file}</span>
+        <span class="value span-school-leaving-certi link"  id="leaving-span">        <div id="leaving_link">  <a  class="link" id="leaving_pdf">MyPDF</a></div>
+</span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">Marksheet: </span>
-        <span class="value span-marksheet link">${data.marksheet_file}</span>
+        <span class="value span-marksheet link" id="marksheet-span">         <div id="marksheet_link">  <a  class="link" id="marksheet_pdf">MyPDF</a></div>
+</span>
     </div>
     `
 
     document.getElementById("documents").innerHTML = html
+
+
+    if (data.marksheet_file === "-" || !data.marksheet_file) {
+        document.getElementById("marksheet_link").style.display = "none";
+        document.getElementById("marksheet-span").innerHTML = "-";
+        document.getElementById("marksheet-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("marksheet_pdf").addEventListener("click", () => {
+            window.open(data.marksheet_file.substring(6));
+            return false;
+        })
+    }
+
+
+    if (data.driving_license_file === "-" || !data.driving_license_file) {
+        document.getElementById("dl_link").style.display = "none";
+        document.getElementById("dl-span").innerHTML = "-";
+        document.getElementById("dl-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("dl_pdf").addEventListener("click", () => {
+            window.open(data.driving_license_file.substring(6));
+            return false;
+        })
+    }
+
+
+    if (data.pan_file === "-" || !data.pan_file) {
+        document.getElementById("pan_link").style.display = "none";
+        document.getElementById("pan-span").innerHTML = "-";
+        document.getElementById("pan-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("pan_pdf").addEventListener("click", () => {
+            window.open(data.pan_file.substring(6));
+            return false;
+        })
+    }
+
+
+    if (data.aadhar_file === "-" || !data.aadhar_file) {
+        document.getElementById("aadhar_link").style.display = "none";
+        document.getElementById("aadhar-span").innerHTML = "-";
+        document.getElementById("aadhar-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("aadhar_pdf").addEventListener("click", () => {
+            window.open(data.aadhar_file.substring(6));
+            return false;
+        })
+    }
+
+
+    if (data.voter_file === "-" || !data.voter_file) {
+        document.getElementById("voter_link").style.display = "none";
+        document.getElementById("voter-span").innerHTML = "-";
+        document.getElementById("voter-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("voter_pdf").addEventListener("click", () => {
+            window.open(data.voter_file.substring(6));
+            return false;
+        })
+    }
+
+    if (data.school_leaving_file === "-" || !data.school_leaving_file) {
+        document.getElementById("leaving_link").style.display = "none";
+        document.getElementById("leaving-span").innerHTML = "-";
+        document.getElementById("leaving-span").classList.toggle("link")
+    } else {
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        document.getElementById("leaving_pdf").addEventListener("click", () => {
+            window.open(data.school_leaving_file.substring(6));
+            return false;
+        })
+    }
 }
 
 function socialNetwork(data){
@@ -371,5 +455,6 @@ document.getElementById('submit').addEventListener("click",async()=>{
     await generalFetchPost('/resign',formdata);
         document.getElementById("user-profile").classList.toggle("blured");
         document.getElementById("resignation-form").style.display = "none";
+        location.href = "/emp/profile"
         
 })
