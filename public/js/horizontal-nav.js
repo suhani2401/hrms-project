@@ -108,15 +108,22 @@ function handleOutsideClick(event) {
 }
 
 document.addEventListener("DOMContentLoaded", async() => {
+    let userBoxDiv = document.getElementById('user-box');
+
     const data = await generalFetch('/fetchProfileData')
     console.log("data is ",data);
-    if(!data.document[0].profile_pic){
-        document.getElementById('profile-img').innerHTML = data.document[0].profile_pic
-    }else{
-        document.getElementsByClassName('profile-img').innerHTML = `<i class="fa-solid fa-user"></i>`
-    }
-    document.getElementById('user-name').innerHTML = data.basic_info[0].fname+" "+data.basic_info[0].lname
-    document.getElementById('user-email').innerHTML = data.basic_info[0].email
 
+    userBoxDiv.innerHTML += `<span class="profile-img" id='profile-img'>
+            <i class="fa-solid fa-user"></i>
+        </span>
+        <span class="user-name user-info" id="user-name">
+            ${data.basic_info[0].fname} ${data.basic_info[0].lname}
+        </span>
+        <span class="user-email user-info" id="user-email">
+            ${data.basic_info[0].email}
+        </span>`
+        if(data.document[0].profile_pic){
+            document.getElementById('profile-img').innerHTML = data.document[0].profile_pic
+        }
 })
 
