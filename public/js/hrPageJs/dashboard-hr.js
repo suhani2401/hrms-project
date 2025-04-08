@@ -6,7 +6,7 @@ const btn_employee = document.querySelector('.btn-employee');
 const employee_list_hr = document.querySelector('.employee-list-hr');
 
 const btn_candidate = document.querySelector('.btn-candidate');
-const list_applicant = document.querySelector('#list-applicant');
+const list_applicant = document.querySelector('.list-applicant');
 
 btn_employee.classList.add('active');
 
@@ -15,7 +15,7 @@ activateTab(btn_employee);
 function activateTab(tab) {
     if (tab == btn_employee) {
         list_applicant.style.display = "none"
-        employee_list_hr.style.display = "flex"
+        employee_list_hr.style.display = "grid"
         btn_candidate.classList.remove('active');
         btn_employee.classList.add('active'); 
     }
@@ -66,8 +66,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     //         // document.getElementById("scheduleForm").style.opacity = 1;
     //     })
     // }
+    let list_of_employee = await generalFetch('/hr/list-employee');
+    console.log(list_of_employee);
+    generateListOfEmployee(list_of_employee);
 
-    let list_of_candidate = await generalFetch("/hr/list-data");
+    let list_of_candidate = await generalFetch("/hr/list-data");    
     // getListOfCandidates()
 
     console.log(list_of_candidate);
@@ -123,46 +126,53 @@ async function generateListOfCandidate(data) {
 
     let rowHtml = ``;
     let div = document.getElementById("list-applicant");
-    rowHtml += `
-            <span class="header left-top">
-            Candidate id
-        </span>
-        <span class="header">
-            Candidate name
-        </span>
-        <span class="header">
-            Contact
-        </span>
-        <span class="header">
-            Email
-        </span>
-        <span class="header">
-            CV
-        </span>
-        <span class="header right-top">
-            Action
-        </span>`
-    let i = 1;
-    data.forEach(candidate => {
+
+    if(data.length == 0 ){
+        rowHtml += `<h1>No requests for interview</h1>`
+    }else{
         rowHtml += `
-                   <span class="candidate   candidate-id">${i}</span>
-        <span class="candidate  candidate-name">${candidate.fname} ${candidate.lname}</span>
-        <span class="candidate  candidate-contact">${candidate.phone}</span>
-        <span class="candidate  candidate-email">${candidate.email}</span>
-        <span class="candidate  candidate-cv"><a href="#">link</a></span>
-        <span class="candidate  candidate-action">
-            <button id="schedule_${candidate.user_id}" class="schedule-btn">Schedule</button>
-            <i id="onboard_${candidate.user_id}" class="fa-solid fa-check onboard"></i>
-            <i id="reject_${candidate.user_id}" class="fa-solid fa-xmark reject"></i>
-        </span>
-            `
-        i++;
-    });
-    div.innerHTML = rowHtml;
+        <span class="header left-top">
+        Candidate id
+    </span>
+    <span class="header">
+        Candidate name
+    </span>
+    <span class="header">
+        Contact
+    </span>
+    <span class="header">
+        Email
+    </span>
+    <span class="header">
+        CV
+    </span>
+    <span class="header right-top">
+        Action
+    </span>`
+let i = 1;
+data.forEach(candidate => {
+    rowHtml += `
+               <span class="candidate   candidate-id">${i}</span>
+    <span class="candidate  candidate-name">${candidate.fname} ${candidate.lname}</span>
+    <span class="candidate  candidate-contact">${candidate.phone}</span>
+    <span class="candidate  candidate-email">${candidate.email}</span>
+    <span class="candidate  candidate-cv"><a href="#">link</a></span>
+    <span class="candidate  candidate-action">
+        <button id="schedule_${candidate.user_id}" class="schedule-btn">Schedule</button>
+        <i id="onboard_${candidate.user_id}" class="fa-solid fa-check onboard"></i>
+        <i id="reject_${candidate.user_id}" class="fa-solid fa-xmark reject"></i>
+    </span>
+        `
+    i++;
+});
+div.innerHTML = rowHtml;
+    }
+
+   
 
 
 
-    setTimeout(() => {
+
         data.forEach(candidate => {
             document.getElementById(`schedule_${candidate.user_id}`).addEventListener("click", async () => {
                 document.getElementById("dashboard-main").classList.toggle("blured")
@@ -262,6 +272,95 @@ async function generateListOfCandidate(data) {
                 generalFetchPost('/hr/onreject', formdata);
             })
         })
-    }, 1000)
+ 
 
+}
+
+
+async function generateListOfEmployee(data) {
+    let rowHtml = ``;
+    let div = document.getElementById("employee-list-hr");
+    rowHtml += `
+            <span class="header left-top">
+            Employee id
+        </span>
+        <span class="header">
+            Employee name
+        </span>
+        <span class="header">
+            Contact
+        </span>
+        <span class="header">
+            Email
+        </span>
+        <span class="header">
+            CV
+        </span>
+        <span class="header right-top">
+            Permissions
+        </span>`
+    let i = 1;
+    data.forEach(employee => {
+        rowHtml += `
+                   <span class="candidate   candidate-id">${i}</span>
+        <span class="candidate  candidate-name">${employee.fname} ${employee.lname}</span>
+        <span class="candidate  candidate-contact">${employee.phone}</span>
+        <span class="candidate  candidate-email">${employee.email}</span>
+        <span class="candidate  candidate-cv"><a href="#">link</a></span>
+        <span class="candidate  candidate-action">
+            <button id="schedule_${employee.user_id}" class="schedule-btn">Edit</button>
+        </span>
+            `
+        i++;
+    });
+    div.innerHTML = rowHtml;
+
+    setTimeout(() => {
+        data.forEach(employee => {
+            document.getElementById(`schedule_${employee.user_id}`).addEventListener("click", async () => {
+                document.getElementById("dashboard-main").classList.toggle("blured")
+                document.getElementById("permission-form").style.display = "block";
+                // const res = await fetch(`/onboard/${candidate.user_id}`)
+                let html = ``;
+
+                html += `<h2>Permissions</h2>
+                <form id="permission">
+                    <label for="batch_time">Batch Allocation</label>
+                    <select id="batch_time" name="batch_time">
+                        <option value="--Select Batch--">--Select Batch--</option>
+                        <option value="9:30am to 7:30pm">9:30am to 7:30pm</option>
+                        <option value="10:30pm to 8:30am">10:30pm to 8:30am</option>
+                   </select>
+                    <label for="WFH_allow">Permission for WFH</label>
+                   <select id="WFH_allow" name="WFH_allow">
+                        <option value="--Select Permission--">--Select Permission--</option>
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                   </select>
+                    <div id="formbtns"> <button type="button" class="submit"
+                     id="submit_${employee.user_id}"> Submit </button>
+                        <button type="button" id="cancel">Cancel</button>
+                    </div>
+                </form>`
+
+
+                document.getElementById("permission-form").innerHTML = html;
+
+                document.getElementById(`submit_${employee.user_id}`).addEventListener("click", () => {
+                    let formdata = new FormData(document.getElementById("permission"));
+                    formdata.append("email", employee.email);
+                    console.log(formdata);
+
+                    document.getElementById("dashboard-main").classList.toggle("blured")
+                    document.getElementById("permission-form").style.display = "none";
+
+                    generalFetchPost("/hr/permission", formdata);
+                })
+                document.getElementById(`cancel`).addEventListener("click", () => {
+                    document.getElementById("dashboard-main").classList.toggle("blured")
+                    document.getElementById("permission-form").style.display = "none";
+                })
+            })
+        }, 1000)
+    })
 }

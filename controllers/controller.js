@@ -1,5 +1,3 @@
-
-
 const db = require("../config/db");
 const { sendResponse } = require("../helper/sendResponse");
 const bcrypt = require("bcrypt");
@@ -7,10 +5,7 @@ const jwt = require("jsonwebtoken");
 const { registrationSchema } = require("../middleware/registrationSchema");
 const { func } = require("joi");
 const fs = require("fs");
-const { profile } = require("console");
-// import * as fs from 'node:fs'
-
-
+const { send } = require("process");
 
 // -------------------  VALIDATING USER -------------------
 
@@ -76,7 +71,11 @@ async function validateUserData(req, res, next) {
       console.log("validation successful");
       next();
     } else {
-      sendResponse(res, 500, "education fields and workex are not in same length");
+      sendResponse(
+        res,
+        500,
+        "education fields and workex are not in same length"
+      );
     }
   } catch (error) {
     console.log("error in registration validation", error);
@@ -136,7 +135,6 @@ async function newRegistration(req, res) {
       zip_code,
       expt_ctc,
       marital_status,
-
     ]);
 
     console.log("result from employee basic details : ", result1);
@@ -216,12 +214,12 @@ async function resetPassword(req, res) {
 
     // let email_id = 16;
     // let user_id=req.cookies.user_id
-    let email = req.query.email
+    let email = req.query.email;
 
     let password = req.body.password;
 
-    let query = `update employee_bd set is_employee = 1`
-    
+    let query = `update employee_bd set is_employee = 1`;
+
     //generating the bcrypt password
     const saltRounds = 10;
     const hashPassword = bcrypt.hashSync(password, saltRounds);
@@ -229,7 +227,7 @@ async function resetPassword(req, res) {
     console.log("hash password: ", hashPassword);
 
     let sql1 = `update  employee_bd set password="${hashPassword}" where email="${email}"`;
-    await db.query(query)
+    await db.query(query);
     let [result1, index1] = await db.query(sql1);
 
     console.log(result1);
@@ -239,6 +237,8 @@ async function resetPassword(req, res) {
     return sendResponse(res, 500, "something went wrong");
   }
 }
+
+
 
 // --------------       VALIDATION FOR  RESET PASSWORD      --------------------------
 // async function resetPassValidation(req, res, next) {
@@ -258,6 +258,8 @@ async function resetPassword(req, res) {
 //     console.log("password does not matched...");
 //   }
 // }
+
+
 
 // -----------          LOGIN       ------------------------
 async function validateLogin(req, res) {
@@ -298,7 +300,11 @@ async function validateLogin(req, res) {
         let [result2, index2] = await db.query(sql2);
         console.log(result2);
 
-        let token = jwt.sign({ user_id: result2[0].user_id, email: email_id }, process.env.SECRET_KEY, { expiresIn: '1h' });
+        let token = jwt.sign(
+          { user_id: result2[0].user_id, email: email_id },
+          process.env.SECRET_KEY,
+          { expiresIn: "1h" }
+        );
         console.log("this is my token: ", token);
 
         // let decode=jwt.verify(token,process.env.SECRET_KEY);
@@ -306,9 +312,9 @@ async function validateLogin(req, res) {
 
         // setting cookie
 
-        res.cookie("user_id", result2[0].user_id)
+        res.cookie("user_id", result2[0].user_id);
         res.cookie("email_id", req.body.email);
-        res.cookie("token", token)
+        res.cookie("token", token);
         // res.json("password validated...");
         return sendResponse(res, 200, "login successful");
       } else {
@@ -322,7 +328,6 @@ async function validateLogin(req, res) {
     return sendResponse(res, 500, "something went wrong");
   }
 }
-
 
 // --------------------- logout ----------------------------
 async function logOut(req, res) {
@@ -340,7 +345,6 @@ async function logOut(req, res) {
   res.end();
   // console.log("this is cookie: ",req.cookies);
 }
-
 
 // -----------------    CHECKING COOKIE   ----------------------------
 async function getCookie(req, res) {
@@ -377,12 +381,11 @@ async function submitLeave(req, res) {
     console.log("decoded token: ", tokenDecode);
     // let user_id=tokenDecode.id
     let user_id = req.cookies.user_id;
-    // let user_id="35";
-
+    // let user_id="43";
 
     let { leave_type, leave_reason, date, half } = req.body;
 
-    let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,date,is_half) values 
+    let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,leave_date,is_half) values 
     ("${user_id}","${leave_type}","${leave_reason}","${date}","${half}")`;
 
     let [result2, index2] = await db.query(sql);
@@ -413,15 +416,8 @@ async function submitExpense(req, res) {
 
     console.log("Data from expense form: ", req.body);
 
-    let {
-      title,
-      category,
-      description,
-      amount,
-      bill_date,
-      payment_method,
-
-    } = req.body;
+    let { title, category, description, amount, bill_date, payment_method } =
+      req.body;
 
     let path = req.file.path.split("/");
     console.log("new path: ", path);
@@ -493,9 +489,9 @@ async function getFile(req, res) {
 
 async function fetchProfileData(req, res, next) {
   // let email = req.cookies.userId;
-  let user_id=req.cookies.user_id;
+  let user_id = req.cookies.user_id;
   // let user_id=83;
-  let company_relations_sql = `SELECT dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = ${user_id} `;
+  let company_relations_sql = `SELECT batch,dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = ${user_id} `;
 
   let work_duration_sql = `SELECT TIMESTAMPDIFF(YEAR, joining_date  , CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, joining_date , CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(joining_date  , INTERVAL TIMESTAMPDIFF(YEAR, joining_date , CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
 
@@ -512,14 +508,14 @@ async function fetchProfileData(req, res, next) {
   const [contact_info] = await db.query(contact_info_sql);
   const [document] = await db.query(document_sql);
   const [social_network] = await db.query(social_network_sql);
-  console.log(
-    basic_info,
-    company_relations,
-    work_duration,
-    contact_info,
-    document,
-    social_network
-  );
+  // console.log(
+  //   basic_info,
+  //   company_relations,
+  //   work_duration,
+  //   contact_info,
+  //   document,
+  //   social_network
+  // );
 
   // return sendResponse(res, 200, "profile data..",{basic_info:basic_info,company_relations:company_relations,work_duration:work_duration,contact_info:contact_info,document:document,social_network:social_network});
   return sendResponse(res, 200, "profile data..", {
@@ -560,12 +556,10 @@ async function editProfile(req, res) {
       pf_number,
       esic_number,
       aadhar_password,
-      permanent_address,aadhar_number
-
+      permanent_address,
+      aadhar_number,
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
-    // console.log(req.body);
-    
 
 
 
@@ -589,7 +583,7 @@ async function editProfile(req, res) {
       phone,
       emergency_phone,
       emergency_contact_person,
-      permanent_address
+      permanent_address,
     ]);
     console.log(`contact info updated`);
 
@@ -624,7 +618,7 @@ async function editProfile(req, res) {
       }
     }
     console.log("social updated...");
-    console.log(req.files);
+    // console.log(req.files);
     //updating documents...............................................
 
     let documents_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}`;
@@ -648,67 +642,113 @@ async function editProfile(req, res) {
     //   //nothing to do
     // } else {
 
-
     //   // all fields are required from user side
-      // send other fields in hidden
-      // console.log(documents);
-      
-      if (documents.length) {
-        let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=?,aadhar_number=?,profile_pic=? WHERE user_id=${user_id}`;
-        console.log(update_document_sql);
+    // send other fields in hidden
+    console.log(documents); 
 
-        
-        let dl_file = req.files.driving_license_file ? req.files.driving_license_file[0].path : documents.driving_license_file;
-        console.log("dilufile : ",dl_file);
-        
-        let pan_file = req.files.pan_file ? req.files.pan_file[0].path : documents.pan_file;
-        console.log(pan_file);
-        
-        let aadhar_file = req.files.aadhar_file ? req.files.aadhar_file[0].path : documents.aadhar_file;
-        let voter_id_file = req.files.voter_id_file ? req.files.voter_id_file[0].path : documents.voter_id_file;
-        let school_leaving_file = req.files.school_leaving_file ? req.files.school_leaving_file[0].path : documents.school_leaving_file;
-        let marksheet_file = req.files.marksheet_file ? req.files.marksheet_file[0].path : documents.marksheet_file;
-        let profile_pic = req.files.profile_pic ? req.files.profile_pic[0].path : documents.profile_pic;
-
-        await db.query(update_document_sql, [
-          driving_license_number,
-          pan_number,
-          voterid_number,
-          uan_number,
-          pf_number,
-          esic_number,
-          aadhar_password,
-          // req.files.profile_pic[0].path,
-          dl_file,
-          pan_file,
-          aadhar_file,
-          voter_id_file,
-          school_leaving_file,
-          marksheet_file,
-          aadhar_number,
-          profile_pic,
-
-        ]);
-        console.log(`documents updated`);
+    if (documents.length) {
+      let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=?,aadhar_number=?,profile_pic=? WHERE user_id=${user_id}`;
+      // console.log(update_document_sql);
+      // console.log(req.files, "req.files......................................");
+      console.log(req.files.driving_license_file == undefined);
+      let dl_file,
+        pan_file,
+        aadhar_file,
+        voter_id_file,
+        school_leaving_file,
+        marksheet_file,
+        profile_pic;
+      ////////////////////////////////////////////////////////
+      if (req.files.driving_license_file == undefined) {
+        dl_file = documents[0].driving_license_file;
       } else {
-        let insert_document_sql = `INSERT INTO employee_documents (user_id,driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
-        await db.query(insert_document_sql, [
-          user_id,
-          driving_license_number,
-          pan_number,
-          voterid_number,
-          uan_number,
-          pf_number,
-          esic_number,
-          aadhar_password,
-          req.files.driving_license_file[0].filename,
-          req.files.pan_file[0].filename,
-          req.files.aadhar_file[0].filename,
-          req.files.voter_id_file[0].filename,
-          req.files.school_leaving_file[0].filename,
-          req.files.marksheet_file[0].filename,
-        ]);
-        console.log(`documents inserted`);
+        dl_file = req.files.driving_license_file[0].path;
+      }
+      console.log("dilufile : ", dl_file);
+      ///////////////////////////////////////////////////////////////////////////
+      if (req.files.pan_file == undefined) {
+        pan_file = documents[0].pan_file;
+      } else {
+        pan_file = req.files.pan_file[0].path;
+      }
+      console.log("panfile : ", pan_file);
+      //////////////////////////////////////////////////////////////
+      if (req.files.aadhar_file == undefined) {
+        aadhar_file = documents[0].aadhar_file;
+      } else {
+        aadhar_file = req.files.aadhar_file[0].path;
+      }
+      console.log("aadhar_file : ", aadhar_file);
+      ////////////////////////////////////////////////////////////////////////
+      if (req.files.voter_id_file == undefined) {
+        voter_id_file = documents[0].voter_id_file;
+      } else {
+        voter_id_file = req.files.voter_id_file[0].path;
+      }
+      console.log("voter_id_file : ", voter_id_file);
+      ////////////////////////////////////////////////////////////////////
+      if (req.files.school_leaving_file == undefined) {
+        school_leaving_file = documents[0].school_leaving_file;
+      } else {
+        school_leaving_file = req.files.school_leaving_file[0].path;
+      }
+      console.log("school_leaving_file : ", school_leaving_file);
+      ///////////////////////////////////////////////////////////////////////////
+
+      if (req.files.marksheet_file == undefined) {
+        marksheet_file = documents[0].marksheet_file;
+      } else {
+        marksheet_file = req.files.marksheet_file[0].path;
+      }
+      console.log("marksheet_file : ", marksheet_file);
+
+      ///////////////////////////////////////////////////////////////////////////
+
+      if (req.files.profile_pic == undefined) {
+        profile_pic = documents[0].profile_pic;
+      } else {
+        profile_pic = req.files.profile_pic[0].path;
+      }
+      console.log("profile_pic : ", profile_pic);
+
+      await db.query(update_document_sql, [
+        driving_license_number,
+        pan_number,
+        voterid_number,
+        uan_number,
+        pf_number,
+        esic_number,
+        aadhar_password,
+        // req.files.profile_pic[0].path,
+        dl_file,
+        pan_file,
+        aadhar_file,
+        voter_id_file,
+        school_leaving_file,
+        marksheet_file,
+        aadhar_number,
+        profile_pic,
+      ]);
+      console.log(`documents updated`);
+    // } else {
+    //   let insert_document_sql = `INSERT INTO employee_documents (user_id,driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+    //   await db.query(insert_document_sql, [
+    //     user_id,
+    //     driving_license_number,
+    //     pan_number,
+    //     voterid_number,
+    //     uan_number,
+    //     pf_number,
+    //     esic_number,
+    //     aadhar_password,
+    //     req.files.driving_license_file[0].filename,
+    //     req.files.pan_file[0].filename,
+    //     req.files.aadhar_file[0].filename,
+    //     req.files.voter_id_file[0].filename,
+    //     req.files.school_leaving_file[0].filename,
+    //     req.files.marksheet_file[0].filename,
+    //   ]);
+    //   console.log(`documents inserted`);
       // }
     }
 
@@ -718,20 +758,6 @@ async function editProfile(req, res) {
     return sendResponse(res, 500, "something went wrong");
   }
 }
-
-// async function logOut(req, res) {
-//   console.log("inside logout...");
-//   let user_id = req.cookies.user_id;
-//   console.log("this is user id: ", user_id);
-
-//   // removing token
-//   // req.setCookie("token","")
-//   console.log("before: ", req.cookies);
-//   res.clearCookie("token");
-//   sendResponse(res, 200, "logout successfull");
-//   res.end();
-//   // console.log("this is cookie: ",req.cookies);
-// }
 
 async function changePassword(req, res) {
   console.log("inside change password..");
@@ -779,7 +805,6 @@ async function changePassword(req, res) {
 
 async function removeFile(req, res) {
   try {
-
     // /home/hiren/HRMS_3Apr/public/uploads/userundefined_aadhar_file_Fri Apr 04 2025 10:38:29 GMT+0530 (India Standard Time).pdf
 
     // let user_id = req.cookies.user_id;
@@ -794,22 +819,28 @@ async function removeFile(req, res) {
     console.log("document name: ", doc_name[0]);
 
     // -----------------------------------------------------------------
-    var join = require('path').join;
+    var join = require("path").join;
     let userObj = doc_name[0];
     console.log(userObj);
 
-    let dbkeys = ["driving_license_file", "pan_file", "aadhar_file", "voter_id_file", "school_leaving_file", "marksheet_file", "profile_pic"];
+    let dbkeys = [
+      "driving_license_file",
+      "pan_file",
+      "aadhar_file",
+      "voter_id_file",
+      "school_leaving_file",
+      "marksheet_file",
+      "profile_pic",
+    ];
 
-
-    let myKey = Object.keys(userObj)
+    let myKey = Object.keys(userObj);
 
     console.log("given userObj: ", userObj);
 
     dbkeys.forEach(async (key) => {
       if (myKey.includes(key)) {
-        var fpath = join('public', 'uploads', `${userObj[key]}`);
+        var fpath = join("public", "uploads", `${userObj[key]}`);
         console.log("file path for delete:", fpath);
-
 
         fs.unlink(fpath, (err) => {
           if (err) {
@@ -818,11 +849,8 @@ async function removeFile(req, res) {
             console.log(`document has been succesfully from the device`);
           }
         });
-
       }
-
-    })
-
+    });
 
     // var fpath = join( __dirname, 'public', 'uploads', `${doc_name[0]}` );
     // console.log("file path for delete: ",fpath);
@@ -834,12 +862,6 @@ async function removeFile(req, res) {
     //     console.log(`document has been succesfully from the device`);
     //   }
     // });
-
-
-
-
-
-
 
     //     var err = unlink.sync( fpath );
     // if ( err instanceof Error ) {
@@ -856,16 +878,133 @@ async function removeFile(req, res) {
   }
 }
 
+// ----------------------  LISTING OF LEAVE -----------------------------
 
-// ---------------------- LISTING OF LEAVE -----------------------------
-
-async function getLives(req, res) {
+async function getLeaves(req, res) {
   console.log("get all lives ");
 
-  let sql = `select * from employee_leaves`;
+  // let user_id = req.cookies.user_id;
+  let user_id=1;
+  console.log("user id for leaves: ",user_id);
+  let sql = `select * from employee_leaves where user_id='${user_id}' `;
   let [result, index] = await db.query(sql);
-  console.log("all employee leaves:", result);
+  console.log(" employee leaves:", result);
 
+  return sendResponse(res, 200, "leaves", result);
+}
+
+async function getExpense(req, res) {
+  console.log("inside the get expense...");
+
+  let user_id = req.cookies.user_id;
+  console.log(user_id);
+  let sql=`select * from employee_expenses where user_id=${user_id} order by id desc`;
+  let [result,index]=await db.query(sql);
+  console.log(" employee expenses:",result);
+
+  return sendResponse(res,200,"Expenses",result)
+
+
+  
+}
+
+async function getAttendance(req, res) {
+  console.log("get attendance");
+
+  var today = new Date();
+  var dd = String(today.getDate()).padStart(2, "0");
+  var mm = String(today.getMonth() + 1).padStart(2, "0"); //January is 0!
+  var yyyy = today.getFullYear();
+
+  today = yyyy + "-" + mm + "-" + dd;
+
+  console.log(today);
+
+  var yesterday = new Date(Date.now() - 1);
+  // console.log(yesterday);
+  let string = String(yesterday);
+  // console.log(string);
+
+  var Ytoday = new Date();
+  var yesterday = new Date(Ytoday);
+
+  yesterday.setDate(Ytoday.getDate() - 1);
+  // console.log("Original Date : ",yesterday);
+
+  var month = Ytoday.getMonth() + 1;
+
+  yesterday = yesterday.getFullYear() + "-" + month + "-" + yesterday.getDate();
+  // console.log("Modify Date : ",yesterday);
+
+  // ------------------------   for checkin  -------------------------------------------------
+
+  let sql1=`SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkin_time
+            FROM employee_bd
+            INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
+            WHERE DATE(employee_checkin.checkin_time) = Date(now()); `;
+
+  let [checkInResult, index1] = await db.query(sql1);
+  console.log("checkin:  ", checkInResult);
+
+  // ----------------------------------------------------------   for leave      -----------------------------------
+
+  let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
+
+  let [Rsql21, index21] = await db.query(sql21);
+  console.log("leaveResult:  ", Rsql21);
+
+  var leave_arr = [];
+
+              for(i=0;i<Rsql21.length;i++){
+              
+                let sql22=`select employee_bd.fname,employee_checkin.checkout_time,employee_bd.emp_id
+                from employee_checkin
+                inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
+                WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
+
+    let [Rsql22, index22] = await db.query(sql22);
+    console.log("leaveResult of 22 :  ", Rsql22[0]);
+    leave_arr.push(Rsql22[0]);
+  }
+
+  console.log("this is final leave array: ", leave_arr);
+
+  let sql = `select * from employee_bd where is_employee='1'`;
+  let [bdResult, index] = await db.query(sql);
+  console.log(" this is my result: ", bdResult);
+
+  let forgetCheckin = [];
+  for (i = 0; i < bdResult.length; i++) {
+    let sql31 = `select * from employee_leaves where user_id='${bdResult[i].user_id}' and date(leave_date) = '${today}'`;
+    // current date
+    let [rsql31, index31] = await db.query(sql31);
+
+    let sql32 = `select * from employee_checkin where user_id="${bdResult[i].user_id}" and date(checkin_time)='${today}'`;
+    // current date
+    let [rsql32, index32] = await db.query(sql32);
+
+        if(rsql31.length==0 && rsql32.length==0){
+
+          // console.log("inside...");
+          let sql33=`SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkout_time
+                      FROM employee_bd
+                    INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
+                    WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;
+      // yesterday
+
+      let [rsql33, index33] = await db.query(sql33);
+      console.log("forgetCheckin  ------ :  ", rsql33[0]);
+      forgetCheckin.push(rsql33[0]);
+    }
+  }
+
+  console.log("final forget checkin result array: ", forgetCheckin);
+
+  return sendResponse(res, 200, "data fetched", {
+    checkInResult,
+    leave_arr,
+    forgetCheckin,
+  });
 }
 
 function homePage(req, res) {
@@ -896,8 +1035,6 @@ function setPASS(req, res) {
   res.json("helllloooo");
 }
 
-
-
 module.exports = {
   newRegistration,
   homePage,
@@ -917,7 +1054,9 @@ module.exports = {
   logOut,
   changePassword,
   removeFile,
-  getLives,
+  getLeaves,
+  getExpense,
+  getAttendance,
 
   loginPage,
   setPASS,

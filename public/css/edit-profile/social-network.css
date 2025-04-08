@@ -67,3 +67,19 @@
 .social-network .div-inner-block span.status-active i{
     padding: 0 10px;
 }
+
+#submit{
+    padding: 10px;
+    background-color: var(--l-blue);
+    width: 120px;
+    justify-content: center;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+#submit:hover{
+    background-color: var(--green);
+}

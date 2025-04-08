@@ -20,10 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
   let formdata = new FormData(document.getElementById("setpass"));
     console.log(window.location.search)
-    if(await generalFetchPost(`/resetPassword/${window.location.search}`,formdata)){
+    await generalFetchPost(`/resetPassword/${window.location.search}`,formdata)
 
     window.location.href = "/login"
-    }
+    
   //   e.preventDefault();
   //   let password = document.getElementById("password").value;
 
