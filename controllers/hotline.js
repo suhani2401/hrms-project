@@ -39,6 +39,7 @@ exports.hotline2 = async(req, res) => {
     }
 
     const onBreak_length = array2.length;
+    console.log('onbreak_length', array2);
     
 
         
@@ -70,7 +71,7 @@ exports.hotline2 = async(req, res) => {
         OnlineData.forEach(item => {
                 array1.push(item.user_id);
             })
-            console.log(array1);
+            // console.log(array1);
     }
     console.log('length of array1', array1.length);
 
@@ -81,6 +82,7 @@ exports.hotline2 = async(req, res) => {
     }
 
     const online_length = array1.length;
+    console.log('online_length', array1);
     
     
     
@@ -105,7 +107,9 @@ exports.hotline2 = async(req, res) => {
     }
 
     let offline_length = array4.length;
-    console.log('length of array1', array4);
+
+    console.log('ofline_length', array4);
+    // console.log('length of array1', array4);
 
 
 
@@ -141,8 +145,8 @@ exports.hotline2 = async(req, res) => {
     array = array.concat(array2);
     array = array.concat(array4);
     array = array.concat(array5);
-    console.log('hello');
-    console.log(array.length)
+    // console.log('hello');
+    console.log('all not offline',array)
     
     if(array.length == 0){
         const query19 = `update employee_bd set cur_status = 'Offline'`
@@ -198,6 +202,7 @@ exports.status = async(req,res) => {
     if(status == 'OnWFH'){
         let query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id left join employee_documents ed on eb.user_id = ed.user_id where leave_type = 'wfh' and status = 'approved' and date(leave_date) = curdate();`
         const [requiredData] = await con.query(query1)
+        // console.log('data of wfh', requiredData);
         // res.json({requiredData1})
         sendResponse(res,200,"current status data fetched successfully", requiredData)
     }
@@ -207,6 +212,8 @@ exports.status = async(req,res) => {
         const [requiredData] = await con.query(query2)   
         // res.json({requiredData2})
         sendResponse(res,200,"current status data fetched successfully", requiredData)
+
+        // console.log('data of other status', requiredData);
     }
 
     
@@ -231,7 +238,7 @@ exports.search_by_dept = async(req,res) => {
 
     
 
-    const query1 = `select user_id, fname, lname, dept, designation, cur_status from employee_bd where (dept = '${dept}') and (fname like '%${name}%' or fname like '%${name}%') and (designation like '${designation}')`
+    const query1 = `select user_id, fname, lname, dept, designation, cur_status from employee_bd where (dept like '${dept}') and (fname like '%${name}%' or fname like '%${name}%') and (designation like '${designation}')`
     console.log(query1);
     const [data] = await con.query(query1)
 
@@ -243,7 +250,4 @@ exports.search_by_dept = async(req,res) => {
     }
 }
 
-exports.status_counts = async(req,res) => {
-
-}
 
