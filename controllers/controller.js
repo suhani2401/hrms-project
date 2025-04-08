@@ -986,11 +986,10 @@ async function getAttendance(req, res) {
         if(rsql31.length==0 && rsql32.length==0){
 
           // console.log("inside...");
-          let sql33=`SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkout_time
-                      FROM employee_bd
-                    INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
-                    WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;
-      // yesterday
+          let sql33 = `SELECT employee_bd.user_id, employee_bd.fname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS   checkout_date ,employee_checkin.checkout_time
+          FROM employee_bd
+        INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
+        WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;
 
       let [rsql33, index33] = await db.query(sql33);
       console.log("forgetCheckin  ------ :  ", rsql33[0]);

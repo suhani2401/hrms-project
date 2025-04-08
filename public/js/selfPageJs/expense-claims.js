@@ -66,7 +66,6 @@ function generateListOfHtml(data) {
     if (data.length == 0) {
         html += `<h1>No Expense Claims Yet!!</h1>`
         document.getElementById("list-applicant").innerHTML = html;
-
     } else {
         html += ` <span class="header left-top">
         Title

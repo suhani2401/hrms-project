@@ -129,6 +129,7 @@ async function generateListOfCandidate(data) {
 
     if(data.length == 0 ){
         rowHtml += `<h1>No requests for interview</h1>`
+        div.innerHTML = rowHtml;
     }else{
         rowHtml += `
         <span class="header left-top">

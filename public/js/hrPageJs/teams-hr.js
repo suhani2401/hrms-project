@@ -69,7 +69,9 @@ function createHTMLofTeams(teamdata) {
         teamdata.forEach(team => {
 
             rowhtml += ` <div class="team-card">
-                        <img src="/assets/vk.jpeg" alt="">
+                        <div class="img-container">
+                            <img src="/assets/logo.png" alt="">
+                        </div>
                         <div class="details">
                             <p>Team Name : ${team.team_name}</p>
                             <p>Created At : ${team.start_date}</p>
