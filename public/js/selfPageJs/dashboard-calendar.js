@@ -290,7 +290,10 @@ btn_next_month.addEventListener('click', function(){
 });
 
 function nth(n){
-    if(n.slice(-1) == '1'){
+    if(n > 3 && n < 21){
+        return `${n}th`;
+    }
+    else if(n.slice(-1) == '1'){
         return `${n}st`;
     }
     if(n.slice(-1) == '2'){
@@ -374,7 +377,7 @@ function showList(date_elem, list_of_names){
         span_name.style.borderRadius = '5px';
         span_name.innerText = name;
         span_name.addEventListener('click', function(){
-            window.location.href = './83';
+            window.location.href = './profile?83';
         });
         div_list_container.appendChild(span_name);
     });

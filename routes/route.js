@@ -4,7 +4,7 @@ const {uploadCv,uploadExpense, uploadDocs, upload} = require("../config/multer")
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
-
+const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
 // const multer = require('multer');
 // const upload = multer();
 
@@ -148,7 +148,7 @@ routes.post('/hr/reset-password-update',uploadNothing,validatePassword,updatePas
 
 
 // leaves
-routes.get('/hr/get-all-leaves',allLeaves);
+// routes.get('/hr/get-all-leaves',allLeaves);
 // approved leave or Reject Leave update table
 routes.get('/hr/approve-leave',approveLeave);
 
@@ -168,12 +168,24 @@ routes.get('/hr/all-leaves',leaveData);
 routes.get('/hr/birthdays',birthdays)
 // const multer = require('multer');
 
+// resignation routes /////////////////
+routes.get('/getInfoResignation',basicInforesignation)
+routes.post('/resign',uploadNothing,resignInsert)
+routes.get('/hr/resign-listing',resignListing)
+routes.post('/hr/resign-approve',resignApprove)
+routes.post('/hr/resign-reject',resignReject)
+routes.get('/hr/resign-search-filter',resignSearchFilter)
+routes.get('/hr/resign-date-filter',resignDateFilter)
+
+
+
 const { currentAttendance } = require("../controllers/currentAttendance");
 const { employeeActivities, searchEmployeeeActivities, searchEmployeeActivitiesByTime } = require("../controllers/employeeActivities");
 const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
 const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../controllers/holidaysAll");
 const { filterLeavesType, filterLeaveStatus, filterLeavesDuration, leaveTypeSorting, byDateSorting } = require("../controllers/filterLeaves");
 const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate } = require("../controllers/filterExpenses");
+
 
 // const storage = multer.diskStorage({
 //     destination: (req, imageFile, cb) => {
@@ -239,7 +251,7 @@ const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
-const {show_expenses, approve, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
+const {show_expenses, approve, search_by_category, search_by_expname, expenseReject} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
 const {teams, newTeam, endTeam} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password")
@@ -283,11 +295,11 @@ routes.post('/schedule_mail', uploadNothing,schedule_mail);
 
 //employee expenses
 
-
 routes.get('/hr/show_expenses', show_expenses);
-routes.post('/approve', uploadNothing,approve);
-routes.post('/search_by_category', uploadNothing,search_by_category);
-routes.post('/search_by_expname', uploadNothing,search_by_expname);
+routes.post('/hr/approve',approve);
+routes.post('/hr/reject',expenseReject);
+routes.post('/hr/search_by_category', uploadNothing,search_by_category);
+routes.post('/hr/search_by_expname', uploadNothing,search_by_expname);
 
 //hotline
 

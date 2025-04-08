@@ -11,6 +11,7 @@ function checkout_popup(){
     div_msg.style.justifyContent = 'center';
     div_msg.style.padding = '20px';
     div_msg.style.borderRadius = '20px';
+    div_msg.style.border = '1px solid var(--blue)';
     div_msg.style.gap = '20px';
     div_msg.style.zIndex = '102';
     div_msg.style.fontSize = '1.5em';

@@ -160,7 +160,7 @@ function generateBasic(data){
 
         <div class="div-inner-block">
             <span class="title">Status: </span>
-            <span class="value span-status status-active"><i class="fa-solid fa-check"></i>${data.cur_status}</span>
+            <span class="value span-status status-active"><i class="fa-solid fa-check"></i>${data.is_employee == 1 ? "Active" : "Inactive"}</span>
         </div>
 
         <div class="div-inner-block">
@@ -177,7 +177,15 @@ document.querySelector('.span-edit-profile').addEventListener('click', function(
     window.location.href = './edit-profile';
 });
 
-document.getElementById("resign").addEventListener("click",()=>{
+document.getElementById("resign").addEventListener("click",async()=>{
+   const data  = await generalFetch('/getInfoResignation');
+   console.log(data);
+   
+    document.getElementById("emp_id").value = data[0].emp_id;
+    document.getElementById("emp_name").value = data[0].fname;
+    document.getElementById("contact").value = data[0].phone;
+    document.getElementById("email").value = data[0].email;
+    // document.getElementById("emp_id").value = data[0].emp_id;
     document.getElementById("user-profile").classList.toggle("blured");
     document.getElementById("resignation-form").style.display = "block";
     
@@ -346,3 +354,15 @@ html+= ` <div class="div-inner-block">
     `
     document.getElementById('social-network').innerHTML = html
 }
+
+
+
+
+
+document.getElementById('submit').addEventListener("click",async()=>{
+    let formdata = new FormData(document.getElementById("resignation"));
+    await generalFetchPost('/resign',formdata);
+        document.getElementById("user-profile").classList.toggle("blured");
+        document.getElementById("resignation-form").style.display = "none";
+        
+})

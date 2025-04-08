@@ -59,7 +59,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .list-applicant {
-  height: 70vh;
+  height: fit-content;
   overflow: auto;
   display: grid;
   font-size: 1.2em;

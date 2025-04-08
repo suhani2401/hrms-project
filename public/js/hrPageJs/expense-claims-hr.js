@@ -16,15 +16,18 @@ nav_teams.classList.remove('active-nav-item');
 nav_resignation.classList.remove('active-nav-item')
 
 
-document.addEventListener('DOMContentLoaded',async()=>{
-let data = await generalFetch('/hr/show_expenses');
-console.log(data);
+// document.addEventListener('DOMContentLoaded', async () => {
+getList();
+async function getList() {
 
-generateHtmlList(data);
+    let data = await generalFetch('/hr/show_expenses');
+    console.log(data);
 
-})
+    generateHtmlList(data);
+}
 
-function generateHtmlList(data){
+
+async function generateHtmlList(data) {
     let html = ``;
 
     html += `<span class="header left-top">
@@ -52,11 +55,10 @@ function generateHtmlList(data){
             Action
         </span>
 `
-data.forEach(expense => {
-    
-    html += `
+    data.forEach(expense => {
+        html += `
             <span class="expenses employee-id">${expense.user_id}</span>
-        <span class="expenses employee-name">Akshay</span>
+        <span class="expenses employee-name">${expense.fname} ${expense.lname}</span>
         <span class="expenses employee-title">${expense.title}</span>
         <span class="expenses employee-category">${expense.category}</span>
         <span class="expenses employee-ammount">${expense.amount}</span>
@@ -64,12 +66,27 @@ data.forEach(expense => {
         <span class="expenses employee-bill-file"><a href="#">link</a></span>
         <span class="expenses employee-action">
             <div class="action">
-                <i id="accept_${data.user_id}" class="fa-solid fa-check accept"></i>
-                <i id="reject_${data.user_id}" class="fa-solid fa-xmark reject"></i>
+                <i id="accept_${expense.id}" class="fa-solid fa-check accept"></i>
+                <i id="reject_${expense.id}" class="fa-solid fa-xmark reject"></i>
             </div>
         </span>
     `
 
+    });
     document.getElementById("list-applicant").innerHTML = html;
-});
+
+
+    data.forEach(expense => {
+        document.getElementById(`accept_${expense.id}`).addEventListener("click", async () => {
+            let x = await getData("/hr/approve", { user_id: expense.user_id, id: expense.id });
+            getList();
+        })
+
+        document.getElementById(`reject_${expense.id}`).addEventListener("click", async () => {
+            let x = await getData("/hr/reject", { user_id: expense.user_id, id: expense.id });
+            getList()
+        })
+    })
 }
+
+// })
