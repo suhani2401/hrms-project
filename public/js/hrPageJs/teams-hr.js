@@ -119,7 +119,7 @@ function showTeamInfo(team){
     div_team_info.style.transform = 'translate(-50%, -50%)';
     div_team_info.style.alignItems = 'center';
     div_team_info.style.gap = '15px';
-    div_team_info.style.width = '500px';
+    div_team_info.style.width = 'fit_content';
     div_team_info.style.zIndex = '100';
     div_team_info.classList.add('div-team-info');
 
@@ -142,7 +142,7 @@ function showTeamInfo(team){
     div_team_info.appendChild(lbl_lead_name);
     div_team_info.appendChild(span_lead_name);
 
-    const arr = [
+    const res_arr = [
         {
             "id": 96,
             "team_id": 38,
@@ -164,56 +164,69 @@ function showTeamInfo(team){
     div_member_table.style.gridTemplateColumns = 'repeat(3, auto)';
     div_member_table.style.borderRadius = '20px';
     div_member_table.style.alignItems = 'center';
-    div_member_table.style.gap = '15px';
+    div_member_table.style.width = '100%';
+    // div_member_table.style.gap = '15px';
+    div_member_table.style.gridColumn = '1/span 2';
 
-    // const lbl_team_name = document.createElement('span');
-    // lbl_team_name.innerText = 'Team Name: ';
-    // lbl_team_name.style.color = 'var(--l-black)';
-    
-    // const span_team_name = document.createElement('span');
-    // span_team_name.innerText = team_name;
+    const lbl_emp_id = document.createElement('span');
+    lbl_emp_id.innerText = `Employee Id`;
+    lbl_emp_id.style.color = 'white';
+    lbl_emp_id.style.padding = '10px';
+    lbl_emp_id.style.backgroundColor = 'var(--blue)';
+    lbl_emp_id.style.textAlign = 'center';
 
-    let i = 1;
-    for (const member of arr) {
+    const lbl_emp_name = document.createElement('span');
+    lbl_emp_name.innerText = `Employee Name`;
+    lbl_emp_name.style.color = 'white';
+    lbl_emp_name.style.padding = '10px';
+    lbl_emp_name.style.backgroundColor = 'var(--blue)';
+    lbl_emp_name.style.textAlign = 'center';
 
-        const lbl_emp_id = document.createElement('span');
-        lbl_emp_id.innerText = `Employee ${i} Id: `;
-        lbl_emp_id.style.color = 'var(--l-black)';
+    const lbl_emp_role = document.createElement('span');
+    lbl_emp_role.innerText = `Employee Role`;
+    lbl_emp_role.style.color = 'white';
+    lbl_emp_role.style.padding = '10px';
+    lbl_emp_role.style.backgroundColor = 'var(--blue)';
+    lbl_emp_role.style.textAlign = 'center';
 
+    div_member_table.appendChild(lbl_emp_id);
+    div_member_table.appendChild(lbl_emp_name);
+    div_member_table.appendChild(lbl_emp_role);
+
+    for (const member of res_arr) {
         const emp_id = document.createElement('span');
+        emp_id.style.padding = '10px';
+        emp_id.style.border = '1px solid var(--l-blue)';
+        emp_id.style.textAlign = 'center';
         emp_id.innerText = member.emp_id;
 
-        const lbl_emp_name = document.createElement('span');
-        lbl_emp_name.innerText = `Employee ${i} Name: `;
-        lbl_emp_name.style.color = 'var(--l-black)';
 
         const emp_name = document.createElement('span');
+        emp_name.style.padding = '10px';
+        emp_name.style.border = '1px solid var(--l-blue)';
+        emp_name.style.textAlign = 'center';
         emp_name.innerText = member.name;
 
-        const lbl_emp_role = document.createElement('span');
-        lbl_emp_role.innerText = `Employee ${i} Role: `;
-        lbl_emp_role.style.color = 'var(--l-black)';
 
         const emp_role = document.createElement('span');
+        emp_role.style.padding = '10px';
+        emp_role.style.border = '1px solid var(--l-blue)';
+        emp_role.style.textAlign = 'center';
         emp_role.innerText = member.role;
 
         
-        div_team_info.appendChild(lbl_emp_id);
-        div_team_info.appendChild(emp_id);
+        div_member_table.appendChild(emp_id);
 
-        div_team_info.appendChild(lbl_emp_name);
-        div_team_info.appendChild(emp_name);
+        div_member_table.appendChild(emp_name);
 
-        div_team_info.appendChild(lbl_emp_role);
-        div_team_info.appendChild(emp_role);
-
-        i++;
+        div_member_table.appendChild(emp_role);
     }
 
     document.querySelectorAll(`.div-team-info`).forEach(elem=>{
         document.body.removeChild(elem);
     });
 
+    div_team_info.appendChild(div_member_table);
     document.body.appendChild(div_team_info);
 
 }
