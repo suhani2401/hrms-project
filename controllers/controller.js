@@ -505,14 +505,14 @@ async function fetchProfileData(req, res, next) {
   const [contact_info] = await db.query(contact_info_sql);
   const [document] = await db.query(document_sql);
   const [social_network] = await db.query(social_network_sql);
-  console.log(
-    basic_info,
-    company_relations,
-    work_duration,
-    contact_info,
-    document,
-    social_network
-  );
+  // console.log(
+  //   basic_info,
+  //   company_relations,
+  //   work_duration,
+  //   contact_info,
+  //   document,
+  //   social_network
+  // );
 
   // return sendResponse(res, 200, "profile data..",{basic_info:basic_info,company_relations:company_relations,work_duration:work_duration,contact_info:contact_info,document:document,social_network:social_network});
   return sendResponse(res, 200, "profile data..", {
@@ -640,13 +640,13 @@ async function editProfile(req, res) {
 
     //   // all fields are required from user side
     // send other fields in hidden
-    // console.log(documents);
+    console.log(documents); 
 
     if (documents.length) {
       let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=?,aadhar_number=?,profile_pic=? WHERE user_id=${user_id}`;
       // console.log(update_document_sql);
       // console.log(req.files, "req.files......................................");
-      // console.log(req.files.driving_license_file == undefined);
+      console.log(req.files.driving_license_file == undefined);
       let dl_file,
         pan_file,
         aadhar_file,
@@ -656,56 +656,60 @@ async function editProfile(req, res) {
         profile_pic;
       ////////////////////////////////////////////////////////
       if (req.files.driving_license_file == undefined) {
-        dl_file = documents.driving_license_file;
+        console.log("here");
+        console.log(documents[0].driving_license_file);
+        
+        
+        dl_file = documents[0].driving_license_file;
       } else {
         dl_file = req.files.driving_license_file[0].path;
       }
-      // console.log("dilufile : ", dl_file);
+      console.log("dilufile : ", dl_file);
       ///////////////////////////////////////////////////////////////////////////
       if (req.files.pan_file == undefined) {
-        pan_file = documents.pan_file;
+        pan_file = documents[0].pan_file;
       } else {
         pan_file = req.files.pan_file[0].path;
       }
-      // console.log("panfile : ", pan_file);
+      console.log("panfile : ", pan_file);
       //////////////////////////////////////////////////////////////
       if (req.files.aadhar_file == undefined) {
-        aadhar_file = documents.aadhar_file;
+        aadhar_file = documents[0].aadhar_file;
       } else {
         aadhar_file = req.files.aadhar_file[0].path;
       }
-      // console.log("aadhar_file : ", aadhar_file);
+      console.log("aadhar_file : ", aadhar_file);
       ////////////////////////////////////////////////////////////////////////
       if (req.files.voter_id_file == undefined) {
-        voter_id_file = documents.voter_id_file;
+        voter_id_file = documents[0].voter_id_file;
       } else {
         voter_id_file = req.files.voter_id_file[0].path;
       }
-      // console.log("voter_id_file : ", voter_id_file);
+      console.log("voter_id_file : ", voter_id_file);
       ////////////////////////////////////////////////////////////////////
       if (req.files.school_leaving_file == undefined) {
-        school_leaving_file = documents.school_leaving_file;
+        school_leaving_file = documents[0].school_leaving_file;
       } else {
         school_leaving_file = req.files.school_leaving_file[0].path;
       }
-      // console.log("school_leaving_file : ", school_leaving_file);
+      console.log("school_leaving_file : ", school_leaving_file);
       ///////////////////////////////////////////////////////////////////////////
 
       if (req.files.marksheet_file == undefined) {
-        marksheet_file = documents.marksheet_file;
+        marksheet_file = documents[0].marksheet_file;
       } else {
         marksheet_file = req.files.marksheet_file[0].path;
       }
-      // console.log("marksheet_file : ", marksheet_file);
+      console.log("marksheet_file : ", marksheet_file);
 
       ///////////////////////////////////////////////////////////////////////////
 
       if (req.files.profile_pic == undefined) {
-        profile_pic = documents.profile_pic;
+        profile_pic = documents[0].profile_pic;
       } else {
         profile_pic = req.files.profile_pic[0].path;
       }
-      // console.log("profile_pic : ", profile_pic);
+      console.log("profile_pic : ", profile_pic);
 
       await db.query(update_document_sql, [
         driving_license_number,
