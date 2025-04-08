@@ -402,7 +402,6 @@ function showLeaveInfo(obj){
     div_leave_info.style.gap = '15px';
     div_leave_info.style.width = '350px';
     div_leave_info.style.zIndex = '100';
-    div_leave_info.style.float = 'right';
     div_leave_info.classList.add('div-leave-info');
 
     const left_arrow = document.createElement('span');
