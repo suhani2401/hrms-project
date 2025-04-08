@@ -46,13 +46,13 @@ async function getTeams() {
     let teamdata = await generalFetch("/hr/teams");
     createHTMLofTeams(teamdata);
 
-    document.querySelectorAll('.team-card > img, .team-card > .details > p').forEach(card=>{
+    document.querySelectorAll('.team-card > .img-container > img, .team-card > .details > p').forEach(card=>{
         card.addEventListener('click', function(){
             if(card.outerHTML.startsWith('<p>')){
                 showTeamInfo(card.parentNode.parentNode);
             }
             else{
-                showTeamInfo(card.parentElement);
+                showTeamInfo(card.parentNode.parentNode);
             }
         });
     });
@@ -70,7 +70,7 @@ function createHTMLofTeams(teamdata) {
 
             rowhtml += ` <div class="team-card">
                         <div class="img-container">
-                            <img src="/assets/logo.png" alt="">
+                            <img src="/assets/logo.svg" alt="">
                         </div>
                         <div class="details">
                             <p>Team Name : ${team.team_name}</p>
