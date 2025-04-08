@@ -106,7 +106,7 @@ exports.fetch_team_member = async(req,res) => {
     try{
         const team_id = req.body.team_id
 
-        const query1 = `select * from team_members where team_id = ${team_id}`
+        const query1 = `select * from team_member where team_id = ${team_id}`
         const [teamData] = await con.query(query1);
 
         sendResponse(res,200,"team data fetched successfully",teamData)

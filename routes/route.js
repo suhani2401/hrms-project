@@ -246,8 +246,8 @@ const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
 const {show_expenses, approve, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
-const {hotline2, status, search_by_dept} = require("../controllers/hotline");
-const {teams, newTeam, endTeam} = require("../controllers/hr-controller/team")
+const {hotline2, status, search_by_dept, show_profile} = require("../controllers/hotline");
+const {teams, newTeam, endTeam, fetch_team_member} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password")
 // const routes = express.Router();
 
@@ -269,13 +269,14 @@ routes.post('/search_by_expname', uploadNothing,search_by_expname);
 routes.get('/hotline', hotline2);
 routes.post('/status', uploadNothing,status);
 routes.post('/search_by_dept', uploadNothing,search_by_dept);
-
+routes.get('/show_profile', show_profile);
 //teams
 
 
 routes.get('/hr/teams', teams);
 routes.post('/hr/newTeam', uploadNothing,newTeam);
 routes.post('/hr/endTeam', uploadNothing,endTeam);
+routes.post('/hr/fetch_team_member', uploadNothing, fetch_team_member);
 
 //forget password
 
