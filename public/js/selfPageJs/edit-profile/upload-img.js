@@ -1,4 +1,4 @@
-const profile_img = document.getElementById('profile-img');
+const profile_img = document.getElementById('profile_pic');
 const show_img = document.getElementById('show-img');
 const btn_remove = document.querySelector('.btn-remove');
 
