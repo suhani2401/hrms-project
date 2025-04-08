@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("create-team").addEventListener("click", () => {
         getTeams();
         let formdata = new FormData(document.getElementById("team-add-form"));
-        generalFetchPost("/hr/newTeam", formdata);
+        const res = generalFetchPost("/hr/newTeam", formdata);
         document.getElementById("teams-main").classList.toggle("blured")
         document.getElementById("add-team-div").style.display = "none";
     });   
