@@ -77,8 +77,13 @@ exports.searchEmployeeeActivities = async(req,res)=>{
       
       let [searchEmployeeResult] = await conn.query(sql);
       console.log(searchEmployeeResult);
+      let formattedSearchEmployeeResult = searchEmployeeResult.map(row=>({
+        name : `${row.fname} ${row.lname}`,
+        activity : row.activity_type,
+        time : row.activity_time? row.activity_time.toLocaleTimeString("en-US",{hour : '2-digit',minute : '2-digit'}) : null
+      }))
 
-      return sendResponse(res,200,"Employee Searched Successfully",searchEmployeeResult)
+      return sendResponse(res,200,"Employee Searched Successfully",formattedSearchEmployeeResult)
 
   } catch (error) {
       return sendResponse(res,500,"Internal Server Error")
