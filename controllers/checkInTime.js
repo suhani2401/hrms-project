@@ -8,8 +8,6 @@ exports.checkInTime = async (req, res) => {
         
         const userId = parseInt(req.cookies.user_id);
 
-        let currentDate = new Date();
-
         const checkInQuery = `INSERT INTO employee_checkin (user_id)
                                                     VALUES (${userId})`
 
