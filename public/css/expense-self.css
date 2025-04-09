@@ -275,6 +275,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   top: 0;
   width: auto;
 }
-/* input {
-  position: relative;
-} */
+
+input#custom-date-range{
+  width: 200px;
+  text-align: center;
+  display: none;
+}
