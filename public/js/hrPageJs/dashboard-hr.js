@@ -1,41 +1,38 @@
-const page_title = document.getElementById('page-title');
+const page_title = document.getElementById("page-title");
 // const {generalFetch,generalFetchPost}  = require('../generalfetch')
-page_title.innerText = 'Dashboard';
+page_title.innerText = "Dashboard";
 
-const btn_employee = document.querySelector('.btn-employee');
-const employee_list_hr = document.querySelector('.employee-list-hr');
+const btn_employee = document.querySelector(".btn-employee");
+const employee_list_hr = document.querySelector(".employee-list-hr");
 
-const btn_candidate = document.querySelector('.btn-candidate');
-const list_applicant = document.querySelector('.list-applicant');
+const btn_candidate = document.querySelector(".btn-candidate");
+const list_applicant = document.querySelector(".list-applicant");
 
-btn_employee.classList.add('active');
+btn_employee.classList.add("active");
 
 activateTab(btn_employee);
 
 function activateTab(tab) {
-    if (tab == btn_employee) {
-        list_applicant.style.display = "none"
-        employee_list_hr.style.display = "grid"
-        btn_candidate.classList.remove('active');
-        btn_employee.classList.add('active'); 
-    }
-    else if (tab == btn_candidate) {
-        list_applicant.style.display = "grid"
-        employee_list_hr.style.display = "none"
-        btn_candidate.classList.add('active');
-        btn_employee.classList.remove('active');
-    }
-
+  if (tab == btn_employee) {
+    list_applicant.style.display = "none";
+    employee_list_hr.style.display = "grid";
+    btn_candidate.classList.remove("active");
+    btn_employee.classList.add("active");
+  } else if (tab == btn_candidate) {
+    list_applicant.style.display = "grid";
+    employee_list_hr.style.display = "none";
+    btn_candidate.classList.add("active");
+    btn_employee.classList.remove("active");
+  }
 }
 
-btn_employee.addEventListener('click', function () {
-    activateTab(btn_employee);
+btn_employee.addEventListener("click", function () {
+  activateTab(btn_employee);
 });
 
-btn_candidate.addEventListener('click', function () {
-    activateTab(btn_candidate);
+btn_candidate.addEventListener("click", function () {
+  activateTab(btn_candidate);
 });
-
 
 // i_dashboard.classList.add('active-nav-item');
 // i_attendance.classList.remove('active-nav-item');
@@ -43,42 +40,40 @@ btn_candidate.addEventListener('click', function () {
 // i_leaves.classList.remove('active-nav-item');
 // i_expense_claims.classList.remove('active-nav-item');
 
-nav_dashboard.classList.add('active-nav-item');
-nav_attendance.classList.remove('active-nav-item');
-nav_leaves.classList.remove('active-nav-item');
-nav_expense_claims.classList.remove('active-nav-item');
-nav_resignation.classList.remove('active-nav-item')
+nav_dashboard.classList.add("active-nav-item");
+nav_attendance.classList.remove("active-nav-item");
+nav_leaves.classList.remove("active-nav-item");
+nav_expense_claims.classList.remove("active-nav-item");
+nav_resignation.classList.remove("active-nav-item");
 
-nav_teams.classList.remove('active-nav-item');
+nav_teams.classList.remove("active-nav-item");
 
 document.addEventListener("DOMContentLoaded", async () => {
-    // for (let i = 1; i < 7; i++) {
-    //     document.getElementById(`schedule_${i}`).addEventListener("click", () => {
-    //         document.getElementById("dashboard-main").classList.toggle("blured")
-    //         document.getElementById("scheduleForm").style.display = "block";
-    //         // document.getElementById("scheduleForm").style.opacity = 1;
-    //     })
-    // }
-    // for (let i = 1; i < 7; i++) {
-    //     document.getElementById(`onboard_${i}`).addEventListener("click", () => {
-    //         document.getElementById("dashboard-main").classList.toggle("blured")
-    //         document.getElementById("approve-form").style.display = "block";
-    //         // document.getElementById("scheduleForm").style.opacity = 1;
-    //     })
-    // }
-    let list_of_employee = await generalFetch('/hr/list-employee');
-    console.log(list_of_employee);
-    generateListOfEmployee(list_of_employee);
+  // for (let i = 1; i < 7; i++) {
+  //     document.getElementById(`schedule_${i}`).addEventListener("click", () => {
+  //         document.getElementById("dashboard-main").classList.toggle("blured")
+  //         document.getElementById("scheduleForm").style.display = "block";
+  //         // document.getElementById("scheduleForm").style.opacity = 1;
+  //     })
+  // }
+  // for (let i = 1; i < 7; i++) {
+  //     document.getElementById(`onboard_${i}`).addEventListener("click", () => {
+  //         document.getElementById("dashboard-main").classList.toggle("blured")
+  //         document.getElementById("approve-form").style.display = "block";
+  //         // document.getElementById("scheduleForm").style.opacity = 1;
+  //     })
+  // }
+  let list_of_employee = await generalFetch("/hr/list-employee");
+  console.log(list_of_employee);
+  generateListOfEmployee(list_of_employee);
 
-    let list_of_candidate = await generalFetch("/hr/list-data");    
-    // getListOfCandidates()
+  let list_of_candidate = await generalFetch("/hr/list-data");
+  // getListOfCandidates()
 
-    console.log(list_of_candidate);
+  console.log(list_of_candidate);
 
-
-    generateListOfCandidate(list_of_candidate);
-})
-
+  generateListOfCandidate(list_of_candidate);
+});
 
 // async function generalFetch(url) {
 //     try {
@@ -114,23 +109,22 @@ document.addEventListener("DOMContentLoaded", async () => {
 // }
 
 async function generateListOfCandidate(data) {
-    // data.forEach(candidate => {
+  // data.forEach(candidate => {
 
-    //     let htmlBtn = `<button type="button" id="send_${candidate.user_id}"> Send </button>
-    //                     <button type="button" id="cancel_details">Cancel</button> -->
+  //     let htmlBtn = `<button type="button" id="send_${candidate.user_id}"> Send </button>
+  //                     <button type="button" id="cancel_details">Cancel</button> -->
 
-    //             `
-    //     document.getElementById("formbtns").innerHTML = htmlBtn;
-    // })
+  //             `
+  //     document.getElementById("formbtns").innerHTML = htmlBtn;
+  // })
 
+  let rowHtml = ``;
+  let div = document.getElementById("list-applicant");
 
-    let rowHtml = ``;
-    let div = document.getElementById("list-applicant");
-
-    if(data.length == 0 ){
-        rowHtml += `<h1>No requests for interview</h1>`
-    }else{
-        rowHtml += `
+  if (data.length == 0) {
+    rowHtml += `<h1>No requests for interview</h1>`;
+  } else {
+    rowHtml += `
         <span class="header left-top">
         Candidate id
     </span>
@@ -148,10 +142,10 @@ async function generateListOfCandidate(data) {
     </span>
     <span class="header right-top">
         Action
-    </span>`
-let i = 1;
-data.forEach(candidate => {
-    rowHtml += `
+    </span>`;
+    let i = 1;
+    data.forEach((candidate) => {
+      rowHtml += `
                <span class="candidate   candidate-id">${i}</span>
     <span class="candidate  candidate-name">${candidate.fname} ${candidate.lname}</span>
     <span class="candidate  candidate-contact">${candidate.phone}</span>
@@ -162,25 +156,22 @@ data.forEach(candidate => {
         <i id="onboard_${candidate.user_id}" class="fa-solid fa-check onboard"></i>
         <i id="reject_${candidate.user_id}" class="fa-solid fa-xmark reject"></i>
     </span>
-        `
-    i++;
-});
-div.innerHTML = rowHtml;
-    }
+        `;
+      i++;
+    });
+    div.innerHTML = rowHtml;
+  }
 
-   
+  data.forEach((candidate) => {
+    document
+      .getElementById(`schedule_${candidate.user_id}`)
+      .addEventListener("click", async () => {
+        document.getElementById("dashboard-main").classList.toggle("blured");
+        document.getElementById("scheduleForm").style.display = "block";
+        // const res = await fetch(`/onboard/${candidate.user_id}`)
+        let html = ``;
 
-
-
-
-        data.forEach(candidate => {
-            document.getElementById(`schedule_${candidate.user_id}`).addEventListener("click", async () => {
-                document.getElementById("dashboard-main").classList.toggle("blured")
-                document.getElementById("scheduleForm").style.display = "block";
-                // const res = await fetch(`/onboard/${candidate.user_id}`)
-                let html = ``;
-
-                html += `<h2>Schedule interview</h2>
+        html += `<h2>Schedule interview</h2>
                 <form id="schedule-interview">
                     <input type="text" name="interview_venue" id="interview_venue" placeholder="Interview Venue">
                     <input type="date" name="interview_date" id="interview_date" placeholder="Interview Date">
@@ -190,35 +181,39 @@ div.innerHTML = rowHtml;
                      id="submit_${candidate.user_id}"> Submit </button>
                         <button type="button" id="cancel">Cancel</button>
                     </div>
-                </form>`
+                </form>`;
 
+        document.getElementById("scheduleForm").innerHTML = html;
 
-                document.getElementById("scheduleForm").innerHTML = html;
+        document
+          .getElementById(`submit_${candidate.user_id}`)
+          .addEventListener("click", () => {
+            let formdata = new FormData(
+              document.getElementById("schedule-interview")
+            );
+            formdata.append("email", candidate.email);
+            console.log(formdata);
 
-                document.getElementById(`submit_${candidate.user_id}`).addEventListener("click", () => {
-                    let formdata = new FormData(document.getElementById("schedule-interview"));
-                    formdata.append("email", candidate.email);
-                    console.log(formdata);
+            generalFetchPost("/hr/schedule_mail", formdata);
+          });
 
-                    generalFetchPost("/hr/schedule_mail", formdata);
-                })
+        document.getElementById(`cancel`).addEventListener("click", () => {
+          document.getElementById("dashboard-main").classList.toggle("blured");
+          document.getElementById("scheduleForm").style.display = "none";
+        });
+      });
 
-                document.getElementById(`cancel`).addEventListener("click", () => {
-                    document.getElementById("dashboard-main").classList.toggle("blured")
-                    document.getElementById("scheduleForm").style.display = "none";
-                })
+    document
+      .getElementById(`onboard_${candidate.user_id}`)
+      .addEventListener("click", () => {
+        document.getElementById("dashboard-main").classList.toggle("blured");
+        document.getElementById("approve-form").style.display = "block";
+        // document.getElementById("scheduleForm").style.opacity = 1;
+        // let div = document.createElement("div")
 
-            })
-
-            document.getElementById(`onboard_${candidate.user_id}`).addEventListener("click", () => {
-                document.getElementById("dashboard-main").classList.toggle("blured")
-                document.getElementById("approve-form").style.display = "block";
-                // document.getElementById("scheduleForm").style.opacity = 1;
-                // let div = document.createElement("div")
-
-                // document.getElementById("scheduleForm").style.opacity = 1;
-                let html = ``;
-                html += `
+        // document.getElementById("scheduleForm").style.opacity = 1;
+        let html = ``;
+        html += `
                 
                        <h2>Employee Details</h2>
         <form id="employee-details">
@@ -240,47 +235,56 @@ div.innerHTML = rowHtml;
                 <button type="button" id="cancel_details">Cancel</button>
             </div>
         </form>
-                `
-                // div.innerHTML = html;
-                document.getElementById("approve-form").innerHTML = html;
+                `;
+        // div.innerHTML = html;
+        document.getElementById("approve-form").innerHTML = html;
 
-                document.getElementById(`send_${candidate.user_id}`).addEventListener("click", () => {
-                    let formdata = new FormData(document.getElementById("employee-details"));
-                    formdata.append("user_id", candidate.user_id);
-                    formdata.append("email", candidate.email);
-                    formdata.append("fname", candidate.fname);
-                    formdata.append("lname", candidate.lname);
-                    console.log(formdata);
+        document
+          .getElementById(`send_${candidate.user_id}`)
+          .addEventListener("click", () => {
+            let formdata = new FormData(
+              document.getElementById("employee-details")
+            );
+            formdata.append("user_id", candidate.user_id);
+            formdata.append("email", candidate.email);
+            formdata.append("fname", candidate.fname);
+            formdata.append("lname", candidate.lname);
+            console.log(formdata);
 
-                    generalFetchPost("/hr/update-onboard", formdata);
+            generalFetchPost("/hr/update-onboard", formdata);
 
-                    document.getElementById("approve-form").style.display = "none";
-                    document.getElementById("dashboard-main").classList.toggle("blured")
-                })
-                document.getElementById("cancel_details").addEventListener("click", () => {
-                    document.getElementById("approve-form").style.display = "none";
-                    document.getElementById("dashboard-main").classList.toggle("blured")
-                })
-            })
+            document.getElementById("approve-form").style.display = "none";
+            document
+              .getElementById("dashboard-main")
+              .classList.toggle("blured");
+          });
+        document
+          .getElementById("cancel_details")
+          .addEventListener("click", () => {
+            document.getElementById("approve-form").style.display = "none";
+            document
+              .getElementById("dashboard-main")
+              .classList.toggle("blured");
+          });
+      });
 
-            document.getElementById(`reject_${candidate.user_id}`).addEventListener("click", async () => {
-                let formdata = new FormData();
-                formdata.append("user_id", candidate.user_id)
-                formdata.append("email", candidate.email);
-                console.log(formdata);
+    document
+      .getElementById(`reject_${candidate.user_id}`)
+      .addEventListener("click", async () => {
+        let formdata = new FormData();
+        formdata.append("user_id", candidate.user_id);
+        formdata.append("email", candidate.email);
+        console.log(formdata);
 
-                generalFetchPost('/hr/onreject', formdata);
-            })
-        })
- 
-
+        generalFetchPost("/hr/onreject", formdata);
+      });
+  });
 }
 
-
 async function generateListOfEmployee(data) {
-    let rowHtml = ``;
-    let div = document.getElementById("employee-list-hr");
-    rowHtml += `
+  let rowHtml = ``;
+  let div = document.getElementById("employee-list-hr");
+  rowHtml += `
             <span class="header left-top">
             Employee id
         </span>
@@ -298,10 +302,10 @@ async function generateListOfEmployee(data) {
         </span>
         <span class="header right-top">
             Permissions
-        </span>`
-    let i = 1;
-    data.forEach(employee => {
-        rowHtml += `
+        </span>`;
+  let i = 1;
+  data.forEach((employee) => {
+    rowHtml += `
                    <span class="candidate   candidate-id">${i}</span>
         <span class="candidate  candidate-name">${employee.fname} ${employee.lname}</span>
         <span class="candidate  candidate-contact">${employee.phone}</span>
@@ -310,20 +314,22 @@ async function generateListOfEmployee(data) {
         <span class="candidate  candidate-action">
             <button id="schedule_${employee.user_id}" class="schedule-btn">Edit</button>
         </span>
-            `
-        i++;
-    });
-    div.innerHTML = rowHtml;
+            `;
+    i++;
+  });
+  div.innerHTML = rowHtml;
 
-    setTimeout(() => {
-        data.forEach(employee => {
-            document.getElementById(`schedule_${employee.user_id}`).addEventListener("click", async () => {
-                document.getElementById("dashboard-main").classList.toggle("blured")
-                document.getElementById("permission-form").style.display = "block";
-                // const res = await fetch(`/onboard/${candidate.user_id}`)
-                let html = ``;
+  setTimeout(() => {
+    data.forEach((employee) => {
+      document
+        .getElementById(`schedule_${employee.user_id}`)
+        .addEventListener("click", async () => {
+          document.getElementById("dashboard-main").classList.toggle("blured");
+          document.getElementById("permission-form").style.display = "block";
+          // const res = await fetch(`/onboard/${candidate.user_id}`)
+          let html = ``;
 
-                html += `<h2>Permissions</h2>
+          html += `<h2>Permissions</h2>
                 <form id="permission">
                     <label for="batch_time">Batch Allocation</label>
                     <select id="batch_time" name="batch_time">
@@ -341,26 +347,33 @@ async function generateListOfEmployee(data) {
                      id="submit_${employee.user_id}"> Submit </button>
                         <button type="button" id="cancel">Cancel</button>
                     </div>
-                </form>`
+                </form>`;
 
+          document.getElementById("permission-form").innerHTML = html;
 
-                document.getElementById("permission-form").innerHTML = html;
+          document
+            .getElementById(`submit_${employee.user_id}`)
+            .addEventListener("click", () => {
+              let formdata = new FormData(
+                document.getElementById("permission")
+              );
+              formdata.append("email", employee.email);
+              console.log(formdata);
 
-                document.getElementById(`submit_${employee.user_id}`).addEventListener("click", () => {
-                    let formdata = new FormData(document.getElementById("permission"));
-                    formdata.append("email", employee.email);
-                    console.log(formdata);
+              document
+                .getElementById("dashboard-main")
+                .classList.toggle("blured");
+              document.getElementById("permission-form").style.display = "none";
 
-                    document.getElementById("dashboard-main").classList.toggle("blured")
-                    document.getElementById("permission-form").style.display = "none";
-
-                    generalFetchPost("/hr/permission", formdata);
-                })
-                document.getElementById(`cancel`).addEventListener("click", () => {
-                    document.getElementById("dashboard-main").classList.toggle("blured")
-                    document.getElementById("permission-form").style.display = "none";
-                })
-            })
-        }, 1000)
-    })
+              generalFetchPost("/hr/permission", formdata);
+            });
+          document.getElementById(`cancel`).addEventListener("click", () => {
+            document
+              .getElementById("dashboard-main")
+              .classList.toggle("blured");
+            document.getElementById("permission-form").style.display = "none";
+          });
+        });
+    }, 1000);
+  });
 }

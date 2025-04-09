@@ -82,11 +82,28 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: white;
   font-weight: 600;
   padding: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
   background-color: var(--blue);
 }
 
 .header.left-top {
   border-radius: 17px 0px 0px 0px;
+}
+
+.fa-caret-up {
+  font-size: 12px;
+  position: relative;
+  right: -10px;
+  top: -5px;
+  color: var(--l-black); 
+}
+.fa-caret-down {
+  font-size: 12px;
+  position: relative;
+  right: -2.5px;
+  color: var(--l-black);
 }
 
 .header.right-top {

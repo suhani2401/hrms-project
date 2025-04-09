@@ -66,8 +66,8 @@ function generateListOfHtml(data) {
         document.getElementById("leave-list-attendance").innerHTML = html;
 
     } else {
-        html += `<span class="header left-top">Leave Type</span>
-    <span class="header">Date</span>
+        html += `<span class="header left-top">Leave Type <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+    <span class="header">Date <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
     <span class="header right-top">Status</span>`
 
         data.forEach(leave => {
