@@ -17,17 +17,58 @@ const d = new Date();
 const currentTimestamp = d.toLocaleTimeString("en-US",{hour : '2-digit',minute : '2-digit'});
 let isEmpCheckedOut;
 
+if(localStorage.getItem('userCheckedIn') == 1){
+    document.querySelector('.btn-check-in').style.background = 'var(--l-green)'
+    document.querySelector('.btn-check-in').style.pointerEvents = 'none'
+    document.querySelector('.btn-check-out').style.pointerEvents = 'auto'
+    document.querySelector('.btn-check-out').style.background = 'var(--d-red)';
+    document.querySelector('.btn-break-in').style.background = 'var(--blue)';
+    document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
+    document.querySelector('.btn-break-in').style.pointerEvents = 'auto'
+    document.querySelector('.btn-break-out').style.pointerEvents = 'none'
+}
+else{
+    document.querySelector('.btn-break-in').style.pointerEvents = 'none'
+    document.querySelector('.btn-break-in').style.background = 'var(--l-blue)'
+    document.querySelector('.btn-break-out').style.background = 'var(--l-blue)'
+    document.querySelector('.btn-break-out').style.pointerEvents = 'none'
+    document.querySelector('.btn-check-in').style.background = 'var(--green)';
+    document.querySelector('.btn-check-in').style.pointerEvents = 'auto'
+    document.querySelector('.btn-check-out').style.background = 'var(--red)'
+    document.querySelector('.btn-check-out').style.pointerEvents = 'none'
+}
+
+if(localStorage.getItem('userBreakedIn') == 1){
+    document.querySelector('.btn-break-in').style.background = 'var(--l-blue)'
+    document.querySelector('.btn-break-in').style.pointerEvents = 'none'
+    document.querySelector('.btn-break-out').style.background = 'var(--blue)';
+    document.querySelector('.btn-break-out').style.pointerEvents = 'auto'
+    document.querySelector('.btn-check-out').style.background = 'var(--red)'
+    document.querySelector('.btn-check-out').style.pointerEvents = 'none'
+}
+
 document.addEventListener('DOMContentLoaded',async() => {
 
     const attendanceResult = await generalFetch('/attendance');
 
     let monthlyRecords = document.querySelector('.monthly-record');
 
+    if(attendanceResult.isEmployeeLateCheckOut == 1){
+        checkout_popup();
+    }
+
     isEmpCheckedOut = attendanceResult?.isEmpCheckOut;
     if(isEmpCheckedOut == 1){
+        document.querySelector('.btn-check-out').style.background = 'var(--red)'
+        document.querySelector('.btn-check-out').style.pointerEvents = 'none'
         document.querySelector('.btn-check-in').style.background = 'var(--l-green)';
-        document.querySelector('.btn-check-in').style.pointerEvents = 'none'
+        document.querySelector('.btn-check-in').style.pointerEvents = 'none';
+        document.querySelector('.btn-break-in').style.background = 'var(--l-blue)';
+        document.querySelector('.btn-break-in').style.pointerEvents = 'none'
+        document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
+        document.querySelector('.btn-break-out').style.pointerEvents = 'none'
     }
+
 
     monthlyRecords.innerHTML = `  
                                 <span class="box-title">Monthly Record</span>
@@ -58,28 +99,26 @@ document.addEventListener('DOMContentLoaded',async() => {
 
         const element = `<span class="comment-txt">${commentsResult[i].comment}</span>`
         commentBox.innerHTML += element;
-
     }
 
-    let currentAttendance = await generalFetch('/currentAttendance');
+    let currentAttendanceData = await generalFetch('/currentAttendanceData');
+
+    console.log("attendance data",currentAttendanceData);
 
     let myAttendance = document.querySelector('.inner-attendance');
 
-    let breakIn = 0;
-    let breakOut = 0;
-
     let length;
-    if(currentAttendance == null){
+    if(currentAttendanceData == null){
         length = 0;
     }
     else{
-        length = Object.keys(currentAttendance).length;
+        length = Object.keys(currentAttendanceData).length;
     }
 
     for(let i=0; i<length; i++){
 
-        let activity = `${currentAttendance[i].activity}`
-        let time = `${currentAttendance[i].time}`
+        let activity = `${currentAttendanceData[i].activity}`
+        let time = `${currentAttendanceData[i].time}`
 
         let info = activity + ' ' + time
 
@@ -91,16 +130,11 @@ document.addEventListener('DOMContentLoaded',async() => {
             element = `<span class="check-out-time white-font">${info}</span>`
         }
         else if(activity == 'Breaked-in'){
-            if(breakIn >= 1){
-                element = `<span class="break-in-time white-font">${info}</span>`
-            }
-            breakIn++;
+            element = `<span class="break-in-time white-font">${info}</span>`
+
         }
         else{
-            if(breakOut >= 1){
-                element = `<span class="break-out-time white-font">${info}</span>`
-            }
-            breakOut++;
+            element = `<span class="break-out-time white-font">${info}</span>`
         }
 
         if(element != undefined){
@@ -137,37 +171,6 @@ async function addComment() {
 
 }
 
-
-
-if(localStorage.getItem('userCheckedIn') == 1){
-    document.querySelector('.btn-check-in').style.background = 'var(--l-green)'
-    document.querySelector('.btn-check-in').style.pointerEvents = 'none'
-    document.querySelector('.btn-check-out').style.pointerEvents = 'auto'
-    document.querySelector('.btn-check-out').style.background = 'var(--d-red)';
-    document.querySelector('.btn-break-in').style.background = 'var(--blue)';
-    document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
-    document.querySelector('.btn-break-in').style.pointerEvents = 'auto'
-    document.querySelector('.btn-break-out').style.pointerEvents = 'none'
-}
-else{
-    document.querySelector('.btn-break-in').style.pointerEvents = 'none'
-    document.querySelector('.btn-break-in').style.background = 'var(--l-blue)'
-    document.querySelector('.btn-break-out').style.background = 'var(--l-blue)'
-    document.querySelector('.btn-break-out').style.pointerEvents = 'none'
-    document.querySelector('.btn-check-in').style.background = 'var(--green)';
-    document.querySelector('.btn-check-in').style.pointerEvents = 'auto'
-    document.querySelector('.btn-check-out').style.background = 'var(--red)'
-    document.querySelector('.btn-check-out').style.pointerEvents = 'none'
-}
-
-if(localStorage.getItem('userBreakedIn') == 1){
-    document.querySelector('.btn-break-in').style.background = 'var(--l-blue)'
-    document.querySelector('.btn-break-in').style.pointerEvents = 'none'
-    document.querySelector('.btn-break-out').style.background = 'var(--blue)';
-    document.querySelector('.btn-break-out').style.pointerEvents = 'auto'
-    document.querySelector('.btn-check-out').style.background = 'var(--red)'
-    document.querySelector('.btn-check-out').style.pointerEvents = 'none'
-}
 async function checkIn() {
     
     let result = await generalFetch(`/check-in`);
@@ -187,20 +190,21 @@ async function checkIn() {
 }
 
 async function  checkOut() {
-    
-    let result = await generalFetch('/check-out');
-    let myAttendance = document.querySelector('.inner-attendance');
-    myAttendance.innerHTML += `<span class="check-out-time white-font">Checked-out ${currentTimestamp}</span>`
-    document.querySelector('.btn-check-out').style.background = 'var(--red)'
-    document.querySelector('.btn-check-out').style.pointerEvents = 'none'
-    document.querySelector('.btn-check-in').style.background = 'var(--l-green)';
-    document.querySelector('.btn-check-in').style.pointerEvents = 'none';
-    document.querySelector('.btn-break-in').style.background = 'var(--l-blue)';
-    document.querySelector('.btn-break-in').style.pointerEvents = 'none'
-    document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
-    document.querySelector('.btn-break-out').style.pointerEvents = 'none'
-    localStorage.removeItem('userCheckedIn')
-    console.log("check out time inserted");
+        //is_confirm('Do you want to check-out?');
+        
+        let result = await generalFetchPost('/check-out');
+        let myAttendance = document.querySelector('.inner-attendance');
+        myAttendance.innerHTML += `<span class="check-out-time white-font">Checked-out ${currentTimestamp}</span>`
+        document.querySelector('.btn-check-out').style.background = 'var(--red)'
+        document.querySelector('.btn-check-out').style.pointerEvents = 'none'
+        document.querySelector('.btn-check-in').style.background = 'var(--l-green)';
+        document.querySelector('.btn-check-in').style.pointerEvents = 'none';
+        document.querySelector('.btn-break-in').style.background = 'var(--l-blue)';
+        document.querySelector('.btn-break-in').style.pointerEvents = 'none'
+        document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
+        document.querySelector('.btn-break-out').style.pointerEvents = 'none'
+        localStorage.removeItem('userCheckedIn')
+        console.log("check out time inserted");
 }
 
 async function breakIn() {
@@ -232,3 +236,6 @@ async function breakOut() {
     localStorage.removeItem('userBreakedIn')
     console.log("break out time inserted");
 }
+
+//is_confirm('Do you want to check-out?');
+//showMsg('title', 'jzxvbj jxv j dj j');

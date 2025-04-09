@@ -206,7 +206,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 /*------------------------------------User DashBoard----------------------------------------------*/
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
-routes.get('/currentAttendance',upload.none(),currentAttendance)
+routes.get('/currentAttendanceData',upload.none(),currentAttendance)
 routes.post('/publicHolidays',uploadHoliday.single("file"),holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
@@ -218,16 +218,16 @@ routes.post('/deleteHoliday',deleteHolidays)
 
 
 /*------------------------------------User Leaves Filter--------------------------------------------*/
-routes.get('/leave/filter-leave-type',upload.none(),filterLeavesType)
-routes.get('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
-routes.get('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
+routes.post('/leave/filter-leave-type',upload.none(),filterLeavesType)
+routes.post('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
+routes.post('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
 routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
 routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
 
 
 /*------------------------------------User Expenses Filter--------------------------------------------*/
-routes.get('/expense/filter-expense-type',upload.none(),filterExpensesByType)
-routes.get('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
+routes.post('/expense/filter-expense',upload.none(),filterExpensesByType)
+routes.post('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
 routes.get('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
 routes.get('/expense/filter-expenseType-sorting',upload.none(),expenseTypeSorting)
 routes.get('/expense/filter-expenseCategory-sorting',upload.none(),expenseCategorySorting)
@@ -236,7 +236,7 @@ routes.get('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSortin
 
 
 routes.get('/check-in',upload.none(),checkInTime)
-routes.get('/check-out',upload.none(),checkOutTime)
+routes.post('/check-out',upload.none(),checkOutTime)
 
 routes.get('/break-in', breakInTime)
 routes.get('/break-out',upload.none(), breakOutTime)
@@ -256,7 +256,7 @@ const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
 const {show_expenses, approve, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
-const {teams, newTeam, endTeam} = require("../controllers/hr-controller/team")
+const {teams, newTeam, endTeam, fetch_team_member} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password");
 const { resignListing, resignApprove, resignReject, resignInsert, basicInforesignation, resignSearchFilter, resignDateFilter } = require("../controllers/hr-controller/resign");
 // const routes = express.Router();
@@ -279,13 +279,14 @@ routes.post('/search_by_expname', uploadNothing,search_by_expname);
 routes.get('/hotline', hotline2);
 routes.post('/status', uploadNothing,status);
 routes.post('/search_by_dept', uploadNothing,search_by_dept);
-
+// routes.get('/show_profile', show_profile);
 //teams
 
 
 routes.get('/hr/teams', teams);
 routes.post('/hr/newTeam', uploadNothing,newTeam);
 routes.post('/hr/endTeam', uploadNothing,endTeam);
+routes.post('/hr/fetch_team_member', uploadNothing, fetch_team_member);
 
 //forget password
 

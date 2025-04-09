@@ -19,6 +19,8 @@
 .dashboard-activities span.box-title{
     border-bottom: 1px solid var(--l-blue);
     font-size: 1.2em;
+    color: var(--blue);
+    font-weight: bold;
 }
 
 .dashboard-activities .filter-bar{

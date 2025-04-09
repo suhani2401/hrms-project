@@ -121,10 +121,11 @@ async function generateListOfCandidate(data) {
   let rowHtml = ``;
   let div = document.getElementById("list-applicant");
 
-  if (data.length == 0) {
-    rowHtml += `<h1>No requests for interview</h1>`;
-  } else {
-    rowHtml += `
+    if(data.length == 0 ){
+        rowHtml += `<h1>No requests for interview</h1>`
+        div.innerHTML = rowHtml;
+    }else{
+        rowHtml += `
         <span class="header left-top">
         Candidate id
     </span>

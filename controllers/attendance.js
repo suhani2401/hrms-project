@@ -70,6 +70,29 @@ exports.attendance = async(req, res) => {
             isEmpCheckOut = 1
         }
         
+        //if break in data not available then add break 0 minutes
+        let j =0;
+        let breakOutData = []
+        for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
+            let data;
+            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList){
+                data = {
+                    dayList : breakInOutDiffResult[j]?.dayList,
+                    finalSum : breakInOutDiffResult[j].finalSum
+                }
+                breakOutData.push(data)
+                j++;
+            }
+            else{
+                data = {
+                    dayList : checkInOutDiffResult[i].dayList,
+                    finalSum : "0.000"
+                }
+                breakOutData.push(data)
+            }
+
+        }
+
         let checkInOutDiff = [];
         let lateCount = 0;
         let attendanceCount = 0;
@@ -112,8 +135,6 @@ exports.attendance = async(req, res) => {
             }
         }
 
-        //console.log(checkInOutDiff);
-
         const result = []
         let workedMinutes = 0;
         let todayWorkedMinutes = 0;
@@ -121,7 +142,7 @@ exports.attendance = async(req, res) => {
 
             //total break time day vise
             let minuteDiff;
-            let breakTime_ = parseFloat(breakInOutDiffResult[i]?.finalSum);
+            let breakTime_ = parseFloat(breakOutData[i]?.finalSum);
             let extraTime = 0;
             if(checkInOutDiff[i].checkOutTimestamp != '-'){
                 //after check-out if break-time less than 60 it make it 60 min
@@ -143,7 +164,7 @@ exports.attendance = async(req, res) => {
             }
 
             //total working hours and min of one day
-            let totalBreakMinutes = breakInOutDiffResult[i]?.finalSum;
+            let totalBreakMinutes = breakOutData[i]?.finalSum;
             minuteDiff = parseFloat(checkInOutDiff[i].finalSum) - parseFloat(totalBreakMinutes) - extraTime;
             //if employee worked minutes is negative than make it 0
             if(minuteDiff < 0){

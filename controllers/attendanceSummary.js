@@ -6,17 +6,13 @@ exports.attendanceSummary = async(req, res) => {
 
     try{
 
-        // const { userId } = req.body.data;
-        console.log(req.body);
         const userId = parseInt(req.cookies.user_id);
-        
         const d = new Date();
         const date = d.getDate();
         const month = d.getMonth()+1;
         const year = d.getFullYear();
 
         const { dateDuration } = req.body.data;
-        console.log(dateDuration);
         
         const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
         const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
@@ -40,7 +36,6 @@ exports.attendanceSummary = async(req, res) => {
                                     order by MONTH(breakin_time) DESC,DAY(breakin_time) DESC`
 
         const [breakInOutDiffResult] = await db.query(breakInOutDIffQuery);
-        
         //leave count till current date for current month
         const leaveCountQuery = `SELECT COUNT(*) AS leaveCount FROM employee_leaves 
                                 WHERE user_id = ${userId} AND leave_date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND is_half = 0`
@@ -71,6 +66,29 @@ exports.attendanceSummary = async(req, res) => {
         const [isEmployeeOnBreakresult] = await db.query(isEmployeeOnBreakQuery);
         let isEmployeeOnBreak = isEmployeeOnBreakresult[0]?.onBreak;
         let breakInTimeOnBreak = isEmployeeOnBreakresult[0]?.breakInTime;
+
+        //if break in data not available then add break 0 minutes
+        let j =0;
+        let breakOutData = []
+        for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
+            let data;
+            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList){
+                data = {
+                    dayList : breakInOutDiffResult[j]?.dayList,
+                    finalSum : breakInOutDiffResult[j].finalSum
+                }
+                breakOutData.push(data)
+                j++;
+            }
+            else{
+                data = {
+                    dayList : checkInOutDiffResult[i].dayList,
+                    finalSum : "0.000"
+                }
+                breakOutData.push(data)
+            }
+
+        }
 
         let checkInOutDiff = [];
         let lateCount = 0;
@@ -167,7 +185,7 @@ exports.attendanceSummary = async(req, res) => {
 
             //total break time day vise
             let minuteDiff;
-            let breakTime_ = parseFloat(breakInOutDiffResult[i]?.finalSum);
+            let breakTime_ = parseFloat(breakOutData[i]?.finalSum);
             let extraTime = 0;
             if(checkInOutDiff[i].checkOutTimestamp != '-'){
                 //after check-out if break-time less than 60 it make it 60 min
@@ -206,7 +224,7 @@ exports.attendanceSummary = async(req, res) => {
                 
 
             //total working hours and min of one day
-            let totalBreakMinutes = breakInOutDiffResult[i]?.finalSum;
+            let totalBreakMinutes = breakOutData[i]?.finalSum;
             minuteDiff = parseFloat(checkInOutDiff[i].finalSum) - parseFloat(totalBreakMinutes) - extraTime
             //if employee worked minutes is negative than make it 0
             if(minuteDiff < 0){
@@ -257,7 +275,7 @@ exports.attendanceSummary = async(req, res) => {
             productivityRatio : productivityRatio + ' %'
         }
 
-        //console.log(result);
+        console.log("summary data by filter",data);
         
         const totalPages = Math.ceil(result.length / 5);
         const { currentPage } = req.body.data || 1;
@@ -267,8 +285,6 @@ exports.attendanceSummary = async(req, res) => {
 
         const currentData = result.slice(startIndex, endIndex)
         console.log("current data", currentData);
-
-        console.log("total Pages: ", totalPages);
 
         sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages });
 

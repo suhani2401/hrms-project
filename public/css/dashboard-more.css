@@ -88,6 +88,8 @@
 .dashboard-more .div-holidays span.title{
     border-bottom: 1px solid var(--blue);
     font-size: 1.2em;
+    color: var(--blue);
+    font-weight: bold;
 }
 
 .dashboard-more .div-holidays{
