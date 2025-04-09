@@ -156,7 +156,7 @@ routes.post('/hr/reset-password-update', uploadNothing, validatePassword, update
 
 
 // leaves
-routes.get('/hr/get-all-leaves',allLeaves);
+// routes.get('/hr/get-all-leaves',allLeaves);
 // approved leave or Reject Leave update table
 routes.get('/hr/approve-leave',approveLeave);
 
@@ -171,9 +171,9 @@ routes.post('/hr/set-breakin-data',setData)
 
 
 /// calender on hr page
-routes.get('/hr/all-leaves',leaveData);
+routes.post('/hr/all-leaves',leaveData);
 // birthdays on hr 
-routes.get('/hr/birthdays',birthdays)
+routes.post('/hr/birthdays',birthdays)
 
 // const multer = require('multer');
 

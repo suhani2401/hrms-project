@@ -205,23 +205,35 @@ function makeCalendar(mon){
 
 makeCalendar(month);
 
-btn_prev_month.addEventListener('click', function(){
+btn_prev_month.addEventListener('click',async function(){
     let prev_month = getPrevMonth(cur_month);
 
     if(prev_month != 'none'){
         cur_month = prev_month;
         makeCalendar(prev_month);
+        let leavesData = await getData('/hr/all-leaves',{year :year,
+            month : prev_month
+        });
+        // console.log(leavesData);
     }
+    // console.log(prev_month, year);
+   
+   
 });
 
-btn_next_month.addEventListener('click', function(){
+btn_next_month.addEventListener('click', async function(){
     // let cur_month = month;
     let next_month = getNextMonth(cur_month);
 
     if(next_month != 'none'){
         cur_month = next_month;
         makeCalendar(next_month);
+        let leavesData = await getData('/hr/all-leaves',{year :year,
+            month : next_month
+        });
+        // console.log(leavesData);
     }
+    console.log(next_month, year);
 });
 
 function nth(n){
@@ -347,7 +359,10 @@ function showList(date_elem, list_of_names){
     });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded",async () => {
+    // console.log("entered dom load");
+  
+    
     document.getElementById("add_btn").addEventListener("click", () => {
         document.getElementById("dashboard-calendar").classList.toggle("blured");
         document.getElementById("holiday-form-hr").style.display = "block"
@@ -364,8 +379,8 @@ document.addEventListener("DOMContentLoaded", () => {
         generalFetchPost('/publicHolidays', formdata)
             document.getElementById("dashboard-calendar").classList.toggle("blured");
             document.getElementById("holiday-form-hr").style.display = "none"
+   
         
-
     })
 
 })
