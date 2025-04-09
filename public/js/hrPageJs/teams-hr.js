@@ -49,6 +49,8 @@ async function getTeams() {
     document.querySelectorAll('.team-card > .img-container > img, .team-card > .details > p').forEach(card=>{
         card.addEventListener('click', function(){
             if(card.outerHTML.startsWith('<p>')){
+                
+            
                 showTeamInfo(card.parentNode.parentNode);
             }
             else{
@@ -101,16 +103,23 @@ function createHTMLofTeams(teamdata) {
 
 }
 
-function showTeamInfo(team){
+async function showTeamInfo(team){
     // console.log(team);
 
     const team_info = team.querySelectorAll('.details > p');
 
-    // console.log(team_info);
+    // console.log('team_info', team_info);
 
     const team_name = team_info[0].innerHTML.split(': ')[1];
     const lead_name = team_info[2].innerHTML.split(': ')[1];
+    console.log(team_name);
 
+    const team_data= await getData('/hr/fetch_team_member', team_name)
+    console.log("team_data", team_data);
+
+    
+
+   
     // console.log(lead_name);
 
     const div_team_info = document.createElement('div');
@@ -149,78 +158,7 @@ function showTeamInfo(team){
     div_team_info.appendChild(lbl_lead_name);
     div_team_info.appendChild(span_lead_name);
 
-    const res_arr = [
-        {
-            "id": 96,
-            "team_id": 38,
-            "emp_id": "2025development4",
-            "name": "anjali",
-            "role": "developer"
-        },
-        {
-            "id": 97,
-            "team_id": 38,
-            "emp_id": "2025development6",
-            "name": "parth",
-            "role": "developer"
-        },
-        {
-            "id": 96,
-            "team_id": 38,
-            "emp_id": "2025development4",
-            "name": "anjali",
-            "role": "developer"
-        },
-        {
-            "id": 97,
-            "team_id": 38,
-            "emp_id": "2025development6",
-            "name": "parth",
-            "role": "developer"
-        },
-        {
-            "id": 97,
-            "team_id": 38,
-            "emp_id": "2025development6",
-            "name": "parth",
-            "role": "developer"
-        },
-        {
-            "id": 96,
-            "team_id": 38,
-            "emp_id": "2025development4",
-            "name": "anjali",
-            "role": "developer"
-        },
-        {
-            "id": 97,
-            "team_id": 38,
-            "emp_id": "2025development6",
-            "name": "parth",
-            "role": "developer"
-        },
-        {
-            "id": 97,
-            "team_id": 38,
-            "emp_id": "2025development6",
-            "name": "parth",
-            "role": "developer"
-        },
-        {
-            "id": 96,
-            "team_id": 38,
-            "emp_id": "2025development4",
-            "name": "anjali",
-            "role": "developer"
-        },
-        {
-            "id": 97,
-            "team_id": 38,
-            "emp_id": "2025development6",
-            "name": "parth",
-            "role": "developer"
-        },
-    ];
+    const res_arr = team_data.data;
 
     const div_member_table = document.createElement('div');
     div_member_table.style.display = 'grid';
@@ -283,7 +221,7 @@ function showTeamInfo(team){
         emp_id.style.border = '1px solid var(--l-blue)';
         emp_id.style.textAlign = 'center';
         // emp_id.style.backgroundColor = 'white';
-        emp_id.innerText = member.emp_id;
+        emp_id.innerText = member.emp_id.trim() || '-';
         last_row_emp_id = emp_id;
 
 
@@ -292,7 +230,7 @@ function showTeamInfo(team){
         emp_name.style.border = '1px solid var(--l-blue)';
         emp_name.style.textAlign = 'center';
         // emp_name.style.backgroundColor = 'white';
-        emp_name.innerText = member.name;
+        emp_name.innerText = member.name || '-';
 
 
         const emp_role = document.createElement('span');
@@ -300,7 +238,7 @@ function showTeamInfo(team){
         emp_role.style.border = '1px solid var(--l-blue)';
         emp_role.style.textAlign = 'center';
         // emp_role.style.backgroundColor = 'white';
-        emp_role.innerText = member.role;
+        emp_role.innerText = member.role || '-';
         last_row_emp_role = emp_role;
 
         

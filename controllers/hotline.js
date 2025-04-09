@@ -250,3 +250,29 @@ exports.search_by_dept = async(req,res) => {
 }
 
 
+exports.show_profile = async(req,res) => {
+   try{
+     const user_id = req.query.user_id
+     console.log('user_id is.........', user_id);
+
+    const query1 = `select eb.user_id, eb.emp_id, eb.fname, eb.lname, eb.is_employee, eb.allowed_wfh, eb.emergency_phone, eb.phone, eb.email, esn.linkedin_username, esn.twitter_username, esn.facebook_username, ed.profile_pic from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id left join employee_social_network esn on eb.user_id = esn.user_id where eb.user_id = ${user_id}`;
+    const [profile_data] = await con.query(query1); 
+
+    const duration = `SELECT TIMESTAMPDIFF(YEAR, joining_date  , CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, joining_date , CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(joining_date  , INTERVAL TIMESTAMPDIFF(YEAR, joining_date , CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
+
+
+    const [duration_data] = await con.query(duration);
+
+    sendResponse(res,200,"profile data fetched successfully", {profile_data, duration_data});
+    }
+    catch(error){
+        sendResponse(res,500,error)
+    }
+}
+
+exports.emp_profile = (req,res)=>{
+    res.render("./emp-profile");
+}
+
+
+
