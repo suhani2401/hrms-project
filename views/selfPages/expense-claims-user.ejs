@@ -1,24 +1,29 @@
-<div class="dashboard-main" id="dashboard-main">
+<!-- <div class="dashboard-main" id="dashboard-main"> -->
+<div class="expenses-claims" id="expenses-claims">
     <div class="search-input">
-        <input type="text" name="search" id="searchbox" placeholder="Search by Expense">
-        <select name="status" id="status" placeholder="status">
-            <option value="all">All</option>
-            <option value="approved">Approved</option>
-            <option value="pending">Pending</option>
-            <option value="rejected">Rejected</option>
-            <option value="cancel">Canceled</option>
-        </select>
-        <select name="duration" id="duration">
-            <option value="all">Duration all</option>
-            <option value="today">Today</option>
-            <option value="yesterday">Yesterday</option>
-            <option value="last6month">Last 7 Days</option>
-            <option value="last30days">Last 30 Days</option>
-            <option value="thismonth">This Month</option>
-            <option value="last3month">Last Month</option>
-            <option value="lastyear">Custom</option>
-        </select>
-        <button class="add-btn" id="add_btn"> + New</button>
+        <div class="filter">
+            <input type="text" name="search" id="searchbox" placeholder="Search by Expense">
+            <select name="status" id="status" placeholder="status">
+                <option value="all">All</option>
+                <option value="approved">Approved</option>
+                <option value="pending">Pending</option>
+                <option value="rejected">Rejected</option>
+                <option value="cancel">Canceled</option>
+            </select>
+            <select name="duration" id="duration">
+                <option value="all">Duration all</option>
+                <option value="today">Today</option>
+                <option value="yesterday">Yesterday</option>
+                <option value="last6month">Last 7 Days</option>
+                <option value="last30days">Last 30 Days</option>
+                <option value="thismonth">This Month</option>
+                <option value="last3month">Last Month</option>
+                <option value="lastyear">Custom</option>
+            </select>
+        </div>
+        <div class="btn-container">
+            <button class="add-btn" id="add_btn"> + New</button>
+        </div>
     </div>
 
     <div class="list-applicant" id="list-applicant">
