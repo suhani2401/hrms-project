@@ -190,20 +190,20 @@ async function checkIn() {
 }
 
 async function  checkOut() {
-        is_confirm('Do you want to check-out?');
+        //is_confirm('Do you want to check-out?');
         
-        //let result = await generalFetchPost('/check-out');
-        // let myAttendance = document.querySelector('.inner-attendance');
-        // myAttendance.innerHTML += `<span class="check-out-time white-font">Checked-out ${currentTimestamp}</span>`
-        // document.querySelector('.btn-check-out').style.background = 'var(--red)'
-        // document.querySelector('.btn-check-out').style.pointerEvents = 'none'
-        // document.querySelector('.btn-check-in').style.background = 'var(--l-green)';
-        // document.querySelector('.btn-check-in').style.pointerEvents = 'none';
-        // document.querySelector('.btn-break-in').style.background = 'var(--l-blue)';
-        // document.querySelector('.btn-break-in').style.pointerEvents = 'none'
-        // document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
-        // document.querySelector('.btn-break-out').style.pointerEvents = 'none'
-        // localStorage.removeItem('userCheckedIn')
+        let result = await generalFetchPost('/check-out');
+        let myAttendance = document.querySelector('.inner-attendance');
+        myAttendance.innerHTML += `<span class="check-out-time white-font">Checked-out ${currentTimestamp}</span>`
+        document.querySelector('.btn-check-out').style.background = 'var(--red)'
+        document.querySelector('.btn-check-out').style.pointerEvents = 'none'
+        document.querySelector('.btn-check-in').style.background = 'var(--l-green)';
+        document.querySelector('.btn-check-in').style.pointerEvents = 'none';
+        document.querySelector('.btn-break-in').style.background = 'var(--l-blue)';
+        document.querySelector('.btn-break-in').style.pointerEvents = 'none'
+        document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
+        document.querySelector('.btn-break-out').style.pointerEvents = 'none'
+        localStorage.removeItem('userCheckedIn')
         console.log("check out time inserted");
 }
 
