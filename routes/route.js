@@ -263,7 +263,7 @@ const { resignListing, resignApprove, resignReject, resignInsert, basicInforesig
 
 // scheduling mail
 
-routes.post('/schedule_mail', uploadNothing,schedule_mail);
+routes.post('/hr/schedule_mail', uploadNothing,schedule_mail);
 
 //employee expenses
 
