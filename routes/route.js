@@ -20,7 +20,7 @@ const { attendanceSummary } = require("../controllers/attendanceSummary");
 // const upload = multer()
 const routes = express.Router();
 const db = require("../config/db");
-const { validatePassword, validationForTeam } = require("../middleware/hrvalidation");
+const { validatePassword, validationForTeam, holidayValidation } = require("../middleware/hrvalidation");
 const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
@@ -207,7 +207,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
 routes.get('/currentAttendanceData',upload.none(),currentAttendance)
-routes.post('/publicHolidays',uploadHoliday.single("file"),holidays)
+routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
@@ -263,7 +263,7 @@ const { resignListing, resignApprove, resignReject, resignInsert, basicInforesig
 
 // scheduling mail
 
-routes.post('/schedule_mail', uploadNothing,schedule_mail);
+routes.post('/hr/schedule_mail', uploadNothing,schedule_mail);
 
 //employee expenses
 

@@ -116,8 +116,7 @@ const multerStorageForHolidays = multer.diskStorage({
   const uploadHoliday = multer({
     storage: multerStorageForHolidays,
     fileFilter(req, file, cb) {
-
-      if (!file.originalname.match(/\.(png|jpg|jpeg)$/)) {
+      if (!file.originalname.match(/.(png|jpg|jpeg)$/)) {
         return cb(new Error("Please upload a Image"));
       }
       cb(undefined, true);
