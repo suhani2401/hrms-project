@@ -1,5 +1,3 @@
-// const { json } = require("body-parser");
-
 let employeeActivityParent = document.getElementById('emp-activity-list')
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -32,25 +30,46 @@ document.addEventListener("DOMContentLoaded", () => {
     })
 })
 
-let searchData = document.getElementById('filter-with-name').value
-console.log("hiii");
-document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById('filter-with-name').addEventListener('input',async(e)=>{
 
-        let formdata = new FormData();
-        console.log(e.target.value);
-        let str = " "
-        str += e.target.value;
-        console.log('str is', str);
+document.getElementById("filter-with-name").addEventListener("input",async(e)=>{
+    employeeActivityParent.innerHTML = ""
 
-        formdata.append("name", str)
+    let formdata = new FormData();
+    // console.log(e.target.value);
+    let str = " "
+    str += e.target.value;
+    // console.log('str is', str);
 
-        console.log('1111111',formdata);
+    formdata.append("name", str)
 
-        let data = await generalFetchPost('/searchEmployeeeActivitiesByName',formdata)
-        console.log(data);
-    })
-});
+    let result = await generalFetchPost('/searchEmployeeeActivitiesByName',formdata)
+    // console.log('Search',result.data[0]);
+
+    for(let i = 0; i<result.data.length; i++){
+        let span_class;
+
+        if( result.data[i].activity == 'Check-in'){
+            span_class = 'checked-in';
+        }
+        else if(result.data[i].activity == 'Break-in'){
+            span_class = 'break-in';
+        }
+        else if(result.data[i].activity == 'Break-out'){
+            span_class = 'break-out';
+        }
+        else{
+            span_class = 'checked-out';
+        }
+
+        employeeActivityParent.innerHTML += `
+         <div class="emp-activity-list-item" id="emp-activity">
+            <span class="emp-name" id="emp-name">${result.data[i].name}</span>
+            <span class=${span_class} id="activity-type">${result.data[i].activity}</span>
+            <span class="time" id="time">${result.data[i].time}</span>
+        </div>`
+    }
+})
+
 
 const filter_with_time = document.getElementById('filter-with-time');
 

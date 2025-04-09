@@ -93,10 +93,14 @@ exports.endTeam = async(req,res) => {
 exports.search_by_teamName = async(req,res) => {
     try{
 
-    const teamName = req.body.team_name;
+    const {teamName} = req.body;
 
     const query1 = `select name, team_name, DATE_FORMAT(start_date, '%d/%m/%Y') as start_date, no_of_members from team_lead where end_date is null and team_name like '%${teamName}%'`;
     const [teamData] = await con.query(query1);
+    console.log(query1);
+    if(teamData.length == 0){
+        return sendResponse(res,200,"No Record Found")
+    }
 
     sendResponse(res,200,"data of search by name is fetched successfully",teamData)
 

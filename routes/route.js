@@ -225,6 +225,7 @@ routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
 routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
 
 
+
 /*------------------------------------User Expenses Filter--------------------------------------------*/
 routes.post('/expense/filter-expense',upload.none(),filterExpensesByType)
 routes.post('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
@@ -256,9 +257,11 @@ const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
 const {show_expenses, approve, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
-const {teams, newTeam, endTeam, fetch_team_member} = require("../controllers/hr-controller/team")
+const {teams, newTeam, endTeam, fetch_team_member, search_by_teamName} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password");
 const { resignListing, resignApprove, resignReject, resignInsert, basicInforesignation, resignSearchFilter, resignDateFilter } = require("../controllers/hr-controller/resign");
+const { hrDashboardFilterEmployee, hrDashboardFilterCandidate } = require("../controllers/hr-controller/hrDashboardFilter");
+const { hrAttendanceFilterByActivityStatus } = require("../controllers/hr-controller/hrAttendanceFilter");
 // const routes = express.Router();
 
 // scheduling mail
@@ -286,6 +289,7 @@ routes.post('/search_by_dept', uploadNothing,search_by_dept);
 routes.get('/hr/teams', teams);
 routes.post('/hr/newTeam', uploadNothing,newTeam);
 routes.post('/hr/endTeam', uploadNothing,endTeam);
+routes.post('/hr/search_by_teamName',uploadNothing,search_by_teamName);
 routes.post('/hr/fetch_team_member', uploadNothing, fetch_team_member);
 
 //forget password
@@ -298,7 +302,12 @@ routes.post('/resign',uploadNothing,resignInsert)
 routes.get('/hr/resign-listing',resignListing)
 routes.post('/hr/resign-approve',resignApprove)
 routes.post('/hr/resign-reject',resignReject)
-routes.get('/hr/resign-search-filter',resignSearchFilter)
-routes.get('/hr/resign-date-filter',resignDateFilter)
+routes.post('/hr/resign-search-filter',uploadNothing,resignSearchFilter)
+routes.post('/hr/resign-date-filter',uploadNothing,resignDateFilter)
+
+/*-------------------------HR Side Dashboard Filter-------------------------------------------- */
+routes.post('/hr/searchEmployee-listByName',uploadNothing,hrDashboardFilterEmployee)
+routes.post('/hr/searchCandidate-listByName',uploadNothing,hrDashboardFilterCandidate)
+routes.post('/hr/attendance/filterByActivityStatus', uploadNothing, hrAttendanceFilterByActivityStatus);
 
 module.exports = routes;

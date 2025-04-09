@@ -61,7 +61,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .list-applicant, .employee-list-hr {
   overflow: auto;
-  height:60vh;
+  height:fit-content;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(6, auto);
