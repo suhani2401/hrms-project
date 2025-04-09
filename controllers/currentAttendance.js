@@ -7,9 +7,7 @@ const { sendResponse } = require("../helper/sendResponse");
 exports.currentAttendance = async(req,res)=>{
     try {
       const userId = parseInt(req.cookies.user_id);
-      // const userId=req.cookies.user_id;
-      console.log("User Id is : ",userId);
-  
+
       // SQL query for user attendance
       let sql = ` SELECT e.user_id, e.fname, e.lname,c.checkin_time AS activity_time, 'Checked-in' 
                   AS activity_type
@@ -45,9 +43,7 @@ exports.currentAttendance = async(req,res)=>{
         activity : row.activity_type,
         time : row.activity_time? row.activity_time.toLocaleTimeString("en-US",{hour : '2-digit',minute : '2-digit'}) : null
       }))
-  
-      console.log("Formatted result is : ",formattedResult);
-  
+    
       return sendResponse(res,200,"User Attendance Got Fetched Scuccessfully",formattedResult)
     } catch (error) {
       return sendResponse(res,500,"Internal Server Error")
