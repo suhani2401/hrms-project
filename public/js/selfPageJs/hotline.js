@@ -23,6 +23,10 @@ document.addEventListener("DOMContentLoaded", myfun2)
     
     async function myfun2(){
 
+        s_name.value = ""
+        department.value = ""
+        designation.value = ""
+
     // Function to fetch and display data
 
 
@@ -30,7 +34,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
     // console.log(result); 
 
     const tab = document.getElementById('hotline-emp-status-tab');
-    tab.innerHTML = `<div class="online" onclick = "curStatus('Online')">
+    tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
                         <div class="status-img">
                             <i class="fa-solid fa-users"></i>
                         </div>
@@ -39,7 +43,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.online_length}</span>
                         </div>
                     </div>
-                    <div class="on-break" onclick = "curStatus('onBreak')">
+                    <div class="on-break" onclick = "curStatus('onBreak')" id = "onBreak">
                         <div class="status-img">
                             <i class="fa-solid fa-mug-hot"></i>
                         </div>
@@ -48,7 +52,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.onBreak_length}</span>
                         </div>
                     </div>
-                    <div class="on-wfh" onclick = "curStatus('OnWFH')">
+                    <div class="on-wfh" onclick = "curStatus('OnWFH')" id = "OnWFH">
                         <div class="status-img">
                             <i class="fa-solid fa-house-laptop"></i>
                         </div>
@@ -57,7 +61,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.onWFH_length}</span>
                         </div>
                     </div>
-                    <div class="offline" onclick = "curStatus('offline')">
+                    <div class="offline" onclick = "curStatus('offline')" id = "offline">
                         <div class="status-img">
                             <i class="fa-solid fa-door-open"></i>
                         </div>
@@ -66,7 +70,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.offline_length}</span>
                         </div>
                     </div>
-                    <div class="on-leave" onclick = "curStatus('onLeave')">
+                    <div class="on-leave" onclick = "curStatus('onLeave')" id = "onLeave">
                         <div class="status-img">
                             <i class="fa-solid fa-person-walking-arrow-right"></i>
                         </div>
@@ -128,6 +132,8 @@ document.addEventListener("DOMContentLoaded", myfun2)
 };
 
 async function curStatus(c_status){
+
+    
     console.log('status is',c_status);
 
     const result = await getData('/status', {c_status:c_status})
