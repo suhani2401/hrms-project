@@ -15,7 +15,7 @@ exports.checkInTime = async (req, res) => {
 
         const [checkInResult] = await db.query(checkInQuery);
 
-        sendResponse(res,200,"Check in time inserted!")
+        sendResponse(res,200,"Check in time inserted!",checkInResult)
     }
     catch(err) {
         console.log("err at post check in time api!");

@@ -115,10 +115,7 @@ async function handleClick(){
         }
         const checkOutTime = `${HH}:${MM} ${meridiem}`;
 
-        let formData = new FormData();
-        formData.append('checkOutTime',checkOutTime);
-
-        let result =await getData('/check-out',formData);
+        let result =await getData('/check-out',checkOutTime);
         console.log("result",result);
 
     }
@@ -128,7 +125,7 @@ async function handleClick(){
 }
 
 document.addEventListener('keypress', function(e){
-    if(e.key == 'Enter'){
+    if(document.contains(document.getElementById('div-checkout-box')) && e.key == 'Enter'){
         handleClick();
     }
 });
