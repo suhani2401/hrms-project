@@ -8,70 +8,32 @@
             <span class="current-time dynamic-data">...</span>
         </div>
         <div class="action-btn">
-            <span class="btn-check-in white-font"><i class="fa-solid fa-door-open"></i> Check In</span>
-            <span class="btn-break-in white-font"><i class="fa-solid fa-mug-hot"></i> Break In</span>
-            <span class="btn-check-out white-font"><i class="fa-solid fa-door-closed"></i> Check Out</span>
-            <span class="btn-break-out white-font"><i class="fa-solid fa-share-from-square"></i> Break Out</span>
+            <span class="btn-check-in white-font" onclick="checkIn()"><i class="fa-solid fa-door-open"></i> Check In</span>
+            <span class="btn-break-in white-font" onclick="breakIn()"><i class="fa-solid fa-mug-hot"></i> Break In</span>
+            <span class="btn-check-out white-font" onclick="checkOut()"><i class="fa-solid fa-door-closed"></i> Check Out</span>
+            <span class="btn-break-out white-font" onclick="breakOut()"><i class="fa-solid fa-share-from-square"></i> Break Out</span>
         </div>
     </div>
 
     <div class="attendance dashboard-box upper-box">
         <span class="box-title">Attendance</span>
         <div class="inner-attendance">
-            <span class="check-in-time white-font">Check In: 09:21 AM</span>
-            <span class="break-in-time white-font">Break In: 09:21 AM</span>
-            <span class="break-out-time white-font">Break Out: 10:51 AM</span>
-            <span class="break-in-time white-font">Break In: 09:21 AM</span>
-            <span class="break-out-time white-font">Break Out: 10:51 AM</span>
-            <span class="break-in-time white-font">Break In: 09:21 AM</span>
-            <span class="break-out-time white-font">Break Out: 10:51 AM</span>
-            <span class="break-in-time white-font">Break In: 09:21 AM</span>
-            <span class="break-out-time white-font">Break Out: 10:51 AM</span>
-            <span class="check-out-time white-font">Check Out: 08:00 PM</span>
+
         </div>
     </div>
 
     <div class="monthly-record dashboard-box lower-box">
-        <span class="box-title">Monthly Record</span>
-        <div class="top-monthly-record">
-            <span class="inner-title">Attendance</span>
-            <span class="inner-title">Late</span>
-            <span class="inner-title">Absent</span>
-            <span class="attendance dynamic-data">14 Days</span>
-            <span class="late dynamic-data">0 Days</span>
-            <span class="absent dynamic-data">0 Days</span>
-        </div>
-        <div class="bottom-monthly-record">
-            <span class="inner-title">Half Days</span>
-            <span class="inner-title worked-hours-title">Worked Hours</span>
-            <span class="half-days dynamic-data">0 Days</span>
-            <span class="worked-hours dynamic-data">130 hr 43 min</span>
-        </div>
+        
     </div>
 
     <div class="comment dashboard-box lower-box">
         <span class="box-title">Add Comment</span>
         <div class="input-controls">
             <input type="text" name="txt_comment" placeholder="Type Here" class="ip-comment"/>
-            <span class="btn-add-comment">Comment</span>
+            <span class="btn-add-comment" onclick="addComment()">Comment</span>
         </div>
         <div class="show-comment-box">
-            <!-- <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span>
-            <span class="comment-txt">Checked in: 09:28 AM</span> -->
-            <!-- <span class="comment-txt">Checked in: 09:28 AM</span> -->
+
         </div>
     </div>
 </section>

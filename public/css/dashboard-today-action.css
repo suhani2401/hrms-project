@@ -33,6 +33,8 @@
 .dashboard-main .dashboard-box span.box-title{
     border-bottom: 1px solid var(--l-blue);
     font-size: 1.2em;
+    color: var(--blue);
+    font-weight: bold;
 }
 
 .dashboard-main .dashboard-box span.inner-title{
@@ -90,21 +92,6 @@
     cursor: pointer;
 }
 
-.dashboard-main .dashboard-box.today-action .action-btn span.white-font.btn-check-in{
-    background-color: var(--green);
-}
-
-.dashboard-main .dashboard-box.today-action .action-btn span.white-font.btn-check-out{
-    background-color: var(--red);
-}
-
-.dashboard-main .dashboard-box.today-action .action-btn span.white-font.btn-break-in{
-    background-color: var(--blue);
-}
-
-.dashboard-main .dashboard-box.today-action .action-btn span.white-font.btn-break-out{
-    background-color: var(--l-blue);
-}
 
 .dashboard-main .dashboard-box.attendance .inner-attendance{
     overflow: auto;
@@ -188,7 +175,7 @@
 
 .dashboard-main .dashboard-box.comment .input-controls input.ip-comment:hover,
 .dashboard-main .dashboard-box.comment .input-controls input.ip-comment:focus{
-    background-color: white;
+    border: 3px solid var(--blue);
     outline: none;
 }
 
@@ -216,7 +203,8 @@
     padding: 5px;
     border-radius: 10px;
     color: white;
-    width: calc(100% / 3.125);
+    width: calc(100% / 2.125);
     font-size: 0.8em;
     text-align: center;
 }
+

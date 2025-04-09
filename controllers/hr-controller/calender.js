@@ -1,6 +1,6 @@
 const db = require("../../config/db");
 const { sendResponse } = require("../../helper/sendResponse");
-const { sendMail } = require("../../config/mailer");
+// const { sendMail } = require("../../config/mailer");
 const { cloud } = require("../../config/cloudinary");
  
 

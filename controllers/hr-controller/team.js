@@ -3,7 +3,7 @@ const {sendResponse} = require("../../helper/sendResponse");
 
 exports.teams = async(req,res) => {
     try{
-    const query1 = `select name, team_name, DATE_FORMAT(start_date, '%d/%m/%Y') as start_date, no_of_members from team_lead where end_date is null`
+    const query1 = `select team_id,name, team_name, DATE_FORMAT(start_date, '%d/%m/%Y') as start_date, no_of_members from team_lead where end_date is null`
 
     const [teamData] = await con.query(query1)
     // res.json({teamData})
@@ -18,25 +18,36 @@ exports.teams = async(req,res) => {
 exports.newTeam = async(req,res) => {
     try{
     const data = req.body;
+    // console.log(data.members_name[0])
 
     console.log(data);
 
-    const query1 = `insert into team_lead(emp_id, name, team_name, no_of_members) values(?,?,?,?)`
-    const values = [data.emp_id, data.name, data.team_name, data.members]
+    const query1 = `insert into team_lead(emp_id, name, team_name) values(?,?,?)`
+    const values = [data.emp_id, data.name, data.team_name]
+    
+    const [result] = await con.query(query1, values)
+    // console.log(result);
+    
+    const team_id = result.insertId
+    // console.log(query1);
+        
+    const members = parseInt(data.member_name.length)
+    // console.log(members);
 
-    const result = await con.query(query1, values)
-    const team_id = result[0].insertId
-
-    const members = parseInt(data.members_name.length)
-    console.log(data.members_name.length)
+    const query5 = `update team_lead set no_of_members = ${members} where team_id = ${team_id}`
+    await con.query(query5);
+    
+    // console.log(data.members_name)
     console.log(team_id)
 
-    if(data.members_name.length > 1){
+    if(members > 1){
         console.log("hello")
-        for(let i=0; i<data.members_name.length; i++){
+        for(let i=0; i<data.member_emp_id.length; i++){
             console.log("hello again")
             const query2 = `insert into team_member(team_id, emp_id, name, role) values(?,?,?,?)`
-            const values2 =[team_id, data.member_emp_id[i], data.members_name[i], data.role[i]]
+            
+            const values2 =[team_id, data.member_emp_id[i], data.member_name[i], data.role[i]]
+            // console.log('values2',values2);
 
             await con.query(query2, values2);
 
@@ -46,8 +57,9 @@ exports.newTeam = async(req,res) => {
     }
 
     else{
+        console.log('heloooo');
         const query3 = `insert into team_member(team_id, emp_id, name, role) values(?,?,?,?)`
-        const values3 =[team_id, data.member_emp_id, data.members_name, data.role]
+        const values3 =[team_id, data.member_emp_id, data.member_name, data.role]
 
         await con.query(query3, values3);
     }
@@ -92,5 +104,25 @@ exports.search_by_teamName = async(req,res) => {
     catch(error){
         sendResponse(res,500,"error in searching data",error)
     }    
+}
+
+exports.fetch_team_member = async(req,res) => {
+    try{
+        const team_name = req.body.data
+        console.log('team_name', team_name);
+
+        const query2 = `select team_id from team_lead where team_name = '${team_name}' `
+        const [team_id] = await con.query(query2)
+        console.log('team_id', team_id[0].team_id);
+
+        const query1 = `select * from team_member where team_id = ${team_id[0].team_id}`
+        const [teamData] = await con.query(query1);
+
+        sendResponse(res,200,"team data fetched successfully",teamData)
+    }
+    catch(error){
+        console.log(error)
+        sendResponse(res,500,"error in fetching team data",error)
+    }
 }
 

@@ -52,31 +52,31 @@
 }
 
 .days {
-    background: linear-gradient(270deg, #419E2D 0.06%, #FFFFFF 178.21%);
+    background: linear-gradient(270deg, var(--green) 0.06%, white 178.21%);
 }
 
 .late {
-    background: linear-gradient(270deg, #FD8181 -0.16%, #FFFFFF 185.48%);
+    background: linear-gradient(270deg, var(--red) -0.16%, white 185.48%);
 }
 
 .absent {
-    background: linear-gradient(270deg, rgba(253, 126, 15, 0.79) 0%, #FFFFFF 152.65%);
+    background: linear-gradient(270deg, rgba(253, 126, 15, 0.79) 0%, white 152.65%);
 }
 
 .half-days {
-    background: linear-gradient(270deg, #779BAD -0.16%, #FFFFFF 182.68%);
+    background: linear-gradient(270deg, var(--l-blue) -0.16%, white 182.68%);
 }
 
 .total-office {
-    background: linear-gradient(269.28deg, #8CD092 11.34%, #FFFFFF 200.52%);
+    background: linear-gradient(269.28deg, var(--l-green) 11.34%, white 200.52%);
 }
 
 .total-worked {
-    background: linear-gradient(270deg, rgba(37, 81, 24, 0.75) -0.16%, #FFFFFF 142.35%);
+    background: linear-gradient(270deg, rgba(37, 81, 24, 0.75) -0.16%, white 142.35%);
 }
 
 .productivity-ratio {
-    background: linear-gradient(270deg, #3F738D 0%, #FFFFFF 181.94%);
+    background: linear-gradient(270deg, var(--blue) 0%, white 181.94%);
 }
 
 .filter {
@@ -91,14 +91,15 @@
 }
 
 .filter select {
+    border: 1px solid var(--l-blue);
     border-radius: 10px;
     width: 12vw;
-    border: none;
     padding: 10px;
 }
 
 .filter select:focus {
     outline: none;
+    border: 3px solid var(--blue);
 }
 
 .today-attendance-data {
@@ -108,17 +109,17 @@
     overflow: auto;
     display: flex;
     flex-direction: column;
-    height: 70%;
+    height: 77%;
     gap: 30px;
-    margin: 10px;
     width: calc(100% - 20px);
     padding: 10px;
+    margin: 10px;
 }
 
 table {
     border-radius: 10px;
     border-spacing: 0;
-    border: 0.5px solid var(--l-black);
+    border: 1px solid var(--l-blue);
 }
 
 th {
@@ -135,7 +136,7 @@ td {
     text-align: center;
     width: 80vw;
     padding: 12px;
-    border-top: 0.5px solid var(--l-black);
+    border-top: 1px solid var(--l-blue);
     color: var(--icon-color);
     background-color: var(--tab-bg);
 }
@@ -147,7 +148,7 @@ td {
     gap: 5px;
     justify-content: space-around;
     padding: 4px;
-    width: 6vw;
+    width: 8vw;
     align-items: center;
     color: var(--red);
     border-radius: 20px;
@@ -161,7 +162,7 @@ td {
     gap: 5px;
     justify-content: space-around;
     padding: 4px;
-    width: 6vw;
+    width: 8vw;
     align-items: center;
     color: var(--green);
     border-radius: 20px;

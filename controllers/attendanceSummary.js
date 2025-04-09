@@ -6,50 +6,53 @@ exports.attendanceSummary = async(req, res) => {
 
     try{
 
-        const {userId} = req.params;
-
+        const userId = parseInt(req.cookies.user_id);
         const d = new Date();
         const date = d.getDate();
         const month = d.getMonth()+1;
         const year = d.getFullYear();
+
+        const { dateDuration } = req.body.data;
+        
+        const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
+        const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
         //const month = 3;
 
         //check-in time and check-out time difference in time
-        const checkInOutDiffQuery = `SELECT DAY(ECI.checkin_time) AS dayList,ECI.checkin_time AS checkInTime,IFNULL(ECI.checkout_time,"-") AS checkOutTime,
-                                    IFNULL(timediff(ECI.checkout_time,ECI.checkin_time),0) as checkInOutDiff from employee_checkin AS ECI 
-                                    where ECI.user_id=${userId} AND MONTH(ECI.checkin_time) = ${month} AND YEAR(ECI.checkin_time) = ${year}
-                                    order by dayList DESC` 
+        const checkInOutDiffQuery = `SELECT DAY(checkin_time) AS dayList,checkin_time AS checkInTime,user_id,IFNULL(checkout_time,"-") AS checkOutTime,
+                                    IFNULL(timediff(checkout_time,checkin_time),0) as checkInOutDiff from employee_checkin AS ECI 
+                                    where user_id=${userId} AND checkin_time BETWEEN '${startDate}' AND '${endDate}'
+                                    order by checkin_time DESC;` 
         
         const [checkInOutDiffResult] = await db.query(checkInOutDiffQuery);
         
         //break-in time and break-out time difference in minute day vise 
-        const breakInOutDIffQuery = `SELECT DAY(EBI.breakin_time) AS dayList, CONCAT(sum(hour(timediff(EBI.breakout_time,EBI.breakin_time)))*60 +
-                                    sum(minute(timediff(EBI.breakout_time,EBI.breakin_time))) +
-                                    sum(second(timediff(EBI.breakout_time,EBI.breakin_time)))*1/60) AS finalSum 
+        const breakInOutDIffQuery = `SELECT DAY(breakin_time) AS dayList,CONCAT(sum(hour(timediff(breakout_time,breakin_time)))*60 +
+                                    sum(minute(timediff(breakout_time,breakin_time))) +
+                                    sum(second(timediff(breakout_time,breakin_time)))*1/60) AS finalSum 
                                     from employee_breakin AS EBI
-                                    where EBI.user_id=${userId} AND MONTH(EBI.breakin_time) = ${month} AND YEAR(EBI.breakin_time) = ${year}
-                                    group by DAY(EBI.breakin_time)
-                                    order by dayList DESC;`
+                                    where user_id= ${userId} AND breakin_time BETWEEN '${startDate}' AND '${endDate}'
+                                    group by DAY(breakin_time),MONTH(breakin_time)
+                                    order by MONTH(breakin_time) DESC,DAY(breakin_time) DESC`
 
         const [breakInOutDiffResult] = await db.query(breakInOutDIffQuery);
-        
         //leave count till current date for current month
         const leaveCountQuery = `SELECT COUNT(*) AS leaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND DAY(date) < ${date} AND MONTH(date) = ${month} AND YEAR(date) = ${year} AND status = 'approved' AND is_half = 0`
+                                WHERE user_id = ${userId} AND leave_date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND is_half = 0`
 
         const [leaveCountResult] = await db.query(leaveCountQuery);
         const leaveCount = leaveCountResult[0]?.leaveCount;
 
         //half day leave count 
         const halfDayLeaveCountQuery = `SELECT COUNT(*) AS halfLeaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND DAY(date) < ${date} AND MONTH(date) = ${month} AND YEAR(date) = ${year} AND status = 'approved' AND is_half = 1`
+                                WHERE user_id = ${userId} AND leave_date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND is_half = 1`
 
         const [halfDayLeaveCountResult] = await db.query(halfDayLeaveCountQuery);                        
         const halfDayLeaveCount = halfDayLeaveCountResult[0]?.halfLeaveCount;
 
         //unpaid leave count for total office hours 
         const unpaidLeaveCountQuery = `SELECT COUNT(*) AS unpaidLeaveCount FROM employee_leaves 
-                                        WHERE user_id = ${userId} AND DAY(date) < ${date} AND MONTH(date) = ${month} AND YEAR(date) = ${year} AND status = 'approved' AND leave_type = 'UPL';`
+                                        WHERE user_id = ${userId} AND leave_date BETWEEN '${startDate}' AND '${endDate}' AND status = 'approved' AND leave_type = 'UPL';`
 
         const [unpaidLeaveCountResult] = await db.query(unpaidLeaveCountQuery);
         const unpaidLeaveCount = unpaidLeaveCountResult[0]?.unpaidLeaveCount;
@@ -63,6 +66,29 @@ exports.attendanceSummary = async(req, res) => {
         const [isEmployeeOnBreakresult] = await db.query(isEmployeeOnBreakQuery);
         let isEmployeeOnBreak = isEmployeeOnBreakresult[0]?.onBreak;
         let breakInTimeOnBreak = isEmployeeOnBreakresult[0]?.breakInTime;
+
+        //if break in data not available then add break 0 minutes
+        let j =0;
+        let breakOutData = []
+        for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
+            let data;
+            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList){
+                data = {
+                    dayList : breakInOutDiffResult[j]?.dayList,
+                    finalSum : breakInOutDiffResult[j].finalSum
+                }
+                breakOutData.push(data)
+                j++;
+            }
+            else{
+                data = {
+                    dayList : checkInOutDiffResult[i].dayList,
+                    finalSum : "0.000"
+                }
+                breakOutData.push(data)
+            }
+
+        }
 
         let checkInOutDiff = [];
         let lateCount = 0;
@@ -159,7 +185,7 @@ exports.attendanceSummary = async(req, res) => {
 
             //total break time day vise
             let minuteDiff;
-            let breakTime_ = parseFloat(breakInOutDiffResult[i]?.finalSum);
+            let breakTime_ = parseFloat(breakOutData[i]?.finalSum);
             let extraTime = 0;
             if(checkInOutDiff[i].checkOutTimestamp != '-'){
                 //after check-out if break-time less than 60 it make it 60 min
@@ -198,7 +224,7 @@ exports.attendanceSummary = async(req, res) => {
                 
 
             //total working hours and min of one day
-            let totalBreakMinutes = breakInOutDiffResult[i]?.finalSum;
+            let totalBreakMinutes = breakOutData[i]?.finalSum;
             minuteDiff = parseFloat(checkInOutDiff[i].finalSum) - parseFloat(totalBreakMinutes) - extraTime
             //if employee worked minutes is negative than make it 0
             if(minuteDiff < 0){
@@ -220,7 +246,7 @@ exports.attendanceSummary = async(req, res) => {
                 day : checkInOutDiff[i].dayList,
                 date : date,
                 entryTime : entryTime,
-                existTime : existTime,
+                exitTime : existTime,
                 breakTime : breakTime,
                 workingTime : workingTime
             }
@@ -232,7 +258,7 @@ exports.attendanceSummary = async(req, res) => {
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const totalWorkingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
 
-        totalOfficeHours = (leaveCount+attendanceCount)*9;
+        totalOfficeHours = (unpaidLeaveCount+attendanceCount)*9;
         productivityRatio = ((workedHours/totalOfficeHours)*100).toFixed(2);
 
         if(isNaN(productivityRatio) == true){
@@ -249,10 +275,18 @@ exports.attendanceSummary = async(req, res) => {
             productivityRatio : productivityRatio + ' %'
         }
 
-        console.log(result);
-        console.log("the data",data);
+        console.log("summary data by filter",data);
         
-        sendResponse(res,200,"attendance data fetched");
+        const totalPages = Math.ceil(result.length / 5);
+        const { currentPage } = req.body.data || 1;
+
+        const startIndex = (currentPage - 1) * 5;
+        const endIndex = (currentPage * 5)
+
+        const currentData = result.slice(startIndex, endIndex)
+        console.log("current data", currentData);
+
+        sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages });
 
     }
     catch(err) {

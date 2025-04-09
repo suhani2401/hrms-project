@@ -1,6 +1,6 @@
 <div class="leave-main" id="leave-main-div">
-    <div class="search-input">
-        <input type="text" name="search" id="searchbox" placeholder="search">
+     <div class="search-input">
+        <input type="text" name="search" id="searchbox" placeholder="Search by Leave Type">
         <select name="duration" id="duration">
             <option value="duration">Duration all</option>
             <option value="thismonth">This Month</option>
@@ -12,6 +12,7 @@
         <select name="status" id="status">
             <option value="all">All</option>
             <option value="accepted">Accepted</option>
+            <option value="pending">Pending</option>
             <option value="rejected">rejected</option>
             <option value="wfh">WFH</option>
             <option value="canceled">canceled</option>
@@ -20,13 +21,9 @@
 
     </div>
 
-    <div class="leave-list-attendance">
-        <span class="header left-top">Leave Type</span>
-        <span class="header">Date</span>
-        <span class="header">Days</span>
-        <span class="header right-top">Status</span>
-
-        <span class="leave leave-type ">1</span>
+    <div class="leave-list-attendance" id="leave-list-attendance">
+       
+<!-- 
         <span class="leave leave-date ">08/11/2003</span>
         <span class="leave leave-days ">2</span>
         <span class="leave leave-action ">
@@ -75,9 +72,9 @@
         <span class="leave leave-days ">23</span>
         <span class="leave leave-action">
             <p class="wfh">WFH</p>
-        </span>
+        </span> -->
 
-    </div>
+    </div> 
 
 
     <div class="leave-form" id="leave-form">
@@ -92,19 +89,19 @@
                     <option value=""></option>
                 </select>
 
-                <label for="">Leave Date:&nbsp;</label>
-                <input type="date" name="" id="">
+                <label for="date">Leave Date:&nbsp;</label>
+                <input type="date" name="date" id="date">
 
                 <label for="">Half Day:&nbsp;</label>
                 <label class="switch">
-                    <input type="checkbox" checked>
+                    <input type="checkbox" name="is_half"> 
                     <span class="slider round"></span>
                 </label>
             </div>
 
             <div class="first-row">
-                <label for="">Reason:&nbsp;     </label>
-                <textarea name="" id="" placeholder="Reason of your leave"></textarea>
+                <label for="leave_reason">Reason:&nbsp;  </label>
+                <textarea name="leave_reason" id="leave_reason" placeholder="Reason of your leave"></textarea>
             </div>
             <div class="btns">
                 <button type="button" id="submit">Apply</button>
@@ -112,4 +109,5 @@
             </div>
         </form>
     </div>
+    <script src="/js/generalfetch.js"></script>
 </div>

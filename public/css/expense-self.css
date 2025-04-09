@@ -18,11 +18,13 @@
   width: 100%;
 }
 .search-input select{
-  width: 20%;
+  width: 15%;
+  background-color: var(--tab-bg);
 }
-select{
+ammount
+/* select{
   -webkit-appearance: none;
-}
+} */
 
 input:focus,
 select:focus,
@@ -53,12 +55,15 @@ textarea:focus {
 
 
 .list-applicant {
+  height: 70vh;
+  overflow: scroll;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(5, auto);
   margin: 15px 0px;
   text-align: center;
   border: 1px solid var(--l-blue);
+  background-color: var(--tab-bg);
   border-radius: 20px;
 }
 
@@ -117,6 +122,8 @@ p {
 }
 
 #expenses-claim-div {
+  overflow: auto;
+  height: 70vh;
   text-align: center;
   align-items: center;
   top: 58%;
@@ -163,11 +170,11 @@ select,textarea {
   outline: none;
   border: 1px solid var(--l-blue);
 }
+
 .form-full-row input,textarea{
   resize: none;
   width: 100%;
 }
-
 
 .btns{
   display: flex;
@@ -237,15 +244,15 @@ input{
   gap: 10px;
 }
 .category input,select{
-width: 50%;
+  width: 50%;
 }
 input[type="date"]{
   width: 37%;
 }
 
-select {
+/* select {
   -webkit-appearance: none;
-}
+} */
 
 select {
   outline: none;

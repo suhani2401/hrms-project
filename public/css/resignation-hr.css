@@ -19,10 +19,12 @@
 }
 
 .search-input > input {
-  width: 20%;
+  width: 15%;
   border-radius: 10px;
   height: 50px;
-  text-align: center;
+  text-align: left;
+  padding: 10px;
+  background-color: var(--tab-bg);
   outline: none;
   border: 1px solid var(--l-blue);
 }
@@ -30,12 +32,13 @@
 input:focus {
   border: 3px solid var(--blue);
 }
+
 input[type="date"]:hover {
   border: 3px solid var(--blue);
 }
 
 ::placeholder {
-  font-size: 1.2em;
+  font-size: 1.1em;
   color: var(--black);
 }
 
@@ -57,14 +60,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .list-applicant {
-  height: 70vh;
+  height: fit-content;
   overflow: auto;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(6, auto);
-  margin: 15px;
+  margin: 15px 0;
   text-align: center;
   border: 1px solid var(--l-blue);
+  background-color: var(--tab-bg);
   border-radius: 20px;
 }
 

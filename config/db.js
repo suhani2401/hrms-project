@@ -1,5 +1,5 @@
 const mysql = require("mysql2");
-const dotenv = require('dotenv').config();
+const dotenv = require("dotenv").config();
 
 const db = mysql.createConnection({
     host : process.env.HOST,
@@ -16,4 +16,5 @@ db.connect((err)=>{
     }
 })
 
+// module.exports = db;
 module.exports = db;

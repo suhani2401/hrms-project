@@ -1,20 +1,19 @@
-const nodemailer = require('nodemailer');
+const nodemailer = require('nodemailer')
 
 const transporter = nodemailer.createTransport({
     service: 'gmail',
-    auth:{
-        user: 'parmitaupadhyay17@gmail.com',
-        pass: 'qioummnwprremkqe'
+    auth: {
+        user: 'esparkbiz10@gmail.com',
+        pass: 'yrizboeojjotepnm'
     }
 });
 
-const sendMail = (to, subject, text, html) => {
+const sendMail = (to, subject, html) => {
     const mailOptions = {
-        from: 'parmitaupadhyay17@gmail.com',
+        from: 'esparkbiz10@gmail.com',
         to: to,
         subject: subject,
-        text: text,
-        html : html
+        html: html
     };
 
     transporter.sendMail(mailOptions,(error, info) => {
@@ -26,4 +25,4 @@ const sendMail = (to, subject, text, html) => {
     });
 };
 
-module.exports = { sendMail };
+module.exports = sendMail;
