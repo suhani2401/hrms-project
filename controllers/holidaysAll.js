@@ -7,6 +7,7 @@ const { sendResponse } = require("../helper/sendResponse");
 exports.holidays = async (req, res) => {
   const { holiday_name, holiday_date } = req.body;
 
+  console.log("inside controller  ....................");
   console.log(holiday_name, holiday_date);
   console.log("Uploaded file is ", req.file);
 
