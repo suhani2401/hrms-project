@@ -237,7 +237,7 @@ exports.search_by_dept = async(req,res) => {
 
     
 
-    const query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where (dept like '${dept}') and (fname like '%${name}%' or fname like '%${name}%') and (designation like '${designation}')`
+    const query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where (dept like '${dept}') and (fname like '%${name}%' or lname like '%${name}%') and (designation like '${designation}')`
     console.log(query1);
     const [data] = await con.query(query1)
 

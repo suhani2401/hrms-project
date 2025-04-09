@@ -218,16 +218,16 @@ routes.post('/deleteHoliday',deleteHolidays)
 
 
 /*------------------------------------User Leaves Filter--------------------------------------------*/
-routes.get('/leave/filter-leave-type',upload.none(),filterLeavesType)
-routes.get('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
-routes.get('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
+routes.post('/leave/filter-leave-type',upload.none(),filterLeavesType)
+routes.post('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
+routes.post('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
 routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
 routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
 
 
 /*------------------------------------User Expenses Filter--------------------------------------------*/
-routes.get('/expense/filter-expense-type',upload.none(),filterExpensesByType)
-routes.get('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
+routes.post('/expense/filter-expense',upload.none(),filterExpensesByType)
+routes.post('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
 routes.get('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
 routes.get('/expense/filter-expenseType-sorting',upload.none(),expenseTypeSorting)
 routes.get('/expense/filter-expenseCategory-sorting',upload.none(),expenseCategorySorting)

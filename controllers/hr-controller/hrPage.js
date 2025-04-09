@@ -135,7 +135,7 @@ const updateOnboard = async (req, res) => {
       `${req.body.email}`,
       "Hello, Congratulations  for selection",
       `<h1>Welcome to the team click here to set Password<a href='http://${link}/?email=${req.body.email}'>
-        <p>set paswword here</p>
+        <p>set password here</p>
       ${link}</a></h1>`
     );
     sendResponse(res, 200, "on board update", {
