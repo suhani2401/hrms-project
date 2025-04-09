@@ -22,8 +22,8 @@ exports.newTeam = async(req,res) => {
 
     console.log(data);
 
-    const query1 = `insert into team_lead(emp_id, name, team_name, no_of_members) values(?,?,?,?)`
-    const values = [data.emp_id, data.name, data.team_name, data.members]
+    const query1 = `insert into team_lead(emp_id, name, team_name) values(?,?,?)`
+    const values = [data.emp_id, data.name, data.team_name]
     
     const [result] = await con.query(query1, values)
     // console.log(result);
@@ -32,19 +32,22 @@ exports.newTeam = async(req,res) => {
     // console.log(query1);
         
     const members = parseInt(data.member_name.length)
-    console.log(members);
+    // console.log(members);
+
+    const query5 = `update team_lead set no_of_members = ${members} where team_id = ${team_id}`
+    await con.query(query5);
     
     // console.log(data.members_name)
     console.log(team_id)
 
-    if(data.members > 1){
+    if(members > 1){
         console.log("hello")
         for(let i=0; i<data.member_emp_id.length; i++){
             console.log("hello again")
             const query2 = `insert into team_member(team_id, emp_id, name, role) values(?,?,?,?)`
             
             const values2 =[team_id, data.member_emp_id[i], data.member_name[i], data.role[i]]
-            console.log('values2',values2);
+            // console.log('values2',values2);
 
             await con.query(query2, values2);
 
