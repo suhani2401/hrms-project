@@ -182,39 +182,39 @@ async function generateListOfCandidate(data) {
                      id="submit_${candidate.user_id}"> Submit </button>
                         <button type="button" id="cancel">Cancel</button>
                     </div>
-                </form>`;
+                </form>`
 
-        document.getElementById("scheduleForm").innerHTML = html;
 
-        document
-          .getElementById(`submit_${candidate.user_id}`)
-          .addEventListener("click", () => {
-            let formdata = new FormData(
-              document.getElementById("schedule-interview")
-            );
-            formdata.append("email", candidate.email);
-            console.log(formdata);
+                document.getElementById("scheduleForm").innerHTML = html;
 
-            generalFetchPost("/hr/schedule_mail", formdata);
-          });
+                document.getElementById(`submit_${candidate.user_id}`).addEventListener("click", () => {
+                    let formdata = new FormData(document.getElementById("schedule-interview"));
+                    formdata.append("email", candidate.email);
+                    console.log(formdata, formdata.interview_venue);
 
-        document.getElementById(`cancel`).addEventListener("click", () => {
-          document.getElementById("dashboard-main").classList.toggle("blured");
-          document.getElementById("scheduleForm").style.display = "none";
-        });
-      });
+                   
+                    generalFetchPost("/hr/schedule_mail", formdata); 
+                    document.getElementById("dashboard-main").classList.toggle("blured")
+                    document.getElementById("scheduleForm").style.display = "none";
+                    }
+                )
 
-    document
-      .getElementById(`onboard_${candidate.user_id}`)
-      .addEventListener("click", () => {
-        document.getElementById("dashboard-main").classList.toggle("blured");
-        document.getElementById("approve-form").style.display = "block";
-        // document.getElementById("scheduleForm").style.opacity = 1;
-        // let div = document.createElement("div")
+                document.getElementById(`cancel`).addEventListener("click", () => {
+                    document.getElementById("dashboard-main").classList.toggle("blured")
+                    document.getElementById("scheduleForm").style.display = "none";
+                })
 
-        // document.getElementById("scheduleForm").style.opacity = 1;
-        let html = ``;
-        html += `
+            })
+
+            document.getElementById(`onboard_${candidate.user_id}`).addEventListener("click", () => {
+                document.getElementById("dashboard-main").classList.toggle("blured")
+                document.getElementById("approve-form").style.display = "block";
+                // document.getElementById("scheduleForm").style.opacity = 1;
+                // let div = document.createElement("div")
+
+                // document.getElementById("scheduleForm").style.opacity = 1;
+                let html = ``;
+                html += `
                 
                        <h2>Employee Details</h2>
         <form id="employee-details">

@@ -5,10 +5,17 @@ const { sendResponse } = require("../helper/sendResponse");
 
 //localhost:3000/publicHolidays
 exports.holidays = async (req, res) => {
+  console.log("hellooo");
   const { holiday_name, holiday_date } = req.body;
+  console.log(req.body);
 
-  console.log(holiday_name, holiday_date);
-  console.log("Uploaded file is ", req.file);
+  // console.log("inside controller  ....................");
+  // console.log(holiday_name, holiday_date);
+  // console.log("Uploaded file is ", req.file);
+  // console.log('holiday',req.body);
+
+  // console.log(holiday_name, holiday_date);
+  // console.log("Uploaded file is ", req.file);
 
   if (!req.file) {
     return sendResponse(res, 400, "No file uploaded");
@@ -18,6 +25,7 @@ exports.holidays = async (req, res) => {
     let sql = `insert into holidays (holiday,date,holiday_image) values ('${holiday_name}','${holiday_date}','${req.file.path}')`;
     // console.log(sql);
 
+
     let [holidayResult] = await conn.query(sql);
     return sendResponse(
       res,
@@ -26,6 +34,7 @@ exports.holidays = async (req, res) => {
       holidayResult
     );
   } catch (error) {
+    console.log(error);
     return sendResponse(res, 500, "Failed to insert holiday", error);
   }
 };

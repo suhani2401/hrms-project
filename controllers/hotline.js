@@ -39,7 +39,7 @@ exports.hotline2 = async(req, res) => {
     }
 
     const onBreak_length = array2.length;
-    console.log('onbreak_length', array2);
+    // console.log('onbreak_length', array2);
     
 
         
@@ -57,7 +57,7 @@ exports.hotline2 = async(req, res) => {
         OnlineData.forEach(item => {
                 array1.push(item.user_id);
             })
-            console.log(array1);
+            // console.log(array1);
 
     }
     else{
@@ -73,7 +73,7 @@ exports.hotline2 = async(req, res) => {
             })
             // console.log(array1);
     }
-    console.log('length of array1', array1.length);
+    // console.log('length of array1', array1.length);
 
     if(array1.length != 0){
         // array = array.concat(array1)
@@ -82,7 +82,7 @@ exports.hotline2 = async(req, res) => {
     }
 
     const online_length = array1.length;
-    console.log('online_length', array1);
+    // console.log('online_length', array1);
     
     
     
@@ -108,7 +108,7 @@ exports.hotline2 = async(req, res) => {
 
     let offline_length = array4.length;
 
-    console.log('ofline_length', array4);
+    // console.log('ofline_length', array4);
     // console.log('length of array1', array4);
 
 
@@ -146,7 +146,7 @@ exports.hotline2 = async(req, res) => {
     array = array.concat(array4);
     array = array.concat(array5);
     // console.log('hello');
-    console.log('all not offline',array)
+    // console.log('all not offline',array)
     
     if(array.length == 0){
         const query19 = `update employee_bd set cur_status = 'Offline'`
@@ -160,11 +160,11 @@ exports.hotline2 = async(req, res) => {
     const query20 = `select count(*) as count from employee_bd`
     const [totalCount] = await con.query(query20)
     
-    console.log(totalCount[0].count);
+    // console.log(totalCount[0].count);
     let final_offline_length = totalCount[0].count - array.length
     
     offline_length += final_offline_length
-    console.log('length', offline_length);
+    // console.log('length', offline_length);
     // res.json({allUserData});
 
 
@@ -196,7 +196,7 @@ exports.status = async(req,res) => {
 
     try{
     const status = req.body.data.c_status;
-    console.log('status is', req.body.data.c_status);
+    // console.log('status is', req.body.data.c_status);
 
     if(status == 'OnWFH'){
         let query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id left join employee_documents ed on eb.user_id = ed.user_id where leave_type = 'wfh' and status = 'approved' and date(leave_date) = curdate();`
@@ -230,7 +230,7 @@ exports.search_by_dept = async(req,res) => {
 
     try{
 
-        console.log(req.body)
+        // console.log(req.body)
     const dept = req.body.data.dept ? req.body.data.dept : '%%';
     const designation = req.body.data.designation ? req.body.data.designation : '%%';
     const name = req.body.data.name ? req.body.data.name : '';
@@ -238,7 +238,7 @@ exports.search_by_dept = async(req,res) => {
     
 
     const query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where (dept like '${dept}') and (fname like '%${name}%' or lname like '%${name}%') and (designation like '${designation}')`
-    console.log(query1);
+    // console.log(query1);
     const [data] = await con.query(query1)
 
     sendResponse(res,200,"search by dept data fetched successfully", data)

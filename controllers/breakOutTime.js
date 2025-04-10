@@ -7,8 +7,10 @@ exports.breakOutTime = async (req, res) => {
 
     try{
         
-        let currentDate = new Date();
-        let currentTimestamp = getISTTime(currentDate);
+        const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
+        const [currentDateResult] = await db.query(currentDateQuery);
+        
+        const currentTimestamp = currentDateResult[0].todayDate;
 
         const userId = parseInt(req.cookies.user_id);
 

@@ -20,7 +20,7 @@ const { attendanceSummary } = require("../controllers/attendanceSummary");
 // const upload = multer()
 const routes = express.Router();
 const db = require("../config/db");
-const { validatePassword } = require("../middleware/hrvalidation");
+const { validatePassword, validationForTeam, holidayValidation } = require("../middleware/hrvalidation");
 const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
@@ -156,7 +156,7 @@ routes.post('/hr/reset-password-update', uploadNothing, validatePassword, update
 
 
 // leaves
-routes.get('/hr/get-all-leaves',allLeaves);
+// routes.get('/hr/get-all-leaves',allLeaves);
 // approved leave or Reject Leave update table
 routes.get('/hr/approve-leave',approveLeave);
 
@@ -171,9 +171,9 @@ routes.post('/hr/set-breakin-data',setData)
 
 
 /// calender on hr page
-routes.get('/hr/all-leaves',leaveData);
+routes.post('/hr/all-leaves',leaveData);
 // birthdays on hr 
-routes.get('/hr/birthdays',birthdays)
+routes.post('/hr/birthdays',birthdays)
 
 // const multer = require('multer');
 
@@ -207,7 +207,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
 routes.get('/currentAttendanceData',upload.none(),currentAttendance)
-routes.post('/publicHolidays',uploadHoliday.single("file"),holidays)
+routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
@@ -254,7 +254,7 @@ const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
-const {show_expenses, approve, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
+const {show_expenses, approve, expenseReject, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
 const {teams, newTeam, endTeam, fetch_team_member} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password");
@@ -263,14 +263,15 @@ const { resignListing, resignApprove, resignReject, resignInsert, basicInforesig
 
 // scheduling mail
 
-routes.post('/schedule_mail', uploadNothing,schedule_mail);
+routes.post('/hr/schedule_mail', uploadNothing,schedule_mail);
 
 //employee expenses
 
 
 routes.get('/hr/show_expenses', show_expenses);
-routes.post('/approve', uploadNothing,approve);
-routes.post('/search_by_category', uploadNothing,search_by_category);
+routes.post('/hr/approve', uploadNothing,approve);
+routes.post('/hr/reject', uploadNothing,expenseReject);
+routes.post('/hr/search_by_category', uploadNothing,search_by_category);
 routes.post('/search_by_expname', uploadNothing,search_by_expname);
 
 //hotline
@@ -284,7 +285,7 @@ routes.post('/search_by_dept', uploadNothing,search_by_dept);
 
 
 routes.get('/hr/teams', teams);
-routes.post('/hr/newTeam', uploadNothing,newTeam);
+routes.post('/hr/newTeam', uploadNothing,validationForTeam,newTeam);
 routes.post('/hr/endTeam', uploadNothing,endTeam);
 routes.post('/hr/fetch_team_member', uploadNothing, fetch_team_member);
 

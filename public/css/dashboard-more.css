@@ -133,3 +133,65 @@
     font-weight: bold;
     font-size: 1.5em;
 }
+
+.div-view-all-holidays.dashboard-more{
+    background-color: var(--tab-bg);
+    margin: 20px;
+    height: calc(100% - 204px);
+    width: calc(100% - 310px);
+    gap: 20px;
+    border-radius: 20px;
+    flex-direction: column;
+}
+
+.div-view-all-holidays.dashboard-more .div-holidays-list-container{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 20px;
+    height: calc(100% - 43px - 25px);
+    overflow: auto;
+}
+
+.div-view-all-holidays.dashboard-more .div-holidays-list-container .div-holiday-card{
+    /* width: 300px; */
+    /* height: 100px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    border-radius: 23px;
+    box-shadow: 0 0 3px 3px var(--shadow);
+    border: 1px solid var(--blue);
+}
+
+.div-view-all-holidays.dashboard-more .div-holidays-list-container .div-holiday-card span.span-holiday-name{
+    background-color: var(--blue);
+    color: white;
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 10px 20px;
+    text-shadow: 2px 2px 2px var(--green);
+}
+
+.div-view-all-holidays.dashboard-more .div-holidays-list-container .div-holiday-card span.span-holiday-date{
+    color: var(--blue);
+    width: 100%;
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.div-view-all-holidays.dashboard-more .btn-go-back{
+    background-color: var(--blue);
+    border-radius: 20px;
+    color: white;
+    padding: 10px 30px;
+    cursor: pointer;
+    width: fit-content;
+}
