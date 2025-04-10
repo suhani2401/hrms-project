@@ -4,7 +4,6 @@ const { sendResponse } = require("../helper/sendResponse");
 
 
 exports.breakOutTime = async (req, res) => {
-
     try{
         const userId = parseInt(req.cookies.user_id);
 
@@ -51,7 +50,7 @@ exports.breakOutTime = async (req, res) => {
 
     }
     catch(err) {
-        console.log("err at post break out time api!");
+        console.log("err at post break out time api!",err);
         sendResponse(res,500,"err at post break out time api!",err)
     }
 

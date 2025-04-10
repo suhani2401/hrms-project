@@ -30,4 +30,4 @@ async function empLeaveValidation(req, res, next) {
   }
 }
 
-module.exports = { empLeaveValidation };
+module.exports = empLeaveValidation ;
