@@ -1000,7 +1000,7 @@ async function getAttendance(req, res) {
     leave_arr,
     forgetCheckin,
   });
-}
+}}
 
 function homePage(req, res) {
   res.render("Candidate_form");
