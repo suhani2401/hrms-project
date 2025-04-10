@@ -3,10 +3,12 @@ const { sendResponse } = require("../helper/sendResponse");
 
 /*----------------------------Search Section of Filter Expenses-------------------------------- */
 exports.filterExpensesByType = async(req,res)=>{
-    const {userId , expenseType} = req.body;
-    console.log(userId,expenseType);
+    // const {userId , expenseType} = req.body;
+    const userId = req.cookies.user_id;
+    const {expense} = req.body;
+    console.log(userId,expense);
     try {
-        let sql = `select * from employee_expenses where user_id = ${userId} and title like '%${expenseType}%' order by bill_date desc;`
+        let sql = `select * from employee_expenses where user_id = ${userId} and title like '%${expense}%' order by bill_date desc;`
         // console.log(sql);
         let [expenseTypeResult] = await conn.query(sql)
 
@@ -20,15 +22,17 @@ exports.filterExpensesByType = async(req,res)=>{
 }
 
 exports.filterExpenseByStatus = async(req,res)=>{
-    const {userId , expenseStatus} = req.body;
+    // const {userId , expenseStatus} = req.body;
+    const userId = req.cookies.user_id;
+    const {expenseStatus} = req.body;
     console.log(userId,expenseStatus);
     try {
         let sql;
         if(expenseStatus == 'all'){
-            sql = `select * from employee_expenses order by bill_date desc;`
+            sql = `select * from employee_expenses where user_id = ${userId} order by bill_date desc;`
         }
         else{
-            sql = `select * from employee_expenses where user_id = 35 and approve_status = '${expenseStatus}' order by bill_date desc;`
+            sql = `select * from employee_expenses where user_id = ${userId} and approve_status = '${expenseStatus}' order by bill_date desc;`
         }
         console.log(sql);
         let [expenseStatusResult] = await conn.query(sql)
@@ -43,7 +47,8 @@ exports.filterExpenseByStatus = async(req,res)=>{
 }
 
 exports.filterExpenseByBillDate = async(req,res)=>{
-    const {userId, dateSearch,from_date,to_date} = req.body;
+    const userId = req.cookies.user_id;
+    const {dateSearch,from_date,to_date} = req.body;
     console.log(userId,dateSearch,from_date,to_date);
     try {
         let sql ;
@@ -53,16 +58,16 @@ exports.filterExpenseByBillDate = async(req,res)=>{
         else if(dateSearch == 'yesterday'){
             sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) = date(adddate(now(),interval -1 day)) order by bill_date desc;`
         }
-        else if(dateSearch == 'last 7 days')[
+        else if(dateSearch == 'last7days')[
             sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) >= date(adddate(now(),interval -7 day)) order by bill_date desc;`
         ]
-        else if(dateSearch == 'last 30 days'){
+        else if(dateSearch == 'last30days'){
             sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) >= date(adddate(now(),interval -30 day)) order by bill_date desc;`
         }
-        else if(dateSearch == 'this month'){
+        else if(dateSearch == 'thismonth'){
             sql = `select * from employee_expenses where user_id = ${userId} and month(bill_date) = month(now());`
         }
-        else if(dateSearch == 'last month'){
+        else if(dateSearch == 'lastmonth'){
             sql = `select * from employee_expenses where user_id = ${userId} and month(bill_date) = month(adddate(now(), interval -1 month)) order by bill_date desc;`
         }
         else{

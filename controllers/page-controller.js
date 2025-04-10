@@ -1,3 +1,5 @@
+const con = require("../config/db");
+
 exports.dashboard = (req,res)=>{
     res.render("./selfPages/dashboard");
 }
@@ -26,9 +28,23 @@ exports.edit_profile = (req,res)=>{
     res.render("./selfPages/edit-profile/edit-profile");
 }
 
-exports.emp_profile = (req,res)=>{
-    console.log(req.params);
-    res.render("./emp-profile");
+exports.emp_profile = async(req,res)=>{
+    // console.log(req.params);
+    var user_id = req.query.user_id
+    // var final_user_id = user_id[0]
+    console.log('meri user-id hai ye...',user_id);
+
+    const query1 = `select eb.user_id, eb.emp_id, eb.fname, eb.lname, eb.is_employee, eb.allowed_wfh, eb.emergency_phone, eb.phone, eb.email, esn.linkedin_username, esn.twitter_username, esn.facebook_username, ed.profile_pic, eb.bio, DATE_FORMAT(dob, '%d/%m/%Y') AS FormattedDOB, eb.designation from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id left join employee_social_network esn on eb.user_id = esn.user_id where eb.user_id = ${user_id}`;
+    const [profile_data] = await con.query(query1); 
+
+    const duration = `SELECT TIMESTAMPDIFF(YEAR, joining_date  , CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, joining_date , CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(joining_date  , INTERVAL TIMESTAMPDIFF(YEAR, joining_date , CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
+
+
+    const [duration_data] = await con.query(duration);
+
+    console.log('profile_data', profile_data);
+    console.log('duration_data', duration_data);
+    res.render("./emp-profile", {profile_data,duration_data});
 }
 
 exports.manager = (req,res)=>{

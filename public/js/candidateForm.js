@@ -36,7 +36,11 @@ async function sendData() {
     const result = await response.json();
     console.log(result);
 
-//     document.getElementById("basicdetail").click();
+    document.getElementById("basicdetail").click();
+    showMsg("Registered","Thank you for Registration We will get back to you")
+    document.getElementById("candidateDetails").reset();
+
+
 }
 
 

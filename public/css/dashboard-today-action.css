@@ -33,6 +33,8 @@
 .dashboard-main .dashboard-box span.box-title{
     border-bottom: 1px solid var(--l-blue);
     font-size: 1.2em;
+    color: var(--blue);
+    font-weight: bold;
 }
 
 .dashboard-main .dashboard-box span.inner-title{

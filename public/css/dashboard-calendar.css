@@ -49,8 +49,11 @@
 }
 
 .dashboard-calendar .top-bar-calendar .top-bar-calendar-left span.current-month{
-    width: 150px;
+    width: 180px;
     text-align: center;
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 1.2em;
 }
 
 .dashboard-calendar .top-bar-calendar .top-bar-calendar-right span.btn{

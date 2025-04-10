@@ -277,7 +277,7 @@ function showList(date_elem, list_of_names){
         document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem=>{
             elem.style.filter = 'blur(0)';
             elem.style.pointerEvents = 'initial';
-            elem.style.userSelect = 'default';
+            elem.style.userSelect = 'initial';
         });
 
         document.body.removeChild(document.querySelector('.div-leave-info'));
@@ -365,6 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("dashboard-calendar").classList.toggle("blured");
             document.getElementById("holiday-form-hr").style.display = "none"
         
+            
 
     })
 
