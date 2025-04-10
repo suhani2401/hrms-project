@@ -118,6 +118,7 @@ exports.attendance = async(req, res) => {
         let lateCount = 0;
         let attendanceCount = 0;
 
+        //check in out diff make in minutes so easy to compare with break in out minutes
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++ ){
 
             if(checkInOutDiffResult[i].checkInOutDiff !== null){
@@ -156,10 +157,11 @@ exports.attendance = async(req, res) => {
             }
         }
 
-        const result = []
         let workedMinutes = 0;
         let todayWorkedMinutes = 0;
-        for(let i=0; i<Object.keys(checkInOutDiff).length; i++ ){
+        let previousDayWorkedMinutes = 0;
+        let checkInOutDiffLength = Object.keys(checkInOutDiff).length;
+        for(let i=0; i<checkInOutDiffLength; i++ ){
 
             //total break time day vise
             let minuteDiff;
@@ -192,8 +194,28 @@ exports.attendance = async(req, res) => {
                 minuteDiff = 0;
             }
             workedMinutes += minuteDiff;
+
+            //previous day worked minutes
+            if(isEmpJustCheckIn == 1){
+                if(i == 1){
+                    previousDayWorkedMinutes = minuteDiff;
+                }
+            }
+            else{
+                if(i == 0){
+                    previousDayWorkedMinutes = minuteDiff;
+                }
+            }
         }
         
+        let isLessThanNineHours;
+        if(Math.trunc(previousDayWorkedMinutes/60) >= 9){
+            isLessThanNineHours = false;  
+        }
+        else{
+            isLessThanNineHours = true;
+        }
+
         const workedHours = (workedMinutes+todayWorkedMinutes)/60;
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const workingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
@@ -213,7 +235,8 @@ exports.attendance = async(req, res) => {
             isEmployeeLateCheckOut : isEmployeeLateCheckOut,
             isEmpCheckOut : isEmpCheckOut,
             isEmpJustCheckIn : isEmpJustCheckIn,
-            isEmpOnBreak : isEmpOnBreak
+            isEmpOnBreak : isEmpOnBreak,
+            isLessThanNineHours : isLessThanNineHours
         }
 
         console.log("the data",data);

@@ -116,6 +116,7 @@ async function handleClick(){
         const checkOutTime = `${HH}:${MM} ${meridiem}`;
 
         let result =await getData('/check-out',checkOutTime);
+        location.reload();
         console.log("result",result);
 
     }
