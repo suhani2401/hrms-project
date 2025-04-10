@@ -421,6 +421,7 @@ document.getElementById("employeeSearchBox").addEventListener("input", async (e)
     document.getElementById("employee-list-hr").innerHTML = html;    
   });
 
+/*----------------------------Search By candidate name----------------------------------------- */
   document.getElementById('candidateSearchBox').addEventListener('input',async(e)=>{
     console.log("hii by candi");
     let str = "";

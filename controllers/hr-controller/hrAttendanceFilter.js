@@ -67,6 +67,8 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
       let [bdResult, index] = await db.query(sql);
       console.log(" this is my result: ", bdResult);
 
+      // ----------------------------------------------------------   for forgetcheckin      -----------------------------------
+
       let forgetCheckin = [];
       for (i = 0; i < bdResult.length; i++) {
         let sql31 = `select * from employee_leaves where user_id='${bdResult[i].user_id}' and date(leave_date) = '${today}'`;
@@ -135,10 +137,10 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
           leave_arr
         );
       }
-    } else {
+    } else if (activityStatus == 'other') {
       let sql1 = `select * from employee_bd where is_employee='1'`;
       let [bdResult, index] = await db.query(sql1);
-      console.log(" this is my result: ", bdResult);
+      // console.log(" this is my result: ", bdResult);
 
       let forgetCheckin = [];
       for (i = 0; i < bdResult.length; i++) {
@@ -151,6 +153,8 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
         let [rsql32, index32] = await db.query(sql32);
 
         if (rsql31.length == 0 && rsql32.length == 0) {
+      //  console.log('hi');
+
           // console.log("inside...");
           sql = `SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkout_time
                       FROM employee_bd
@@ -158,18 +162,21 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
                     WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;
           // yesterday
 
+          // console.log(sql);
+
           let [rsql33, index33] = await db.query(sql);
           console.log("forgetCheckin  ------ :  ", rsql33[0]);
           forgetCheckin.push(rsql33[0]);
-          return sendResponse(
-            res,
-            200,
-            "Attendance Filter By Forget Check in done",
-            forgetCheckin
-          );
         }
       }
+      return sendResponse(
+        res,
+        200,
+        "Attendance Filter By Forget Check in done",
+        forgetCheckin
+      );
     }
+    else{}
   } catch (error) {
     return sendResponse(res, 500, "Failed to Load attendance");
   }
