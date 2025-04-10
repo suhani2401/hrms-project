@@ -240,7 +240,7 @@ function generateCompanyRelation(data,duration){
 
     <div class="div-inner-block">
         <span class="title">Work Duration: </span>
-        <span class="value span-probation-end-date">${duration.Years} Years ${duration.Months} months, ${duration.Days} days ago</span>
+        <span class="value span-probation-end-date">${duration.Years} Years, ${duration.Months} months, ${duration.Days} days ago</span>
     </div>
     `
 
