@@ -410,7 +410,7 @@ async function submitExpense(req, res) {
     let user_id = req.cookies.user_id;
     //  --------------------- SETTING FORM DATA -----------------------
 
-    console.log("Data from expense form: ", req.body,req.file);
+    console.log("Data from expense form: ", req.body, req.file);
 
     let { title, category, description, amount, bill_date, payment_method } =
       req.body;
@@ -552,7 +552,6 @@ async function editProfile(req, res) {
       pf_number,
       esic_number,
       aadhar_password,
-
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
 
@@ -641,8 +640,6 @@ async function editProfile(req, res) {
     ) {
       //nothing to do
     } else {
-
-
       // all fields are required from user side
       // send other fields in hidden
 
@@ -663,7 +660,6 @@ async function editProfile(req, res) {
           req.files.voter_id_file[0].filename,
           req.files.school_leaving_file[0].filename,
           req.files.marksheet_file[0].filename,
-
         ]);
         console.log(`documents updated`);
       } else {
@@ -764,8 +760,6 @@ async function editProfile(req, res) {
   }
 }
 
-
-
 async function changePassword(req, res) {
   console.log("inside change password..");
 
@@ -809,8 +803,6 @@ async function changePassword(req, res) {
     console.log("error from change password: ", error);
   }
 }
-
-
 
 async function removeFile(req, res) {
   try {
@@ -860,8 +852,6 @@ async function removeFile(req, res) {
         });
       }
     });
-
-
 
     let delete_sql = `UPDATE employee_documents SET ${file_name} = "" WHERE user_id = ${user_id}`;
     const [result] = await db.query(delete_sql);
@@ -1025,6 +1015,18 @@ function setPASS(req, res) {
   res.json("helllloooo");
 }
 
+async function removeProfilePic(req, res) {
+  try {
+    let user_id = req.cookies.user_id;
+    let remove_profile_pic_sql = `UPDATE employee_documents SET profile_pic="" WHERE user_id=${user_id}`;
+    await db.query(remove_profile_pic_sql);
+    sendResponse(res,200,"profile pic deleted")
+  } catch (error) {
+    console.log(error, "error from removeprofile pic api");
+    sendResponse(res,500,error);
+  }
+}
+
 module.exports = {
   newRegistration,
   homePage,
@@ -1040,6 +1042,7 @@ module.exports = {
   validateToken,
   fetchProfileData,
   editProfile,
+  removeProfilePic,
 
   logOut,
   changePassword,
@@ -1054,8 +1057,3 @@ module.exports = {
   setPassword,
   submitdata,
 };
-
-
-
-
-
