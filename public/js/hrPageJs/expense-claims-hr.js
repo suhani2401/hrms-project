@@ -19,19 +19,22 @@ nav_resignation.classList.remove('active-nav-item')
 // document.addEventListener('DOMContentLoaded', async () => {
 getList();
 async function getList() {
-
     let data = await generalFetch('/hr/show_expenses');
-    console.log(data);
-
+    console.log("expense data is", data);
+    
     generateHtmlList(data);
 }
 
 
 async function generateHtmlList(data) {
-    console.log(data);
+    console.log("next expense data is",data);
+    console.log('hello', !data.length === 0);
     
     let html = ``;
-    if (!data.length === 0) {
+
+    
+    if (data.length != 0) {
+        console.log('helooooooooooo.....');
         html += `<span class="header left-top">
         Employee id
     </span>

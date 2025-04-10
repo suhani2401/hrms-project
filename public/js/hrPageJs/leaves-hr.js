@@ -365,6 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("dashboard-calendar").classList.toggle("blured");
             document.getElementById("holiday-form-hr").style.display = "none"
         
+            
 
     })
 

@@ -23,14 +23,18 @@ document.addEventListener("DOMContentLoaded", myfun2)
     
     async function myfun2(){
 
+        s_name.value = ""
+        department.value = ""
+        designation.value = ""
+
     // Function to fetch and display data
 
 
     const result = await generalFetch('/hotline');
     // console.log(result); 
-
+    
     const tab = document.getElementById('hotline-emp-status-tab');
-    tab.innerHTML = `<div class="online" onclick = "curStatus('Online')">
+    tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
                         <div class="status-img">
                             <i class="fa-solid fa-users"></i>
                         </div>
@@ -39,7 +43,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.online_length}</span>
                         </div>
                     </div>
-                    <div class="on-break" onclick = "curStatus('onBreak')">
+                    <div class="on-break" onclick = "curStatus('onBreak')" id = "onBreak">
                         <div class="status-img">
                             <i class="fa-solid fa-mug-hot"></i>
                         </div>
@@ -48,7 +52,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.onBreak_length}</span>
                         </div>
                     </div>
-                    <div class="on-wfh" onclick = "curStatus('OnWFH')">
+                    <div class="on-wfh" onclick = "curStatus('OnWFH')" id = "OnWFH">
                         <div class="status-img">
                             <i class="fa-solid fa-house-laptop"></i>
                         </div>
@@ -57,7 +61,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.onWFH_length}</span>
                         </div>
                     </div>
-                    <div class="offline" onclick = "curStatus('offline')">
+                    <div class="offline" onclick = "curStatus('offline')" id = "offline">
                         <div class="status-img">
                             <i class="fa-solid fa-door-open"></i>
                         </div>
@@ -66,7 +70,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.offline_length}</span>
                         </div>
                     </div>
-                    <div class="on-leave" onclick = "curStatus('onLeave')">
+                    <div class="on-leave" onclick = "curStatus('onLeave')" id = "onLeave">
                         <div class="status-img">
                             <i class="fa-solid fa-person-walking-arrow-right"></i>
                         </div>
@@ -75,7 +79,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.onLeave_length}</span>
                         </div>
                     </div>`;
-    
+                    document.getElementById('Online').classList.add('selected_card');
     const card = document.getElementById('hotline-cards-list');
 
     const card_data = result.allUserData;
@@ -97,7 +101,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
                                 <span class="designation">${ele.designation}</span>
                             </div>`
         const id = document.getElementById(`${ele.cur_status}${i}`).getAttribute('id', `${ele.cur_status}${i}`)
-        console.log(id);
+        // console.log(id);
         
         if (id.includes("Offline")) {            
             document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--l-black); font-size: 0.8em;"></i>'
@@ -118,20 +122,29 @@ document.addEventListener("DOMContentLoaded", myfun2)
         i++
     });
     card_data.forEach(ele => {
-        console.log("hello...");
+        // console.log("hello...");
        document.getElementById(`hotline-${ele.user_id}`).addEventListener('click', function(){
             window.location.href = `./emp-profile?user_id=${ele.user_id}`;
-            console.log(ele.user_id);
+            // console.log(ele.user_id);
         });
     })
    
 };
 
 async function curStatus(c_status){
-    console.log('status is',c_status);
+
+    const array1 = ['Online','onBreak','OnWFH','offline','onLeave']
+
+    array1.forEach(ele => {
+        document.getElementById(ele).classList.remove('selected_card');
+    });
+
+    document.getElementById(c_status).classList.add('selected_card');
+
+    // console.log('status is',c_status);
 
     const result = await getData('/status', {c_status:c_status})
-    console.log('status result', result);
+    // console.log('status result', result);
 
     const card = document.getElementById('hotline-cards-list');
 
@@ -153,7 +166,7 @@ async function curStatus(c_status){
                                 <span class="designation">${ele.designation}</span>
                             </div>`
         const id = document.getElementById(`${ele.cur_status}${i}`).getAttribute('id', `${ele.cur_status}${i}`)
-        console.log(id);
+        // console.log(id);
         
         if (id.includes("Offline")) {            
             document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--l-black); font-size: 0.8em;"></i>'
@@ -175,10 +188,10 @@ async function curStatus(c_status){
     });
 
     card_data.forEach(ele => {
-        console.log("hello...");
+        // console.log("hello...");
        document.getElementById(`hotline-${ele.user_id}`).addEventListener('click', function(){
             window.location.href = `./emp-profile?user_id=${ele.user_id}`;
-            console.log(ele.user_id);
+            // console.log(ele.user_id);
         });
     })
 }
@@ -186,15 +199,22 @@ async function curStatus(c_status){
 
 
 async function myfun(){
+
+    const array1 = ['Online','onBreak','OnWFH','offline','onLeave']
+
+    array1.forEach(ele => {
+        document.getElementById(ele).classList.remove('selected_card');
+    });
+
     const dept = document.getElementById('department').value;
     const designation = document.getElementById('designation').value;
     const name = document.getElementById('name') ? document.getElementById('name').value : ""
 
-    console.log(name);
+    // console.log(name);
 
     const result = await getData('/search_by_dept', {dept,designation,name});
 
-    console.log('search result', result);
+    // console.log('search result', result);
 
     const card = document.getElementById('hotline-cards-list');
 
@@ -216,7 +236,7 @@ async function myfun(){
                                 <span class="designation">${ele.designation}</span>
                             </div>`
         const id = document.getElementById(`${ele.cur_status}${i}`).getAttribute('id', `${ele.cur_status}${i}`)
-        console.log(id);
+        // console.log(id);
         
         if (id.includes("Offline")) {            
             document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--l-black); font-size: 0.8em;"></i>'
@@ -238,15 +258,17 @@ async function myfun(){
     });
 
     card_data.forEach(ele => {
-        console.log("hello...");
+        // console.log("hello...");
        document.getElementById(`hotline-${ele.user_id}`).addEventListener('click', function(){
             window.location.href = `./emp-profile?user_id=${ele.user_id}`;
-            console.log(ele.user_id);
+            // console.log(ele.user_id);
         });
     })
 }
 
 department.addEventListener('change',myfun);
+// department.addEventListener('click',myfun);
+// document.getElementById('dept').addEventListener('click',myfun)
 designation.addEventListener('change',myfun);
 s_name.addEventListener('keyup',myfun);
 refresh.addEventListener('click',myfun2);
