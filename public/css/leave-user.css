@@ -5,12 +5,11 @@
   left: 269.266px;
   top: 100px;
   height: calc(100% - 160px);
-  width: calc(100% - 264.266px - 40px);
+  width: calc(100% - 264.266px);
   display: flex;
   flex-direction: column;
   gap: 20px;
   padding: 20px;
-  margin: 20px;
   border-radius: 20px;
   text-align: center;
 }
@@ -21,13 +20,11 @@
   gap: 30px;
 }
 
-.search-input > input,
-select {
+.search-input > select,
+input {
   width: 15%;
-  border-radius: 10px;
-  height: 50px;
+  border-radius: 10px;  
   padding: 10px;
-  text-align: left;
   outline: none;
   border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
@@ -42,7 +39,7 @@ input[type="date"]:hover {
 }
 
 ::placeholder {
-  font-size: 1.1em;
+  font-size: 1em;
   text-align: left;
   color: var(--black);
 }

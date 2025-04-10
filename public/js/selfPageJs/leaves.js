@@ -53,7 +53,7 @@ function generateListOfHtml(data) {
 
     let html = ``;
     if (data.length == 0) {
-        html += `No Leaves applied yet!`
+        html += `<h1>No Leaves applied yet!</h1>`
         document.getElementById("leave-list-attendance").innerHTML = html;
 
     } else {

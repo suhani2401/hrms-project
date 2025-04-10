@@ -22,8 +22,11 @@
   display: flex;
 }
 
-.search-input select{
-  width: 171px;
+.search-input select,
+input {
+  width: 10vw;
+  outline: none;
+  border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
 }
 
@@ -34,7 +37,7 @@ textarea:focus {
 }
 
 ::placeholder {
-  font-size: 1.2em;
+  font-size: 1em;
   color: var(--black);
 }
 
