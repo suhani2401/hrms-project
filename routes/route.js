@@ -7,6 +7,12 @@ const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, rese
 // const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
 // const multer = require('multer');
 // const upload = multer();
+const empLeaveValidation = require("../middleware/emp_leaves_validation");
+
+const empExpVal = require("../middleware/emp_expense_validation");
+
+
+
 
 // const { homePage } = require("../controllers/controller");
 const { checkInTime } = require("../controllers/checkInTime");
@@ -55,11 +61,11 @@ routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
-routes.post("/submitLeave",validateToken,upload.none(),submitLeave)
+routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submitLeave)
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",validateToken,uploadExpense.single("bill"),submitExpense)
+routes.post("/submitExpense",validateToken,uploadExpense.single("bill"),empExpVal,submitExpense)
 
 
 

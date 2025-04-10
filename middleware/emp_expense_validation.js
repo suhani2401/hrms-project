@@ -25,4 +25,4 @@ async function empExpVal(req,res,next) {
   }
 }
 
-module.exports={empExpVal};
+module.exports=empExpVal;
