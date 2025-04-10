@@ -178,7 +178,7 @@ function makeCalendar(mon){
     }
 }
 
-btn_prev_month.addEventListener('click',async function(){
+btn_prev_month.addEventListener('click', function(){
     let prev_month = getPrevMonth(cur_month);
 
     if(prev_month != 'none'){
@@ -194,7 +194,7 @@ btn_prev_month.addEventListener('click',async function(){
    
 });
 
-btn_next_month.addEventListener('click', async function(){
+btn_next_month.addEventListener('click', function(){
     // let cur_month = month;
     let next_month = getNextMonth(cur_month);
 
@@ -365,7 +365,6 @@ async function showList(date_elem){
         span_name.style.fontWeight = '600';
         span_name.innerText = 'No Leave Applications';
         div_list_container.appendChild(span_name);
-
     }
 
 

@@ -28,6 +28,7 @@ body {
     --highlight: #779bad54;
     --orange : #bd6f2f;
     --link-color: #bb1abb;
+    --birthday-bg: #8c3dd5;
 }
 
 ::-webkit-scrollbar {

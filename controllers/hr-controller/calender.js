@@ -62,8 +62,14 @@ const birthdays = async(req,res)=>{
         // console.log(req.body.data.month); 
         let month = req.body.data.month;
         let numMonth = getMonth(month);
-        let year = req.body.data.year;
-          let date = `-${numMonth}-`
+        let ip_date = req.body.data.date;
+
+        if(ip_date.length == 1){
+            ip_date = `0${ip_date}`;
+        }
+
+        // let year = req.body.data.year;
+          let date = `-${numMonth}-${ip_date}`
         let query = `select user_id,emp_id,fname,lname,DATE_FORMAT(dob, '%d/%m/%Y') as dob ,dept from employee_bd where dob like '%${date}%'`
         // console.log(query);
         let [result,index] = await db.query(query);
