@@ -856,21 +856,7 @@ async function removeFile(req, res) {
       }
     });
 
-    // var fpath = join( __dirname, 'public', 'uploads', `${doc_name[0]}` );
-    // console.log("file path for delete: ",fpath);
 
-    // fs.unlink(fpath, (err) => {
-    //   if (err) {
-    //     console.log(`error in deleting document using fs module`, err);
-    //   } else {
-    //     console.log(`document has been succesfully from the device`);
-    //   }
-    // });
-
-    //     var err = unlink.sync( fpath );
-    // if ( err instanceof Error ) {
-    //     throw err;
-    // }
 
     let delete_sql = `UPDATE employee_documents SET ${file_name} = "" WHERE user_id = ${user_id}`;
     const [result] = await db.query(delete_sql);
