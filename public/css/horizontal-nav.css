@@ -29,12 +29,12 @@ nav.horizontal-nav .user-box span.profile-img{
     box-shadow: 0px 0px 6px 3px var(--shadow);
     text-align: center;
     font-size: 1.2em;
-    padding-top: 10px;
+    /* padding-top: 10px; */
     grid-row: 1/span 2;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    /* padding: 10px; */
 }
 
 
