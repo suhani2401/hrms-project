@@ -16,11 +16,11 @@ nav_leaves.classList.remove('active-nav-item');
 
 document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("add_btn").addEventListener("click", () => {
-        document.getElementById("dashboard-main").classList.toggle('blured');
+        document.getElementById("expenses-claims").classList.toggle('blured');
         document.getElementById("expenses-claim-div").style.display = "block";
     })
     document.getElementById("cancel").addEventListener("click", () => {
-        document.getElementById("dashboard-main").classList.toggle('blured');
+        document.getElementById("expenses-claims").classList.toggle('blured');
         document.getElementById("expenses-claim-div").style.display = "none   ";
     })
     let fileInput = document.getElementById("bill");
@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.log(formdata);
 
         generalFetchPost('/submitExpense', formdata)
-        document.getElementById("dashboard-main").classList.toggle('blured');
+        document.getElementById("expenses-claims").classList.toggle('blured');
         document.getElementById("expenses-claim-div").style.display = "none";
         getList();
 
@@ -62,6 +62,7 @@ async function getList() {
 }
 
 function generateListOfHtml(data) {
+
     let html = ``;
     if (data.length == 0) {
         html += `<h1>No Expense Claims Yet!!</h1>`
@@ -85,7 +86,7 @@ function generateListOfHtml(data) {
 
         data.forEach(expense => {
             html += `
-         <span class="expenses employee-title">${expense.title}</span>
+    <span class="expenses employee-title">${expense.title}</span>
     <span class="expenses employee-category">${expense.category}</span>
     <span class="expenses employee-amount">${expense.amount}</span>
     <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
@@ -100,17 +101,17 @@ function generateListOfHtml(data) {
                 html += `<p class="rejected"> ${expense.approve_status}</`
             }
 
-            html += ` </span>`
+            html += `</span>`
 
-            document.getElementById("list-applicant").innerHTML = html;
         });
     }
-
+    
+    document.getElementById("list-applicant").innerHTML = html;
 }
 
 document.getElementById('status').addEventListener("change", async () => {
-    const expenseStatus = document.getElementById('status').value;
-    // console.log(expenseStatus);
+     expenseStatus = document.getElementById('status').value ||  "all";
+    console.log(expenseStatus);
 
     const formData = new FormData();
     formData.append('expenseStatus',expenseStatus);
