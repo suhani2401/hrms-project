@@ -61,7 +61,7 @@
     width: 100%;
     border: 1px solid var(--blue);
     padding: 20px;
-    row-gap: 22.1px;
+    row-gap: 19px;
     overflow: auto;
     /* background-color: white; */
     /* align-items: center; */
@@ -105,7 +105,7 @@
 }
 
 .basic-info .div-right .div-inner-block textarea.value{
-    height: 120px;
+    height: 80px;
     resize: none;
 }
 

@@ -11,7 +11,7 @@
     background-color: var(--tab-bg);
     margin: 20px;
     border-radius: 20px;
-    row-gap: 20px;
+    row-gap: 17.5px;
     /* justify-content: center; */
     border: 1px solid var(--blue);
 }

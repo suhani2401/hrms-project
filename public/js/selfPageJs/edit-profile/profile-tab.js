@@ -8,6 +8,10 @@ const tab_contact_info = document.getElementById('tab-contact-info');
 const tab_documents = document.getElementById('tab-documents');
 const tab_social_network = document.getElementById('tab-social-network');
 
+const btn_next_basic_info = document.querySelector('.btn-next-basic-info');
+const btn_contact_basic_info = document.querySelector('.btn-next-contact-info');
+const btn_documents = document.querySelector('.btn-next-documents');
+
 activateTab(tab_basic_info);
 
 function activateTab(tab) {
@@ -61,12 +65,24 @@ tab_basic_info.addEventListener('click', function () {
     activateTab(tab_basic_info);
 });
 
+btn_next_basic_info.addEventListener('click', function () {
+    activateTab(tab_contact_info);
+});
+
 tab_contact_info.addEventListener('click', function () {
     activateTab(tab_contact_info);
 });
 
+btn_contact_basic_info.addEventListener('click', function () {
+    activateTab(tab_documents);
+});
+
 tab_documents.addEventListener('click', function () {
     activateTab(tab_documents);
+});
+
+btn_documents.addEventListener('click', function () {
+    activateTab(tab_social_network);
 });
 
 tab_social_network.addEventListener('click', function () {
