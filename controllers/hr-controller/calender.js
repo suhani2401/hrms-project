@@ -27,18 +27,24 @@ try {
         // console.log(req.body);
         let year = req.body.data.year;
         let month = req.body.data.month;
+        let ip_date = req.body.data.date;
+
+        if(ip_date.length == 1){
+            ip_date = `0${ip_date}`;
+        }
+        
         let numMonth = getMonth(month);
-        let date = `${year}-${numMonth}`
-        // console.log(date);
-        let queryapp = `select employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='approved' and employee_leaves.leave_date like '${date}%'`
+        let date = `${year}-${numMonth}-${ip_date}`
+        console.log(date);
+        let queryapp = `select employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='approved' and employee_leaves.leave_date like '${date}%'`
         let [result1,index1] = await db.query(queryapp);
 
-        let querypending = `select employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='pending' and employee_leaves.leave_date like '${date}%'`
+        let querypending = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='pending' and employee_leaves.leave_date like '${date}%'`
         let [result2,index2] = await db.query(querypending);
 
         // console.log(result2);
 
-        let queryreject = `select employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='rejected' and employee_leaves.leave_date like '${date}%'`
+        let queryreject = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='rejected' and employee_leaves.leave_date like '${date}%'`
 
         let [result3] = await db.query(queryreject)
         sendResponse(res,200,"leaves data retrieved",{
@@ -56,8 +62,14 @@ const birthdays = async(req,res)=>{
         // console.log(req.body.data.month); 
         let month = req.body.data.month;
         let numMonth = getMonth(month);
-        let year = req.body.data.year;
-          let date = `-${numMonth}-`
+        let ip_date = req.body.data.date;
+
+        if(ip_date.length == 1){
+            ip_date = `0${ip_date}`;
+        }
+
+        // let year = req.body.data.year;
+          let date = `-${numMonth}-${ip_date}`
         let query = `select user_id,emp_id,fname,lname,DATE_FORMAT(dob, '%d/%m/%Y') as dob ,dept from employee_bd where dob like '%${date}%'`
         // console.log(query);
         let [result,index] = await db.query(query);
