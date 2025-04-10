@@ -10,7 +10,7 @@ exports.checkOutTime = async (req,res) => {
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
         const [currentDateResult] = await db.query(currentDateQuery);
         
-        const currentTimestamp = currentDateResult[0].todayDate;
+        const currentTimestamp = getISTTime(currentDateResult[0].todayDate);
 
         const userId = parseInt(req.cookies.user_id);
 

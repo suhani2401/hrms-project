@@ -7,10 +7,10 @@ exports.attendanceSummary = async(req, res) => {
     try{
 
         const userId = parseInt(req.cookies.user_id);
-        const d = new Date();
-        const date = d.getDate();
-        const month = d.getMonth()+1;
-        const year = d.getFullYear();
+        const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
+        const [currentDateResult] = await db.query(currentDateQuery);
+        
+        const currentTimestamp = currentDateResult[0].todayDate;
 
         const { dateDuration } = req.body.data;
         
@@ -198,12 +198,12 @@ exports.attendanceSummary = async(req, res) => {
                 //if employee did not checked-out
                 if(isEmployeeOnBreak == '1'){
                     //if employee on break then it increase real-time breakTime
-                    let onBreakBreakTime = parseFloat(d-breakInTimeOnBreak)/60000;
+                    let onBreakBreakTime = parseFloat(currentTimestamp-breakInTimeOnBreak)/60000;
                     breakTime_ = parseFloat(breakTime_ + onBreakBreakTime);
                 }
                 //measure todayworked minutes for showing real-time
                 let checkInTimeCurrentDay = checkInOutDiff[i].checkInTimestamp;
-                todayWorkedMinutes = (parseFloat(d - checkInTimeCurrentDay)/60000)-breakTime_;
+                todayWorkedMinutes = (parseFloat(currentTimestamp - checkInTimeCurrentDay)/60000)-breakTime_;
             }
                 
             let breakTime;

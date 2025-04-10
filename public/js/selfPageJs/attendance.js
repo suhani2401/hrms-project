@@ -127,7 +127,7 @@ async function loadAttendanceData(page) {
         info.forEach(ele => {
             const tr = document.createElement('tr');
 
-            if(parseInt((ele.workingTime).split(' ')[0]) > 9){
+            if(parseInt((ele.workingTime).split(' ')[0]) >= 9){
                 tr.innerHTML = `
                 <td>${ele.date}</td>
                 <td>${ele.entryTime}</td>
@@ -152,8 +152,6 @@ async function loadAttendanceData(page) {
         
         //border radius in last row
         const last_tr = table.lastElementChild;
-        // console.log('lastchild', last_tr);
-
         const first_td = last_tr.firstElementChild;
         first_td.style.borderRadius = "0 0 0 10px";
 
