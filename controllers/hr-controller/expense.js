@@ -46,11 +46,11 @@ exports.show_expenses = async(req,res) => {
 
 exports.approve = async(req,res) => {
     try{
-        console.log(req.body.data);
+        // console.log(req.body.data);
     const id = req.body.data.id;
     const user_id = req.body.data.user_id;
     
-    const query1 =`update employee_expenses set approve_status = 1 where user_id = ${user_id} and id = ${id}`
+    const query1 =`update employee_expenses set approve_status = 'approved' where user_id = ${user_id} and id = ${id}`
     await con.query(query1)
 
     sendResponse(res,200,"expense approved successfully")
@@ -67,7 +67,7 @@ exports.expenseReject = async(req,res) => {
     try{
     const id = req.body.data.id
     const user_id = req.body.data.user_id
-    const query2 = `update employee_expenses set approve_status = 0 where user_id = ${user_id} and id = ${id} `
+    const query2 = `update employee_expenses set approve_status = 'rejected' where user_id = ${user_id} and id = ${id} `
     await con.query(query2)
 
     sendResponse(res,200,"expense rejected successfully")

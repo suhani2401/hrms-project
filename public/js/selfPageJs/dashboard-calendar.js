@@ -142,13 +142,16 @@ function makeCalendar(mon){
     document.querySelectorAll('.date').forEach(elem=>{
         elem.innerText = '';
         elem.style.backgroundColor = 'var(--tab-bg)';
-
         if(count > 7){
             count = 1;
         }
         if(count == 1 || count == 7){
-            elem.style.color = 'var(--d-red)';elem.addEventListener('click', function(){
+            elem.style.color = 'var(--d-red)';
+            elem.addEventListener('click', function(){
+                
                 if(Array.from(btn_birthday.classList).includes('active') && elem.innerText != ''){
+                    // let leaveData = await getData('')
+                  
                     showList(this, [
                         'Parth Bhavsar',
                         'Akshay Sangani',
@@ -270,22 +273,48 @@ function makeCalendar(mon){
 
 makeCalendar(month);
 
-btn_prev_month.addEventListener('click', function(){
+
+btn_prev_month.addEventListener('click',async function(){
     let prev_month = getPrevMonth(cur_month);
 
     if(prev_month != 'none'){
         cur_month = prev_month;
         makeCalendar(prev_month);
+        if(!Array.from(btn_birthday.classList).includes('active')){
+
+            let leavesData = await getData('/hr/all-leaves',{year :year,
+                month : prev_month
+            });
+        console.log(leavesData);
+
+        }else{
+            let birthdays = await getData('/hr/birthdays',{year:year,month:prev_month});
+            console.log(birthdays);
+        }
+        
     }
 });
 
-btn_next_month.addEventListener('click', function(){
+btn_next_month.addEventListener('click',async function(){
     // let cur_month = month;
     let next_month = getNextMonth(cur_month);
 
+   
     if(next_month != 'none'){
         cur_month = next_month;
         makeCalendar(next_month);
+        if(!Array.from(btn_birthday.classList).includes('active')){
+
+            let leavesData = await getData('/hr/all-leaves',{year :year,
+                month : next_month
+            });
+           console.log(leavesData);
+
+        }else{
+            let birthdays = await getData('/hr/birthdays',{year:year,month:next_month});
+            console.log(birthdays);
+        }
+        
     }
 });
 
@@ -355,6 +384,8 @@ function showList(date_elem, list_of_names){
     span_date.style.textAlign = 'center';
 
     const title = Array.from(btn_birthday.classList).includes('active') ? 'Birthdays on ' : 'Leaves applied on ';
+
+   
 
     span_date.innerText = `${title} ${nth(date_elem.innerText)} ${cur_month}, ${year}`;
 

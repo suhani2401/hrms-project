@@ -83,3 +83,20 @@ async function getHoliday(holidaypage) {
         console.log("Error loading holiday data",error);
     }
 }
+
+const div_view_all_holidays = document.querySelector('.div-view-all-holidays.dashboard-more');
+const dashboard_more_1 = document.querySelector('.dashboard-more');
+const btn_view_all = document.querySelector('.btn-view-all');
+const btn_go_back = document.querySelector('.btn-go-back');
+
+div_view_all_holidays.style.display = 'none';
+
+btn_view_all.addEventListener('click', function(){
+    div_view_all_holidays.style.display = 'flex';
+    dashboard_more_1.style.display = 'none';
+});
+
+btn_go_back.addEventListener('click', function(){
+    div_view_all_holidays.style.display = 'none';
+    dashboard_more_1.style.display = 'flex';
+});

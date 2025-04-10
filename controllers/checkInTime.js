@@ -8,14 +8,12 @@ exports.checkInTime = async (req, res) => {
         
         const userId = parseInt(req.cookies.user_id);
 
-        let currentDate = new Date();
-
         const checkInQuery = `INSERT INTO employee_checkin (user_id)
                                                     VALUES (${userId})`
 
         const [checkInResult] = await db.query(checkInQuery);
 
-        sendResponse(res,200,"Check in time inserted!")
+        sendResponse(res,200,"Check in time inserted!",checkInResult)
     }
     catch(err) {
         console.log("err at post check in time api!");

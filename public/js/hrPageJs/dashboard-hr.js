@@ -203,10 +203,14 @@ div.innerHTML = rowHtml;
                 document.getElementById(`submit_${candidate.user_id}`).addEventListener("click", () => {
                     let formdata = new FormData(document.getElementById("schedule-interview"));
                     formdata.append("email", candidate.email);
-                    console.log(formdata);
+                    console.log(formdata, formdata.interview_venue);
 
-                    generalFetchPost("/hr/schedule_mail", formdata);
-                })
+                   
+                    generalFetchPost("/hr/schedule_mail", formdata); 
+                    document.getElementById("dashboard-main").classList.toggle("blured")
+                    document.getElementById("scheduleForm").style.display = "none";
+                    }
+                )
 
                 document.getElementById(`cancel`).addEventListener("click", () => {
                     document.getElementById("dashboard-main").classList.toggle("blured")

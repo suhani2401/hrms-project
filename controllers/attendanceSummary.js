@@ -59,7 +59,7 @@ exports.attendanceSummary = async(req, res) => {
 
         //in current time employee is on break or not
         const isEmployeeOnBreakQuery = `SELECT breakin_time AS breakInTime,IFNULL(breakout_time,true) AS onBreak FROM employee_breakin 
-                                        where user_id = ${userId} AND MONTH(breakin_time) = ${month} AND YEAR(breakin_time) = ${year} AND DAY(breakin_time) = ${date}
+                                        where user_id = ${userId} AND DATE(breakin_time) = CURDATE()
                                         order by breakin_time DESC
                                         limit 1;`
 
