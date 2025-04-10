@@ -7,21 +7,26 @@ exports.checkOutTime = async (req,res) => {
 
     try{
 
-        let currentDate = new Date();
-        let currentTimestamp = getISTTime(currentDate);
+        const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
+        const [currentDateResult] = await db.query(currentDateQuery);
+        
+        const currentTimestamp = currentDateResult[0].todayDate;
 
         const userId = parseInt(req.cookies.user_id);
 
         //if user forgot to checkout
-        const {checkOutTime} = req.body;
+        const checkOutTime = req.body.data;
+        //console.log("check out time is here by fronted",checkOutTime);
 
         const checkOutIdQuery = `SELECT checkin_time AS checkIn,id FROM employee_checkin 
-                                where user_id=${userId}
-                                order by id DESC limit 1`
+                                where user_id=${userId} AND checkout_time IS NULL
+                                order by checkin_time
+                                limit 1`
 
         const [checkOutIdResult] = await db.query(checkOutIdQuery);
+        console.log("late check out here",checkOutIdResult);
 
-        const checkOutId = checkOutIdResult[0].id;
+        const checkOutId = checkOutIdResult[0]?.id;
         
         let checkOutQuery;
         if(checkOutTime == undefined){
