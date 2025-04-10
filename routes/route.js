@@ -20,7 +20,7 @@ const { attendanceSummary } = require("../controllers/attendanceSummary");
 // const upload = multer()
 const routes = express.Router();
 const db = require("../config/db");
-const { validatePassword, validationForTeam } = require("../middleware/hrvalidation");
+const { validatePassword, validationForTeam, holidayValidation } = require("../middleware/hrvalidation");
 const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
@@ -156,7 +156,7 @@ routes.post('/hr/reset-password-update', uploadNothing, validatePassword, update
 
 
 // leaves
-routes.get('/hr/get-all-leaves',allLeaves);
+// routes.get('/hr/get-all-leaves',allLeaves);
 // approved leave or Reject Leave update table
 routes.get('/hr/approve-leave',approveLeave);
 
@@ -171,9 +171,9 @@ routes.post('/hr/set-breakin-data',setData)
 
 
 /// calender on hr page
-routes.get('/hr/all-leaves',leaveData);
+routes.post('/hr/all-leaves',leaveData);
 // birthdays on hr 
-routes.get('/hr/birthdays',birthdays)
+routes.post('/hr/birthdays',birthdays)
 
 // const multer = require('multer');
 
@@ -207,7 +207,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
 routes.get('/currentAttendanceData',upload.none(),currentAttendance)
-routes.post('/publicHolidays',uploadHoliday.single("file"),holidays)
+routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)

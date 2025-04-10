@@ -25,6 +25,24 @@ const validatePassword = (req,res,next)=>{
     next();
 
 }
+const holidayValidation = (req,res,next)=>{
+const data = req.body;
+console.log(data);
+let {error} = holidaySchema.validate({
+    holiday_name : data.holiday_name,
+    holiday_date : data.holiday_date
+},{
+    abortEarly:false
+})
+if(error){
+    const errors = error.details.map((err)=>err.message);
+    console.log(errors);
+    return sendResponse(res,500,"error in holiday validation",{
+        error: errors
+    })
+}
+next();
+}
 
 const validationForTeam=(req,res,next)=>{
     console.log("inside team validation...........");
@@ -68,5 +86,15 @@ const validationForTeam=(req,res,next)=>{
     }
 
 }
+const passwordSchema1 = joi.object({
+    password : joi.string().required(),
+    confirm_password : joi.string().required()
+})
 
-module.exports = {validatePassword,validationForTeam};
+const holidaySchema = joi.object({
+    holiday_name : joi.string().required(),
+    holiday_date : joi.date().required()
+})
+
+
+module.exports = {validatePassword,validationForTeam,holidayValidation};

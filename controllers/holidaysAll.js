@@ -7,6 +7,7 @@ const { sendResponse } = require("../helper/sendResponse");
 exports.holidays = async (req, res) => {
   console.log("hellooo");
   const { holiday_name, holiday_date } = req.body;
+  console.log(req.body);
 
   // console.log("inside controller  ....................");
   // console.log(holiday_name, holiday_date);
@@ -33,6 +34,7 @@ exports.holidays = async (req, res) => {
       holidayResult
     );
   } catch (error) {
+    console.log(error);
     return sendResponse(res, 500, "Failed to insert holiday", error);
   }
 };
