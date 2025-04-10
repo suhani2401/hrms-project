@@ -562,6 +562,8 @@ async function editProfile(req, res) {
 
 
 
+
+
     //updating basic info................................................
     let update_basic_info = `UPDATE employee_bd SET fname=?,lname=?,dob=?,marital_status=?,gender=?,bio=? WHERE user_id=${user_id}`;
     await db.query(update_basic_info, [
@@ -873,8 +875,8 @@ async function removeFile(req, res) {
 async function getLeaves(req, res) {
   console.log("get all lives ");
 
-  // let user_id = req.cookies.user_id;
-  let user_id=1;
+  let user_id = req.cookies.user_id;
+  // let user_id=1;
   console.log("user id for leaves: ",user_id);
   let sql = `select * from employee_leaves where user_id='${user_id}' `;
   let [result, index] = await db.query(sql);
@@ -895,6 +897,7 @@ async function getExpense(req, res) {
   return sendResponse(res,200,"leaves",result)
 
 
+  
   
 }
 
@@ -972,6 +975,8 @@ async function getAttendance(req, res) {
     let sql32 = `select * from employee_checkin where user_id="${bdResult[i].user_id}" and date(checkin_time)='${today}'`;
     // current date
     let [rsql32, index32] = await db.query(sql32);
+
+        if(rsql31.length==0 && rsql32.length==0){
 
         if(rsql31.length==0 && rsql32.length==0){
 

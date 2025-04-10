@@ -196,7 +196,6 @@ document.getElementById("resign").addEventListener("click",async()=>{
     // document.getElementById("emp_id").value = data[0].emp_id;
     document.getElementById("user-profile").classList.toggle("blured");
     document.getElementById("resignation-form").style.display = "block";
-    
 })
 document.getElementById("cancel").addEventListener("click",()=>{
     document.getElementById("user-profile").classList.toggle("blured");
@@ -241,7 +240,7 @@ function generateCompanyRelation(data,duration){
 
     <div class="div-inner-block">
         <span class="title">Work Duration: </span>
-        <span class="value span-probation-end-date">${duration.Years} Years ${duration.Months} months, ${duration.Days} days ago</span>
+        <span class="value span-probation-end-date">${duration.Years} Years, ${duration.Months} months, ${duration.Days} days ago</span>
     </div>
     `
 

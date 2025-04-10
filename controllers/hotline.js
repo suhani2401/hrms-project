@@ -39,7 +39,7 @@ exports.hotline2 = async(req, res) => {
     }
 
     const onBreak_length = array2.length;
-    console.log('onbreak_length', array2);
+    // console.log('onbreak_length', array2);
     
 
         
@@ -57,7 +57,7 @@ exports.hotline2 = async(req, res) => {
         OnlineData.forEach(item => {
                 array1.push(item.user_id);
             })
-            console.log(array1);
+            // console.log(array1);
 
     }
     else{
@@ -73,7 +73,7 @@ exports.hotline2 = async(req, res) => {
             })
             // console.log(array1);
     }
-    console.log('length of array1', array1.length);
+    // console.log('length of array1', array1.length);
 
     if(array1.length != 0){
         // array = array.concat(array1)
@@ -82,7 +82,7 @@ exports.hotline2 = async(req, res) => {
     }
 
     const online_length = array1.length;
-    console.log('online_length', array1);
+    // console.log('online_length', array1);
     
     
     
@@ -108,7 +108,7 @@ exports.hotline2 = async(req, res) => {
 
     let offline_length = array4.length;
 
-    console.log('ofline_length', array4);
+    // console.log('ofline_length', array4);
     // console.log('length of array1', array4);
 
 
@@ -146,7 +146,7 @@ exports.hotline2 = async(req, res) => {
     array = array.concat(array4);
     array = array.concat(array5);
     // console.log('hello');
-    console.log('all not offline',array)
+    // console.log('all not offline',array)
     
     if(array.length == 0){
         const query19 = `update employee_bd set cur_status = 'Offline'`
@@ -160,11 +160,11 @@ exports.hotline2 = async(req, res) => {
     const query20 = `select count(*) as count from employee_bd`
     const [totalCount] = await con.query(query20)
     
-    console.log(totalCount[0].count);
+    // console.log(totalCount[0].count);
     let final_offline_length = totalCount[0].count - array.length
     
     offline_length += final_offline_length
-    console.log('length', offline_length);
+    // console.log('length', offline_length);
     // res.json({allUserData});
 
 
@@ -196,7 +196,7 @@ exports.status = async(req,res) => {
 
     try{
     const status = req.body.data.c_status;
-    console.log('status is', req.body.data.c_status);
+    // console.log('status is', req.body.data.c_status);
 
     if(status == 'OnWFH'){
         let query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id left join employee_documents ed on eb.user_id = ed.user_id where leave_type = 'wfh' and status = 'approved' and date(leave_date) = curdate();`
@@ -230,15 +230,15 @@ exports.search_by_dept = async(req,res) => {
 
     try{
 
-        console.log(req.body)
+        // console.log(req.body)
     const dept = req.body.data.dept ? req.body.data.dept : '%%';
     const designation = req.body.data.designation ? req.body.data.designation : '%%';
     const name = req.body.data.name ? req.body.data.name : '';
 
     
 
-    const query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where (dept like '${dept}') and (fname like '%${name}%' or fname like '%${name}%') and (designation like '${designation}')`
-    console.log(query1);
+    const query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where (dept like '${dept}') and (fname like '%${name}%' or lname like '%${name}%') and (designation like '${designation}')`
+    // console.log(query1);
     const [data] = await con.query(query1)
 
     sendResponse(res,200,"search by dept data fetched successfully", data)
@@ -248,5 +248,31 @@ exports.search_by_dept = async(req,res) => {
         sendResponse(res,500,"error in fetching search by dept data", error)
     }
 }
+
+
+exports.show_profile = async(req,res) => {
+   try{
+     const user_id = req.query.user_id
+     console.log('user_id is.........', user_id);
+
+    const query1 = `select eb.user_id, eb.emp_id, eb.fname, eb.lname, eb.is_employee, eb.allowed_wfh, eb.emergency_phone, eb.phone, eb.email, esn.linkedin_username, esn.twitter_username, esn.facebook_username, ed.profile_pic from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id left join employee_social_network esn on eb.user_id = esn.user_id where eb.user_id = ${user_id}`;
+    const [profile_data] = await con.query(query1); 
+
+    const duration = `SELECT TIMESTAMPDIFF(YEAR, joining_date  , CURDATE()) AS Years,TIMESTAMPDIFF(MONTH, joining_date , CURDATE()) %12  AS Months,DATEDIFF(CURDATE(), DATE_ADD(joining_date  , INTERVAL TIMESTAMPDIFF(YEAR, joining_date , CURDATE()) YEAR)) AS Days FROM employee_bd WHERE user_id=${user_id}`;
+
+
+    const [duration_data] = await con.query(duration);
+
+    sendResponse(res,200,"profile data fetched successfully", {profile_data, duration_data});
+    }
+    catch(error){
+        sendResponse(res,500,error)
+    }
+}
+
+exports.emp_profile = (req,res)=>{
+    res.render("./emp-profile");
+}
+
 
 

@@ -3,10 +3,12 @@ const { sendResponse } = require("../helper/sendResponse");
 
 /*----------------------------Search Section of Filter Leaves-------------------------------- */
 exports.filterLeavesType = async(req,res)=>{
-    const {userId,leaveType} = req.body;
-    console.log(userId,leaveType);
+    // const {userId,leaveType} = req.body;
+    const userId = req.cookies.user_id;
+    const {leave_type} = req.body;
+    console.log(userId,leave_type);
     try {
-        let sql = `select * from employee_leaves where user_id = ${userId} and leave_type = '${leaveType}'`
+        let sql = `select * from employee_leaves where user_id = ${userId} and leave_type like '%${leave_type}%'`
         // console.log(sql);
         let [leaveTypeResult] = await conn.query(sql);
 
@@ -20,27 +22,30 @@ exports.filterLeavesType = async(req,res)=>{
 }
 
 exports.filterLeavesDuration = async(req,res)=>{
-    const {userId, durationType} = req.body;
+    // const {userId, durationType} = req.body;
     // console.log(userId,durationType);
+    const userId = req.cookies.user_id;
+    const {durationType} = req.body;
+    console.log(userId,durationType);
     try {
         let sql ;
-        if(durationType == 'all'){
-            sql = `select * from employee_leaves;`
+        if(durationType == 'duration'){
+            sql = `select * from employee_leaves where user_id = ${userId} ;`
         }
-        else if(durationType == 'this month'){
-            sql = `select * from employee_leaves where month(date) = month(curdate());`
+        else if(durationType == 'thismonth'){
+            sql = `select * from employee_leaves where user_id = ${userId} and month(leave_date) = month(curdate());`
         }
-        else if(durationType == 'last 30 days'){
-            sql = `select * from employee_leaves where date >= adddate(NOW(), INTERVAL -30 day);`
+        else if(durationType == 'last30days'){
+            sql = `select * from employee_leaves where user_id = 99 and leave_date >= date(adddate(NOW(), INTERVAL -30 day)) order by leave_date desc;`
         }
-        else if(durationType == 'last 3 months'){
-            sql = `select * from employee_leaves where date >= adddate(NOW(), INTERVAL -3 month);`
+        else if(durationType == 'last3month'){
+            sql = `select * from employee_leaves where user_id = 99 and leave_date >= date(adddate(NOW(), INTERVAL -3 MONTH)) order by leave_date desc;`
         }
-        else if(durationType == 'last 6 months'){
-            sql = `select * from employee_leaves where date >= adddate(NOW(), INTERVAL -6 month);`
+        else if(durationType == 'last6month'){
+            sql = `select * from employee_leaves where user_id = 99 and leave_date >= date(adddate(NOW(), INTERVAL -6 MONTH)) order by leave_date desc;`
         }
         else{
-            sql = `select * from employee_leaves where date >= adddate(NOW(), INTERVAL -1 year);`
+            sql = `select * from employee_leaves  where user_id = 99 and leave_date <= date(adddate(NOW(), INTERVAL -1 year)) order by leave_date desc;`
         }
 
         console.log(sql);
@@ -55,8 +60,11 @@ exports.filterLeavesDuration = async(req,res)=>{
 }
 
 exports.filterLeaveStatus = async(req,res)=>{
-    const {userId,leaveStatus} = req.body;
+    // const {userId,leaveStatus} = req.body;
     // console.log(userId,leaveStatus);
+    const userId = req.cookies.user_id;
+    const {leaveStatus} = req.body;
+    console.log(userId,leaveStatus);
     try {
         let sql;
         if(leaveStatus == "all"){

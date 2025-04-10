@@ -377,7 +377,7 @@ function showList(date_elem, list_of_names){
         span_name.style.borderRadius = '5px';
         span_name.innerText = name;
         span_name.addEventListener('click', function(){
-            window.location.href = './emp-profile?83';
+            window.location.href = './emp-profile?user_id=83';
         });
         div_list_container.appendChild(span_name);
     });

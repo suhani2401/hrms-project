@@ -8,16 +8,17 @@ exports.attendance = async(req, res) => {
 
         const userId = parseInt(req.cookies.user_id);
  
-        const d = new Date();
-        const date = d.getDate();
-        const month = d.getMonth()+1;
-        const year = d.getFullYear();
+        const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
+        const [currentDateResult] = await db.query(currentDateQuery);
+        
+        const currentTimestamp = currentDateResult[0].todayDate;
+
         //const month = 3;
 
         //check-in time and check-out time difference in time
         const checkInOutDiffQuery = `SELECT DAY(checkin_time) AS dayList,checkin_time AS checkInTime,IFNULL(checkout_time,"-") AS checkOutTime,
                                     IFNULL(timediff(checkout_time,checkin_time),0) as checkInOutDiff from employee_checkin AS ECI 
-                                    where user_id=${userId} AND MONTH(checkin_time) = ${month} AND YEAR(checkin_time) = ${year}
+                                    where user_id=${userId} AND MONTH(checkin_time) = MONTH(CURDATE()) AND YEAR(checkin_time) = YEAR(CURDATE())
                                     order by dayList DESC` 
         
         const [checkInOutDiffResult] = await db.query(checkInOutDiffQuery);
@@ -27,37 +28,57 @@ exports.attendance = async(req, res) => {
                                     sum(minute(timediff(breakout_time,breakin_time))) +
                                     sum(second(timediff(breakout_time,breakin_time)))*1/60) AS finalSum 
                                     from employee_breakin AS EBI
-                                    where user_id=${userId} AND MONTH(breakin_time) = ${month} AND YEAR(breakin_time) = ${year}
+                                    where user_id=${userId} AND MONTH(breakin_time) = MONTH(CURDATE()) AND YEAR(breakin_time) = YEAR(CURDATE())
                                     group by DAY(breakin_time)
                                     order by dayList DESC;`
 
         const [breakInOutDiffResult] = await db.query(breakInOutDIffQuery);
 
         const leaveCountQuery = `SELECT COUNT(*) AS leaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND DAY(leave_date) < ${date} AND MONTH(leave_date) = ${month} AND YEAR(leave_date) = ${year} AND status = 'approved'`
+                                WHERE user_id = ${userId} AND DAY(leave_date) < DAY(CURDATE()) AND MONTH(leave_date) = MONTH(CURDATE()) AND YEAR(leave_date) = YEAR(CURDATE()) AND status = 'approved'`
 
         const [leaveCountResult] = await db.query(leaveCountQuery);
         const leaveCount = leaveCountResult[0].leaveCount;
 
         //half day leave count 
         const halfDayLeaveCountQuery = `SELECT COUNT(*) AS halfLeaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND DAY(leave_date) < ${date} AND MONTH(leave_date) = ${month} AND YEAR(leave_date) = ${year} AND status = 'approved' AND is_half = 1`
+                                WHERE user_id = ${userId} AND DAY(leave_date) < DAY(CURDATE()) AND MONTH(leave_date) = MONTH(CURDATE()) AND YEAR(leave_date) = YEAR(CURDATE()) AND status = 'approved' AND is_half = 1`
 
         const [halfDayLeaveCountResult] = await db.query(halfDayLeaveCountQuery);                        
         const halfDayLeaveCount = halfDayLeaveCountResult[0]?.halfLeaveCount;
 
         //in current time employee is on break or not
         const isEmployeeOnBreakQuery = `SELECT breakin_time AS breakInTime,IFNULL(breakout_time,true) AS onBreak FROM employee_breakin 
-                                        where user_id = ${userId} AND MONTH(breakin_time) = ${month} AND YEAR(breakin_time) = ${year} AND DAY(breakin_time) = ${date}
+                                        where user_id = ${userId} AND DATE(breakin_time) = CURDATE()
                                         order by breakin_time DESC
                                         limit 1;`
 
         const [isEmployeeOnBreakresult] = await db.query(isEmployeeOnBreakQuery);
-        let isEmployeeOnBreak = isEmployeeOnBreakresult[0]?.onBreak;
+        let isEmpOnBreak;
+        if(isEmployeeOnBreakresult[0]?.onBreak == '1'){
+            isEmpOnBreak = 1;
+        }
+        else{
+            isEmpOnBreak = 0;
+        }
         let breakInTimeOnBreak = isEmployeeOnBreakresult[0]?.breakInTime;
 
+        const empOnlyCheckInQuery = `SELECT checkin_time AS lastCheckInTime FROM employee_checkin
+                                     WHERE user_id = ${userId} AND checkout_time IS NULL
+                                     ORDER BY checkin_time
+                                     limit 1`;
+        const [empOnlyCheckInResult] = await db.query(empOnlyCheckInQuery);
+
+        let isEmpJustCheckIn;
+        if(empOnlyCheckInResult.length == 0){
+            isEmpJustCheckIn = 0
+        }
+        else{
+            isEmpJustCheckIn = 1
+        }
+
         const isEmployeeNotCheckedOutQuery = `select checkout_time AS isEmployeeCheckedOut from employee_checkin
-                                         where user_id = ${userId} AND MONTH(checkin_time) = ${month} AND YEAR(checkin_time) = ${year} AND DAY(checkin_time) = ${date}
+                                         where user_id = ${userId} AND DATE(checkin_time) = CURDATE()
                                          order by checkin_time
                                          limit 1;`
 
@@ -70,6 +91,29 @@ exports.attendance = async(req, res) => {
             isEmpCheckOut = 1
         }
         
+        //if break in data not available then add break 0 minutes
+        let j =0;
+        let breakOutData = []
+        for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
+            let data;
+            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList){
+                data = {
+                    dayList : breakInOutDiffResult[j]?.dayList,
+                    finalSum : breakInOutDiffResult[j].finalSum
+                }
+                breakOutData.push(data)
+                j++;
+            }
+            else{
+                data = {
+                    dayList : checkInOutDiffResult[i].dayList,
+                    finalSum : "0.000"
+                }
+                breakOutData.push(data)
+            }
+
+        }
+
         let checkInOutDiff = [];
         let lateCount = 0;
         let attendanceCount = 0;
@@ -112,8 +156,6 @@ exports.attendance = async(req, res) => {
             }
         }
 
-        //console.log(checkInOutDiff);
-
         const result = []
         let workedMinutes = 0;
         let todayWorkedMinutes = 0;
@@ -121,7 +163,7 @@ exports.attendance = async(req, res) => {
 
             //total break time day vise
             let minuteDiff;
-            let breakTime_ = parseFloat(breakInOutDiffResult[i]?.finalSum);
+            let breakTime_ = parseFloat(breakOutData[i]?.finalSum);
             let extraTime = 0;
             if(checkInOutDiff[i].checkOutTimestamp != '-'){
                 //after check-out if break-time less than 60 it make it 60 min
@@ -132,18 +174,18 @@ exports.attendance = async(req, res) => {
             }
             else{
                 //if employee did not checked-out
-                if(isEmployeeOnBreak == '1'){
+                if(isEmpOnBreak == 1){
                     //if employee on break then it increase real-time breakTime
-                    let onBreakBreakTime = parseFloat(d-breakInTimeOnBreak)/60000;
+                    let onBreakBreakTime = parseFloat(currentTimestamp-breakInTimeOnBreak)/60000;
                     breakTime_ = parseFloat(breakTime_ + onBreakBreakTime);
                 }
                 //measure todayworked minutes for showing real-time
                 let checkInTimeCurrentDay = checkInOutDiff[i].checkInTimestamp;
-                todayWorkedMinutes = (parseFloat(d - checkInTimeCurrentDay)/60000)-breakTime_;
+                todayWorkedMinutes = (parseFloat(currentTimestamp - checkInTimeCurrentDay)/60000)-breakTime_;
             }
 
             //total working hours and min of one day
-            let totalBreakMinutes = breakInOutDiffResult[i]?.finalSum;
+            let totalBreakMinutes = breakOutData[i]?.finalSum;
             minuteDiff = parseFloat(checkInOutDiff[i].finalSum) - parseFloat(totalBreakMinutes) - extraTime;
             //if employee worked minutes is negative than make it 0
             if(minuteDiff < 0){
@@ -158,7 +200,7 @@ exports.attendance = async(req, res) => {
 
         let isEmployeeLateCheckOut = 0;
 
-        if(todayWorkedMinutes/60 > 24){
+        if(todayWorkedMinutes/60 > 16){
             isEmployeeLateCheckOut = 1;
         }
         
@@ -169,7 +211,9 @@ exports.attendance = async(req, res) => {
             halfDays : halfDayLeaveCount + ' Days',
             workedHours : workingTime,
             isEmployeeLateCheckOut : isEmployeeLateCheckOut,
-            isEmpCheckOut : isEmpCheckOut
+            isEmpCheckOut : isEmpCheckOut,
+            isEmpJustCheckIn : isEmpJustCheckIn,
+            isEmpOnBreak : isEmpOnBreak
         }
 
         console.log("the data",data);

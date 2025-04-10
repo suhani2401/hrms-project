@@ -17,6 +17,8 @@ nav_resignation.classList.add('active-nav-item')
 
 getList();
 async function getList() {
+    console.log("here");
+    
     const data = await generalFetch("/hr/resign-listing");
     console.log(data);
     generateHtmlList(data)
@@ -26,24 +28,28 @@ async function getList() {
 
 function generateHtmlList(data) {
     let html = ``;
-    html += `        <span class="header left-top">
-            Employee id
-        </span>
-        <span class="header">
-            Employee name
-        </span>
-        <span class="header">
-            Contact
-        </span>
-        <span class="header">
-            Email
-        </span>
-        <span class="header">
-            Reason
-        </span>
-        <span class="header right-top">
-            Action
-        </span>`
+    if(data.length == 0){
+        html += `<h1>No Requests for Resigntaion</h1>`
+    }else{
+        html += `        <span class="header left-top">
+                Employee id
+            </span>
+            <span class="header">
+                Employee name
+            </span>
+            <span class="header">
+                Contact
+            </span>
+            <span class="header">
+                Email
+            </span>
+            <span class="header">
+                Reason
+            </span>
+            <span class="header right-top">
+                Action
+            </span>`
+    }
 
 
     data.forEach(resignation => {

@@ -61,6 +61,7 @@ function checkout_popup(){
     btn_submit.style.fontWeight = 'bold';
     btn_submit.style.textAlign = 'center';
     btn_submit.innerText = 'Submit';
+    btn_submit.setAttribute('id','submitButton');
 
     btn_submit.addEventListener('click', handleClick)
 
@@ -90,16 +91,33 @@ function removePromptBox(div){
     document.querySelectorAll('body > *').forEach(elem=>{
         elem.style.filter = 'blur(0)';
         elem.style.pointerEvents = 'initial';
-        elem.style.userSelect = 'default';
+        elem.style.userSelect = 'initial';
     });
 }
 
-function handleClick(){
+async function handleClick(){
     const ip_time = document.getElementById('checkout-time');
     if(ip_time.value){
         showMsg('Success', 'Checkout time inserted');
         removePromptBox(document.getElementById('div-checkout-box'));
-        return ip_time.value;
+        const time = ip_time.value;
+        let meridiem;
+
+        let HH = time.split(':')[0];
+        let MM = time.split(':')[1];
+
+        if(HH > 12){
+            HH -= 12;
+            meridiem = 'PM';
+        }
+        else{
+            meridiem = 'AM';
+        }
+        const checkOutTime = `${HH}:${MM} ${meridiem}`;
+
+        let result =await getData('/check-out',checkOutTime);
+        console.log("result",result);
+
     }
     else{
         showMsg('Error', 'Please insert checkout time');
@@ -107,7 +125,7 @@ function handleClick(){
 }
 
 document.addEventListener('keypress', function(e){
-    if(e.key == 'Enter'){
+    if(document.contains(document.getElementById('div-checkout-box')) && e.key == 'Enter'){
         handleClick();
     }
 });
