@@ -180,7 +180,7 @@ routes.post('/hr/birthdays',birthdays)
 const { currentAttendance } = require("../controllers/currentAttendance");
 const { employeeActivities, searchEmployeeeActivities, searchEmployeeActivitiesByTime } = require("../controllers/employeeActivities");
 const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
-const { holidays, getHolidays, updateHolidays, deleteHolidays } = require("../controllers/holidaysAll");
+const { holidays, getHolidays, updateHolidays, deleteHolidays, viewHolidays } = require("../controllers/holidaysAll");
 const { filterLeavesType, filterLeaveStatus, filterLeavesDuration, leaveTypeSorting, byDateSorting } = require("../controllers/filterLeaves");
 const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, expenseTypeSorting, expenseCategorySorting, expenseAmountSorting, expenseBillSorting } = require("../controllers/filterExpenses");
 
@@ -211,6 +211,7 @@ routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,hol
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
+routes.get('/viewHolidays', viewHolidays)
 
 /*---------------------------HR Side to Update the holiday list Every Year--------------------*/
 routes.post('/holidaysAll',updateHolidays)
@@ -249,7 +250,7 @@ routes.post('/emp/attendance', attendanceSummary)
 
 module.exports = routes;  
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
-const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
+// const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 // const express = require("express");
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 

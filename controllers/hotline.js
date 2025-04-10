@@ -22,6 +22,50 @@ exports.hotline2 = async(req, res) => {
     try{
 
 
+         //Offline
+    const query14 = `select distinct(eb.user_id) from employee_bd eb left join employee_checkin ec on eb.user_id = ec.user_id left join employee_leaves el on eb.user_id = el.user_id where (checkout_time is not null and date(checkin_time) = curdate())or (leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate());`
+    
+    const [offlineData] = await con.query(query14)
+
+
+    const array4 = [];
+    offlineData.forEach(item => {
+        array4.push(item.user_id);
+    })
+    // console.log(array4);
+
+    if(array4.length != 0){
+        // array = array.concat(array4)
+    const query24 = `update employee_bd set cur_status = 'Offline' where user_id in (${array4})`
+    await con.query(query24);
+    }
+
+    let offline_length = array4.length;
+
+    console.log('ofline_length', array4);
+    // console.log('length of array1', array4);
+
+         //On Leave
+    const query15 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate();`
+    
+    const [onLeaveData] = await con.query(query15);
+
+    const array5 = [];
+    onLeaveData.forEach(item => {
+        array5.push(item.user_id);
+    })
+
+    if(array5.length != 0){
+        // array = array.concat(array5)
+    const query25 = `update employee_bd set cur_status = 'OnLeave' where user_id in (${array5})`
+    await con.query(query25);
+    }
+
+    // const onLeave_length = array5.length;
+
+    console.log("onLeave_length", array5);
+
+
         //On Break
     const query12 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on eb.user_id = ec.user_id where checkout_time is null and breakout_time is null and date(checkin_time) = curdate();`
     
@@ -39,7 +83,7 @@ exports.hotline2 = async(req, res) => {
     }
 
     const onBreak_length = array2.length;
-    // console.log('onbreak_length', array2);
+    console.log('onbreak_length', array2);
     
 
         
@@ -82,54 +126,9 @@ exports.hotline2 = async(req, res) => {
     }
 
     const online_length = array1.length;
-    // console.log('online_length', array1);
+    console.log('online_length', array1);
     
     
-    
-
-
-    //Offline
-    const query14 = `select distinct(eb.user_id) from employee_bd eb left join employee_checkin ec on eb.user_id = ec.user_id left join employee_leaves el on eb.user_id = el.user_id where (checkout_time is not null and date(checkin_time) = curdate())or (leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate());`
-    
-    const [offlineData] = await con.query(query14)
-
-
-    const array4 = [];
-    offlineData.forEach(item => {
-        array4.push(item.user_id);
-    })
-    // console.log(array4);
-
-    if(array4.length != 0){
-        // array = array.concat(array4)
-    const query24 = `update employee_bd set cur_status = 'Offline' where user_id in (${array4})`
-    await con.query(query24);
-    }
-
-    let offline_length = array4.length;
-
-    // console.log('ofline_length', array4);
-    // console.log('length of array1', array4);
-
-
-
-    //On Leave
-    const query15 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate();`
-    
-    const [onLeaveData] = await con.query(query15);
-
-    const array5 = [];
-    onLeaveData.forEach(item => {
-        array5.push(item.user_id);
-    })
-
-    if(array5.length != 0){
-        // array = array.concat(array5)
-    const query25 = `update employee_bd set cur_status = 'OnLeave' where user_id in (${array5})`
-    await con.query(query25);
-    }
-
-    const onLeave_length = array5.length;
 
     const query17 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id left join employee_documents ed on eb.user_id = ed.user_id where leave_type = 'wfh' and status = 'approved' and date(leave_date) = curdate();`
     const [onWFHData] = await con.query(query17);
@@ -172,8 +171,16 @@ exports.hotline2 = async(req, res) => {
     const query16 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where cur_status = 'Online'`
     const [allUserData] = await con.query(query16)
 
-    
-    
+    const query201 = `select distinct(user_id) from employee_bd where cur_status = 'onLeave'`
+    const [OnBreakData2] = await con.query(query201)
+
+    const array22 = [];
+    OnBreakData2.forEach(item => {
+        array22.push(item.user_id);
+    })
+
+    const leave_length = array22.length
+     const onLeave_length = leave_length
     sendResponse(res,200,"status updated successfully", {
         allUserData,
         online_length,
@@ -238,7 +245,7 @@ exports.search_by_dept = async(req,res) => {
     
 
     const query1 = `select profile_pic, eb.user_id, fname, lname, dept, designation, cur_status from employee_bd eb left join employee_documents ed on eb.user_id = ed.user_id where (dept like '${dept}') and (fname like '%${name}%' or lname like '%${name}%') and (designation like '${designation}')`
-    // console.log(query1);
+    console.log(query1);
     const [data] = await con.query(query1)
 
     sendResponse(res,200,"search by dept data fetched successfully", data)
