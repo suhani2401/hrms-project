@@ -1,5 +1,6 @@
 const joi = require('joi')
 const { sendResponse } = require('../helper/sendResponse')
+const { name } = require('ejs')
 
 const passwordSchema = joi.object({
     password : joi.string().required(),
@@ -43,6 +44,8 @@ if(error){
 }
 next();
 }
+
+
 
 const validationForTeam=(req,res,next)=>{
     console.log("inside team validation...........");
@@ -97,4 +100,115 @@ const holidaySchema = joi.object({
 })
 
 
-module.exports = {validatePassword,validationForTeam,holidayValidation};
+
+
+const interViewScheduleVal=(req,res,next)=>{
+    console.log("insdie schedule validation..........");
+
+    console.log(req.body);
+
+    const schema=joi.object({
+        interview_venue:joi.string().regex(/^.*\S*.*$/).required().trim(),
+        interview_date:joi.date().iso().required(),
+        interview_time:joi.string().regex(/^.*\S*.*$/).required().trim(),
+        interviewer:joi.string().regex(/^.*\S*.*$/).required().trim(),
+
+    })
+
+    let {error}=schema.validate({
+        interview_venue:req.body.interview_venue,
+        interview_date:req.body.interview_date,
+        interview_time:req.body.interview_time,
+        interviewer:req.body.interviewer
+
+    })
+
+    if(error){
+        const errors = error.details.map((err)=>err.message);
+        console.log(errors);
+        return sendResponse(res,500,"error in validation",{
+            error: errors
+        })
+    }
+    else{
+        console.log("data is validated.......");
+        next()
+    }
+
+
+
+}
+
+
+
+const validateOnboard=(req,res,next)=>{
+    console.log("inside validateOnboard");
+    console.log(req.body);
+
+    const schema=joi.object({
+        department:joi.required(),
+        designation:joi.string().required(),
+        given_ctc:joi.string().required(),
+        joining:joi.string().required()
+    })
+
+    let {error}=schema.validate({
+        department:req.body.department,
+        designation:req.body.designation,
+        given_ctc:req.body.given_ctc,
+        joining:req.body.joining,
+    })
+
+    if(error){
+        console.log("error in validation.....");
+
+        const errors = error.details.map((err)=>err.message);
+        console.log(errors);
+        return sendResponse(res,500,"error in validation",{
+            error: errors
+        })
+
+    }
+    else{
+        console.log("validation done...");
+        next();
+    }
+
+}
+
+
+
+const validatePermission=(req,res,next)=>{
+    console.log("inside validatePermission");
+
+    console.log(req.body);
+
+    const schema=joi.object({
+        batch_time:joi.valid("9:30am to 7:30pm","10:30pm to 8:30am").required(),
+        WFH_allow:joi.valid("Yes","No").required()
+    })
+
+    let {error}=schema.validate({
+        batch_time:req.body.batch_time,
+        WFH_allow:req.body.WFH_allow
+    })
+
+    if(error){
+
+        const errors = error.details.map((err)=>err.message);
+        console.log(errors);
+        return sendResponse(res,500,"error in validation",{
+            error: errors
+        })
+    }
+    else{
+        console.log("validation done...");
+        next();
+    }
+
+
+}
+
+
+
+module.exports = {validatePassword,holidayValidation,validationForTeam,interViewScheduleVal,validateOnboard,validatePermission};

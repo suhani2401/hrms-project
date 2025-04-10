@@ -155,32 +155,7 @@ function makeCalendar(mon){
         else{
             elem.addEventListener('click', function(){
                 if(elem.innerText != ''){
-                    showList(this, [
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                    ]);
+                    showList(this);
                 }
             });
         }
@@ -203,17 +178,15 @@ function makeCalendar(mon){
     }
 }
 
-makeCalendar(month);
-
-btn_prev_month.addEventListener('click',async function(){
+btn_prev_month.addEventListener('click', function(){
     let prev_month = getPrevMonth(cur_month);
 
     if(prev_month != 'none'){
         cur_month = prev_month;
         makeCalendar(prev_month);
-        let leavesData = await getData('/hr/all-leaves',{year :year,
-            month : prev_month
-        });
+        // let leavesData = await getData('/hr/all-leaves',{year :year,
+        //     month : prev_month
+        // });
         // console.log(leavesData);
     }
     // console.log(prev_month, year);
@@ -221,16 +194,16 @@ btn_prev_month.addEventListener('click',async function(){
    
 });
 
-btn_next_month.addEventListener('click', async function(){
+btn_next_month.addEventListener('click', function(){
     // let cur_month = month;
     let next_month = getNextMonth(cur_month);
 
     if(next_month != 'none'){
         cur_month = next_month;
         makeCalendar(next_month);
-        let leavesData = await getData('/hr/all-leaves',{year :year,
-            month : next_month
-        });
+        // let leavesData = await getData('/hr/all-leaves',{year :year,
+        //     month : next_month
+        // });
         // console.log(leavesData);
     }
     console.log(next_month, year);
@@ -252,7 +225,38 @@ function nth(n){
     return `${n}th`;
 }
 
-function showList(date_elem, list_of_names){
+function capitalizeFirstLetter(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+}
+
+async function showList(date_elem){
+    console.log(`${date_elem.innerText} ${cur_month} ${year}`);
+    let leavesData = await getData('/hr/all-leaves',{year :year,
+        month : cur_month,
+        date: date_elem.innerText
+    });
+    // console.log('dgdgs', leavesData);
+
+    const merged_arr = [...leavesData.data.approved, ...leavesData.data.pending, ...leavesData.data.rejected];
+
+    // console.log(merged_arr);
+
+    const list_of_names = [];
+
+    for (const obj of merged_arr) {
+        // console.log(obj.user_id, obj.fname, obj.lname, obj.status);
+        list_of_names.push({
+            emp_id: obj.emp_id,
+            user_id: obj.user_id,
+            fname: obj.fname,
+            lname: obj.lname,
+            status: obj.status,
+            reason: obj.leave_reason,
+            leave_type: obj.leave_type
+        });
+    }
+
+    console.log(list_of_names);
 
     const div_list = document.createElement('div');
     div_list.style.display = 'flex';
@@ -269,7 +273,7 @@ function showList(date_elem, list_of_names){
     div_list.style.justifyContent = 'center';
     div_list.style.gap = '15px';
     div_list.style.width = '550px';
-    div_list.style.height = '50%';
+    div_list.style.height = '30%';
     div_list.style.zIndex = '100';
     div_list.classList.add('div-calendar-date');
 
@@ -320,27 +324,49 @@ function showList(date_elem, list_of_names){
     div_list_container.style.marginTop = '45px';
     div_list_container.style.overflow = 'auto';
 
-    list_of_names.forEach(name=>{
-        const span_name = document.createElement('span');
-        span_name.style.backgroundColor = 'var(--blue)';
-        span_name.style.color = 'white';
-        span_name.style.padding = '5px';
-        span_name.style.paddingRight = '10px';
-        span_name.style.cursor = 'pointer';
-        span_name.style.borderRadius = '5px';
-        span_name.innerText = name;
-        span_name.addEventListener('click', function(){
-            showLeaveInfo({
-                'Employee ID': '1',
-                'Employee Name': span_name.innerText,
-                'Date': date_to_be_shown,
-                'Leave Type': 'Full Day Leave',
-                'Reason': 'Family Function',
-                'Status': 'Pending'
+    if(list_of_names.length > 0){
+        list_of_names.forEach(obj=>{
+            const span_name = document.createElement('span');
+    
+            if(obj.status == 'approved'){
+                span_name.style.backgroundColor = 'var(--green)';
+            }
+            else if(obj.status == 'pending'){
+                span_name.style.backgroundColor = 'var(--orange)';
+            }
+            else{
+                span_name.style.backgroundColor = 'var(--d-red)';
+            }
+            
+            span_name.style.color = 'white';
+            span_name.style.padding = '5px';
+            // span_name.style.paddingRight = '10px';
+            span_name.style.cursor = 'pointer';
+            span_name.style.borderRadius = '5px';
+            // span_name.style.textAlign = 'center';
+            span_name.innerText = `${capitalizeFirstLetter(obj.fname)} ${capitalizeFirstLetter(obj.lname)}`;
+            span_name.addEventListener('click', function(){
+                showLeaveInfo({
+                    'Employee ID': obj.emp_id || '-',
+                    'Employee Name': span_name.innerText || '-',
+                    'Date': date_to_be_shown || '-',
+                    'Leave Type': obj.leave_type || '-',
+                    'Reason': obj.reason || '-',
+                    'Status': capitalizeFirstLetter(obj.status) || '-'
+                });
             });
+            div_list_container.appendChild(span_name);
         });
+    }
+    else{
+        const span_name = document.createElement('span');      
+        span_name.style.color = 'var(--blue)';
+        span_name.style.fontSize = '1.2em';
+        span_name.style.fontWeight = '600';
+        span_name.innerText = 'No Leave Applications';
         div_list_container.appendChild(span_name);
-    });
+    }
+
 
     div_list.appendChild(span_close);
     div_list.appendChild(span_date);
@@ -360,6 +386,11 @@ function showList(date_elem, list_of_names){
 }
 
 document.addEventListener("DOMContentLoaded",async () => {
+
+    makeCalendar(month);
+    // let leavesData = await getData('/hr/all-leaves',{year :year,
+    //     month : cur_month
+    // });
     // console.log("entered dom load");
   
     
@@ -420,7 +451,7 @@ function showLeaveInfo(obj){
     const left_arrow = document.createElement('span');
     left_arrow.innerHTML = '<i class="fa-solid fa-left-long"></i>';
     left_arrow.style.position = 'absolute';
-    left_arrow.style.top = '20px';
+    left_arrow.style.top = '110px';
     left_arrow.style.left = '-11px';
     left_arrow.style.color = 'white';
     left_arrow.style.fontSize = '2em';

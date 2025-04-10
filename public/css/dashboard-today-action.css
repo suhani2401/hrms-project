@@ -91,7 +91,18 @@
     text-align: center;
     cursor: pointer;
 }
+.dashboard-main .dashboard-box.today-action .less-than-nine-hour-working {
+    width: 100%;
 
+    /* margin: auto; */
+    text-align: center;
+    background-color: var(--l-red);
+    padding: 3px;
+    border-radius: 10px;
+    color: var(--d-red);
+    font-size: 1.1em;
+    font-weight: 600;
+}
 
 .dashboard-main .dashboard-box.attendance .inner-attendance{
     overflow: auto;

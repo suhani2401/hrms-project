@@ -98,7 +98,7 @@ function generateListOfHtml(data) {
                 html += `<p class="approved"> ${expense.approve_status}</p>`
             }
             if (expense.approve_status == "rejected") {
-                html += `<p class="rejected"> ${expense.approve_status}</`
+                html += `<p class="rejected"> ${expense.approve_status}</p>`
             }
 
             html += `</span>`
