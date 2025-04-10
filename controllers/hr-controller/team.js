@@ -62,6 +62,7 @@ exports.newTeam = async(req,res) => {
         const values3 =[team_id, data.member_emp_id, data.member_name, data.role]
 
         await con.query(query3, values3);
+        console.log("data inserted into team table...");
     }
 
     // res.send("done....")

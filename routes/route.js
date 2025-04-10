@@ -20,7 +20,7 @@ const { attendanceSummary } = require("../controllers/attendanceSummary");
 // const upload = multer()
 const routes = express.Router();
 const db = require("../config/db");
-const { validatePassword } = require("../middleware/hrvalidation");
+const { validatePassword, validationForTeam } = require("../middleware/hrvalidation");
 const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
@@ -284,7 +284,7 @@ routes.post('/search_by_dept', uploadNothing,search_by_dept);
 
 
 routes.get('/hr/teams', teams);
-routes.post('/hr/newTeam', uploadNothing,newTeam);
+routes.post('/hr/newTeam', uploadNothing,validationForTeam,newTeam);
 routes.post('/hr/endTeam', uploadNothing,endTeam);
 routes.post('/hr/fetch_team_member', uploadNothing, fetch_team_member);
 
