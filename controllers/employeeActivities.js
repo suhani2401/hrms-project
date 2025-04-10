@@ -29,7 +29,7 @@ exports.employeeActivities = async (req, res) => {
                 ORDER BY activity_time DESC;`;
   
       let [result] = await conn.query(sql);
-      console.log(result);
+      // console.log(result);
       if (result.length === 0) {
         return sendResponse(res,400,"No Employee Activities Available",[])
   
@@ -76,7 +76,7 @@ exports.searchEmployeeeActivities = async(req,res)=>{
                   ORDER BY activity_time DESC;`
       
       let [searchEmployeeResult] = await conn.query(sql);
-      console.log(searchEmployeeResult);
+      // console.log(searchEmployeeResult);
       let formattedSearchEmployeeResult = searchEmployeeResult.map(row=>({
         name : `${row.fname} ${row.lname}`,
         activity : row.activity_type,

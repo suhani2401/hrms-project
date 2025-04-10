@@ -27,7 +27,7 @@ exports.show_expenses = async(req,res) => {
     try{
     const query1 = `select employee_expenses.*,employee_bd.fname,employee_bd.lname from employee_expenses join employee_bd on employee_bd.user_id = employee_expenses.user_id where employee_expenses.approve_status = 'pending'`
     const [result] = await con.query(query1)
-    console.log(result);
+    // console.log(result);
     // console.log(result[0].bill_date);
 
     // res.json({result})
@@ -78,6 +78,7 @@ exports.expenseReject = async(req,res) => {
 }
 
 exports.search_by_category = async(req,res) => {
+    console.log("hii");
     const {category} = req.body;
     try{
         let query1;
@@ -86,12 +87,12 @@ exports.search_by_category = async(req,res) => {
         }else{
             query1 = `select employee_expenses.*,employee_bd.fname,employee_bd.lname from employee_expenses join employee_bd on employee_bd.user_id = employee_expenses.user_id where employee_expenses.approve_status = 'pending' and employee_expenses.category = '${category}'`
         }
-        console.log(query1);
+        // console.log(query1);
         const [result] = await con.query(query1)
         if(result.length == 0){
             return sendResponse(res,200,"No Record Found")
         }
-
+        console.log(result);
         sendResponse(res,200,"search data fetched successfully",result)
     }
     catch(error){

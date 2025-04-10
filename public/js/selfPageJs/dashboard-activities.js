@@ -101,12 +101,14 @@ function showTimePopUp(){
 
     const span_from_time = document.createElement('span');
     span_from_time.innerText = 'From:';
+    span_from_time.setAttribute('id','from_time')
     span_from_time.style.color = 'var(--blue);'
     span_from_time.style.fontWeight = 'bold;'
     span_from_time.style.fontSize = '1em';
 
     const span_to_time = document.createElement('span');
     span_to_time.innerText = 'To:';
+    span_to_time.setAttribute('id','to_time')
     span_to_time.style.color = 'var(--blue);'
     span_to_time.style.fontWeight = 'bold;'
     span_to_time.style.fontSize = '1em';
@@ -300,7 +302,23 @@ function showTimePopUp(){
     btn_go.style.cursor = 'pointer';
     btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
 
-    btn_go.addEventListener('click', removeTimePopUp);
+    btn_go.addEventListener('click',   async () => {
+        const time = document.getElementById("filter-with-time").value;
+        // console.log(time);
+        const from_time = time.split('~')[0];
+        const to_time = time.split('~')[1];
+        
+        // console.log(from_time, to_time);
+
+        let formData = new FormData();
+        formData.append("from_time",from_time);
+        formData.append("to_time",to_time);
+
+        const searchemployeeActivitiesByTime = await generalFetchPost('/searchemployeeActivitiesByTime', formData);
+        console.log(searchemployeeActivitiesByTime);
+        removeTimePopUp();
+        
+    });
 
     const icon_close = document.createElement('span');
     icon_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';

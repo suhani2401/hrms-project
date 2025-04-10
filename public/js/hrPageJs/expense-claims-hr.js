@@ -100,17 +100,19 @@ async function generateHtmlList(data) {
 }
 
 /*----------------------------------Expense Filter By Category--------------------------------- */
-document.getElementById('categrory').addEventListener('change',async()=>{
-    let categoryData = document.getElementById('categrory').value
+document.getElementById('category').addEventListener('change',async()=>{
+    let categoryData = document.getElementById('category').value
     let formData = new FormData()
     formData.append('category',categoryData)
     
-    const expenseFilterByCategory = await generalFetchPost('/search_by_category',formData)
-    console.log(expenseFilterByCategory);
+    const expenseFilterByCategory = await generalFetchPost('/hr/search_by_category',formData)
+    console.log("Expense ",expenseFilterByCategory);
 
     let html = ``;
-  if (expenseFilterByCategory.length === 0) {
-    html += `<h2>No requests</h2>`;
+  if (expenseFilterByCategory.message == 'No Record Found') {
+    html = `<h2>No requests</h2>`;
+    document.getElementById("list-applicant").innerHTML = html;
+  
   } else {
     console.log("hooi");
     html += `<span class="header left-top">
@@ -193,8 +195,9 @@ document.getElementById('exp_title').addEventListener('input',async(e)=>{
     console.log(expenseFilterByCategory);
 
     let html = ``;
-  if (expenseFilterByCategory.length === 0) {
-    html += `<h2>No requests</h2>`;
+  if (expenseFilterByCategory.message == 'No Record Found') {
+    html = `<h2>No requests</h2>`;
+    document.getElementById("list-applicant").innerHTML = html;
   } else {
     html += `<span class="header left-top">
         Employee id
