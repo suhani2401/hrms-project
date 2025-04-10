@@ -4,9 +4,7 @@ const { sendResponse } = require("../helper/sendResponse");
 
 
 exports.breakOutTime = async (req, res) => {
-
     try{
-        
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
         const [currentDateResult] = await db.query(currentDateQuery);
         
@@ -20,20 +18,21 @@ exports.breakOutTime = async (req, res) => {
 
         const [breakOutIdResult] = await db.query(breakOutIdQuery);
         const checkOutId = breakOutIdResult[0].id;
+        console.log(checkOutId);
 
         const breakOutQuery = `UPDATE employee_breakin 
                                SET breakout_time = '${currentTimestamp}'
                                WHERE user_id = ${userId} AND id = ${checkOutId}`
-            
+            console.log(breakOutQuery);
         const [breakOutResult] = await db.query(breakOutQuery)
                 
-        
+        console.log(breakOutResult);
 
         sendResponse(res,200,"break out time inserted!")
 
     }
     catch(err) {
-        console.log("err at post break out time api!");
+        console.log("err at post break out time api!",err);
         sendResponse(res,500,"err at post break out time api!",err)
     }
 
