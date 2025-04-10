@@ -1,30 +1,31 @@
 @import url("./main.css");
-.dashboard-main {
+.expenses-claims {
   position: fixed;
   left: 269.266px;
   top: 100px;
-  /* height: calc(100% - 160px); */
+  height: calc(100% - 95px);
   width: calc(100% - 264.266px);
-  display: grid;
+  display: flex;
+  flex-direction: column;
   /* grid-template-columns: 49% 49%; */
-  gap: 20px;
+  /* gap: 20px; */
   padding: 20px;
   overflow: auto;
 }
 
-.search-input {
+.search-input{
   display: flex;
   justify-content: space-between;
-  width: 100%;
 }
+
+.search-input .filter{
+  display: flex;
+}
+
 .search-input select{
-  width: 15%;
+  width: 171px;
   background-color: var(--tab-bg);
 }
-ammount
-/* select{
-  -webkit-appearance: none;
-} */
 
 input:focus,
 select:focus,
@@ -37,19 +38,23 @@ textarea:focus {
   color: var(--black);
 }
 
+.btn-container{
+  display: flex;
+  align-items: center;
+}
+
 .add-btn {
   background-color: var(--l-blue);
   color: white;
   text-align: center;
   border: none;
   border-radius: 15px;
-  padding:10px 30px;
+  padding: 8px 30px;
   cursor: pointer;
   font-size: 1.2em;
   border: 1px solid var(--l-blue);
-  position: absolute;
-  right: 20px;
-
+  /* position: absolute;
+  right: 20px; */
 }
 
 
@@ -270,6 +275,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   top: 0;
   width: auto;
 }
-input {
-  position: relative;
+
+input#custom-date-range{
+  width: 200px;
+  text-align: center;
+  display: none;
 }

@@ -28,7 +28,7 @@ async function generalFetchPost(url, empdata=null) {
 
         });
         const data = await response.json();
-        console.log(data);
+        //console.log(data);
 
         return data;
 
@@ -57,7 +57,7 @@ async function getData(url, data) {
             throw new Error(`Response Status: ${response.status}`);
         }
         const result = await response.json();
-        console.log(result);
+        //console.log(result);
         
         return result;
 
