@@ -8,15 +8,28 @@ exports.checkInTime = async (req, res) => {
         
         const userId = parseInt(req.cookies.user_id);
 
-        const checkInQuery = `INSERT INTO employee_checkin (user_id)
+        const empAlreadyCheckedInQuery = `SELECT checkin_time AS checkedIn FROM employee_checkin
+                                          WHERE user_id = ${userId} AND DATE(checkin_time) = curdate();`
+
+
+        const [empAlreadyCheckedInResult] = await db.query(empAlreadyCheckedInQuery);
+        
+        if(empAlreadyCheckedInResult[0] == null){
+            
+            const checkInQuery = `INSERT INTO employee_checkin (user_id)
                                                     VALUES (${userId})`
 
-        const [checkInResult] = await db.query(checkInQuery);
+            const [checkInResult] = await db.query(checkInQuery);
 
-        sendResponse(res,200,"Check in time inserted!",checkInResult)
+            sendResponse(res,200,"Check in time inserted!")
+        }
+        else {
+            sendResponse(res,400,"Something went wrong!")
+        }
+        
     }
     catch(err) {
-        console.log("err at post check in time api!");
+        console.log("err at post check in time api!",err);
         sendResponse(res,500,"err at post check in time api!",err)
     }
 }

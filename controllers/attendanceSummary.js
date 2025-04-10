@@ -7,12 +7,12 @@ exports.attendanceSummary = async(req, res) => {
     try{
 
         const userId = parseInt(req.cookies.user_id);
+        const { dateDuration } = req.body.data;
+
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
         const [currentDateResult] = await db.query(currentDateQuery);
         
         const currentTimestamp = currentDateResult[0].todayDate;
-
-        const { dateDuration } = req.body.data;
         
         const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
         const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
@@ -283,10 +283,12 @@ exports.attendanceSummary = async(req, res) => {
         const startIndex = (currentPage - 1) * 5;
         const endIndex = (currentPage * 5)
 
+        const totalEntries = result.length;
+
         const currentData = result.slice(startIndex, endIndex)
         console.log("current data", currentData);
 
-        sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages });
+        sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages ,totalEntries });
 
     }
     catch(err) {

@@ -215,7 +215,7 @@ exports.attendance = async(req, res) => {
         else{
             isLessThanNineHours = true;
         }
-
+        
         const workedHours = (workedMinutes+todayWorkedMinutes)/60;
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const workingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
