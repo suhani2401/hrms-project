@@ -20,10 +20,14 @@ exports.newTeam = async(req,res) => {
     const data = req.body;
     // console.log(data.members_name[0])
 
+    console.log("hello")
     console.log(data);
+    console.log(data.member_name.length);
 
-    const query1 = `insert into team_lead(emp_id, name, team_name) values(?,?,?)`
-    const values = [data.emp_id, data.name, data.team_name]
+        const count = (typeof(data.member_name) == 'string') ? 1 : parseInt(data.member_name.length);
+
+    const query1 = `insert into team_lead(emp_id, name, team_name, no_of_members) values(?,?,?,?)`
+    const values = [data.emp_id, data.name, data.team_name, count]
     
     const [result] = await con.query(query1, values)
     // console.log(result);
@@ -32,16 +36,13 @@ exports.newTeam = async(req,res) => {
     // console.log(query1);
         
     const members = parseInt(data.member_name.length)
-    // console.log(members);
+    console.log(typeof(data.member_name));
 
-    const query5 = `update team_lead set no_of_members = ${members} where team_id = ${team_id}`
-    await con.query(query5);
     
     // console.log(data.members_name)
     console.log(team_id)
 
-    if(members > 1){
-        console.log("hello")
+    if(typeof(data.member_name) == 'object'){
         for(let i=0; i<data.member_emp_id.length; i++){
             console.log("hello again")
             const query2 = `insert into team_member(team_id, emp_id, name, role) values(?,?,?,?)`
@@ -53,17 +54,26 @@ exports.newTeam = async(req,res) => {
 
             const query4 = `update employee_bd set team_leader_name = '${data.name}' where emp_id = '${data.member_emp_id[i]}'`
             await con.query(query4)
+
+            // const query5 = `update team_lead set no_of_members = ${data.member_emp_id.length} where team_id = ${team_id}`
+            // await con.query(query5);
+    
         }
     }
 
     else{
-        console.log('heloooo');
+        // console.log('heloooo');
         const query3 = `insert into team_member(team_id, emp_id, name, role) values(?,?,?,?)`
         const values3 =[team_id, data.member_emp_id, data.member_name, data.role]
 
         await con.query(query3, values3);
-        console.log("data inserted into team table...");
+        // console.log("data inserted into team table...");
+
+        // const query5 = `update team_lead set no_of_members = 1 where team_id = ${team_id}`
+        // await con.query(query5);
     }
+
+
 
     // res.send("done....")
     sendResponse(res,200,"team created successfully")
