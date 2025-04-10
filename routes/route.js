@@ -26,7 +26,7 @@ const { attendanceSummary } = require("../controllers/attendanceSummary");
 // const upload = multer()
 const routes = express.Router();
 const db = require("../config/db");
-const { validatePassword, validationForTeam, holidayValidation } = require("../middleware/hrvalidation");
+const { validatePassword, validationForTeam, holidayValidation, validatePermission, validateOnboard, interViewScheduleVal } = require("../middleware/hrvalidation");
 const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
@@ -145,13 +145,13 @@ routes.get('/hr/filter-comment-name',onCommentName);
 
 
 // for onboard update & send mail
-routes.post('/hr/update-onboard',uploadNothing,updateOnboard);
+routes.post('/hr/update-onboard',uploadNothing,validateOnboard,updateOnboard);
  
 // on reject update & send mail
 routes.post('/hr/onreject', uploadNothing, onReject);
 
 //allow WFH and betch allocation
-routes.post('/hr/permission', uploadNothing, permissionEdit);
+routes.post('/hr/permission', uploadNothing,validatePermission, permissionEdit);
 
 // for reset password page
 // routes.get('/hr/reset-password-page',resetPage);
@@ -269,7 +269,7 @@ const { resignListing, resignApprove, resignReject, resignInsert, basicInforesig
 
 // scheduling mail
 
-routes.post('/hr/schedule_mail', uploadNothing,schedule_mail);
+routes.post('/hr/schedule_mail', uploadNothing,interViewScheduleVal,schedule_mail);
 
 //employee expenses
 

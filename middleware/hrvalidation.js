@@ -211,4 +211,4 @@ const validatePermission=(req,res,next)=>{
 
 
 
-module.exports = {validatePassword,validationForTeam,interViewScheduleVal,validateOnboard,validatePermission};
+module.exports = {validatePassword,holidayValidation,validationForTeam,interViewScheduleVal,validateOnboard,validatePermission};
