@@ -17,7 +17,7 @@ exports.checkOutTime = async (req,res) => {
 
         const [empAlreadyCheckOutResult] = await db.query(empAlreadyCheckOutQuery);
         
-        if(empAlreadyCheckOutResult[0] == null){
+        if(empAlreadyCheckOutResult[0] == undefined){
 
             const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
             const [currentDateResult] = await db.query(currentDateQuery);

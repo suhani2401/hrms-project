@@ -14,7 +14,9 @@ exports.checkInTime = async (req, res) => {
 
         const [empAlreadyCheckedInResult] = await db.query(empAlreadyCheckedInQuery);
         
-        if(empAlreadyCheckedInResult[0] == null){
+        console.log("result",empAlreadyCheckedInResult[0]);
+
+        if(empAlreadyCheckedInResult[0] == undefined){
             
             const checkInQuery = `INSERT INTO employee_checkin (user_id)
                                                     VALUES (${userId})`

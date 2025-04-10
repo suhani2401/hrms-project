@@ -90,7 +90,17 @@ exports.attendance = async(req, res) => {
         else{
             isEmpCheckOut = 1
         }
+
+        //get birthday of user
+        const birthdayQuery = `SELECT CONCAT(fname , ' ' , lname) AS fullName FROM employee_bd 
+                                where user_id = ${userId} AND MONTH(dob) = MONTH(CURDATE()) AND DAY(dob) = DAY(CURDATE());`
         
+        const [birthdayResult] = await db.query(birthdayQuery);
+        let empBirthday = 'No'
+        if(birthdayResult[0] !== undefined){
+            empBirthday = birthdayResult[0].fullName
+        }
+
         //if break in data not available then add break 0 minutes
         let j =0;
         let breakOutData = []
@@ -236,7 +246,8 @@ exports.attendance = async(req, res) => {
             isEmpCheckOut : isEmpCheckOut,
             isEmpJustCheckIn : isEmpJustCheckIn,
             isEmpOnBreak : isEmpOnBreak,
-            isLessThanNineHours : isLessThanNineHours
+            isLessThanNineHours : isLessThanNineHours,
+            empBirthday : empBirthday
         }
 
         console.log("the data",data);

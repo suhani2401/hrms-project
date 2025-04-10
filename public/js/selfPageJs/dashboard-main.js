@@ -16,7 +16,7 @@ setInterval(()=>{
 
 const d = new Date();
 const currentTimestamp = d.toLocaleTimeString("en-US",{hour : '2-digit',minute : '2-digit'});
-let isEmpCheckedOut;
+let empBirthday;
 
 document.addEventListener('DOMContentLoaded',async() => {
 
@@ -28,9 +28,11 @@ document.addEventListener('DOMContentLoaded',async() => {
         checkout_popup();
     }
 
+    const isEmpCheckedOut = attendanceResult?.isEmpCheckOut;
     const isEmpJustCheckIn = attendanceResult?.isEmpJustCheckIn;
     const isEmpOnBreak = attendanceResult?.isEmpOnBreak
     const isLessThanNineHoursWorking = attendanceResult?.isLessThanNineHours;
+    empBirthday = attendanceResult?.empBirthday;
 
     if(isLessThanNineHoursWorking == true){
         const span = document.createElement('span');
@@ -71,7 +73,6 @@ document.addEventListener('DOMContentLoaded',async() => {
         document.querySelector('.btn-check-out').style.pointerEvents = 'none'
     }
 
-    isEmpCheckedOut = attendanceResult?.isEmpCheckOut;
     if(isEmpCheckedOut == 1){
         document.querySelector('.btn-check-out').style.background = 'var(--red)'
         document.querySelector('.btn-check-out').style.pointerEvents = 'none'
@@ -176,6 +177,10 @@ async function checkIn() {
     document.querySelector('.btn-break-in').style.pointerEvents = 'auto'
     document.querySelector('.btn-break-out').style.pointerEvents = 'none'
     console.log("check in time inserted");
+
+    if(empBirthday !== 'No'){
+        happyBirthday(empBirthday)
+    }
 }
 
 async function  checkOut() {
