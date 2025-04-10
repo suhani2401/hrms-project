@@ -73,6 +73,7 @@ exports.hotline2 = async(req, res) => {
 
     const array2 = [];
     OnBreakData.forEach(item => {
+        
         array2.push(item.user_id);
     })
 
@@ -95,10 +96,17 @@ exports.hotline2 = async(req, res) => {
         
 
         const [OnlineData] = await con.query(query11)
+        console.log("inner array", array5);
 
         // const array1 = [];
 
         OnlineData.forEach(item => {
+            console.log(item);
+            if(array5.includes(item.user_id)){
+                console.log('heloooooooooooooo');
+                const query23 = `update employee_leaves set status = "rejected" where user_id = ${item.user_id} and date(leave_date) = curdate()`
+                con.query(query23)
+            }
                 array1.push(item.user_id);
             })
             // console.log(array1);
@@ -111,8 +119,13 @@ exports.hotline2 = async(req, res) => {
         const [OnlineData] = await con.query(query11)
 
         // const array1 = [];
-
+        
         OnlineData.forEach(item => {
+            if(array5.includes(item)){
+                // const query23 = `delete from employee_leaves where user_id = ${item} and date(leave_date) = curdate()`
+                const query23 = `update employee_leaves set status = "rejected" where user_id = ${item} and date(leave_date) = curdate()`
+                con.query(query23)
+            }
                 array1.push(item.user_id);
             })
             // console.log(array1);
@@ -144,7 +157,7 @@ exports.hotline2 = async(req, res) => {
     array = array.concat(array2);
     array = array.concat(array4);
     array = array.concat(array5);
-    // console.log('hello');
+    console.log('hello', array);
     // console.log('all not offline',array)
     
     if(array.length == 0){
@@ -194,6 +207,10 @@ exports.hotline2 = async(req, res) => {
         console.log(error)
         sendResponse(res,500,"error in updating status",error)
     }
+
+
+
+
 
 }
 

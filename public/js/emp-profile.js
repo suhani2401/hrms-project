@@ -2,11 +2,11 @@ const page_title = document.getElementById('page-title');
 
 page_title.innerText = 'Employee Profile';
 
-nav_attendance.classList.remove('active-nav-item');
-nav_hotline.classList.add('active-nav-item');
-nav_dashboard.classList.remove('active-nav-item');
-nav_leaves.classList.remove('active-nav-item');
-nav_expense_claims.classList.remove('active-nav-item');
+// nav_attendance.classList.remove('active-nav-item');
+// nav_hotline.classList.add('active-nav-item');
+// nav_dashboard.classList.remove('active-nav-item');
+// nav_leaves.classList.remove('active-nav-item');
+// nav_expense_claims.classList.remove('active-nav-item');
 
 document.addEventListener('DOMContentLoaded',async()=>{
 

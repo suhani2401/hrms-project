@@ -135,3 +135,17 @@
 .basic-info .div-right .div-inner-block span.status-active i{
     padding: 0 10px;
 }
+
+
+
+.basic-info .div-left span.btn-go-back{
+    background-color: var(--blue);
+    border-radius: 20px;
+    color: white;
+    padding: 10px 30px;
+    cursor: pointer;
+    width: fit-content;
+    display: block;
+    margin: auto;
+    user-select: none;
+}
