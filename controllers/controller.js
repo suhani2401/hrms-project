@@ -765,6 +765,8 @@ async function editProfile(req, res) {
   }
 }
 
+
+
 async function changePassword(req, res) {
   console.log("inside change password..");
 
@@ -808,6 +810,8 @@ async function changePassword(req, res) {
     console.log("error from change password: ", error);
   }
 }
+
+
 
 async function removeFile(req, res) {
   try {
@@ -931,7 +935,7 @@ async function getAttendance(req, res) {
 
   // ------------------------   for checkin  -------------------------------------------------
 
-  let sql1=`SELECT employee_bd.user_id, employee_bd.fname, employee_checkin.checkin_time
+  let sql1 = `SELECT employee_bd.user_id, employee_bd.fname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
             FROM employee_bd
             INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
             WHERE DATE(employee_checkin.checkin_time) = Date(now()); `;
@@ -948,9 +952,8 @@ async function getAttendance(req, res) {
 
   var leave_arr = [];
 
-              for(i=0;i<Rsql21.length;i++){
-              
-                let sql22=`select employee_bd.fname,employee_checkin.checkout_time
+  for (i = 0; i < Rsql21.length; i++) {
+    let sql22 = `select employee_bd.fname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
                 from employee_checkin
                 inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
                 WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
@@ -976,12 +979,9 @@ async function getAttendance(req, res) {
     // current date
     let [rsql32, index32] = await db.query(sql32);
 
-        if(rsql31.length==0 && rsql32.length==0){
-
-        if(rsql31.length==0 && rsql32.length==0){
-
-          // console.log("inside...");
-          let sql33=`SELECT employee_bd.user_id, employee_bd.fname, employee_checkin.checkout_time
+    if (rsql31.length == 0 && rsql32.length == 0) {
+      // console.log("inside...");
+      let sql33 = `SELECT employee_bd.user_id, employee_bd.fname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS   checkout_date ,employee_checkin.checkout_time
                       FROM employee_bd
                     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
                     WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;
@@ -1035,7 +1035,7 @@ module.exports = {
   homePage,
   validateUserData,
   resetPassword,
-  // resetPassValidation,
+
   validateLogin,
   getCookie,
   submitLeave,
@@ -1059,3 +1059,8 @@ module.exports = {
   setPassword,
   submitdata,
 };
+
+
+
+
+
