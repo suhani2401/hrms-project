@@ -299,7 +299,7 @@ async function validateLogin(req, res) {
         let token = jwt.sign(
           { user_id: result2[0].user_id, email: email_id },
           process.env.SECRET_KEY,
-          { expiresIn: "1h" }
+          { expiresIn: "30days" }
         );
         console.log("this is my token: ", token);
 

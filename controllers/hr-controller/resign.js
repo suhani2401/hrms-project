@@ -124,6 +124,7 @@ const resignDateFilter = async (req, res) => {
         let date = req.query.date
         let newdate = dateFormat(date)
         // console.log(newdate);
+        
         let sql = `select * from employee_resign where resign_date like '${newdate}%'`
         let [result] = await db.query(sql)
         sendResponse(res, 200, "filter on name on employee resign list", result);
