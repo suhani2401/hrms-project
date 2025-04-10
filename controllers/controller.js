@@ -6,6 +6,7 @@ const { registrationSchema } = require("../middleware/registrationSchema");
 const { func } = require("joi");
 const fs = require("fs");
 const { send } = require("process");
+const Joi = require("joi");
 
 // -------------------  VALIDATING USER -------------------
 
@@ -766,11 +767,40 @@ async function editProfile(req, res) {
 }
 
 
+async function changePassValidation(req,res,next){
+  console.log("changePassValidation");
+
+  const schema=Joi.object({
+    oldPassword:Joi.string().required(),
+    newPassword:Joi.string().required(),
+    confirmPassword:Joi.string().required()
+  })
+
+  let {error}=schema.validate({
+    oldPassword:req.body.oldPassword,
+    newPassword:req.body.newPassword,
+    confirmPassword:req.body.confirmPassword
+  })
+  if(error){
+  
+    console.log(error);
+    console.log(error.details[0].message);
+  }
+  else{
+    console.log("validation done");
+    next()
+  }
+
+    
+
+}
+
 
 async function changePassword(req, res) {
   console.log("inside change password..");
 
   try {
+
     let user_id = req.cookies.user_id;
     console.log("user: ", user_id);
 
@@ -799,12 +829,12 @@ async function changePassword(req, res) {
         console.log("password changed successfully");
         sendResponse(res, 200, "password changed successfully");
       } else {
-        console.log("un success");
-        sendResponse(res, 400, "password doesn't match");
+        console.log(" new password and confirm password doesn't match");
+        sendResponse(res, 400, "new password and confirm password doesn't match");
       }
     } else {
-      console.log("password mismatched");
-      sendResponse(res, 400, "password doesn't match");
+      console.log("old password mismatched");
+      sendResponse(res, 400, "old password mismatched");
     }
   } catch (error) {
     console.log("error from change password: ", error);
@@ -978,7 +1008,7 @@ async function getAttendance(req, res) {
     let sql32 = `select * from employee_checkin where user_id="${bdResult[i].user_id}" and date(checkin_time)='${today}'`;
     // current date
     let [rsql32, index32] = await db.query(sql32);
-
+                                                                       
     if (rsql31.length == 0 && rsql32.length == 0) {
       // console.log("inside...");
       let sql33 = `SELECT employee_bd.user_id, employee_bd.fname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS   checkout_date ,employee_checkin.checkout_time
@@ -1025,10 +1055,14 @@ function loginuser(req, res) {
   res.json("halooooooo");
 }
 
+
+
 function setPASS(req, res) {
   console.log(req.body);
   res.json("helllloooo");
 }
+
+
 
 module.exports = {
   newRegistration,
@@ -1045,6 +1079,7 @@ module.exports = {
   validateToken,
   fetchProfileData,
   editProfile,
+  changePassValidation,
 
   logOut,
   changePassword,
@@ -1059,8 +1094,6 @@ module.exports = {
   setPassword,
   submitdata,
 };
-
-
 
 
 

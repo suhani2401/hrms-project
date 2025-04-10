@@ -1,5 +1,5 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, changePassValidation } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
@@ -9,6 +9,7 @@ const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, rese
 // const upload = multer();
 
 // const { homePage } = require("../controllers/controller");
+
 const { checkInTime } = require("../controllers/checkInTime");
 // const multer = require('multer');
 const { checkOutTime } = require("../controllers/checkOutTime");
@@ -20,7 +21,7 @@ const { attendanceSummary } = require("../controllers/attendanceSummary");
 // const upload = multer()
 const routes = express.Router();
 const db = require("../config/db");
-const { validatePassword, validationForTeam } = require("../middleware/hrvalidation");
+const { validatePassword, validationForTeam, interViewScheduleVal, validateOnboard, validatePermission } = require("../middleware/hrvalidation");
 const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
@@ -95,7 +96,7 @@ routes.post(
 
 routes.get("/logOut",logOut)
 
-routes.post("/changePassword",upload.none(),changePassword)
+routes.post("/changePassword",upload.none(),changePassValidation,changePassword)
 
 // insert query parameter...
 routes.post("/removeFile",validateToken,removeFile);
@@ -139,13 +140,13 @@ routes.get('/hr/filter-comment-name',onCommentName);
 
 
 // for onboard update & send mail
-routes.post('/hr/update-onboard',uploadNothing,updateOnboard);
+routes.post('/hr/update-onboard',uploadNothing,validateOnboard,updateOnboard);
  
 // on reject update & send mail
 routes.post('/hr/onreject', uploadNothing, onReject);
 
 //allow WFH and betch allocation
-routes.post('/hr/permission', uploadNothing, permissionEdit);
+routes.post('/hr/permission', uploadNothing,validatePermission, permissionEdit);
 
 // for reset password page
 // routes.get('/hr/reset-password-page',resetPage);
@@ -263,7 +264,7 @@ const { resignListing, resignApprove, resignReject, resignInsert, basicInforesig
 
 // scheduling mail
 
-routes.post('/hr/schedule_mail', uploadNothing,schedule_mail);
+routes.post('/hr/schedule_mail', uploadNothing,interViewScheduleVal,schedule_mail);
 
 //employee expenses
 
@@ -281,7 +282,6 @@ routes.get('/hotline', hotline2);
 routes.post('/status', uploadNothing,status);
 routes.post('/search_by_dept', uploadNothing,search_by_dept);
 // routes.get('/show_profile', show_profile);
-//teams
 
 
 routes.get('/hr/teams', teams);
