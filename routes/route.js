@@ -3,7 +3,7 @@ const { newRegistration, homePage, validateUserData, resetPassword, resetPassVal
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
-const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject } = require("../controllers/hr-controller/hrPage");
+const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment } = require("../controllers/hr-controller/hrPage");
 // const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
 // const multer = require('multer');
 // const upload = multer();
@@ -27,7 +27,7 @@ const { attendanceSummary } = require("../controllers/attendanceSummary");
 const routes = express.Router();
 const db = require("../config/db");
 const { validatePassword, validationForTeam, holidayValidation, validatePermission, validateOnboard, interViewScheduleVal } = require("../middleware/hrvalidation");
-const { leaveData, birthdays } = require("../controllers/hr-controller/calender");
+const { leaveData, birthdays, listing_leave_hr } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
 
 
@@ -139,6 +139,8 @@ routes.get('/hr/filter-breakout',breakout);
 routes.get('/hr/filter-on-date',onDate);
 routes.get('/hr/filter-comment-name',onCommentName);
 
+routes.get('/hr/leave-listing',listing_leave_hr)
+
 
 // for After-onboard form
 // routes.get('/hr/update-onboard',onboardForm);
@@ -164,16 +166,16 @@ routes.post('/hr/reset-password-update', uploadNothing, validatePassword, update
 // leaves
 // routes.get('/hr/get-all-leaves',allLeaves);
 // approved leave or Reject Leave update table
-routes.get('/hr/approve-leave',approveLeave);
-
+routes.post('/hr/approve-leave',approveLeave);
+routes.get('/hr/getComments',listComment);
 // checkin checkout of all users
 routes.get('/hr/all-checkin-data',getAllCheckinData)
 // all breakin data of the user
-routes.get('/hr/all-breakin-data',getUserBreakinData)
+routes.post('/hr/all-breakin-data',getUserBreakinData)
 // last checkin data of the user
-routes.get('/hr/get-user-checkin',getUserCheckinData)
+routes.post('/hr/get-user-checkin',getUserCheckinData)
 // update checkout and break out on form submission   
-routes.post('/hr/set-breakin-data',setData)
+routes.post('/hr/update-comment',uploadNothing,setData)
 
 
 /// calender on hr page

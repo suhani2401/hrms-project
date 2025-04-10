@@ -57,6 +57,44 @@ try {
     sendResponse(res,500,"leaves data not retrieved",error)
 }
 }
+
+const listing_leave_hr = async(req,res)=>{
+    try {   
+        // console.log("entered leave data");
+            // console.log(req.body);
+            // let year = req.body.data.year;
+            // let month = req.body.data.month;
+            // let ip_date = req.body.data.date;
+    
+            // if(ip_date.length == 1){
+            //     ip_date = `0${ip_date}`;
+            // }
+            
+            // let numMonth = getMonth(month);
+            // let date = `${year}-${numMonth}-${ip_date}`
+            // console.log(date);
+            let queryapp = `select employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='approved'`
+            let [result1,index1] = await db.query(queryapp);
+    
+            let querypending = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='pending' `
+            let [result2,index2] = await db.query(querypending);
+    
+            // console.log(result2);
+    
+            let queryreject = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='rejected'`
+    
+            let [result3] = await db.query(queryreject)
+            sendResponse(res,200,"leaves data retrieved",{
+            approved : result1,
+            pending : result2,
+            rejected : result3
+        })
+    } catch (error) {
+        console.log(error);
+        sendResponse(res,500,"leaves data not retrieved",error)
+    }
+    }
+
 const birthdays = async(req,res)=>{
     try {
         // console.log(req.body.data.month); 
@@ -75,4 +113,4 @@ const birthdays = async(req,res)=>{
 }
 
 
-module.exports = { leaveData,birthdays }
+module.exports = { leaveData,birthdays,listing_leave_hr }

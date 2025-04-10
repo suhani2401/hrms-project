@@ -14,7 +14,9 @@
     padding: 20px;
 }
 
-.dashboard-tab span.dashboard-tab-item{
+.dashboard-tab span.dashboard-tab-item,
+.dashboard-tab-cal span.dashboard-tab-item{
+
     background-color: var(--tab-bg);
     padding: 10px 30px;
     border-radius: 100px;
@@ -23,9 +25,21 @@
 }
 
 .dashboard-tab span.dashboard-tab-item.active,
-.dashboard-tab span.dashboard-tab-item:hover{
+.dashboard-tab span.dashboard-tab-item:hover,
+.dashboard-tab-cal span.dashboard-tab-item.active,
+.dashboard-tab-cal span.dashboard-tab-item:hover{
     background-color: var(--l-green);
     color: var(--green-font);
     /* color: white; */
     cursor: pointer;
+}
+.dashboard-tab-cal{
+    position: fixed;
+    left: 269.266px;
+    top: 105px;
+    display: flex;
+    width: calc(100% - 264.266px);
+    gap: 20px;
+    padding: 20px;
+    justify-content: space-between;
 }

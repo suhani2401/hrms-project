@@ -60,8 +60,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .list-applicant, .employee-list-hr {
+  height:70vh;
   overflow: auto;
-  height:fit-content;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(6, auto);
