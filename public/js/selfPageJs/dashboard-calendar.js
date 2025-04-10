@@ -152,103 +152,19 @@ function makeCalendar(mon){
                 if(Array.from(btn_birthday.classList).includes('active') && elem.innerText != ''){
                     // let leaveData = await getData('')
                   
-                    showList(this, [
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                    ]);
+                    showList(this, 'birthday');
                 }
             });
         }
         else{
             elem.addEventListener('click', function(){
+                if(Array.from(btn_birthday.classList).includes('active') && elem.innerText != ''){
+                    // let leaveData = await getData('')
+                  
+                    showList(this, 'birthday');
+                }
                 if(elem.innerText != ''){
-                    showList(this, [
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                    ]);
+                    showList(this, '');
                 }
             });
         }
@@ -280,17 +196,17 @@ btn_prev_month.addEventListener('click',async function(){
     if(prev_month != 'none'){
         cur_month = prev_month;
         makeCalendar(prev_month);
-        if(!Array.from(btn_birthday.classList).includes('active')){
+        // if(!Array.from(btn_birthday.classList).includes('active')){
 
-            let leavesData = await getData('/hr/all-leaves',{year :year,
-                month : prev_month
-            });
-        console.log(leavesData);
+        //     let leavesData = await getData('/hr/all-leaves',{year :year,
+        //         month : prev_month
+        //     });
+        // console.log(leavesData);
 
-        }else{
-            let birthdays = await getData('/hr/birthdays',{year:year,month:prev_month});
-            console.log(birthdays);
-        }
+        // }else{
+        //     let birthdays = await getData('/hr/birthdays',{year:year,month:prev_month});
+        //     console.log(birthdays);
+        // }
         
     }
 });
@@ -303,17 +219,17 @@ btn_next_month.addEventListener('click',async function(){
     if(next_month != 'none'){
         cur_month = next_month;
         makeCalendar(next_month);
-        if(!Array.from(btn_birthday.classList).includes('active')){
+        // if(!Array.from(btn_birthday.classList).includes('active')){
 
-            let leavesData = await getData('/hr/all-leaves',{year :year,
-                month : next_month
-            });
-           console.log(leavesData);
+        //     let leavesData = await getData('/hr/all-leaves',{year :year,
+        //         month : next_month
+        //     });
+        //    console.log(leavesData);
 
-        }else{
-            let birthdays = await getData('/hr/birthdays',{year:year,month:next_month});
-            console.log(birthdays);
-        }
+        // }else{
+        //     let birthdays = await getData('/hr/birthdays',{year:year,month:next_month});
+        //     console.log(birthdays);
+        // }
         
     }
 });
@@ -334,7 +250,7 @@ function nth(n){
     return `${n}th`;
 }
 
-function showList(date_elem, list_of_names){
+function showList(date_elem){
 
     const div_list = document.createElement('div');
     div_list.style.display = 'flex';
@@ -351,7 +267,7 @@ function showList(date_elem, list_of_names){
     div_list.style.justifyContent = 'center';
     div_list.style.gap = '15px';
     div_list.style.width = '550px';
-    div_list.style.height = '50%';
+    div_list.style.height = '30%';
     div_list.style.zIndex = '100';
     div_list.classList.add('div-calendar-date');
 
