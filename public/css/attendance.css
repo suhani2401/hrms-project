@@ -84,17 +84,23 @@
     right: 0;
     top: 10%;
     display: flex;
-    justify-content: flex-end;
+    flex-direction: row-reverse;
+    /* justify-content: flex-end; */
     width: calc(100% - 264.266px);
     gap: 20px;
     padding: 20px;
 }
 
-.filter select {
+.filter select,
+.filter input#custom-date-range {
     border: 1px solid var(--l-blue);
     border-radius: 10px;
     width: 12vw;
     padding: 10px;
+}
+
+.filter input#custom-date-range{
+    display: none;
 }
 
 .filter select:focus {

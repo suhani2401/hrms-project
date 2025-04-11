@@ -16,10 +16,22 @@ exports.attendanceSummary = async(req, res) => {
         const [currentDateResult] = await db.query(currentDateQuery);
         
         const currentTimestamp = currentDateResult[0].todayDate;
+
+         const datearray = dateDuration.split(" ");
+         console.log(datearray);
+
+         const startDate = datearray[0];
+         const endDate = datearray[2];
+
         
-        const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
-        const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
-        //const month = 3;
+        // const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
+        // const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
+        // const month = 3;
+
+        console.log("dateduration", dateDuration);
+
+        console.log("startdate", startDate);
+        console.log("enddate", endDate);
 
         //check-in time and check-out time difference in time
         const checkInOutDiffQuery = `SELECT DAY(checkin_time) AS dayList,checkin_time AS checkInTime,user_id,IFNULL(checkout_time,"-") AS checkOutTime,

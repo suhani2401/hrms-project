@@ -15,7 +15,7 @@ nav_dashboard.classList.remove('active-nav-item');
 nav_leaves.classList.remove('active-nav-item');
 
 document.addEventListener("DOMContentLoaded", async () => {
-    document.getElementById("add_btn").addEventListener("click", () => {
+    document.getElementById("add_btn").addEventListener("click", () => { 
         document.getElementById("expenses-claims").classList.toggle('blured');
         document.getElementById("expenses-claim-div").style.display = "block";
     })
@@ -440,6 +440,9 @@ document.getElementById('duration').addEventListener("change", async () => {
             removeDatePopUp();
         });
     }else{
+
+
+        removeDatePopUp();
         const formData = new FormData();
         formData.append('expenseDuration',expenseDuration);
      
