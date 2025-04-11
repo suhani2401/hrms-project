@@ -101,6 +101,8 @@
 
 .filter input#custom-date-range{
     display: none;
+    width: 190px;
+    text-align: center;
 }
 
 .filter select:focus {
