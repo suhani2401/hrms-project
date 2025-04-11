@@ -218,8 +218,9 @@ routes.get('/currentAttendanceData',upload.none(),currentAttendance)
 routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
-routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
+// routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
 routes.get('/viewHolidays', viewHolidays)
+routes.post('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
 
 /*---------------------------HR Side to Update the holiday list Every Year--------------------*/
 routes.post('/holidaysAll',updateHolidays)
@@ -234,10 +235,11 @@ routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
 routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
 
 
+
 /*------------------------------------User Expenses Filter--------------------------------------------*/
 routes.post('/expense/filter-expense',upload.none(),filterExpensesByType)
 routes.post('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
-routes.get('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
+routes.post('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
 routes.get('/expense/filter-expenseType-sorting',upload.none(),expenseTypeSorting)
 routes.get('/expense/filter-expenseCategory-sorting',upload.none(),expenseCategorySorting)
 routes.get('/expense/filter-expenseAmount-sorting',upload.none(),expenseAmountSorting)
@@ -265,9 +267,11 @@ module.exports = routes;
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
 const {show_expenses, approve, expenseReject, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
-const {teams, newTeam, endTeam, fetch_team_member} = require("../controllers/hr-controller/team")
+const {teams, newTeam, endTeam, fetch_team_member, search_by_teamName} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password");
 const { resignListing, resignApprove, resignReject, resignInsert, basicInforesignation, resignSearchFilter, resignDateFilter } = require("../controllers/hr-controller/resign");
+const { hrDashboardFilterEmployee, hrDashboardFilterCandidate } = require("../controllers/hr-controller/hrDashboardFilter");
+const { hrAttendanceFilterByActivityStatus, hrAttendanceSearchByName, hrAttendanceFilterByDate } = require("../controllers/hr-controller/hrAttendanceFilter");
 // const routes = express.Router();
 
 // scheduling mail
@@ -296,6 +300,7 @@ routes.post('/search_by_dept', uploadNothing,search_by_dept);
 routes.get('/hr/teams', teams);
 routes.post('/hr/newTeam', uploadNothing,validationForTeam,newTeam);
 routes.post('/hr/endTeam', uploadNothing,endTeam);
+routes.post('/hr/search_by_teamName',uploadNothing,search_by_teamName);
 routes.post('/hr/fetch_team_member', uploadNothing, fetch_team_member);
 
 //forget password
@@ -308,7 +313,15 @@ routes.post('/resign',uploadNothing,resignInsert)
 routes.get('/hr/resign-listing',resignListing)
 routes.post('/hr/resign-approve',resignApprove)
 routes.post('/hr/resign-reject',resignReject)
-routes.get('/hr/resign-search-filter',resignSearchFilter)
-routes.get('/hr/resign-date-filter',resignDateFilter)
+routes.post('/hr/resign-search-filter',uploadNothing,resignSearchFilter)
+routes.post('/hr/resign-date-filter',uploadNothing,resignDateFilter)
+
+/*-------------------------HR Side Dashboard Filter-------------------------------------------- */
+routes.post('/hr/searchEmployee-listByName',uploadNothing,hrDashboardFilterEmployee)
+routes.post('/hr/searchCandidate-listByName',uploadNothing,hrDashboardFilterCandidate)
+routes.post('/hr/attendance/filterByActivityStatus', uploadNothing, hrAttendanceFilterByActivityStatus);
+routes.post('/hr/attendance/searchByName', uploadNothing, hrAttendanceSearchByName);
+routes.post('/hr/attendance/filterByDate', uploadNothing, hrAttendanceFilterByDate);
+
 
 module.exports = routes;

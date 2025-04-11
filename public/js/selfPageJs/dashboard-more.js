@@ -51,8 +51,13 @@ async function getBirthday(page) {
         if(birthdayData && birthdayData.fname){
             totalBirthday = birthdayData.totalBirthday || 1;
             document.getElementById("name").innerHTML = birthdayData.fname +" "+ birthdayData.lname
-            document.getElementById("dept").innerHTML = birthdayData.dept
+            // document.getElementById("dept").innerHTML = birthdayData.dept
             document.getElementById("date").innerHTML = birthdayData.short_dob
+            if(birthdayData.dept){
+                document.getElementById("dept").innerHTML = birthdayData.dept
+            }else{
+                document.getElementById("dept").innerHTML = '-'
+            }
         }
     } catch (error) {
         console.log("Error loading birthday data",error);

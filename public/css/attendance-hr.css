@@ -101,11 +101,16 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-top: 1px solid var(--blue);
 }
 
-.emp-list-attendance .abs {
-  background-color: #eecdcd;
+.emp-list-attendance .checkin {
+  background-color: var(--l-green);
 }
-.emp-list-attendance .pre {
-  background-color: #b3e7b7;
+
+.emp-list-attendance .absent {
+  background-color: var(--l-orange);
+}
+
+.emp-list-attendance .onleave {
+  background-color: var(--red);
 }
 
 .emp-list-attendance-edit {
