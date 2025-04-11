@@ -52,7 +52,7 @@ exports.searchEmployeeeActivities = async(req,res)=>{
 
   let name = req.body.name.trim();
 
-  console.log('My name is',name);
+  // console.log('My name is',name);
   try {
       let sql = `SELECT e.fname, e.lname,c.checkin_time AS activity_time, 'Check-in' AS activity_type
                   FROM employee_bd AS e
@@ -96,7 +96,8 @@ exports.searchEmployeeeActivities = async(req,res)=>{
 /*------------------------Search Employee Activities By Time----------------------------------------*/
 exports.searchEmployeeActivitiesByTime = async(req,res)=>{
   const {from_time,to_time} = req.body;
-  console.log(from_time,to_time);
+  console.log( from_time, to_time );
+
   try {
     let sql = `SELECT e.user_id, e.fname, e.lname, c.checkin_time AS activity_time , 'Check-in' AS activity_type
                 FROM employee_bd AS e LEFT JOIN employee_checkin AS c 
