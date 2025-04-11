@@ -551,7 +551,6 @@ async function editProfile(req, res) {
       pf_number,
       esic_number,
       aadhar_password,
-      permanent_address,
       aadhar_number,
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
@@ -1051,21 +1050,23 @@ async function removeFile(req, res) {
   try {
     // /home/hiren/HRMS_3Apr/public/uploads/userundefined_aadhar_file_Fri Apr 04 2025 10:38:29 GMT+0530 (India Standard Time).pdf
 
-    // let user_id = req.cookies.user_id;
-    let user_id = 6;
+    let user_id = req.cookies.user_id;
+    // let user_id = 6;
 
-    let file_name = req.query.doc_name;
-    console.log("file: ", file_name);
+    // console.log(req.body);
+
+    let file_name = req.body.data.doc_name;
+    // console.log("file: ", file_name);
     let get_doc_name_sql = `SELECT ${file_name} FROM employee_documents WHERE user_id = ${user_id}`;
-    console.log(get_doc_name_sql);
+    // console.log(get_doc_name_sql);
 
     const [doc_name] = await db.query(get_doc_name_sql);
-    console.log("document name: ", doc_name[0]);
+    // console.log("document name: ", doc_name[0]);
 
     // -----------------------------------------------------------------
     var join = require("path").join;
     let userObj = doc_name[0];
-    console.log(userObj);
+    // console.log(userObj);
 
     let dbkeys = [
       "driving_license_file",
@@ -1098,7 +1099,7 @@ async function removeFile(req, res) {
 
 
 
-    let delete_sql = `UPDATE employee_documents SET ${file_name} = "" WHERE user_id = ${user_id}`;
+    let delete_sql = `UPDATE employee_documents SET ${file_name} = "-" WHERE user_id = ${user_id}`;
     const [result] = await db.query(delete_sql);
     console.log(`file deleted from data base`);
     sendResponse(res, 200, "file deleted from data base");

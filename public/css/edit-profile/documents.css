@@ -100,3 +100,21 @@ label{
     cursor: pointer;
     color: var(--blue);
 }
+
+.documents .div-inner-block .div-file-right-section{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.documents .div-inner-block .div-file-right-section span.btn-remove{
+    border-radius: 20px;
+    background-color: var(--red);
+    color: white;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.documents .div-inner-block .div-file-right-section span.btn-remove:hover{
+    background-color: var(--d-red);
+}
