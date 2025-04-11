@@ -64,7 +64,8 @@ async function generateHtmlList(data) {
     <span class="expenses employee-category">${expense.category}</span>
     <span class="expenses employee-ammount">${expense.amount}</span>
     <span class="expenses employee-bill-date"> ${expense.bill_date}</span>
-    <span class="expenses employee-bill-file"><a href="#">link</a></span>
+    <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" id="exp_${expense.id}">MyPDF</a></div>
+</span>
     <span class="expenses employee-action">
         <div class="action">
             <i id="accept_${expense.id}" class="fa-solid fa-check accept"></i>
@@ -75,30 +76,67 @@ async function generateHtmlList(data) {
     });
     document.getElementById("list-applicant").innerHTML = html;
 
-    data.forEach((expense) => {
-      document
-        .getElementById(`accept_${expense.id}`)
-        .addEventListener("click", async () => {
-          let x = await getData("/hr/approve", {
-            user_id: expense.user_id,
-            id: expense.id,
-          });
-          getList();
-        });
+//     data.forEach((expense) => {
+//       document
+//         .getElementById(`accept_${expense.id}`)
+//         .addEventListener("click", async () => {
+//           let x = await getData("/hr/approve", {
+//             user_id: expense.user_id,
+//             id: expense.id,
+//           });
+//           getList();
+//         });
 
-      document
-        .getElementById(`reject_${expense.id}`)
-        .addEventListener("click", async () => {
-          let x = await getData("/hr/reject", {
-            user_id: expense.user_id,
-            id: expense.id,
-          });
-          getList();
-        });
-    });
-  }
+//       document
+//         .getElementById(`reject_${expense.id}`)
+//         .addEventListener("click", async () => {
+//           let x = await getData("/hr/reject", {
+//             user_id: expense.user_id,
+//             id: expense.id,
+//           });
+//           getList();
+//         });
+//     });
+//   }
+// }
+
+        document.getElementById("list-applicant").innerHTML = html;
+        // if (expense.expenseFile) {
+        //     // document.getElementById("dl-label").style.display = "block";
+        //     document.getElementById("dl_link").style.display = "block";
+        //     // document.getElementById("marksheet").value = "";
+        //     document.getElementById("exp").addEventListener("click", () => {
+        //         window.open(expense.expenseFile);
+        //         return false;
+        //     })
+        // } else {
+        //     // document.getElementById("dl-label").style.display = "none";
+        //     // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        // }
 }
-
+        data.forEach(expense => {
+            if (expense.expenseFile) {
+                // document.getElementById("dl-label").style.display = "block";
+                document.getElementById("dl_link").style.display = "block";
+                // document.getElementById("marksheet").value = "";
+                document.getElementById(`exp_${expense.id}`).addEventListener("click", (e) => {
+                    e.preventDefault();
+                    console.log(expense.expenseFile);
+                    window.open("/" + expense.expenseFile);
+                    return false;
+                })
+            } else {
+                // document.getElementById("dl-label").style.display = "none";
+                // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+            }
+            document.getElementById(`accept_${expense.id}`).addEventListener("click", async () => {
+           
+                let x = await getData("/hr/approve", { user_id: expense.user_id, id: expense.id });
+                getList();
+            })
+          
+});
+}
 /*----------------------------------Expense Filter By Category--------------------------------- */
 document.getElementById('category').addEventListener('change',async()=>{
     let categoryData = document.getElementById('category').value

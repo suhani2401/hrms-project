@@ -1,36 +1,41 @@
 let employeeActivityParent = document.getElementById('emp-activity-list')
 
+/*---------------------------------Fetch All Employee Actvities Data--------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("tab-activities").addEventListener("click",async()=>{
         let activitiesData = await generalFetch(`/employeeActivities`)
 
-        for(let i = 0; i<activitiesData.length; i++){
-            let span_class;
-
-            if( activitiesData[i].activity == 'Check-in'){
-                span_class = 'checked-in';
+        if(activitiesData.message == 'No Employee Activities Available'){
+            employeeActivityParent.innerHTML += `<h2>No Record Found</h2>`
+        }else{
+            for(let i = 0; i<activitiesData.length; i++){
+                let span_class;
+    
+                if( activitiesData[i].activity == 'Check-in'){
+                    span_class = 'check]-in';
+                }
+                else if(activitiesData[i].activity == 'Break-in'){
+                    span_class = 'break-in';
+                }
+                else if(activitiesData[i].activity == 'Break-out'){
+                    span_class = 'break-out';
+                }
+                else{
+                    span_class = 'check-out';
+                }
+    
+                employeeActivityParent.innerHTML += `
+                 <div class="emp-activity-list-item" id="emp-activity">
+                    <span class="emp-name" id="emp-name">${activitiesData[i].name}</span>
+                    <span class=${span_class} id="activity-type">${activitiesData[i].activity}</span>
+                    <span class="time" id="time">${activitiesData[i].time}</span>
+                </div>`
             }
-            else if(activitiesData[i].activity == 'Break-in'){
-                span_class = 'break-in';
-            }
-            else if(activitiesData[i].activity == 'Break-out'){
-                span_class = 'break-out';
-            }
-            else{
-                span_class = 'checked-out';
-            }
-
-            employeeActivityParent.innerHTML += `
-             <div class="emp-activity-list-item" id="emp-activity">
-                <span class="emp-name" id="emp-name">${activitiesData[i].name}</span>
-                <span class=${span_class} id="activity-type">${activitiesData[i].activity}</span>
-                <span class="time" id="time">${activitiesData[i].time}</span>
-            </div>`
         }
     })
 })
 
-
+/*---------------------------------Employee Actvities Search By Name--------------------------- */
 document.getElementById("filter-with-name").addEventListener("input",async(e)=>{
     employeeActivityParent.innerHTML = ""
 
@@ -45,11 +50,14 @@ document.getElementById("filter-with-name").addEventListener("input",async(e)=>{
     let result = await generalFetchPost('/searchEmployeeeActivitiesByName',formdata)
     // console.log('Search',result.data[0]);
 
+    if(result.message == 'No Record Found'){
+        employeeActivityParent.innerHTML += `<h2>No Record Found</h2>`
+    }
     for(let i = 0; i<result.data.length; i++){
         let span_class;
 
         if( result.data[i].activity == 'Check-in'){
-            span_class = 'checked-in';
+            span_class = 'check-in';
         }
         else if(result.data[i].activity == 'Break-in'){
             span_class = 'break-in';
@@ -58,7 +66,7 @@ document.getElementById("filter-with-name").addEventListener("input",async(e)=>{
             span_class = 'break-out';
         }
         else{
-            span_class = 'checked-out';
+            span_class = 'check-out';
         }
 
         employeeActivityParent.innerHTML += `
@@ -302,20 +310,51 @@ function showTimePopUp(){
     btn_go.style.cursor = 'pointer';
     btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
 
+/*---------------------------------Employee Actvities Search By Time--------------------------- */
     btn_go.addEventListener('click',   async () => {
+        employeeActivityParent.innerHTML = '';
         const time = document.getElementById("filter-with-time").value;
         // console.log(time);
-        const from_time = time.split('~')[0];
-        const to_time = time.split('~')[1];
-        
-        // console.log(from_time, to_time);
+
+        const from_time = convert(time.split('~')[0]);
+        const to_time = convert(time.split('~')[1].trim());
+        // console.log(to_time);
+        // console.log(from_time);
 
         let formData = new FormData();
         formData.append("from_time",from_time);
         formData.append("to_time",to_time);
 
         const searchemployeeActivitiesByTime = await generalFetchPost('/searchemployeeActivitiesByTime', formData);
-        console.log(searchemployeeActivitiesByTime);
+        // console.log(searchemployeeActivitiesByTime);
+        if(searchemployeeActivitiesByTime.message == 'No Record Found'){
+            employeeActivityParent.innerHTML += `<h2>No Record Found</h2>`
+        }else{
+            for(let i = 0; i<searchemployeeActivitiesByTime.data.length; i++){
+                let span_class;
+                
+                if( searchemployeeActivitiesByTime.data[i].activity == 'Check-in'){
+                    span_class = 'check-in';
+                }
+                else if(searchemployeeActivitiesByTime.data[i].activity == 'Break-in'){
+                    span_class = 'break-in';
+                }
+                else if(searchemployeeActivitiesByTime.data[i].activity == 'Break-out'){
+                    span_class = 'break-out';
+                }
+                else{
+                    span_class = 'check-out';
+                }
+        
+                employeeActivityParent.innerHTML += `
+                 <div class="emp-activity-list-item" id="emp-activity">
+                    <span class="emp-name" id="emp-name">${searchemployeeActivitiesByTime.data[i].name}</span>
+                    <span class=${span_class} id="activity-type">${searchemployeeActivitiesByTime.data[i].activity}</span>
+                    <span class="time" id="time">${searchemployeeActivitiesByTime.data[i].time}</span>
+                </div>`
+            }
+        }
+
         removeTimePopUp();
         
     });
@@ -388,6 +427,23 @@ function showTimePopUp(){
         }
     }
 }
+
+// This function will convert the time in 24 hrs format
+const convert = (time12h) => {
+    const [time, modifier] = time12h.split(' ');
+  
+    let [hours, minutes] = time.split(':');
+  
+    if (hours === '12') {
+      hours = '00';
+    }
+  
+    if (modifier === 'PM') {
+      hours = parseInt(hours, 10) + 12;
+    }
+  
+    return `${hours}:${minutes}`;
+  }
 
 function numberFormat(num){
     if(num.length == 1){
