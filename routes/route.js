@@ -216,7 +216,7 @@ routes.get('/currentAttendanceData',upload.none(),currentAttendance)
 routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
-routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
+routes.post('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
 
 /*---------------------------HR Side to Update the holiday list Every Year--------------------*/
 routes.post('/holidaysAll',updateHolidays)
