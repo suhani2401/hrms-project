@@ -69,16 +69,16 @@ function generateListOfHtml(data) {
         document.getElementById("list-applicant").innerHTML = html;
     } else {
         html += ` <span class="header left-top">
-        Title
+        Title <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
     </span>
     <span class="header">
-        Category
+        Category <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
     </span>
     <span class="header">
-        Amount
+        Ammount <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
     </span>
     <span class="header">
-        Bill Date
+        Bill Date <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
     </span>
     <span class="header right-top">
         Status
