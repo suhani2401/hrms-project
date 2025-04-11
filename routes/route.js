@@ -1,5 +1,5 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
@@ -116,6 +116,7 @@ routes.get('/login',loginPage);
 routes.post('/login-handle',loginuser);
 routes.get('/set-password',setPassword);
 routes.post('/setPass',setPASS);
+routes.get('/forgot-Password',ForgotPassPage)
 
 routes.get("/logOut",logOut)
 
