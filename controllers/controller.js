@@ -486,6 +486,8 @@ async function getFile(req, res) {
 }
 
 async function fetchProfileData(req, res, next) {
+
+  try{
   // let email = req.cookies.userId;
   let user_id = req.cookies.user_id;
   // let user_id=83;
@@ -525,8 +527,10 @@ async function fetchProfileData(req, res, next) {
     social_network,
   });
 }
-
-
+  catch(error){
+    return sendResponse(res, 400, "error in login", error)
+  }
+}
 async function editProfile(req, res) {
   try {
     console.log("inside edit  profile..");
