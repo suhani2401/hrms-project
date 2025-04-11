@@ -105,11 +105,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background-color: var(--l-green);
 }
 
-.emp-list-attendance .absent {
+.emp-list-attendance .forgot {
   background-color: var(--l-orange);
 }
 
-.emp-list-attendance .onleave {
+.emp-list-attendance .leave {
   background-color: var(--red);
 }
 

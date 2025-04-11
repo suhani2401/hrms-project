@@ -92,9 +92,9 @@ input[type="date"]:hover {
     height: 40px;
     padding: 8px;
       font-size: 1.2em;
-    cursor: pointer;
+    cursor: pointer;  
     color: white;
-    border: 1px solid var(--l-green);
+    border: 1px solid var(--green);
   }
 
   .reject {

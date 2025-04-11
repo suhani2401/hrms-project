@@ -31,13 +31,16 @@ exports.show_expenses = async(req,res) => {
     // console.log(result[0].bill_date);
 
     // res.json({result})
+    if(result.length == 0){
+        return sendResponse(res,200,"No Record Found")
+    }
     for(let i = 0; i<result.length;i++){
         result[i].bill_date = (result[i].bill_date) ? result[i].bill_date.toLocaleDateString() : null
     }
     // console.log(result.bill_date);
 
 
-    sendResponse(res,200,"expense data fetched successfully",result)
+    return sendResponse(res,200,"expense data fetched successfully",result)
     }
     catch(error){
         return sendResponse(res,500,"error in fetching expense data",error)

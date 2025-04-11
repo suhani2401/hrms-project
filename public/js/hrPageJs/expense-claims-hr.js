@@ -18,18 +18,19 @@ nav_resignation.classList.remove("active-nav-item");
 // document.addEventListener('DOMContentLoaded', async () => {
 getList();
 async function getList() {
-  let data = await generalFetch("/hr/show_expenses");
-  // console.log("Expense data ",data);
+  let data = await generalFetchNew("/hr/show_expenses");
+  console.log("Expense data ", data);
 
   generateHtmlList(data);
 }
 
 async function generateHtmlList(data) {
-  // console.log("Expesne",data);
+  console.log("Expesne", data);
 
   let html = ``;
-  if (data.length === 0) {
-    html += `<h2>No requests</h2>`;
+  if (data.message == "No Record Found") {
+    html = `<h2>No requests</h2>`;
+    document.getElementById("list-applicant").innerHTML = html;
   } else {
     html += `<span class="header left-top">
         Employee id
@@ -56,7 +57,7 @@ async function generateHtmlList(data) {
         Action
     </span>
 `;
-    data.forEach((expense) => {
+    data.data.forEach((expense) => {
       html += `
         <span class="expenses employee-id">${expense.user_id}</span>
     <span class="expenses employee-name">${expense.fname} ${expense.lname}</span>
@@ -76,81 +77,88 @@ async function generateHtmlList(data) {
     });
     document.getElementById("list-applicant").innerHTML = html;
 
-//     data.forEach((expense) => {
-//       document
-//         .getElementById(`accept_${expense.id}`)
-//         .addEventListener("click", async () => {
-//           let x = await getData("/hr/approve", {
-//             user_id: expense.user_id,
-//             id: expense.id,
-//           });
-//           getList();
-//         });
+    //     data.forEach((expense) => {
+    //       document
+    //         .getElementById(`accept_${expense.id}`)
+    //         .addEventListener("click", async () => {
+    //           let x = await getData("/hr/approve", {
+    //             user_id: expense.user_id,
+    //             id: expense.id,
+    //           });
+    //           getList();
+    //         });
 
-//       document
-//         .getElementById(`reject_${expense.id}`)
-//         .addEventListener("click", async () => {
-//           let x = await getData("/hr/reject", {
-//             user_id: expense.user_id,
-//             id: expense.id,
-//           });
-//           getList();
-//         });
-//     });
-//   }
-// }
+    //       document
+    //         .getElementById(`reject_${expense.id}`)
+    //         .addEventListener("click", async () => {
+    //           let x = await getData("/hr/reject", {
+    //             user_id: expense.user_id,
+    //             id: expense.id,
+    //           });
+    //           getList();
+    //         });
+    //     });
+    //   }
+    // }
 
-        document.getElementById("list-applicant").innerHTML = html;
-        // if (expense.expenseFile) {
-        //     // document.getElementById("dl-label").style.display = "block";
-        //     document.getElementById("dl_link").style.display = "block";
-        //     // document.getElementById("marksheet").value = "";
-        //     document.getElementById("exp").addEventListener("click", () => {
-        //         window.open(expense.expenseFile);
-        //         return false;
-        //     })
-        // } else {
-        //     // document.getElementById("dl-label").style.display = "none";
-        //     // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-        // }
-}
-        data.forEach(expense => {
-            if (expense.expenseFile) {
-                // document.getElementById("dl-label").style.display = "block";
-                document.getElementById("dl_link").style.display = "block";
-                // document.getElementById("marksheet").value = "";
-                document.getElementById(`exp_${expense.id}`).addEventListener("click", (e) => {
-                    e.preventDefault();
-                    console.log(expense.expenseFile);
-                    window.open("/" + expense.expenseFile);
-                    return false;
-                })
-            } else {
-                // document.getElementById("dl-label").style.display = "none";
-                // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-            }
-            document.getElementById(`accept_${expense.id}`).addEventListener("click", async () => {
-           
-                let x = await getData("/hr/approve", { user_id: expense.user_id, id: expense.id });
-                getList();
-            })
-          
-});
+    document.getElementById("list-applicant").innerHTML = html;
+    // if (expense.expenseFile) {
+    //     // document.getElementById("dl-label").style.display = "block";
+    //     document.getElementById("dl_link").style.display = "block";
+    //     // document.getElementById("marksheet").value = "";
+    //     document.getElementById("exp").addEventListener("click", () => {
+    //         window.open(expense.expenseFile);
+    //         return false;
+    //     })
+    // } else {
+    //     // document.getElementById("dl-label").style.display = "none";
+    //     // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+    // }
+    data.data.forEach((expense) => {
+      if (expense.expenseFile) {
+        // document.getElementById("dl-label").style.display = "block";
+        document.getElementById("dl_link").style.display = "block";
+        // document.getElementById("marksheet").value = "";
+        document
+          .getElementById(`exp_${expense.id}`)
+          .addEventListener("click", (e) => {
+            e.preventDefault();
+            console.log(expense.expenseFile);
+            window.open("/" + expense.expenseFile);
+            return false;
+          });
+      } else {
+        // document.getElementById("dl-label").style.display = "none";
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+      }
+      document
+        .getElementById(`accept_${expense.id}`)
+        .addEventListener("click", async () => {
+          let x = await getData("/hr/approve", {
+            user_id: expense.user_id,
+            id: expense.id,
+          });
+          getList();
+        });
+    });
+  }
 }
 /*----------------------------------Expense Filter By Category--------------------------------- */
-document.getElementById('category').addEventListener('change',async()=>{
-    let categoryData = document.getElementById('category').value
-    let formData = new FormData()
-    formData.append('category',categoryData)
-    
-    const expenseFilterByCategory = await generalFetchPost('/hr/search_by_category',formData)
-    console.log("Expense ",expenseFilterByCategory);
+document.getElementById("category").addEventListener("change", async () => {
+  let categoryData = document.getElementById("category").value;
+  let formData = new FormData();
+  formData.append("category", categoryData);
 
-    let html = ``;
-  if (expenseFilterByCategory.message == 'No Record Found') {
+  const expenseFilterByCategory = await generalFetchPost(
+    "/hr/search_by_category",
+    formData
+  );
+  console.log("Expense ", expenseFilterByCategory);
+
+  let html = ``;
+  if (expenseFilterByCategory.message == "No Record Found") {
     html = `<h2>No requests</h2>`;
     document.getElementById("list-applicant").innerHTML = html;
-  
   } else {
     console.log("hooi");
     html += `<span class="header left-top">
@@ -178,7 +186,7 @@ document.getElementById('category').addEventListener('change',async()=>{
         Action
     </span>
 `;
-expenseFilterByCategory.data.forEach((expense) => {
+    expenseFilterByCategory.data.forEach((expense) => {
       html += `
         <span class="expenses employee-id">${expense.user_id}</span>
     <span class="expenses employee-name">${expense.fname} ${expense.lname}</span>
@@ -219,21 +227,24 @@ expenseFilterByCategory.data.forEach((expense) => {
         });
     });
   }
-})
+});
 
 /*----------------------------------Expense Filter By Title--------------------------------- */
-document.getElementById('exp_title').addEventListener('input',async(e)=>{
-    let str = ''
-    str += e.target.value
-    console.log(str);
-    let formData = new FormData()
-    formData.append('expenseTitle',str)
-    
-    const expenseFilterByCategory = await generalFetchPost('/search_by_expname',formData)
-    console.log(expenseFilterByCategory);
+document.getElementById("exp_title").addEventListener("input", async (e) => {
+  let str = "";
+  str += e.target.value;
+  console.log(str);
+  let formData = new FormData();
+  formData.append("expenseTitle", str);
 
-    let html = ``;
-  if (expenseFilterByCategory.message == 'No Record Found') {
+  const expenseFilterByCategory = await generalFetchPost(
+    "/search_by_expname",
+    formData
+  );
+  console.log(expenseFilterByCategory);
+
+  let html = ``;
+  if (expenseFilterByCategory.message == "No Record Found") {
     html = `<h2>No requests</h2>`;
     document.getElementById("list-applicant").innerHTML = html;
   } else {
@@ -262,7 +273,7 @@ document.getElementById('exp_title').addEventListener('input',async(e)=>{
         Action
     </span>
 `;
-expenseFilterByCategory.data.forEach((expense) => {
+    expenseFilterByCategory.data.forEach((expense) => {
       html += `
         <span class="expenses employee-id">${expense.user_id}</span>
     <span class="expenses employee-name">${expense.fname} ${expense.lname}</span>
@@ -303,4 +314,4 @@ expenseFilterByCategory.data.forEach((expense) => {
         });
     });
   }
-})
+});

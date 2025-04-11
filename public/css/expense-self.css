@@ -124,7 +124,7 @@ textarea:focus {
 }
 
 .approved {
-  background-color: var(--l-green);
+  background-color: var(--green);
   border-radius: 20px;
   color: white;
 }
@@ -149,7 +149,7 @@ p {
 
 #expenses-claim-div {
   overflow: auto;
-  height: 70vh;
+  height: 60vh;
   text-align: center;
   align-items: center;
   top: 58%;
