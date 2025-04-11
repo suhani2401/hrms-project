@@ -140,3 +140,10 @@ input[type="date"]:hover {
   input {
     position: relative;
   }
+  .link{
+    text-decoration: underline;
+    cursor: pointer;
+    color: var(--link-color);
+    font-weight: normal;
+    text-decoration-thickness: 1px;
+}

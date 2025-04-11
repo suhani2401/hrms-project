@@ -55,11 +55,11 @@ async function getData(url, data) {
             },
             body: JSON.stringify({ data })
         });
-        if (!response.ok) {
-            throw new Error(`Response Status: ${response.status}`);
-        }
+        // if (!response.ok) {
+        //     throw new Error(`Response Status: ${response.status}`);
+        // }
         const result = await response.json();
-        //console.log(result);
+        console.log(result);
         
         return result;
 
