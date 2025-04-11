@@ -33,9 +33,6 @@
 input:focus {
   border: 3px solid var(--blue);
 }
-input[type="date"]:hover {
-  border: 3px solid var(--blue);
-}
 
 ::placeholder {
   font-size: 1.1em;
@@ -46,21 +43,9 @@ input {
   position: relative;
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator {
-  background: transparent;
-  bottom: 0;
-  color: transparent;
-  cursor: pointer;
-  height: auto;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: auto;
-}
 
 .list-applicant, .employee-list-hr {
-  height:70vh;
+  height:65vh;
   overflow: auto;
   display: grid;
   font-size: 1.2em;

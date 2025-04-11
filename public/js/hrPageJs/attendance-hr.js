@@ -56,10 +56,10 @@ function generateListHtml(data) {
 
         data.checkInResult.forEach(checkedIn => {
             html += `
-        <span class="employee emp-id pre">${checkedIn.emp_id}</span>
-        <span class="employee emp-name pre">${checkedIn.fname}</span>
-        <span class="employee emp-date pre">${checkedIn.checkin_time.substring(0, 10)}</span>
-        <span class="employee emp-time pre">${checkedIn.checkin_time.substring(11, 19)} </span>
+        <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
+        <span class="employee emp-name checkin">${checkedIn.fname}</span>
+        <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(0, 10)}</span>
+        <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(11, 19)} </span>
         `
         });
         // console.log(data.forgetCheckin);
@@ -69,10 +69,10 @@ function generateListHtml(data) {
 
             } else {
                 html += `
-            <span class="employee emp-id abs">${checkedout.emp_id}</span>
-            <span class="employee emp-name abs">${checkedout.fname}</span>
-            <span class="employee emp-date abs">${checkedout.checkout_time.substring(0, 10)}</span>
-            <span class="employee emp-time abs">${checkedout.checkout_time.substring(11, 19)} </span>
+            <span class="employee emp-id forgot">${checkedout.emp_id}</span>
+            <span class="employee emp-name forgot">${checkedout.fname}</span>
+            <span class="employee emp-date forgot">${checkedout.checkout_time.substring(0, 10)}</span>
+            <span class="employee emp-time forgot">${checkedout.checkout_time.substring(11, 19)} </span>
             `
             }
         });
@@ -81,6 +81,7 @@ function generateListHtml(data) {
             if (absent == undefined) {
 
             } else {
+              console.log('fetch', absent);
                 html += `
             <span class="employee emp-id leave">${absent.emp_id}</span>
             <span class="employee emp-name leave">${absent.fname}</span>
@@ -347,13 +348,13 @@ document
         if (checkedout == undefined) {
         } else {
           html += `
-            <span class="employee emp-id onleave">${checkedout.emp_id}</span>
-            <span class="employee emp-name onleave">${checkedout.fname}</span>
-            <span class="employee emp-date onleave">${checkedout.checkout_time.substring(
+            <span class="employee emp-id forgot">${checkedout.emp_id}</span>
+            <span class="employee emp-name forgot">${checkedout.fname}</span>
+            <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
               0,
               10
             )}</span>
-            <span class="employee emp-time onleave">${checkedout.checkout_time.substring(
+            <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
               11,
               19
             )} </span>
@@ -365,13 +366,13 @@ document
         if (absent == undefined) {
         } else {
           html += `
-            <span class="employee emp-id absent">${absent.emp_id}</span>
-            <span class="employee emp-name absent">${absent.fname}</span>
-            <span class="employee emp-date absent">${absent.checkout_time.substring(
+            <span class="employee emp-id leave">${absent.emp_id}</span>
+            <span class="employee emp-name leave">${absent.fname}</span>
+            <span class="employee emp-date leave">${absent.checkout_time.substring(
               0,
               10
             )}</span>
-            <span class="employee emp-time absent">${absent.checkout_time.substring(
+            <span class="employee emp-time leave">${absent.checkout_time.substring(
               11,
               19
             )} </span>
@@ -407,13 +408,13 @@ document
         <span class="header right-top">Time</span>`;
         activityStatus.data.forEach((checkedout) => {
           html += `
-              <span class="employee emp-id onleave">${checkedout.emp_id}</span>
-              <span class="employee emp-name onleave">${checkedout.fname}</span>
-              <span class="employee emp-date onleave">${checkedout.checkout_time.substring(
+              <span class="employee emp-id forgot">${checkedout.emp_id}</span>
+              <span class="employee emp-name forgot">${checkedout.fname}</span>
+              <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
                 0,
                 10
               )}</span>
-              <span class="employee emp-time onleave">${checkedout.checkout_time.substring(
+              <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
                 11,
                 19
               )} </span>
@@ -429,14 +430,15 @@ document
         activityStatus.data.forEach((absent) => {
           if (absent == undefined) {
           } else {
+            console.log('filter',absent);
             html += `
-              <span class="employee emp-id absent">${absent.emp_id}</span>
-              <span class="employee emp-name absent">${absent.fname}</span>
-              <span class="employee emp-date absent">${absent.checkout_time.substring(
+              <span class="employee emp-id leave">${absent.emp_id}</span>
+              <span class="employee emp-name leave">${absent.fname}</span>
+              <span class="employee emp-date leave">${absent.checkout_time.substring(
                 0,
                 10
               )}</span>
-              <span class="employee emp-time absent">${absent.checkout_time.substring(
+              <span class="employee emp-time leave">${absent.checkout_time.substring(
                 11,
                 19
               )} </span>
@@ -491,13 +493,13 @@ document.getElementById("searchByName").addEventListener("input", async (e) => {
       if (checkedout == undefined) {
       } else {
         html += `
-          <span class="employee emp-id onleave">${checkedout.emp_id}</span>
-          <span class="employee emp-name onleave">${checkedout.fname}</span>
-          <span class="employee emp-date onleave">${checkedout.checkout_time.substring(
+          <span class="employee emp-id forgot">${checkedout.emp_id}</span>
+          <span class="employee emp-name forgot">${checkedout.fname}</span>
+          <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
             0,
             10
           )}</span>
-          <span class="employee emp-time onleave">${checkedout.checkout_time.substring(
+          <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
             11,
             19
           )} </span>
@@ -509,13 +511,13 @@ document.getElementById("searchByName").addEventListener("input", async (e) => {
       if (absent == undefined) {
       } else {
         html += `
-          <span class="employee emp-id absent">${absent.emp_id}</span>
-          <span class="employee emp-name absent">${absent.fname}</span>
-          <span class="employee emp-date absent">${absent.checkout_time.substring(
+          <span class="employee emp-id leave">${absent.emp_id}</span>
+          <span class="employee emp-name leave">${absent.fname}</span>
+          <span class="employee emp-date leave">${absent.checkout_time.substring(
             0,
             10
           )}</span>
-          <span class="employee emp-time absent">${absent.checkout_time.substring(
+          <span class="employee emp-time leave">${absent.checkout_time.substring(
             11,
             19
           )} </span>
@@ -570,13 +572,13 @@ document.getElementById("searchBydate").addEventListener("change", async (e) => 
       if (checkedout == undefined) {
       } else {
         html += `
-          <span class="employee emp-id onleave">${checkedout.emp_id}</span>
-          <span class="employee emp-name onleave">${checkedout.fname}</span>
-          <span class="employee emp-date onleave">${checkedout.checkout_time.substring(
+          <span class="employee emp-id forgot">${checkedout.emp_id}</span>
+          <span class="employee emp-name forgot">${checkedout.fname}</span>
+          <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
             0,
             10
           )}</span>
-          <span class="employee emp-time onleave">${checkedout.checkout_time.substring(
+          <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
             11,
             19
           )} </span>
@@ -588,13 +590,13 @@ document.getElementById("searchBydate").addEventListener("change", async (e) => 
       if (absent == undefined) {
       } else {
         html += `
-          <span class="employee emp-id absent">${absent.emp_id}</span>
-          <span class="employee emp-name absent">${absent.fname}</span>
-          <span class="employee emp-date absent">${absent.checkout_time.substring(
+          <span class="employee emp-id leave">${absent.emp_id}</span>
+          <span class="employee emp-name leave">${absent.fname}</span>
+          <span class="employee emp-date leave">${absent.checkout_time.substring(
             0,
             10
           )}</span>
-          <span class="employee emp-time absent">${absent.checkout_time.substring(
+          <span class="employee emp-time leave">${absent.checkout_time.substring(
             11,
             19
           )} </span>
