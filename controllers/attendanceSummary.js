@@ -7,12 +7,12 @@ exports.attendanceSummary = async(req, res) => {
     try{
 
         const userId = parseInt(req.cookies.user_id);
+        const { dateDuration } = req.body.data;
+
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
         const [currentDateResult] = await db.query(currentDateQuery);
         
         const currentTimestamp = currentDateResult[0].todayDate;
-
-        const { dateDuration } = req.body.data;
         
         const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
         const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
@@ -72,7 +72,11 @@ exports.attendanceSummary = async(req, res) => {
         let breakOutData = []
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
             let data;
-            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList){
+            
+            /*match day of check in/out diff with break in/out data make suitable data break in out to compare with check in/out diff
+            also if emp only break in then the diff is null so it goes into else also day not match means 
+            there is no entry of break in out then it also goes in else*/
+            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList && breakInOutDiffResult[j].finalSum !== null){
                 data = {
                     dayList : breakInOutDiffResult[j]?.dayList,
                     finalSum : breakInOutDiffResult[j].finalSum
@@ -83,7 +87,7 @@ exports.attendanceSummary = async(req, res) => {
             else{
                 data = {
                     dayList : checkInOutDiffResult[i].dayList,
-                    finalSum : "0.000"
+                    finalSum : parseFloat(0.000)
                 }
                 breakOutData.push(data)
             }
@@ -283,10 +287,12 @@ exports.attendanceSummary = async(req, res) => {
         const startIndex = (currentPage - 1) * 5;
         const endIndex = (currentPage * 5)
 
+        const totalEntries = result.length;
+
         const currentData = result.slice(startIndex, endIndex)
         console.log("current data", currentData);
 
-        sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages });
+        sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages ,totalEntries });
 
     }
     catch(err) {

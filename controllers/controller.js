@@ -550,7 +550,6 @@ async function editProfile(req, res) {
       pf_number,
       esic_number,
       aadhar_password,
-      permanent_address,
       aadhar_number,
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
@@ -1050,21 +1049,23 @@ async function removeFile(req, res) {
   try {
     // /home/hiren/HRMS_3Apr/public/uploads/userundefined_aadhar_file_Fri Apr 04 2025 10:38:29 GMT+0530 (India Standard Time).pdf
 
-    // let user_id = req.cookies.user_id;
-    let user_id = 6;
+    let user_id = req.cookies.user_id;
+    // let user_id = 6;
 
-    let file_name = req.query.doc_name;
-    console.log("file: ", file_name);
+    // console.log(req.body);
+
+    let file_name = req.body.data.doc_name;
+    // console.log("file: ", file_name);
     let get_doc_name_sql = `SELECT ${file_name} FROM employee_documents WHERE user_id = ${user_id}`;
-    console.log(get_doc_name_sql);
+    // console.log(get_doc_name_sql);
 
     const [doc_name] = await db.query(get_doc_name_sql);
-    console.log("document name: ", doc_name[0]);
+    // console.log("document name: ", doc_name[0]);
 
     // -----------------------------------------------------------------
     var join = require("path").join;
     let userObj = doc_name[0];
-    console.log(userObj);
+    // console.log(userObj);
 
     let dbkeys = [
       "driving_license_file",
@@ -1097,7 +1098,7 @@ async function removeFile(req, res) {
 
 
 
-    let delete_sql = `UPDATE employee_documents SET ${file_name} = "" WHERE user_id = ${user_id}`;
+    let delete_sql = `UPDATE employee_documents SET ${file_name} = "-" WHERE user_id = ${user_id}`;
     const [result] = await db.query(delete_sql);
     console.log(`file deleted from data base`);
     sendResponse(res, 200, "file deleted from data base");
@@ -1170,14 +1171,14 @@ async function getAttendance(req, res) {
             WHERE DATE(employee_checkin.checkin_time) = Date(now()); `;
 
   let [checkInResult, index1] = await db.query(sql1);
-  console.log("checkin:  ", checkInResult);
+  // console.log("checkin:  ", checkInResult);
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
   let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
 
   let [Rsql21, index21] = await db.query(sql21);
-  console.log("leaveResult:  ", Rsql21);
+  // console.log("leaveResult:  ", Rsql21);
 
   var leave_arr = [];
 
@@ -1188,15 +1189,15 @@ async function getAttendance(req, res) {
                 WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
 
     let [Rsql22, index22] = await db.query(sql22);
-    console.log("leaveResult of 22 :  ", Rsql22[0]);
+    // console.log("leaveResult of 22 :  ", Rsql22[0]);
     leave_arr.push(Rsql22[0]);
   }
 
-  console.log("this is final leave array: ", leave_arr);
+  // console.log("this is final leave array: ", leave_arr);
 
   let sql = `select * from employee_bd where is_employee='1'`;
   let [bdResult, index] = await db.query(sql);
-  console.log(" this is my result: ", bdResult);
+  // console.log(" this is my result: ", bdResult);
 
   let forgetCheckin = [];
   for (i = 0; i < bdResult.length; i++) {
@@ -1217,12 +1218,12 @@ async function getAttendance(req, res) {
       // yesterday
 
       let [rsql33, index33] = await db.query(sql33);
-      console.log("forgetCheckin  ------ :  ", rsql33[0]);
+      // console.log("forgetCheckin  ------ :  ", rsql33[0]);
       forgetCheckin.push(rsql33[0]);
     }
   }
 
-  console.log("final forget checkin result array: ", forgetCheckin);
+  // console.log("final forget checkin result array: ", forgetCheckin);
 
   return sendResponse(res, 200, "data fetched", {
     checkInResult,

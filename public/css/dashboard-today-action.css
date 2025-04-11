@@ -93,8 +93,6 @@
 }
 .dashboard-main .dashboard-box.today-action .less-than-nine-hour-working {
     width: 100%;
-
-    /* margin: auto; */
     text-align: center;
     background-color: var(--l-red);
     padding: 3px;
@@ -121,7 +119,7 @@
 }
 
 .dashboard-main .dashboard-box.attendance .inner-attendance span.white-font.check-out-time{
-    background-color: var(--red);
+    background-color: var(--d-red);
 }
 
 .dashboard-main .dashboard-box.attendance .inner-attendance span.white-font.break-in-time{
