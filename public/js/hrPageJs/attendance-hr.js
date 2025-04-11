@@ -23,20 +23,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     await getCommentList();
 })
 
-document.addEventListener("DOMContentLoaded", async () => {
-  for (let i = 1; i < 5; i++) {
-    document.getElementById(`edit-btn-${i}`).addEventListener("click", () => {
-      document.getElementById("dashboard-main").classList.toggle("blured");
-      document.getElementById("editForm").style.display = "block";
-      // document.getElementById("scheduleForm").style.opacity = 1;
-    });
-  }
-  document.getElementById("cancel").addEventListener("click", () => {
-    document.getElementById("editForm").style.display = "none";
-    document.getElementById("dashboard-main").classList.toggle("blured");
-  });
-  await getList();
-});
+// document.addEventListener("DOMContentLoaded", async () => {
+//   // for (let i = 1; i < 5; i++) {
+//   //   document.getElementById(`edit-btn-${i}`).addEventListener("click", () => {
+//   //     document.getElementById("dashboard-main").classList.toggle("blured");
+//   //     document.getElementById("editForm").style.display = "block";
+//   //     // document.getElementById("scheduleForm").style.opacity = 1;
+//   //   });
+//   // }
+//   // document.getElementById("cancel").addEventListener("click", () => {
+//   //   document.getElementById("editForm").style.display = "none";
+//   //   document.getElementById("dashboard-main").classList.toggle("blured");
+//   // });
+//   await getList();
+// });
 
 async function getList() {
   let data = await generalFetch("/getAttendance");
@@ -379,7 +379,11 @@ document
         }
       });
     } else if (activityStatus.message == "Attendance Filter By Check in done") {
-        activityStatus.data.forEach((checkedIn) => {
+      html += ` <span class="header left-top">Employee id</span>
+      <span class="header">Employee Name</span>
+      <span class="header">Date</span>
+      <span class="header right-top">Time</span>`;  
+      activityStatus.data.forEach((checkedIn) => {
           console.log(checkedIn);
           html += `
           <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
@@ -397,6 +401,10 @@ document
       } else if (
         activityStatus.message == "Attendance Filter By Check out done"
       ) {
+        html += ` <span class="header left-top">Employee id</span>
+        <span class="header">Employee Name</span>
+        <span class="header">Date</span>
+        <span class="header right-top">Time</span>`;
         activityStatus.data.forEach((checkedout) => {
           html += `
               <span class="employee emp-id onleave">${checkedout.emp_id}</span>
@@ -414,6 +422,10 @@ document
       } else if (
         activityStatus.message == "Attendance Filter By Forget Check in done"
       ) {
+        html += ` <span class="header left-top">Employee id</span>
+        <span class="header">Employee Name</span>
+        <span class="header">Date</span>
+        <span class="header right-top">Time</span>`;
         activityStatus.data.forEach((absent) => {
           if (absent == undefined) {
           } else {
