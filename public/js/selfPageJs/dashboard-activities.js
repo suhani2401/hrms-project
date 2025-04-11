@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 let span_class;
     
                 if( activitiesData[i].activity == 'Check-in'){
-                    span_class = 'check]-in';
+                    span_class = 'check-in';
                 }
                 else if(activitiesData[i].activity == 'Break-in'){
                     span_class = 'break-in';
