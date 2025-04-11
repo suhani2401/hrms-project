@@ -1,4 +1,5 @@
 const db = require("../config/db");
+const { getISTTime } = require("../helper/getISTTime");
 const { sendResponse } = require("../helper/sendResponse");
 
 
@@ -6,8 +7,8 @@ exports.attendance = async(req, res) => {
 
     try{
 
-        const userId = parseInt(req.cookies.user_id);
- 
+        //const userId = parseInt(req.cookies.user_id);
+        const userId = req.userId;
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
         const [currentDateResult] = await db.query(currentDateQuery);
         
@@ -156,15 +157,6 @@ exports.attendance = async(req, res) => {
             }
 
             attendanceCount++;
-
-            const checkIn = String(checkInOutDiffResult[i].checkInTime)
-            const checkInArray = checkIn.split(' ');
-            const hour = checkInArray[4].slice(0,2);
-            const minute = checkInArray[4].slice(3,5);
-            
-            if(hour >= 10 && minute > 30){
-                lateCount++;
-            }
         }
 
         let workedMinutes = 0;
@@ -172,6 +164,23 @@ exports.attendance = async(req, res) => {
         let previousDayWorkedMinutes = 0;
         let checkInOutDiffLength = Object.keys(checkInOutDiff).length;
         for(let i=0; i<checkInOutDiffLength; i++ ){
+
+            //late count of employee
+            const checkIn = String(checkInOutDiff[i].checkInTimestamp)
+            const checkInArray = checkIn.split(' ');
+            const hours = checkInArray[4].slice(0,2);
+            const minute = checkInArray[4].slice(3,5);
+            
+            if(hours >= 10 ){
+                if(hours == 10){
+                    if(minute > 30){
+                        lateCount++;
+                    }
+                }
+                else{
+                    lateCount++;
+                }
+            }
 
             //total break time day vise
             let minuteDiff;

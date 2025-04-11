@@ -11,6 +11,13 @@ document.addEventListener("DOMContentLoaded", () => {
             console.log(data.data[0].emp_id);
             console.log(data.data[0].emp_id.indexOf('Hr'));
             
+            if(data.data.success == true){
+                window.location.href = "/emp/dashboard";
+            }
+            else{
+                showMsg(title=null,data.message)
+            }
+
             if(data.data[0].emp_id.indexOf('Hr') != -1 || data.data[0].emp_id.indexOf('Hr') != -1){
                 window.location.href = "/manager/dashboard"
             }else{
@@ -18,6 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             // }
+            // const response = await generalFetchPost(`/validateLogin`, formdata)
+
 
 
 
