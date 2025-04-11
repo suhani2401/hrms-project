@@ -327,3 +327,12 @@ document.getElementById("submit").addEventListener("click", async (e) => {
 
 
 });
+
+
+const btn_go_back = document.querySelector('.btn-go-back');
+btn_go_back.addEventListener('click', function(){
+    // div_view_all_holidays.style.display = 'none';
+    // dashboard_more_1.style.display = 'flex';
+
+    location.href = "/emp/profile"
+});

@@ -51,7 +51,9 @@ exports.getHolidays = async (req, res) => {
     let offset = page - (1 % totalHoliday);
 
     let [holidayAllResult] = await conn.query(sql, [offset]);
-    let formattedDate = convertDateFormat(holidayAllResult[0].FormattedDate);
+
+    console.log(holidayAllResult);
+    let formattedDate = convertDateFormat(holidayAllResult[0].FormattedDate); 
     return sendResponse(res, 200, "All public holidays get successfully", {
       holidayAllResult,
       formattedDate,
@@ -97,6 +99,22 @@ exports.deleteHolidays = async (req, res) => {
     return sendResponse(res, 500, "Failed To Delete Holiday", error);
   }
 };
+
+
+exports.viewHolidays = async (req,res) => {
+  try{
+  const query1 = `select id, holiday,DATE_FORMAT(date, '%d/%m/%Y') AS FormattedDate, holiday_image from holidays where is_deleted = false`
+  const [holidayResult]= await conn.query(query1)
+
+  sendResponse(res,200,"holidays fetched successfully",holidayResult)
+  }
+  catch(error){
+    console.log(error);
+    sendResponse(res,500,"error in fetching holiday data",error);
+
+  }
+  
+}
 
 function convertDateFormat(date) {
   const temp_arr = date.split("/");
