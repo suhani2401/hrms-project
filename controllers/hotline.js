@@ -101,12 +101,7 @@ exports.hotline2 = async(req, res) => {
         // const array1 = [];
 
         OnlineData.forEach(item => {
-            console.log(item);
-            if(array5.includes(item.user_id)){
-                console.log('heloooooooooooooo');
-                const query23 = `update employee_leaves set status = "rejected" where user_id = ${item.user_id} and date(leave_date) = curdate()`
-                con.query(query23)
-            }
+           
                 array1.push(item.user_id);
             })
             // console.log(array1);
@@ -121,11 +116,7 @@ exports.hotline2 = async(req, res) => {
         // const array1 = [];
         
         OnlineData.forEach(item => {
-            if(array5.includes(item)){
-                // const query23 = `delete from employee_leaves where user_id = ${item} and date(leave_date) = curdate()`
-                const query23 = `update employee_leaves set status = "rejected" where user_id = ${item} and date(leave_date) = curdate()`
-                con.query(query23)
-            }
+          
                 array1.push(item.user_id);
             })
             // console.log(array1);
