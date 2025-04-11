@@ -9,10 +9,8 @@ exports.checkOutTime = async (req,res) => {
 
         //const userId = parseInt(req.cookies.user_id);
         const userId = req.userId;
-        console.log("user id",userId);
         //if user forgot to checkout
         const checkOutTime = req.body.data;
-
 
         const empAlreadyCheckOutQuery = `SELECT checkout_time AS checkedOut FROM employee_checkin
                                         WHERE user_id = ${userId} AND DATE(checkout_time) = curdate();`
@@ -35,7 +33,6 @@ exports.checkOutTime = async (req,res) => {
                                     limit 1`
 
             const [checkOutIdResult] = await db.query(checkOutIdQuery);
-            console.log("late check out here",checkOutIdResult);
 
             const checkOutId = checkOutIdResult[0]?.id;
             
@@ -48,34 +45,55 @@ exports.checkOutTime = async (req,res) => {
             }
             else{
                 //if user forgot to check out
-                const checkInTime = getISTTime(checkOutIdResult[0].checkIn).split(' ')[0];
+                const checkInTimeArray = getISTTime(checkOutIdResult[0].checkIn).split(' ');
+                const checkInDate = checkInTimeArray[0];
+                const checkInTime = checkInTimeArray[1].split(':');
+                const checkInHour = parseInt(checkInTime[0]);
+                const checkInMinute = parseInt(checkInTime[1]);
 
                 const splitCheckOutTime = checkOutTime.split(' ');
                 const splitTime = splitCheckOutTime[0].split(':');
 
                 const meridiem = splitCheckOutTime[1];
                 const meridiemInLower = meridiem.toLowerCase();
-                let hour = parseInt(splitTime[0]);
-                let minute = parseInt(splitTime[1]);
+                let checkOutHour = parseInt(splitTime[0]);
+                let checkOutMinute = parseInt(splitTime[1]);
 
-                if(minute < 10) {
-                    minute = '0' + minute;
+                if(checkOutMinute < 10) {
+                    checkOutMinute = '0' + checkOutMinute;
                 }
                 let checkOutTimeStamp;
                 if(meridiemInLower == 'am'){
-                    if(hour < 10){
-                        hour = '0' + hour;
+                    if(checkOutHour < 10){
+                        checkOutHour = '0' + checkOutHour;
                     }
-                    checkOutTimeStamp = checkInTime + ' ' + hour +':'+ minute +':' + '00';
+                    checkOutTimeStamp = checkInDate + ' ' + checkOutHour +':'+ checkOutMinute +':' + '00';
                 }
                 else{
-                    hour = hour + 12;
-                    checkOutTimeStamp = checkInTime + ' ' + hour +':'+ minute + ':' + '00';
+                    checkOutHour = checkOutHour + 12;
+                    checkOutTimeStamp = checkInDate + ' ' + checkOutHour +':'+ checkOutMinute + ':' + '00';
+                }
+
+                let invalidTime = false;
+                if(parseInt(checkOutHour) <= checkInHour){
+                    if(checkOutHour == checkInHour){
+                        if(parseInt(checkOutMinute) < checkInMinute){
+                            invalidTime = true;
+                        }
+                    }
+                    else{
+                        invalidTime = true;
+                    }
                 }
 
                 checkOutQuery = `UPDATE employee_checkin 
-                                SET checkout_time = '${checkOutTimeStamp}'
-                                WHERE user_id = ${userId} AND id = ${checkOutId}`
+                                    SET checkout_time = '${checkOutTimeStamp}'
+                                    WHERE user_id = ${userId} AND id = ${checkOutId}`
+
+                if(invalidTime == true){
+                    //sendResponse(res,400,"Check-out Time Not Valid!")
+                    checkOutQuery = ' '
+                }
             }
 
             const [checkOutResult] = await db.query(checkOutQuery);

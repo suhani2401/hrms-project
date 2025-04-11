@@ -167,6 +167,10 @@ async function addComment() {
 async function checkIn() {
     
     let result = await generalFetch(`/check-in`);
+    if(result == false){
+        showMsg(title=null, 'Something Went Wrong!');
+    }
+
     loadCurrentEmpAttendace();
     document.querySelector('.btn-check-in').style.background = 'var(--l-green)'
     document.querySelector('.btn-check-in').style.pointerEvents = 'none'
@@ -188,6 +192,10 @@ async function  checkOut() {
     const data = await is_confirm('Do you want to check-out?')
     if(data == true){
         let result = await generalFetchPost('/check-out');
+        if(result == false){
+            showMsg(title=null, 'Something Went Wrong!');
+        }
+
         loadCurrentEmpAttendace();
         document.querySelector('.btn-check-out').style.background = 'var(--red)'
         document.querySelector('.btn-check-out').style.pointerEvents = 'none'
@@ -196,7 +204,7 @@ async function  checkOut() {
         document.querySelector('.btn-break-in').style.background = 'var(--l-blue)';
         document.querySelector('.btn-break-in').style.pointerEvents = 'none'
         document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
-        document.querySelector('.btn-break-out').style.pointerEvents = 'none'
+        document.querySelector('.btn-break-out').style.pointerEvents = 'none';
         console.log("check out time inserted");
     }
 }
@@ -206,6 +214,10 @@ async function breakIn() {
     const data = await is_confirm('Do you want to break-in?')
     if(data == true){
         let result = await generalFetch('/break-in')
+        if(result == false){
+            showMsg(title=null, 'Something Went Wrong!');
+        }
+
         loadCurrentEmpAttendace();
         document.querySelector('.btn-break-in').style.background = 'var(--l-blue)'
         document.querySelector('.btn-break-in').style.pointerEvents = 'none'
@@ -221,6 +233,10 @@ async function breakOut() {
     const data = await is_confirm('Do you want to break-out?')
     if(data == true){
         let result = await generalFetch('/break-out')
+        if(result == false){
+            showMsg(title=null, 'Something Went Wrong!');
+        }
+        
         loadCurrentEmpAttendace();
         document.querySelector('.btn-break-out').style.background = 'var(--l-blue)'
         document.querySelector('.btn-break-out').style.pointerEvents = 'none'
