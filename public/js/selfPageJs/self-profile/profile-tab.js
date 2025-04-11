@@ -181,9 +181,13 @@ document.querySelector('.span-edit-profile').addEventListener('click', function(
     window.location.href = './edit-profile';
     
 });
-if(photo.profile_pic){
+
+if(photo.profile_pic != '-'){
     document.getElementById("profile_pic").setAttribute("src",photo.profile_pic.substring(6))
-}   
+}
+else{
+    document.getElementById("profile_pic").style.backgroundColor = 'white';
+}
 
 document.getElementById("resign").addEventListener("click",async()=>{
    const data  = await generalFetch('/getInfoResignation');
@@ -305,37 +309,37 @@ function generateDocuments(data){
 
     <div class="div-inner-block">
         <span class="title">Driving License: </span> 
-        <span class="value span-driving-license link"  id="dl-span">        <div id="dl_link">  <a  class="link" id="dl_pdf">MyPDF</a></div>
+        <span class="value span-driving-license link"  id="dl-span">        <div id="dl_link">  <a  class="link" id="dl_pdf">View PDF</a></div>
 </span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">PAN ID: </span>
-        <span class="value span-pan-id link"  id="pan-span">          <div id="pan_link">  <a  class="link" id="pan_pdf">MyPDF</a></div>
+        <span class="value span-pan-id link"  id="pan-span">          <div id="pan_link">  <a  class="link" id="pan_pdf">View PDF</a></div>
 </span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">Aadhar ID: </span>
-        <span class="value span-aadhar-id link" id="aadhar-span">        <div id="aadhar_link">  <a  class="link" id="aadhar_pdf">MyPDF</a></div>
+        <span class="value span-aadhar-id link" id="aadhar-span">        <div id="aadhar_link">  <a  class="link" id="aadhar_pdf">View PDF</a></div>
 </span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">Voter ID: </span>
-        <span class="value span-voter-id link"  id="voter-span">        <div id="voter_link">  <a  class="link" id="voter_pdf">MyPDF</a></div>
+        <span class="value span-voter-id link"  id="voter-span">        <div id="voter_link">  <a  class="link" id="voter_pdf">View PDF</a></div>
 </span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">School Leaving Certificate: </span>
-        <span class="value span-school-leaving-certi link"  id="leaving-span">        <div id="leaving_link">  <a  class="link" id="leaving_pdf">MyPDF</a></div>
+        <span class="value span-school-leaving-certi link"  id="leaving-span">        <div id="leaving_link">  <a  class="link" id="leaving_pdf">View PDF</a></div>
 </span>
     </div>
 
     <div class="div-inner-block">
         <span class="title">Marksheet: </span>
-        <span class="value span-marksheet link" id="marksheet-span">         <div id="marksheet_link">  <a  class="link" id="marksheet_pdf">MyPDF</a></div>
+        <span class="value span-marksheet link" id="marksheet-span">         <div id="marksheet_link">  <a  class="link" id="marksheet_pdf">View PDF</a></div>
 </span>
     </div>
     `
@@ -395,14 +399,14 @@ function generateDocuments(data){
     }
 
 
-    if (data.voter_file === "-" || !data.voter_file) {
+    if (data.voter_id_file === "-" || !data.voter_id_file) {
         document.getElementById("voter_link").style.display = "none";
         document.getElementById("voter-span").innerHTML = "-";
         document.getElementById("voter-span").classList.toggle("link")
     } else {
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("voter_pdf").addEventListener("click", () => {
-            window.open(data.voter_file.substring(6));
+            window.open(data.voter_id_file.substring(6));
             return false;
         })
     }

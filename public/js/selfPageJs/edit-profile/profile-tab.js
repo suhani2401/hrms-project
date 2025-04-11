@@ -8,6 +8,10 @@ const tab_contact_info = document.getElementById('tab-contact-info');
 const tab_documents = document.getElementById('tab-documents');
 const tab_social_network = document.getElementById('tab-social-network');
 
+const btn_next_basic_info = document.querySelector('.btn-next-basic-info');
+const btn_contact_basic_info = document.querySelector('.btn-next-contact-info');
+const btn_documents = document.querySelector('.btn-next-documents');
+
 activateTab(tab_basic_info);
 
 function activateTab(tab) {
@@ -61,25 +65,40 @@ tab_basic_info.addEventListener('click', function () {
     activateTab(tab_basic_info);
 });
 
+btn_next_basic_info.addEventListener('click', function () {
+    activateTab(tab_contact_info);
+});
+
 tab_contact_info.addEventListener('click', function () {
     activateTab(tab_contact_info);
+});
+
+btn_contact_basic_info.addEventListener('click', function () {
+    activateTab(tab_documents);
 });
 
 tab_documents.addEventListener('click', function () {
     activateTab(tab_documents);
 });
 
+btn_documents.addEventListener('click', function () {
+    activateTab(tab_social_network);
+});
+
 tab_social_network.addEventListener('click', function () {
     activateTab(tab_social_network);
 });
 
-getProfileData()
+getProfileData();
 async function getProfileData() {
     const data = await generalFetch("/fetchProfileData");
     console.log(data);
 
-    if (data.document[0].profile_pic) {
+    if (data.document[0].profile_pic != '-') {
         document.getElementById('show-img').src = data.document[0].profile_pic.substring(6)
+    }
+    else{
+        show_img.src = "../../../assets/user_icon.png";
     }
 
     document.getElementById('fname').value = data.basic_info[0].fname
@@ -117,12 +136,47 @@ async function getProfileData() {
     document.getElementById("aadhar_number").value = data.document[0].aadhar_number;
     document.getElementById("voterid_number").value = data.document[0].voterid_number;
 
+
+    const btn_remove_driving_license = document.querySelector('.btn-remove-driving-license');
+    const btn_remove_pan = document.querySelector('.btn-remove-pan');
+    const btn_remove_aadhar = document.querySelector('.btn-remove-aadhar');
+    const btn_remove_voter_id = document.querySelector('.btn-remove-voter-id');
+    const btn_remove_school_lc = document.querySelector('.btn-remove-school-lc');
+    const btn_remove_marksheet = document.querySelector('.btn-remove-marksheet');
+
+    btn_remove_driving_license.addEventListener('click', function(){
+        removeFile('driving_license_file');
+    });
+
+    btn_remove_pan.addEventListener('click', function(){
+        removeFile('pan_file');
+    });
+
+    btn_remove_aadhar.addEventListener('click', function(){
+        removeFile('aadhar_file');
+    });
+
+    btn_remove_voter_id.addEventListener('click', function(){
+        removeFile('voter_id_file');
+    });
+
+    btn_remove_school_lc.addEventListener('click', function(){
+        removeFile('school_leaving_file');
+    });
+
+    btn_remove_marksheet.addEventListener('click', function(){
+        removeFile('marksheet_file');
+    });
+
+
     if (data.document[0].marksheet_file === "-" || !data.document[0].marksheet_file) {
         document.getElementById("marksheet-label").style.display = "block";
         document.getElementById("marksheet_link").style.display = "none";
+        btn_remove_marksheet.style.display = "none";
         // document.getElementById("marksheet").value = "";
     } else {
         document.getElementById("marksheet-label").style.display = "none";
+        btn_remove_marksheet.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("marksheet_pdf").addEventListener("click", () => {
             window.open(data.document[0].marksheet_file.substring(6));
@@ -135,9 +189,11 @@ async function getProfileData() {
     if (data.document[0].driving_license_file === "-" || !data.document[0].driving_license_file) {
         document.getElementById("dl-label").style.display = "block";
         document.getElementById("dl_link").style.display = "none";
+        btn_remove_driving_license.style.display = "none";
         // document.getElementById("marksheet").value = "";
     } else {
         document.getElementById("dl-label").style.display = "none";
+        btn_remove_driving_license.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("dl_pdf").addEventListener("click", () => {
             window.open(data.document[0].driving_license_file.substring(6));
@@ -149,9 +205,11 @@ async function getProfileData() {
     if (data.document[0].pan_file === "-" || !data.document[0].pan_file) {
         document.getElementById("pan-label").style.display = "block";
         document.getElementById("pan_link").style.display = "none";
+        btn_remove_pan.style.display = "none";
         // document.getElementById("marksheet").value = "";
     } else {
         document.getElementById("pan-label").style.display = "none";
+        btn_remove_pan.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("pan_pdf").addEventListener("click", () => {
             window.open(data.document[0].pan_file.substring(6));
@@ -162,9 +220,11 @@ async function getProfileData() {
     if (data.document[0].aadhar_file === "-" || !data.document[0].aadhar_file) {
         document.getElementById("aadhar-label").style.display = "block";
         document.getElementById("aadhar_link").style.display = "none";
+        btn_remove_aadhar.style.display = "none";
         // document.getElementById("marksheet").value = "";
     } else {
         document.getElementById("aadhar-label").style.display = "none";
+        btn_remove_aadhar.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("aadhar_pdf").addEventListener("click", () => {
             window.open(data.document[0].pan_file.substring(6));
@@ -177,9 +237,11 @@ async function getProfileData() {
     if (data.document[0].voter_id_file === "-" || !data.document[0].voter_id_file) {
         document.getElementById("voter-label").style.display = "block";
         document.getElementById("voter_link").style.display = "none";
+        btn_remove_voter_id.style.display = "none";
         // document.getElementById("marksheet").value = "";
     } else {
         document.getElementById("voter-label").style.display = "none";
+        btn_remove_voter_id.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("voter_pdf").addEventListener("click", () => {
             window.open(data.document[0].voter_id_file.substring(6));
@@ -190,9 +252,11 @@ async function getProfileData() {
     if (data.document[0].school_leaving_file === "-" || !data.document[0].school_leaving_file) {
         document.getElementById("leaving-label").style.display = "block";
         document.getElementById("leaving_link").style.display = "none";
+        btn_remove_school_lc.style.display = "none";
         // document.getElementById("marksheet").value = "";
     } else {
         document.getElementById("leaving-label").style.display = "none";
+        btn_remove_school_lc.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("leaving_pdf").addEventListener("click", () => {
             window.open(data.document[0].school_leaving_file.substring(6));
@@ -205,6 +269,15 @@ async function getProfileData() {
     document.getElementById("facebook_username").value = data.social_network[0].facebook_username;
     document.getElementById("twitter_username").value = data.social_network[0].twitter_username;
     document.getElementById("linkedin_username").value = data.social_network[0].linkedin_username;
+}
+
+async function removeFile(doc_name){
+    const result = await getData('/removeFile', {
+        doc_name
+    });
+
+    await getProfileData();
+
 }
 
 let dl = document.getElementById("dl");
@@ -310,4 +383,13 @@ document.getElementById("submit").addEventListener("click", async (e) => {
     location.href = "/emp/profile"
 
 
+});
+
+
+const btn_go_back = document.querySelector('.btn-go-back');
+btn_go_back.addEventListener('click', function(){
+    // div_view_all_holidays.style.display = 'none';
+    // dashboard_more_1.style.display = 'flex';
+
+    location.href = "/emp/profile"
 });

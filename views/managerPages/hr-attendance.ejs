@@ -1,61 +1,36 @@
 <div class="attendance-hr-main-listing">
     <div class="search-input">
-        <input type="text" name="search" id="searchbox" placeholder="search">
-        <select name="chekin-status" id="chekin-status">
-            <option value="chekin">Chek in</option>
-            <option value="chekout">chek out</option>
-            <option value="breakin">Break in </option>
-            <option value="breakout">Break out</option>
+        <input type="text" name="searchByName" id="searchByName" placeholder="search">
+        <select name="checkin-status" id="checkin-status">
+            <option value="all">All</option>
+            <option value="checkin">Check in</option>
+            <option value="leave">On leave</option>
+            <option value="other">other</option>
         </select>
         <input type="date" name="searchBydate" id="searchBydate" placeholder="DD/MM/YYYY">
     </div>
 
     <div class="emp-list-attendance" id="emp-list-attendance">
-       
 
-
-        
     </div>
 </div>
 
 <div class="attendance-hr-edit-action" id="dashboard-main">
     <div class="search-input-edit">
-        <input type="text" name="search" id="searchbox" placeholder="search">
+        <input type="text" name="searchEditAction" id="searchEditAction" placeholder="search">
     </div>
 
-    <div class="emp-list-attendance-edit">
-        <span class="header left-top">Employee id</span>
-        <span class="header">Employee Name</span>
-        <span class="header">Comments</span>
-        <span class="header right-top">Edit</span>
-
-        <span class="employee emp-id ">1</span>
-        <span class="employee emp-name ">Akshay</span>
-        <span class="employee emp-comment ">Comment</span>
-        <span class="employee emp-edit "><button class="edit-btn" id="edit-btn-1">Edit</button></span>
-
-        <span class="employee emp-id ">2</span>
-        <span class="employee emp-name ">Akshay</span>
-        <span class="employee emp-comment ">Comment</span>
-        <span class="employee emp-edit "><button class="edit-btn" id="edit-btn-2">Edit</button></span>
-
-        <span class="employee emp-id ">3</span>
-        <span class="employee emp-name ">Akshay</span>
-        <span class="employee emp-comment ">Comment</span>
-        <span class="employee emp-edit "><button class="edit-btn" id="edit-btn-3">Edit</button></span>
-
-        <span class="employee emp-id ">4</span>
-        <span class="employee emp-name ">Akshay</span>
-        <span class="employee emp-comment ">Comment</span>
-        <span class="employee emp-edit "><button class="edit-btn" id="edit-btn-4">Edit</button></span>
+    <div class="emp-list-attendance-edit" id="emp-list-attendance-edit">
+    
+    
     </div>
 
     <div class="edit-form-hr" id="editForm">
-        <h2>Edit Time</h2>
+        <!-- <h2>Edit Time</h2>
         <form id="edit-form-hr-time">
             <div class="lable-input first-row">
                 <label for="emp_id">Employee Id</label>
-                <input type="text" name="emp_id" id="emp_id" readonly value="25DEV058">
+                <input type="text" name="emp_id" id="emp_id" readonly >
             
 
                 <label for="emp_name">Employee Name</label>
@@ -92,6 +67,11 @@
         <div class=" lable-input btns" >
             <button type="button" name="edit" id="edit">Edit</button>
             <button type="button" name="cancel" id="cancel">Cancel</button>
-        </div>
+        </div> -->
     </div>
+    <!-- <div id="data-for-comment-solve">
+        <div id="comment-div">
+            
+        </div>
+    </div> -->
 </div>

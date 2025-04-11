@@ -40,25 +40,25 @@ function happyBirthday(name){
     span_emp_name.style.width = '100%';
     span_emp_name.style.textAlign = 'center';
 
-    const span_happy_emoji = document.createElement('span');
-    span_happy_emoji.innerHTML = '<i class="fa-solid fa-face-smile"></i>';
-    span_happy_emoji.style.color = 'var(--green)';
-    span_happy_emoji.style.fontSize = '2.3em';
-    span_happy_emoji.style.position = 'absolute';
-    span_happy_emoji.style.bottom = '7px';
-    span_happy_emoji.style.right = '10px';
-    span_happy_emoji.style.cursor = 'pointer';
+    // const span_happy_emoji = document.createElement('span');
+    // span_happy_emoji.innerHTML = '<i class="fa-solid fa-face-smile"></i>';
+    // span_happy_emoji.style.color = 'var(--green)';
+    // span_happy_emoji.style.fontSize = '2.3em';
+    // span_happy_emoji.style.position = 'absolute';
+    // span_happy_emoji.style.bottom = '7px';
+    // span_happy_emoji.style.right = '10px';
+    // span_happy_emoji.style.cursor = 'pointer';
 
-    span_happy_emoji.addEventListener('click', closeBirthdayPopup);
+    bg.addEventListener('click', closeBirthdayPopup);
 
     div_birthday_popup.appendChild(img);
     div_birthday_popup.appendChild(span_emp_name);
-    div_birthday_popup.appendChild(span_happy_emoji);
+    // div_birthday_popup.appendChild(span_happy_emoji);
 
     document.body.appendChild(div_birthday_popup);
     document.body.appendChild(bg);
 
-    document.querySelectorAll('body > *:not(.happy-birthday-popup)').forEach(elem=>{
+    document.querySelectorAll('body > *:not(.happy-birthday-popup, .birthday-bg)').forEach(elem=>{
         elem.style.filter = 'blur(5px)';
         elem.style.userSelect = 'none';
         elem.style.pointerEvents = 'none';

@@ -1,5 +1,3 @@
-// const { json } = require("body-parser");
-
 let employeeActivityParent = document.getElementById('emp-activity-list')
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -32,25 +30,46 @@ document.addEventListener("DOMContentLoaded", () => {
     })
 })
 
-let searchData = document.getElementById('filter-with-name').value
-console.log("hiii");
-document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById('filter-with-name').addEventListener('input',async(e)=>{
 
-        let formdata = new FormData();
-        console.log(e.target.value);
-        let str = " "
-        str += e.target.value;
-        console.log('str is', str);
+document.getElementById("filter-with-name").addEventListener("input",async(e)=>{
+    employeeActivityParent.innerHTML = ""
 
-        formdata.append("name", str)
+    let formdata = new FormData();
+    // console.log(e.target.value);
+    let str = " "
+    str += e.target.value;
+    // console.log('str is', str);
 
-        console.log('1111111',formdata);
+    formdata.append("name", str)
 
-        let data = await generalFetchPost('/searchEmployeeeActivitiesByName',formdata)
-        console.log(data);
-    })
-});
+    let result = await generalFetchPost('/searchEmployeeeActivitiesByName',formdata)
+    // console.log('Search',result.data[0]);
+
+    for(let i = 0; i<result.data.length; i++){
+        let span_class;
+
+        if( result.data[i].activity == 'Check-in'){
+            span_class = 'checked-in';
+        }
+        else if(result.data[i].activity == 'Break-in'){
+            span_class = 'break-in';
+        }
+        else if(result.data[i].activity == 'Break-out'){
+            span_class = 'break-out';
+        }
+        else{
+            span_class = 'checked-out';
+        }
+
+        employeeActivityParent.innerHTML += `
+         <div class="emp-activity-list-item" id="emp-activity">
+            <span class="emp-name" id="emp-name">${result.data[i].name}</span>
+            <span class=${span_class} id="activity-type">${result.data[i].activity}</span>
+            <span class="time" id="time">${result.data[i].time}</span>
+        </div>`
+    }
+})
+
 
 const filter_with_time = document.getElementById('filter-with-time');
 
@@ -82,12 +101,14 @@ function showTimePopUp(){
 
     const span_from_time = document.createElement('span');
     span_from_time.innerText = 'From:';
+    span_from_time.setAttribute('id','from_time')
     span_from_time.style.color = 'var(--blue);'
     span_from_time.style.fontWeight = 'bold;'
     span_from_time.style.fontSize = '1em';
 
     const span_to_time = document.createElement('span');
     span_to_time.innerText = 'To:';
+    span_to_time.setAttribute('id','to_time')
     span_to_time.style.color = 'var(--blue);'
     span_to_time.style.fontWeight = 'bold;'
     span_to_time.style.fontSize = '1em';
@@ -281,24 +302,23 @@ function showTimePopUp(){
     btn_go.style.cursor = 'pointer';
     btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
 
-    btn_go.addEventListener( 'click', async () =>
-    {
-        const time = document.getElementById( "filter-with-time" ).value;
+    btn_go.addEventListener('click',   async () => {
+        const time = document.getElementById("filter-with-time").value;
         // console.log(time);
-        const from_time = time.split( '~' )[ 0 ];
-        const to_time = time.split( '~' )[ 1 ];
-
+        const from_time = time.split('~')[0];
+        const to_time = time.split('~')[1];
+        
         // console.log(from_time, to_time);
 
         let formData = new FormData();
-        formData.append( "from_time", from_time );
-        formData.append( "to_time", to_time );
+        formData.append("from_time",from_time);
+        formData.append("to_time",to_time);
 
-        const searchemployeeActivitiesByTime = await generalFetchPost( '/searchemployeeActivitiesByTime', formData );
-        console.log( searchemployeeActivitiesByTime );
+        const searchemployeeActivitiesByTime = await generalFetchPost('/searchemployeeActivitiesByTime', formData);
+        console.log(searchemployeeActivitiesByTime);
         removeTimePopUp();
-
-    } );
+        
+    });
 
     const icon_close = document.createElement('span');
     icon_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';

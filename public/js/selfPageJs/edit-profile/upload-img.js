@@ -2,7 +2,9 @@ const profile_img = document.getElementById('profile_pic');
 const show_img = document.getElementById('show-img');
 const btn_remove = document.querySelector('.btn-remove');
 
-btn_remove.addEventListener('click', function(){
+btn_remove.addEventListener('click', async function(){
+    removeFile('profile_pic');
+    await getProfileData();
     show_img.src = "../../../assets/user_icon.png";
     profile_img.value = '';
 });

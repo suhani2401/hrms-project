@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
     const card_data = result.allUserData;
 
     card.innerHTML= ``
-    // console.log(card_data);
+   
     
     // console.log(card_data[2].cur_status);
     let i = 0;
@@ -149,6 +149,7 @@ async function curStatus(c_status){
     const card = document.getElementById('hotline-cards-list');
 
     const card_data = result.data;
+    console.log('llllll',card_data);
     card.innerHTML = ``
     // console.log(card_data);
     

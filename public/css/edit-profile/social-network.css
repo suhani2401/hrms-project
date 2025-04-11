@@ -68,18 +68,19 @@
     padding: 0 10px;
 }
 
-#submit{
-    padding: 10px;
+.social-network button#submit{
+    /* padding: 10px;
     background-color: var(--l-blue);
     width: 120px;
     justify-content: center;
-    color: white;
+    color: white; */
     border: none;
-    border-radius: 15px;
+    border-radius: 25px !important;
     font-size: 1.2em;
-    cursor: pointer;
+    /* cursor: pointer; */
+    /* margin: auto; */
 }
 
-#submit:hover{
+.social-network button#submit:hover{
     background-color: var(--green);
 }
