@@ -23,7 +23,7 @@ exports.forget_password = async (req, res) => {
 
 
             sendMail(email, subject, html)
-            sendResponse(res, 200, "email seent successfully")
+            sendResponse(res, 200, "email sent successfully")
         }
 
         else {

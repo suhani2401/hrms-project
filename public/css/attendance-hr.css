@@ -114,6 +114,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .emp-list-attendance-edit {
+  height: fit-content;
+  overflow: auto;
   display: grid;
   border: 1px solid var(--l-blue);
   border-radius: 20px;
@@ -228,14 +230,14 @@ input:focus {
   display: flex;
 }
 
-h2 {
+/* .comment {
   background-color: var(--blue);
   color: white;
   font-size: 1.2em;
   padding: 10px;
   margin-top: 0;
   border-radius: 17px 17px 0px 0px;
-}
+} */
 
 .edit {
   padding: 15px 30px;

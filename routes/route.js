@@ -168,7 +168,7 @@ routes.post('/hr/reset-password-update', uploadNothing, validatePassword, update
 // routes.get('/hr/get-all-leaves',allLeaves);
 // approved leave or Reject Leave update table
 routes.post('/hr/approve-leave',approveLeave);
-routes.get('/hr/getComments',listComment);
+routes.post('/hr/getComments',listComment);
 // checkin checkout of all users
 routes.get('/hr/all-checkin-data',getAllCheckinData)
 // all breakin data of the user
