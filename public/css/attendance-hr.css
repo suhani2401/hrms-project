@@ -158,7 +158,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background-color: var(--green);
 }
 .leave{
-  background-color: var(--d-red);
+  background-color:var(--red);
 }
 #editForm {
   top: 50%;
@@ -173,7 +173,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--blue);
 }
 
-.blured > *:not(#editForm) {
+.blured > *:not(#editForm,#data-for-comment-solve) {
   filter: blur(10px);
   pointer-events: none;
   user-select: none;}
@@ -232,7 +232,7 @@ h2 {
   border-radius: 17px 17px 0px 0px;
 }
 
-#edit {
+.edit {
   padding: 15px 30px;
   border-radius: 10px;
   background-color: var(--blue);
@@ -242,7 +242,7 @@ h2 {
   color: white;
   font-size: 1.2em;
 }
-#edit:hover {
+.edit:hover {
   background-color: var(--green);
 }
 
@@ -309,4 +309,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 input {
   position: relative;
+}
+
+#data-for-comment-solve{
+  display: none;
+}
+
+#comment-div{
+  display: grid;
+  grid-template-columns: repeat(2,auto);
 }

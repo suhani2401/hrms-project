@@ -395,14 +395,14 @@ function generateDocuments(data){
     }
 
 
-    if (data.voter_file === "-" || !data.voter_file) {
+    if (data.voter_id_file === "-" || !data.voter_id_file) {
         document.getElementById("voter_link").style.display = "none";
         document.getElementById("voter-span").innerHTML = "-";
         document.getElementById("voter-span").classList.toggle("link")
     } else {
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("voter_pdf").addEventListener("click", () => {
-            window.open(data.voter_file.substring(6));
+            window.open(data.voter_id_file.substring(6));
             return false;
         })
     }
