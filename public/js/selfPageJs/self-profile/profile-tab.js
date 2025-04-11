@@ -229,7 +229,7 @@ function generateCompanyRelation(data,duration){
 
     <div class="div-inner-block">
         <span class="title">Reports To: </span>
-        <span class="value span-reports-to">${data.team_leader_name}</span>
+        <span class="value span-reports-to">${data.team_leader_name == null ? '-' : data.team_leader_name }</span>
     </div>
 
     <div class="div-inner-block">
@@ -266,7 +266,7 @@ function generateContactInfo(data){
 
     <div class="div-inner-block">
         <span class="title">Emergency Contact Person: </span>
-        <span class="value span-emergency-person">${data.emergency_contact_person}</span>
+        <span class="value span-emergency-person">${data.emergency_contact_person || '-'}</span>
     </div>
 
     <div class="div-inner-block">

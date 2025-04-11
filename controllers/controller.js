@@ -274,12 +274,12 @@ async function validateLogin(req, res) {
     let sql = `select * from employee_bd where email="${email_id}"`;
     // console.log();
 
-    let [result, index] = await db.query(sql);
+    let [result_, index] = await db.query(sql);
     // console.log("result from login validation: ",index);
-    console.log("user is present in database: ", result);
-    console.log("length of the data: ", result.length);
+    console.log("user is present in database: ", result_);
+    console.log("length of the data: ", result_.length);
 
-    if (result.length == 1) {
+    if (result_.length == 1) {
       let sql1 = `select password from employee_bd where email="${email_id}"`;
 
       let [result, index] = await db.query(sql1);
@@ -307,14 +307,14 @@ async function validateLogin(req, res) {
 
         // let decode=jwt.verify(token,process.env.SECRET_KEY);
         // console.log(decode);
-
+        
         // setting cookie
 
         res.cookie("user_id", result2[0].user_id);
         res.cookie("email_id", req.body.email);
         res.cookie("token", token);
         // res.json("password validated...");
-        return sendResponse(res, 200, "login successful");
+        return sendResponse(res, 200, "login successful",result_);
       } else {
         console.log("password invalid");
         // res.json("Invalid credentials");

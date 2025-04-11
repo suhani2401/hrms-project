@@ -44,12 +44,25 @@ input {
 }
 
 
-.list-applicant, .employee-list-hr {
+.list-applicant {
   height:65vh;
   overflow: auto;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(6, auto);
+  margin: 15px 0;
+  text-align: center;
+  border: 1px solid var(--l-blue);
+  background-color: var(--tab-bg);
+  border-radius: 20px;
+}
+
+.employee-list-hr{
+  height:65vh;
+  overflow: auto;
+  display: grid;
+  font-size: 1.2em;
+  grid-template-columns: repeat(5, auto);
   margin: 15px 0;
   text-align: center;
   border: 1px solid var(--l-blue);

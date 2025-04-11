@@ -307,9 +307,7 @@ async function generateListOfEmployee(data) {
         <span class="header">
             Email
         </span>
-        <span class="header">
-            CV
-        </span>
+ 
         <span class="header right-top">
             Permissions
         </span>`
@@ -319,7 +317,7 @@ async function generateListOfEmployee(data) {
         <span class="candidate  candidate-name">${employee.fname} ${employee.lname}</span>
         <span class="candidate  candidate-contact">${employee.phone}</span>
         <span class="candidate  candidate-email">${employee.email}</span>
-        <span class="candidate  candidate-cv"><a href="#">link</a></span>
+    
         <span class="candidate  candidate-action">
             <button id="schedule_${employee.user_id}" class="schedule-btn">Edit</button>
         </span>

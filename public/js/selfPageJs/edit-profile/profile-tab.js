@@ -92,9 +92,9 @@ tab_social_network.addEventListener('click', function () {
 getProfileData();
 async function getProfileData() {
     const data = await generalFetch("/fetchProfileData");
-    console.log(data);
+    console.log(data.document[0].profile_pic);
 
-    if (data.document[0].profile_pic != '-') {
+    if (data.document[0].profile_pic != '-' && data.document[0].profile_pic !=  null) {
         document.getElementById('show-img').src = data.document[0].profile_pic.substring(6)
     }
     else{
