@@ -286,11 +286,11 @@ exports.hrAttendanceFilterByDate = async (req, res) => {
   let yesterday = new Date(yday).toLocaleDateString('en-CA', { year: "numeric", month: "numeric", day: "numeric" });
   try {
     // ----------------------------ACTIVITY STATUS : ALL-----------------------------------------
-  
+   // ------------   for checkin      --------------
       let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS checkin_date,employee_checkin.checkin_time 
     FROM employee_bd
     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
-    WHERE DATE(employee_checkin.checkin_time) = Date(${date});`;
+    WHERE DATE(employee_checkin.checkin_time) = '${date}';`;
 
       let [checkInResult, index1] = await db.query(sql1);
       // console.log("checkin:  ", checkInResult);
