@@ -9,10 +9,11 @@ const nav_leaves = document.getElementById('nav-leaves');
 const nav_expense_claims = document.getElementById('nav-expense-claims');
 const nav_self = document.getElementById('nav-self');
 const nav_manager = document.getElementById('nav-manager');
+
 document.addEventListener("DOMContentLoaded",async()=>{
 
     const data = await generalFetch("/fetchProfileData");
-    console.log(data);
+    console.log("here",data.company_relations[0].dept);
     if(data.company_relations[0].dept == 'Hr'){
         nav_self.style.display = "block";
         nav_manager.style.display = "block";
