@@ -19,7 +19,7 @@ nav_resignation.classList.remove("active-nav-item");
 getList();
 async function getList() {
   let data = await generalFetch("/hr/show_expenses");
-  // console.log("Expense data ",data);
+  console.log("Expense data ",data);
 
   generateHtmlList(data);
 }
@@ -28,7 +28,7 @@ async function generateHtmlList(data) {
   // console.log("Expesne",data);
 
   let html = ``;
-  if (data.length === 0) {
+  if (data.message == 'No Record Found') {
     html += `<h2>No requests</h2>`;
   } else {
     html += `<span class="header left-top">

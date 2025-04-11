@@ -2,6 +2,7 @@ const db = require("../../config/db");
 const { sendResponse } = require("../../helper/sendResponse");
 // const { sendMail } = require("../../config/mailer");
 const sendMail = require("../nodemailer");
+const {getISTTime} = require('../../helper/getISTTime')
 
 const listData = async (req, res) => {
   try {
@@ -257,7 +258,11 @@ const getAllCheckinData = async (req, res) => {
   }
 }
 
-
+function convertTimeStamp(str){
+  let arr = str.split(" ");
+  let newstr = arr[0] + 'T' + arr[1]+ '.000Z'
+  return newstr;
+}
 ////////////////////////////////// All breakin of a user on the date///////////////////////////////////
 const getUserBreakinData = async (req, res) => {
   try {
@@ -270,15 +275,28 @@ const getUserBreakinData = async (req, res) => {
       ":" +
       currentDate.getSeconds();
     const breakInTimestamp = date + " " + time;
-    console.log(`time : ${breakInTimestamp}`);
-    console.log("here", date);
+    // console.log(`time : ${breakInTimestamp}`);
+    // console.log("here", date);
 
     let user_id = req.body.data.user_id;
 
     let checkQuery = `select * from employee_breakin where user_id=${user_id} and breakin_time like '${date}%'`;
     let [result, index] = await db.query(checkQuery);
-    console.log(result);
-    sendResponse(res, 200, "breakin data retreived", result);
+    // console.log(result);
+    let breakinArr = [];
+    result.forEach((ele)=>{
+      let breakin =convertTimeStamp(getISTTime(ele.breakin_time));
+      let breakout =convertTimeStamp(getISTTime(ele.breakout_time));
+      let obj ={ 
+        id : ele.id,
+        user_id : ele.user_id,
+        breakin_time : breakin,
+        breakout_time : breakout
+      }
+      breakinArr.push(obj);
+    })
+    // console.log("breakin",breakinArr);
+    sendResponse(res, 200, "breakin data retreived", breakinArr);
   } catch (error) {
     sendResponse(res, 500, "breakin data not retreived", error);
   }
@@ -312,9 +330,27 @@ const getUserCheckinData = async (req, res) => {
     // console.log(y_str);
     let checkQuery = `select * from employee_checkin where user_id=${user_id} order by id desc limit 1`;
     let [result, index] = await db.query(checkQuery);
-
     // console.log(result);
-    sendResponse(res, 200, "checkin data retreived", result);
+    let checkinArr = [];
+    result.forEach((ele)=>{
+      let checkin =convertTimeStamp(getISTTime(ele.checkin_time));
+      let checkout;
+      if(ele.checkout_time != null){
+        
+         checkout =convertTimeStamp(getISTTime(ele.checkout_time));
+      }else{
+         checkout = ele.checkout_time;
+      }
+      let obj ={ 
+        id : ele.id,
+        user_id : ele.user_id,
+        checkin_time : checkin,
+        checkout_time : checkout
+      }
+      checkinArr.push(obj);
+    })
+    // console.log("checkin",checkinArr);
+    sendResponse(res, 200, "checkin data retreived", checkinArr);
   } catch (error) {
     sendResponse(res, 500, "checkin data not retreived", error);
   }
@@ -323,7 +359,7 @@ const getUserCheckinData = async (req, res) => {
 /////////////////////////////////////////Update checkin out & break in break out //////////////////////
 const setData = async (req, res) => {
   try {
-    console.log(req.body);
+    console.log("setdata body",req.body);
     let checkin_id = req.body.checkin_id;
     let user_id = req.body.user_id;
     let breakin = req.body.breakin_time;
@@ -343,14 +379,20 @@ const setData = async (req, res) => {
         // sendResponse(res, 200, "breakin data updated", updateres1);
         console.log(updateres1);
 
+      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      let [updateComment] = await db.query(commentedit)
+
       }
     }
     else if (breakin != undefined) {
       let updateBreakout = `update employee_breakin set breakin_time='${breakin}', breakout_time='${breakout}' where id=${break_id}`;
       console.log(updateBreakout);
       let [updateres1, index1] = await db.query(updateBreakout);
-      sendResponse(res, 200, "breakin data updated", updateres1);
+      // sendResponse(res, 200, "breakin data updated", updateres1);
       console.log(updateres1);
+
+      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      let [updateComment] = await db.query(commentedit)
     }
 
     // });
@@ -360,9 +402,11 @@ const setData = async (req, res) => {
       let checkoutQuery = `update employee_checkin set checkin_time='${checkin}',checkout_time='${checkout}' where id=${checkin_id}`;
       let [updateres2, index2] = await db.query(checkoutQuery);
       console.log(updateres2);
-      sendResponse(res, 200, "chekin data updated", updateres2);
+      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      let [updateComment] = await db.query(commentedit)
+      sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
     }
-
+    
 
   } catch (error) {
     console.log(error);
@@ -394,7 +438,7 @@ const listComment = async (req, res) => {
     let curr_date = dateFormat(date)
     console.log(curr_date);
 
-    let query = `select employee_bd.emp_id,employee_bd.fname,employee_bd.lname,employee_comments.* from employee_comments inner join employee_bd on employee_bd.user_id = employee_comments.user_id where comment_at like '${date}%'`
+    let query = `select employee_bd.emp_id,employee_bd.fname,employee_bd.lname,employee_comments.* from employee_comments inner join employee_bd on employee_bd.user_id = employee_comments.user_id where comment_at like '${date}%' and is_comment_edited = 0`
     let [result] = await db.query(query);
     // console.log(result);  
     sendResponse(res, 200, "Data for comment list", result)

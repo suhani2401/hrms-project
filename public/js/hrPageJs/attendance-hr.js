@@ -150,6 +150,8 @@ function generateCommentListHtml(data) {
               <div class="lable-input first-row">
                 <label for="emp_id">Employee Id</label>
                 <input type="text" name="emp_id" id="emp_id" readonly value="${comment.emp_id}">
+                <input  name="comment_id" value="${comment.id}" hidden >
+
             
 
                 <label for="emp_name">Employee Name</label>
@@ -207,7 +209,8 @@ function generateCommentListHtml(data) {
                         Html += `
 
                 <label for="breakout_time">Breakout Time</label>
-                <input type="datetime-local" name="breakout_time[]" id="breakout_time" >`
+                <input type="datetime-local" name="breakout_time[]" id="breakout_time" >
+                `
                     }
                 })
 

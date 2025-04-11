@@ -30,6 +30,9 @@ exports.show_expenses = async(req,res) => {
     // console.log(result);
     // console.log(result[0].bill_date);
 
+    if(result.length == 0){
+        return sendResponse(res, 200, "No Record Found");
+    }
     // res.json({result})
     for(let i = 0; i<result.length;i++){
         result[i].bill_date = (result[i].bill_date) ? result[i].bill_date.toLocaleDateString() : null
