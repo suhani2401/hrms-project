@@ -533,7 +533,6 @@ async function editProfile(req, res) {
       lname,
       dob,
       marital_status,
-      permanent_address,
       gender,
       bio,
       address,
