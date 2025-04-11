@@ -125,7 +125,12 @@ document.addEventListener("DOMContentLoaded", async() => {
         if(data.document[0].profile_pic){
             document.getElementById('profile-img').innerHTML = `<img src="/uploads/${data.document[0].profile_pic.split('/')[2]}"/>`;
         }
-})
+});
 
+if(window.location.pathname.endsWith('/edit-profile')){
+    document.getElementById('page-title').innerText = 'Edit Profile';
+}
 
-
+if(window.location.pathname.endsWith('/profile')){
+    document.getElementById('page-title').innerText = 'Profile';
+}
