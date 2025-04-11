@@ -232,7 +232,7 @@ routes.post('/deleteHoliday',deleteHolidays)
 routes.post('/leave/filter-leave-type',upload.none(),filterLeavesType)
 routes.post('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
 routes.post('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
-routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
+routes.post('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
 routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
 
 

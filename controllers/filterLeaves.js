@@ -85,16 +85,17 @@ exports.filterLeaveStatus = async(req,res)=>{
 
 /*-----------------------------Sorting Section of Filter leaves----------------------------- */
 exports.leaveTypeSorting = async(req,res)=>{
-    const {userId,inputFlag} = req.body;
+    const userId = req.cookies.user_id;
+    const {inputFlag} = req.body;
     console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
-        if(inputFlag == 0){
+        if(inputFlag == 'leave_type_asc' || inputFlag == 'leave_type_sorting'){
             sql = `select * from employee_leaves where user_id = ${userId} order by leave_type;`
         }
         else{
-            sql = `select * from employee_leaves where user_id = 16 order by leave_type desc;`
+            sql = `select * from employee_leaves where user_id = ${userId} order by leave_type desc;`
         }
         console.log(sql);
         let [leaveTypeSortingResult] = await conn.query(sql)
