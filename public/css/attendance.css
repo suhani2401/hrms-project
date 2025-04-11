@@ -190,6 +190,10 @@ td {
     gap: 10px;
 }
 
+.pagination button{
+    cursor: pointer;
+}
+
 .button {
     padding: 5px;
     width: 2.3vw;

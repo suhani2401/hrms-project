@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded',async() => {
         span.textContent = 'Your previous staffing was less than 09:00 hours';
         span.className = 'less-than-nine-hour-working'
         let timingButtonBox = document.querySelector('.today-action');
-        timingButtonBox.style.gap = '25px'
+        timingButtonBox.style.gap = '20px'
         timingButtonBox.appendChild(span);
     }
 

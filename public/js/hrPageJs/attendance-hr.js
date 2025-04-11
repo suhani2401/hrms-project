@@ -606,3 +606,5 @@ document.getElementById("searchBydate").addEventListener("change", async (e) => 
   document.getElementById("emp-list-attendance").innerHTML = html;
 
 })
+
+// const tbl_resolve_comments = document.getElementById('emp-list-attendance-edit');

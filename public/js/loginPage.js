@@ -28,11 +28,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 500)
 })
 
-function myFunction() {
-    var x = document.getElementById("pass");
-    if (x.type === "password") {
-        x.type = "text";
+function showPassword() {
+    var pass = document.getElementById("pass");
+    if (pass.type === "password") {
+        pass.type = "text";
     } else {
-        x.type = "password";
+        pass.type = "password";
     }
 }

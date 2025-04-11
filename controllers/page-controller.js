@@ -28,6 +28,10 @@ exports.edit_profile = (req,res)=>{
     res.render("./selfPages/edit-profile/edit-profile");
 }
 
+exports.change_password = (req,res)=>{
+    res.render("./ChangePassword");
+}
+
 exports.emp_profile = async(req,res)=>{
     // console.log(req.params);
     var user_id = req.query.user_id
