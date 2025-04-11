@@ -72,7 +72,11 @@ exports.attendanceSummary = async(req, res) => {
         let breakOutData = []
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
             let data;
-            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList){
+            
+            /*match day of check in/out diff with break in/out data make suitable data break in out to compare with check in/out diff
+            also if emp only break in then the diff is null so it goes into else also day not match means 
+            there is no entry of break in out then it also goes in else*/
+            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList && breakInOutDiffResult[j].finalSum !== null){
                 data = {
                     dayList : breakInOutDiffResult[j]?.dayList,
                     finalSum : breakInOutDiffResult[j].finalSum
@@ -83,7 +87,7 @@ exports.attendanceSummary = async(req, res) => {
             else{
                 data = {
                     dayList : checkInOutDiffResult[i].dayList,
-                    finalSum : "0.000"
+                    finalSum : parseFloat(0.000)
                 }
                 breakOutData.push(data)
             }
