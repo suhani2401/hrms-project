@@ -224,7 +224,8 @@ function generateCommentListHtml(data) {
             Html += `
 
                 <label for="breakout_time">Breakout Time</label>
-                <input type="datetime-local" name="breakout_time[]" id="breakout_time" >`
+                <input type="datetime-local" name="breakout_time[]" id="breakout_time" >
+                `
                     }
                 })
 
