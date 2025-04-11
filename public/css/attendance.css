@@ -175,19 +175,38 @@ td {
     font-weight: bold;
 }
 
+.pagination-parent {
+    display: flex;
+    justify-content: space-between;
+}
+
+.show-entries{
+    font-size: 0.9rem;
+    color: var(--tab-font);
+}
+
 .pagination {
     display: flex;
-    justify-content: flex-end;
     gap: 10px;
 }
 
 .button {
-    padding: 7px;
-    width: 2vw;
+    padding: 5px;
+    width: 2.3vw;
     color: var(--tab-font);
     text-align: center;
-    border-radius: 7px;
+    border-radius: 10px;
     border: 0.5px solid var(--l-black);
     background-color: var(--tab-bg);
+    border: none;
+}
+.button:hover {
+    background-color: var(--l-blue);
+    color: white;
+}
+
+#page_no{
+    background-color: var(--blue);
+    color: white;
 }
 

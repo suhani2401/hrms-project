@@ -90,13 +90,23 @@ exports.attendance = async(req, res) => {
         else{
             isEmpCheckOut = 1
         }
+
+        //get birthday of user
+        const birthdayQuery = `SELECT CONCAT(fname , ' ' , lname) AS fullName FROM employee_bd 
+                                where user_id = ${userId} AND MONTH(dob) = MONTH(CURDATE()) AND DAY(dob) = DAY(CURDATE());`
         
+        const [birthdayResult] = await db.query(birthdayQuery);
+        let empBirthday = 'No'
+        if(birthdayResult[0] !== undefined){
+            empBirthday = birthdayResult[0].fullName
+        }
+
         //if break in data not available then add break 0 minutes
         let j =0;
         let breakOutData = []
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
             let data;
-            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList){
+            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList && breakInOutDiffResult[j].finalSum !== null){
                 data = {
                     dayList : breakInOutDiffResult[j]?.dayList,
                     finalSum : breakInOutDiffResult[j].finalSum
@@ -107,7 +117,7 @@ exports.attendance = async(req, res) => {
             else{
                 data = {
                     dayList : checkInOutDiffResult[i].dayList,
-                    finalSum : "0.000"
+                    finalSum : parseFloat(0.000)
                 }
                 breakOutData.push(data)
             }
@@ -215,7 +225,7 @@ exports.attendance = async(req, res) => {
         else{
             isLessThanNineHours = true;
         }
-
+        
         const workedHours = (workedMinutes+todayWorkedMinutes)/60;
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const workingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
@@ -236,7 +246,8 @@ exports.attendance = async(req, res) => {
             isEmpCheckOut : isEmpCheckOut,
             isEmpJustCheckIn : isEmpJustCheckIn,
             isEmpOnBreak : isEmpOnBreak,
-            isLessThanNineHours : isLessThanNineHours
+            isLessThanNineHours : isLessThanNineHours,
+            empBirthday : empBirthday
         }
 
         console.log("the data",data);

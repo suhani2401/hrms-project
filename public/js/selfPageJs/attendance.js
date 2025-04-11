@@ -62,12 +62,13 @@ async function loadAttendanceData(page) {
 
         const info = result.data.currentData;
         const totalPages = result.data.totalPages;
+        const totalEntries = result.data.totalEntries;
+        localStorage.setItem("totalPages",totalPages)
 
         if(page == totalPages){
             currentPage = totalPages;
         }
 
-        localStorage.setItem('totalPages',totalPages)
         const employeeStats = result.data.data;
         let employeeStatsParent = document.getElementById('attendance-emp-status-tab');
 
@@ -159,13 +160,21 @@ async function loadAttendanceData(page) {
         last_td.style.borderRadius = "0 0 10px 0"
 
 
+        //update showing entries
+        let showEntryDiv = document.querySelector('.show-entries');
+        if(!showEntryDiv){
+            showEntryDiv = document.createElement('div');
+            showEntryDiv.className = 'show-entries';
+            document.querySelector('.pagination-parent').appendChild(showEntryDiv)
+        }
+        showEntryDiv.innerHTML = `<span>Showing ${(currentPage*5)-4} to ${((currentPage-1)*5)+Object.keys(info).length} of ${totalEntries} entries</span>`
 
-        // Update pagination
+        //update pagination
         let paginationDiv = document.querySelector('.pagination');
         if (!paginationDiv) {
             paginationDiv = document.createElement('div');
             paginationDiv.className = 'pagination';
-            document.getElementById('today-attendance-data').appendChild(paginationDiv);
+            document.querySelector('.pagination-parent').appendChild(paginationDiv)
         }
 
         paginationDiv.innerHTML = `
