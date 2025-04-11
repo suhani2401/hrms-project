@@ -116,6 +116,7 @@ form input[type="button"] {
   cursor: pointer;
   padding: 10px;
   border-radius: 5px;
+  font-size: 1em;
   outline: none;
 }
 
@@ -162,4 +163,13 @@ a {
   color: var(--link-color);
   font-weight: normal;
   text-decoration-thickness: 1px;
+}
+
+.link:hover{
+  color: var(--blue);
+}
+
+h1.login-title{
+  color: var(--blue);
+  border-bottom: 3px solid var(--green);
 }

@@ -1011,7 +1011,7 @@ async function changePassword(req, res) {
     let user_id = req.cookies.user_id;
     console.log("user: ", user_id);
 
-    console.log("chang password body: ", req.body);
+    console.log("change password body: ", req.body);
 
     let { oldPassword, newPassword, confirmPassword } = req.body;
 
@@ -1041,7 +1041,7 @@ async function changePassword(req, res) {
       }
     } else {
       console.log("password mismatched");
-      sendResponse(res, 400, "password doesn't match");
+      sendResponse(res, 400, "invalid old password");
     }
   } catch (error) {
     console.log("error from change password: ", error);
