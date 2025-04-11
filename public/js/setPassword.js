@@ -42,11 +42,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 })
 
-function myFunction() {
-  var x = document.getElementById("password");
-  if (x.type === "password") {
-    x.type = "text";
+function showPassword() {
+  var password = document.getElementById("password");
+  var confirm_password = document.getElementById("confirm_password");
+  var old_password = document?.getElementById("old_password");
+  if (password.type === "password") {
+    password.type = "text";
+    confirm_password.type = "text";
+    old_password ? old_password.type = "text" : '';
   } else {
-    x.type = "password";
+    password.type = "password";
+    confirm_password.type = "password";
+    old_password ? old_password.type = "password" : '';
   }
 }

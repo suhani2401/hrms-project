@@ -199,6 +199,8 @@ async function newRegistration(req, res) {
   }
 }
 
+
+
 // --------------       RESET PASSWORD      ------------
 async function resetPassword(req, res) {
   try {
@@ -523,6 +525,8 @@ async function fetchProfileData(req, res, next) {
     social_network,
   });
 }
+
+
 async function editProfile(req, res) {
   try {
     console.log("inside edit  profile..");
@@ -1244,7 +1248,9 @@ function loginPage(req, res) {
 function setPassword(req, res) {
   res.render("SetPassword");
 }
-
+ function ForgotPassPage(req,res) {
+  res.render("ForgotPasswword")
+}
 function submitdata(req, res) {
   console.log(req.body, req.file);
   res.json("hello");
@@ -1261,6 +1267,7 @@ function setPASS(req, res) {
 }
 
 module.exports = {
+  ForgotPassPage,
   newRegistration,
   homePage,
   validateUserData,

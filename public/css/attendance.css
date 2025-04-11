@@ -190,6 +190,10 @@ td {
     gap: 10px;
 }
 
+.pagination button{
+    cursor: pointer;
+}
+
 .button {
     padding: 5px;
     width: 2.3vw;
@@ -210,3 +214,11 @@ td {
     color: white;
 }
 
+
+.comment{
+    color: white;
+    font-size: 1.2em;
+    padding: 10px;
+    margin-top: 0;
+    border-radius: 17px 17px 0px 0px;
+}

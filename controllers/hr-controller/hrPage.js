@@ -398,7 +398,9 @@ const setData = async (req, res) => {
     // });
 
     // let check = req.body.checkin;
-    if(checkin != undefined ){
+    console.log("checkout",checkout);
+    
+    if(checkout != ""){
       let checkoutQuery = `update employee_checkin set checkin_time='${checkin}',checkout_time='${checkout}' where id=${checkin_id}`;
       let [updateres2, index2] = await db.query(checkoutQuery);
       console.log(updateres2);
@@ -434,13 +436,17 @@ function dateFormat(date) {
 }
 const listComment = async (req, res) => {
   try {
-    const date = new Date().toJSON().slice(0, 10);
-    let curr_date = dateFormat(date)
-    console.log(curr_date);
+    const datea = new Date().toJSON().slice(0, 10);
+    console.log(req.body);
+    const date = req.body.data.date;
+    console.log(date);
+    
+    // let curr_date = dateFormat(date)
+    // console.log("currdate",curr_date);
 
     let query = `select employee_bd.emp_id,employee_bd.fname,employee_bd.lname,employee_comments.* from employee_comments inner join employee_bd on employee_bd.user_id = employee_comments.user_id where comment_at like '${date}%' and is_comment_edited = 0`
     let [result] = await db.query(query);
-    // console.log(result);  
+    console.log(result);  
     sendResponse(res, 200, "Data for comment list", result)
 
   } catch (error) {

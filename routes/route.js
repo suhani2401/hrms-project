@@ -1,5 +1,5 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
@@ -116,6 +116,7 @@ routes.get('/login',loginPage);
 routes.post('/login-handle',loginuser);
 routes.get('/set-password',setPassword);
 routes.post('/setPass',setPASS);
+routes.get('/forgot-Password',ForgotPassPage)
 
 routes.get("/logOut",logOut)
 
@@ -167,7 +168,7 @@ routes.post('/hr/reset-password-update', uploadNothing, validatePassword, update
 // routes.get('/hr/get-all-leaves',allLeaves);
 // approved leave or Reject Leave update table
 routes.post('/hr/approve-leave',approveLeave);
-routes.get('/hr/getComments',listComment);
+routes.post('/hr/getComments',listComment);
 // checkin checkout of all users
 routes.get('/hr/all-checkin-data',getAllCheckinData)
 // all breakin data of the user
