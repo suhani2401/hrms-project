@@ -9,9 +9,12 @@ const filterName =async (req,res)=>{
       // let date = req.body.date;
       console.log(name);
       // console.log(date);
-      let sql = `select * from employee_bd where is_employee is null and  fname like '${name}%' or lname like '${name}%'`
+      let sql = `select * from employee_bd where is_employee = 1 and  fname like '${name}%' or lname like '${name}%'`
      let [result] = await db.query(sql);
      console.log(result);
+     if(result.length == 0){
+        return sendResponse(res,200,'No Record Found')
+     }
      sendResponse(res,200,"filtering through name done",result);
      
       // console.log(sql);
