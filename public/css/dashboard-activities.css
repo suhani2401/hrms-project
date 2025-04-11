@@ -90,3 +90,10 @@
 .dashboard-activities .emp-activity-list .emp-activity-list-item .time{
     color: var(--l-black);
 }
+
+h2{
+    color: var(--red);
+    text-align: center;
+    width: 100%;
+    /* grid-column: 1/ span 5; */
+}

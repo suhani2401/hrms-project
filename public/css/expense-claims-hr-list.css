@@ -147,3 +147,8 @@ input[type="date"]:hover {
     font-weight: normal;
     text-decoration-thickness: 1px;
 }
+
+h2{
+  grid-column: 1/ span 8;
+  color: var(--red);
+}

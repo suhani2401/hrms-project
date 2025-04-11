@@ -45,12 +45,12 @@ input {
 
 
 .list-applicant {
-  height:65vh;
+  max-height: 62vh;
   overflow: auto;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(6, auto);
-  margin: 15px 0;
+  margin: 5px 0;
   text-align: center;
   border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
@@ -58,12 +58,12 @@ input {
 }
 
 .employee-list-hr{
-  height:65vh;
+  max-height: 62vh;
   overflow: auto;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(5, auto);
-  margin: 15px 0;
+  margin: 5px 0;
   text-align: center;
   border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
@@ -292,4 +292,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 input {
   position: relative;
+}
+
+h1{
+  color: var(--red);
+  text-align: center;
+  width: 100%;
+  grid-column: 1/ span 5;
+}
+
+h1.s6{
+  grid-column: 1/ span 6;
 }

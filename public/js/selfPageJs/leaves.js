@@ -53,7 +53,7 @@ function generateListOfHtml(data) {
 
     let html = ``;
     if (data.length == 0) {
-        html += `<h1>No Leaves applied yet!</h1>`
+        html += `<h1>No Leaves applied</h1>`
         document.getElementById("leave-list-attendance").innerHTML = html;
 
     } else {
@@ -106,7 +106,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   console.log(leaves);
   let html = "";
   if(leaves.message == 'No Leaves Found'){
-    html = `<h1>No Leaves applied yet!</h1>`
+    html = `<h1>No Leaves applied</h1>`
   }else{
       html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
         <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
@@ -151,7 +151,7 @@ document.getElementById("duration").addEventListener("change", async (e) => {
   console.log(duration);
   let html = "";
   if(duration.message == 'No Records Found.'){
-    html = `<h1>No Leaves applied yet!</h1>`
+    html = `<h1>No Leaves applied</h1>`
   }else{
       html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
         <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
@@ -196,7 +196,7 @@ document.getElementById("status").addEventListener("change", async (e) => {
     console.log(status);
     let html = "";
     if(status.message == 'Record Not Found'){
-        html = `<h1>No Leaves applied yet!</h1>`
+        html = `<h1>No Leaves applied</h1>`
   }else{
       html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
         <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>

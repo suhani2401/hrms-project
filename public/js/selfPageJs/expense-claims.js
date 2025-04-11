@@ -65,7 +65,7 @@ function generateListOfHtml(data) {
 
     let html = ``;
     if (data.length == 0) {
-        html += `<h1>No Expense Claims Yet!!</h1>`
+        html += `<h1>No Expense Claims</h1>`
         document.getElementById("list-applicant").innerHTML = html;
     } else {
         html += ` <span class="header left-top">
@@ -122,7 +122,7 @@ document.getElementById('status').addEventListener("change", async () => {
 
     let html = ``;
     if (status.message == 'No Record Found') {
-        html += `<h1>No Expense Claims Yet!!</h1>`
+        html += `<h1>No Expense Claims</h1>`
         document.getElementById("list-applicant").innerHTML = html;
 
     } else {
@@ -181,7 +181,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
     console.log(expense);
     let html = "";
     if (expense.message == 'No Record Found') {
-        html += `<h1>No Expense Claims Yet!!</h1>`
+        html += `<h1>No Expense Claims</h1>`
         document.getElementById("list-applicant").innerHTML = html;
 
     } else {
@@ -393,7 +393,7 @@ document.getElementById('duration').addEventListener("change", async () => {
     
                 let html = ``;
                 if (custom.message == 'No Record Found') {
-                    html += `<h1>No Expense Claims Yet!!</h1>`
+                    html += `<h1>No Expense Claims</h1>`
                     document.getElementById("list-applicant").innerHTML = html;
              
                 } else {
@@ -448,7 +448,7 @@ document.getElementById('duration').addEventListener("change", async () => {
      
         let html = ``;
         if (duration.message == 'No Record Found') {
-            html += `<h1>No Expense Claims Yet!!</h1>`
+            html += `<h1>No Expense Claims</h1>`
             document.getElementById("list-applicant").innerHTML = html;
      
         } else {

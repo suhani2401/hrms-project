@@ -302,3 +302,10 @@ input#custom-date-range{
   text-align: center;
   display: none;
 }
+
+h1{
+  color: var(--red);
+  text-align: center;
+  width: 100%;
+  grid-column: 1/ span 5;
+}

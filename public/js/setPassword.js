@@ -15,6 +15,11 @@ function check() {
 const token = localStorage.getItem("token");
 // console.log(token);
 document.addEventListener("DOMContentLoaded", () => {
+
+  const user_email = document.querySelector('.user-email');
+
+  user_email.innerText = window.location.search.split('=')[1];
+
   document.getElementById("submit").addEventListener("click", addPass);
   async function addPass(e) {
     e.preventDefault();

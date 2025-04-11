@@ -555,6 +555,7 @@ async function editProfile(req, res) {
       esic_number,
       aadhar_password,
       aadhar_number,
+      permanent_address
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
 

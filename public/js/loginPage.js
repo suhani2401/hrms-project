@@ -8,8 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
             console.log();
 
             let data = await generalFetchPost(`/validateLogin`, formdata)
-            console.log(data.data[0].emp_id);
-            console.log(data.data[0].emp_id.indexOf('Hr'));
+            // console.log(data.data[0].emp_id);
+            // console.log(data.data[0].emp_id.indexOf('Hr'));
             
             if(data.data.success == true){
                 window.location.href = "/emp/dashboard";

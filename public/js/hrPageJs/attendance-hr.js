@@ -124,7 +124,7 @@ function generateCommentListHtml(data) {
 
 
   if (data.length == 0) {
-    html += `<h2 class="comment">No Comments for today...moj kro</h2>`
+    html += `<h2 class="comment">No Comments</h2>`
     document.getElementById('emp-list-attendance-edit').innerHTML = html;
   } else {
     html += `   <span class="header left-top">Employee id</span>
