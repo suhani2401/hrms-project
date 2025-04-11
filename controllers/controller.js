@@ -312,11 +312,10 @@ async function validateLogin(req, res) {
         res.cookie("email_id", req.body.email);
         res.cookie("token", token);
         // res.json("password validated...");
-        return sendResponse(res, 200, "login successful");
+        return sendResponse(res, 200, "login successful",{success : true});
       } else {
         console.log("password invalid");
-        // res.json("Invalid credentials");
-        return sendResponse(res, 500, "invalid credentials");
+        return sendResponse(res, 400, "invalid credentials",{success : false});
       }
     }
   } catch (error) {
@@ -441,6 +440,7 @@ async function validateToken(req, res, next) {
   try {
     let valid = await jwt.verify(req.cookies.token, process.env.SECRET_KEY);
     console.log(valid);
+    req.userId = valid.user_id;
     next();
   } catch (error) {
     console.log("Error from token validation: ", error.message);

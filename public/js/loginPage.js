@@ -7,12 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
             // console.log(window.location.search)
             console.log();
 
-            await generalFetchPost(`/validateLogin`, formdata)
+            const response = await generalFetchPost(`/validateLogin`, formdata)
 
-
-            window.location.href = "/emp/dashboard"
-
-            // }
+            if(response.data.success == true){
+                window.location.href = "/emp/dashboard";
+            }
+            else{
+                showMsg(title=null,response.message)
+            }
 
 
 

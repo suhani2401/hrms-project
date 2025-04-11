@@ -1,4 +1,5 @@
 const db = require("../config/db");
+const { getISTTime } = require("../helper/getISTTime");
 const { sendResponse } = require("../helper/sendResponse");
 
 
@@ -6,7 +7,9 @@ exports.attendanceSummary = async(req, res) => {
 
     try{
 
-        const userId = parseInt(req.cookies.user_id);
+        //const userId = parseInt(req.cookies.user_id);
+        const userId = req.userId;
+        console.log("user id",userId);
         const { dateDuration } = req.body.data;
 
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
@@ -72,7 +75,7 @@ exports.attendanceSummary = async(req, res) => {
         let breakOutData = []
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
             let data;
-            
+
             /*match day of check in/out diff with break in/out data make suitable data break in out to compare with check in/out diff
             also if emp only break in then the diff is null so it goes into else also day not match means 
             there is no entry of break in out then it also goes in else*/
@@ -126,16 +129,6 @@ exports.attendanceSummary = async(req, res) => {
             checkInOutDiff.push(data);
 
             attendanceCount++;
-
-            const checkIn = String(checkInOutDiffResult[i].checkInTime)
-            const checkInArray = checkIn.split(' ');
-            const hour = checkInArray[4].slice(0,2);
-            const minute = checkInArray[4].slice(3,5);
-            
-            //late count after 10:30
-            if(hour >= 10 && minute > 30){
-                lateCount++;
-            }
         }
 
         //employee summary data
@@ -143,6 +136,23 @@ exports.attendanceSummary = async(req, res) => {
         let workedMinutes = 0;
         let todayWorkedMinutes = 0;
         for(let i=0; i<Object.keys(checkInOutDiff).length; i++ ){
+
+            //late count of employee
+            const checkIn = String(checkInOutDiff[i].checkInTimestamp)
+            const checkInArray = checkIn.split(' ');
+            const hours = checkInArray[4].slice(0,2);
+            const minute = checkInArray[4].slice(3,5);
+            
+            if(hours >= 10 ){
+                if(hours == 10){
+                    if(minute > 30){
+                        lateCount++;
+                    }
+                }
+                else{
+                    lateCount++;
+                }
+            }
 
             //date 
             const date_ = new Date(checkInOutDiff[i].checkInTimestamp);
@@ -257,7 +267,6 @@ exports.attendanceSummary = async(req, res) => {
             result.push(data)
             
         }
-        
         const workedHours = (workedMinutes+todayWorkedMinutes)/60;
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const totalWorkingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
