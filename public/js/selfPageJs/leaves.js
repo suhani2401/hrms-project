@@ -60,12 +60,13 @@ function generateListOfHtml(data) {
     } else {
         html += `<span class="header left-top">Leave Type <div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
     <span class="header">Date <div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-    <span class="header right-top">Status</span>`
+    <span class="header">Reason</span><span class="header right-top">Status</span>`
 
     data.forEach((leave) => {
       html += `
-    <span class="leave leave-type ">${leave.leave_type}</span>
+    <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
     <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
+    <span class="leave leave-reason ">${leave.leave_reason}</span>
     <span class="leave leave-action "> `;
 
       if (leave.status == "pending") {
@@ -111,11 +112,12 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   }else{
       html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
         <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header right-top">Status</span>`;
+        <span class="header">Reason</span><span class="header right-top">Status</span>`;
       leaves.data.forEach((leave) => {
         html += `
-        <span class="leave leave-type ">${leave.leave_type}</span>
+        <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
         <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
+    <span class="leave leave-reason ">${leave.leave_reason}</span>
         <span class="leave leave-action "> `;
     
         if (leave.status == "pending") {
@@ -156,11 +158,12 @@ document.getElementById("duration").addEventListener("change", async (e) => {
   }else{
       html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
         <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header right-top">Status</span>`;
+        <span class="header">Reason</span><span class="header right-top">Status</span>`;
       duration.data.forEach((leave) => {
         html += `
-        <span class="leave leave-type ">${leave.leave_type}</span>
+        <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
         <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
+        <span class="leave leave-reason ">${leave.leave_reason}</span>
         <span class="leave leave-action "> `;
     
         if (leave.status == "pending") {
@@ -201,11 +204,12 @@ document.getElementById("status").addEventListener("change", async (e) => {
   }else{
       html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
         <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header right-top">Status</span>`;
+        <span class="header">Reason</span><span class="header right-top">Status</span>`;
         status.data.forEach((leave) => {
           html += `
-          <span class="leave leave-type ">${leave.leave_type}</span>
+          <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
           <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
+          <span class="leave leave-reason ">${leave.leave_reason}</span>
           <span class="leave leave-action "> `;
       
           if (leave.status == "pending") {
