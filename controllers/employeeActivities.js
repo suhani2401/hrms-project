@@ -78,7 +78,7 @@ exports.searchEmployeeeActivities = async(req,res)=>{
       let [searchEmployeeResult] = await conn.query(sql);
       // console.log(searchEmployeeResult);
       if(searchEmployeeResult.length == 0){
-        return sendResponse(res,200,"No Record Found")
+        return sendResponse(res,200,"No Employee Activities Available")
       }
       let formattedSearchEmployeeResult = searchEmployeeResult.map(row=>({
         name : `${row.fname} ${row.lname}`,
@@ -122,7 +122,7 @@ exports.searchEmployeeActivitiesByTime = async(req,res)=>{
     // console.log(sql);
     let [searchEmployeeResultByTime] = await conn.query(sql)
     if(searchEmployeeResultByTime.length == 0){
-      return sendResponse(res,200,"No Record Found")
+      return sendResponse(res,200,"No Employee Activities Available")
     }
     let formattedSearchEmployeeResultByTime = searchEmployeeResultByTime.map(row=>({
       name : `${row.fname} ${row.lname}`,

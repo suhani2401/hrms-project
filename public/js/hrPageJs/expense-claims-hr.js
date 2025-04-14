@@ -136,43 +136,6 @@ async function generateHtmlList (data)
         });
         document.getElementById("list-applicant").innerHTML = html;
 
-        //     data.forEach((expense) => {
-        //       document
-        //         .getElementById(`accept_${expense.id}`)
-        //         .addEventListener("click", async () => {
-        //           let x = await getData("/hr/approve", {
-        //             user_id: expense.user_id,
-        //             id: expense.id,
-        //           });
-        //           getList();
-        //         });
-
-        //       document
-        //         .getElementById(`reject_${expense.id}`)
-        //         .addEventListener("click", async () => {
-        //           let x = await getData("/hr/reject", {
-        //             user_id: expense.user_id,
-        //             id: expense.id,
-        //           });
-        //           getList();
-        //         });
-        //     });
-        //   }
-        // }
-
-        document.getElementById("list-applicant").innerHTML = html;
-        // if (expense.expenseFile) {
-        //     // document.getElementById("dl-label").style.display = "block";
-        //     document.getElementById("dl_link").style.display = "block";
-        //     // document.getElementById("marksheet").value = "";
-        //     document.getElementById("exp").addEventListener("click", () => {
-        //         window.open(expense.expenseFile);
-        //         return false;
-        //     })
-        // } else {
-        //     // document.getElementById("dl-label").style.display = "none";
-        //     // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-        // }
         data.data.forEach((expense) =>
         {
             if (expense.expenseFile)
@@ -205,7 +168,6 @@ async function generateHtmlList (data)
                     getList();
                 });
         });
-    }
 }
 /*----------------------------------Expense Filter By Category--------------------------------- */
 document.getElementById("category").addEventListener("change", async () =>
@@ -214,91 +176,13 @@ document.getElementById("category").addEventListener("change", async () =>
     let formData = new FormData();
     formData.append("category", categoryData);
 
-    const expenseFilterByCategory = await generalFetchPost(
-        "/hr/search_by_category",
-        formData
-    );
-    console.log("Expense ", expenseFilterByCategory);
-
-    let html = ``;
-    if (expenseFilterByCategory.message == "No Record Found")
-    {
-        html = `<h2>No requests</h2>`;
-        document.getElementById("list-applicant").innerHTML = html;
-    } else
-    {
-        console.log("hooi");
-        html += `<span class="header left-top">
-        Employee id
-    </span>
-    <span class="header">
-        Employee name
-    </span>
-    <span class="header">
-        Title
-    </span>
-    <span class="header">
-        Category
-    </span>
-    <span class="header">
-        Ammount
-    </span>
-    <span class="header">
-        Bill Date
-    </span>
-    <span class="header">
-        Bill (file)
-    </span>
-    <span class="header right-top">
-        Action
-    </span>
-`;
-        expenseFilterByCategory.data.forEach((expense) =>
-        {
-            html += `
-        <span class="expenses employee-id">${expense.user_id}</span>
-    <span class="expenses employee-name">${expense.fname} ${expense.lname}</span>
-    <span class="expenses employee-title">${expense.title}</span>
-    <span class="expenses employee-category">${expense.category}</span>
-    <span class="expenses employee-ammount">${expense.amount}</span>
-    <span class="expenses employee-bill-date"> ${expense.bill_date}</span>
-    <span class="expenses employee-bill-file"><a href="#">link</a></span>
-    <span class="expenses employee-action">
-        <div class="action">
-            <i id="accept_${expense.id}" class="fa-solid fa-check accept"></i>
-            <i id="reject_${expense.id}" class="fa-solid fa-xmark reject"></i>
-        </div>
-    </span>
-`;
-        });
-        document.getElementById("list-applicant").innerHTML = html;
-
-        expenseFilterByCategory.data.forEach((expense) =>
-        {
-            document
-                .getElementById(`accept_${expense.id}`)
-                .addEventListener("click", async () =>
-                {
-                    let x = await getData("/hr/approve", {
-                        user_id: expense.user_id,
-                        id: expense.id,
-                    });
-                    getList();
-                });
-
-            document
-                .getElementById(`reject_${expense.id}`)
-                .addEventListener("click", async () =>
-                {
-                    let x = await getData("/hr/reject", {
-                        user_id: expense.user_id,
-                        id: expense.id,
-                    });
-                    getList();
-                });
-        });
-    }
-});
+  const expenseFilterByCategory = await generalFetchPost(
+    "/hr/search_by_category",
+    formData
+  );
+  console.log("Expense ", expenseFilterByCategory);
+  generateHtmlList(expenseFilterByCategory)
+    });
 
 /*----------------------------------Expense Filter By Title--------------------------------- */
 document.getElementById("exp_title").addEventListener("input", async (e) =>
@@ -309,87 +193,10 @@ document.getElementById("exp_title").addEventListener("input", async (e) =>
     let formData = new FormData();
     formData.append("expenseTitle", str);
 
-    const expenseFilterByCategory = await generalFetchPost(
-        "/search_by_expname",
-        formData
-    );
-    console.log(expenseFilterByCategory);
-
-    let html = ``;
-    if (expenseFilterByCategory.message == "No Record Found")
-    {
-        html = `<h2>No requests</h2>`;
-        document.getElementById("list-applicant").innerHTML = html;
-    } else
-    {
-        html += `<span class="header left-top">
-        Employee id
-    </span>
-    <span class="header">
-        Employee name
-    </span>
-    <span class="header">
-        Title
-    </span>
-    <span class="header">
-        Category
-    </span>
-    <span class="header">
-        Ammount
-    </span>
-    <span class="header">
-        Bill Date
-    </span>
-    <span class="header">
-        Bill (file)
-    </span>
-    <span class="header right-top">
-        Action
-    </span>
-`;
-        expenseFilterByCategory.data.forEach((expense) =>
-        {
-            html += `
-        <span class="expenses employee-id">${expense.user_id}</span>
-    <span class="expenses employee-name">${expense.fname} ${expense.lname}</span>
-    <span class="expenses employee-title">${expense.title}</span>
-    <span class="expenses employee-category">${expense.category}</span>
-    <span class="expenses employee-ammount">${expense.amount}</span>
-    <span class="expenses employee-bill-date"> ${expense.bill_date}</span>
-    <span class="expenses employee-bill-file"><a href="#">link</a></span>
-    <span class="expenses employee-action">
-        <div class="action">
-            <i id="accept_${expense.id}" class="fa-solid fa-check accept"></i>
-            <i id="reject_${expense.id}" class="fa-solid fa-xmark reject"></i>
-        </div>
-    </span>
-`;
-        });
-        document.getElementById("list-applicant").innerHTML = html;
-
-        expenseFilterByCategory.data.forEach((expense) =>
-        {
-            document
-                .getElementById(`accept_${expense.id}`)
-                .addEventListener("click", async () =>
-                {
-                    let x = await getData("/hr/approve", {
-                        user_id: expense.user_id,
-                        id: expense.id,
-                    });
-                    getList();
-                });
-
-            document
-                .getElementById(`reject_${expense.id}`)
-                .addEventListener("click", async () =>
-                {
-                    let x = await getData("/hr/reject", {
-                        user_id: expense.user_id,
-                        id: expense.id,
-                    });
-                    getList();
-                });
-        });
-    }
+  const expenseFilterByTitle = await generalFetchPost(
+    "/search_by_expname",
+    formData
+  );
+  console.log(expenseFilterByTitle);
+  generateHtmlList(expenseFilterByTitle)
 })

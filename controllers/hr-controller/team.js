@@ -7,7 +7,9 @@ exports.teams = async(req,res) => {
 
     const [teamData] = await con.query(query1)
     // res.json({teamData})
-
+    if(teamData.length == 0){
+        return sendResponse(res,200,"No Record Found")
+    }
     sendResponse(res,200,"team data fetched successfully", teamData)
     }
     catch(error){

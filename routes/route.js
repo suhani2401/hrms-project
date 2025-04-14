@@ -232,8 +232,8 @@ routes.post('/deleteHoliday',deleteHolidays)
 routes.post('/leave/filter-leave-type',upload.none(),filterLeavesType)
 routes.post('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
 routes.post('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
-routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
-routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
+routes.post('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
+routes.post('/leave/filter-date-sorting',upload.none(),byDateSorting)
 
 
 
@@ -241,10 +241,10 @@ routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
 routes.post('/expense/filter-expense',upload.none(),filterExpensesByType)
 routes.post('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
 routes.post('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
-routes.get('/expense/filter-expenseType-sorting',upload.none(),expenseTypeSorting)
-routes.get('/expense/filter-expenseCategory-sorting',upload.none(),expenseCategorySorting)
-routes.get('/expense/filter-expenseAmount-sorting',upload.none(),expenseAmountSorting)
-routes.get('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSorting)
+routes.post('/expense/filter-expenseType-sorting',upload.none(),expenseTypeSorting)
+routes.post('/expense/filter-expenseCategory-sorting',upload.none(),expenseCategorySorting)
+routes.post('/expense/filter-expenseAmount-sorting',upload.none(),expenseAmountSorting)
+routes.post('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSorting)
 
 
 routes.get('/check-in',upload.none(),validateToken,checkInTime)
@@ -266,7 +266,7 @@ module.exports = routes;
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
-const {show_expenses, approve, expenseReject, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
+const {show_expenses, approve, expenseReject, search_by_category, search_by_expname, filterExpenseByStatusHr} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
 const {teams, newTeam, endTeam, fetch_team_member, search_by_teamName} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password");
@@ -287,6 +287,7 @@ routes.post('/hr/approve', uploadNothing,approve);
 routes.post('/hr/reject', uploadNothing,expenseReject);
 routes.post('/hr/search_by_category', uploadNothing,search_by_category);
 routes.post('/search_by_expname', uploadNothing,search_by_expname);
+routes.post('/hr/filterExpenseByStatus',uploadNothing,filterExpenseByStatusHr)
 
 //hotline
 
