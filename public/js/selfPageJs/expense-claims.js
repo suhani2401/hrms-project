@@ -41,11 +41,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 
-    document.getElementById("submit").addEventListener("click", () => {
+    document.getElementById("submit").addEventListener("click",async () => {
         let formdata = new FormData(document.getElementById("expenses-claim-form"));
         console.log(formdata);
 
-        generalFetchPost('/submitExpense', formdata)
+        await generalFetchPost('/submitExpense', formdata)
+        showMsg("expense","Expense Request sent Successfully")
+
         document.getElementById("expenses-claims").classList.toggle('blured');
         document.getElementById("expenses-claim-div").style.display = "none";
         getList();

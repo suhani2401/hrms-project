@@ -56,13 +56,13 @@ function generateListHtml(data) {
         <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
         <span class="employee emp-name checkin">${checkedIn.fname}</span>
         <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-          0,
-          10
-        )}</span>
+        0,
+        10
+      )}</span>
         <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-          11,
-          19
-        )} </span>
+        11,
+        19
+      )} </span>
         `;
     });
     // console.log(data.forgetCheckin);
@@ -74,13 +74,13 @@ function generateListHtml(data) {
             <span class="employee emp-id forgot">${checkedout.emp_id}</span>
             <span class="employee emp-name forgot">${checkedout.fname}</span>
             <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
-              0,
-              10
-            )}</span>
+          0,
+          10
+        )}</span>
             <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
-              11,
-              19
-            )} </span>
+          11,
+          19
+        )} </span>
             `;
       }
     });
@@ -92,13 +92,13 @@ function generateListHtml(data) {
             <span class="employee emp-id leave">${absent.emp_id}</span>
             <span class="employee emp-name leave">${absent.fname}</span>
             <span class="employee emp-date leave">${absent.checkout_time.substring(
-              0,
-              10
-            )}</span>
+          0,
+          10
+        )}</span>
             <span class="employee emp-time leave">${absent.checkout_time.substring(
-              11,
-              19
-            )} </span>
+          11,
+          19
+        )} </span>
             `;
       }
     });
@@ -165,7 +165,7 @@ function generateCommentListHtml(data) {
           let Html = ``;
 
           Html += `
-                 <h2>Edit Time</h2>
+                 <h2 class="edit-div">Edit Time</h2>
                <form id="edit-form-hr-time">
               <div class="lable-input first-row">
                 <label for="emp_id">Employee Id</label>
@@ -186,17 +186,17 @@ function generateCommentListHtml(data) {
             
             <div  class="lable-input grid-layout">`;
 
+          //if(userCheckData)
           userCheckData.data.forEach((checkindata) => {
             if (checkindata.checkin_time != undefined) {
               console.log(checkindata.checkin_time.slice(-1));
               Html += `<label for="chekin_time">Checkin Time</label>
-                                                <input name="checkin_id" value="${
-                                                  checkindata.id
-                                                }" hidden>
+                                                <input name="checkin_id" value="${checkindata.id
+                }" hidden>
 <input type="datetime-local" name="chekin_time" id="chekin_time" value="${checkindata.checkin_time.slice(
-                0,
-                23
-              )}" >`;
+                  0,
+                  23
+                )}" >`;
             } else {
               Html += `<label for="chekin_time">Checkin Time</label><input type="datetime-local" name="chekin_time" id="chekin_time" >`;
             }
@@ -216,18 +216,17 @@ function generateCommentListHtml(data) {
               Html += `<label for="breakin_time">Breakin Time</label>
                         <input name="breakin_id" value="${breakdata.id}" hidden>
                 <input type="datetime-local" name="breakin_time[]" id="breakin_time" value="${breakdata.breakin_time.slice(
-                  0,
-                  23
-                )}" >`;
+                0,
+                23
+              )}" >`;
             } else {
               Html += ` <label for="breakin_time">Breakin Time</label>
                 <input type="datetime-local" name="breakin_time[]" id="breakin_time" >`;
             }
             if (breakdata.breakin_time != undefined) {
               Html += `  <label for="breakout_time">Breakout Time</label>
-                                                <input name="breakin_id" value="${
-                                                  breakdata.id
-                                                }" hidden>
+                                                <input name="breakin_id" value="${breakdata.id
+                }" hidden>
 
                 <input type="datetime-local" name="breakout_time[]" id="breakout_time"  value="${breakdata.breakout_time.slice(
                   0,
@@ -274,6 +273,12 @@ function generateCommentListHtml(data) {
                 "/hr/update-comment",
                 formdata
               );
+              let date = document.getElementById("date");
+              date.value = new Date().toJSON().slice(0, 10);
+              date = date.value;
+              getCommentList(date);
+              // document,getElementById("editForm").reset(); 
+              showMsg("Comment Solved")
               document.getElementById("editForm").style.display = "none";
               document
                 .getElementById("dashboard-main")
@@ -334,13 +339,13 @@ document
             <span class="employee emp-id forgot">${checkedout.emp_id}</span>
             <span class="employee emp-name forgot">${checkedout.fname}</span>
             <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
-              0,
-              10
-            )}</span>
+            0,
+            10
+          )}</span>
             <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
-              11,
-              19
-            )} </span>
+            11,
+            19
+          )} </span>
             `;
         }
       });
@@ -352,13 +357,13 @@ document
             <span class="employee emp-id leave">${absent.emp_id}</span>
             <span class="employee emp-name leave">${absent.fname}</span>
             <span class="employee emp-date leave">${absent.checkout_time.substring(
-              0,
-              10
-            )}</span>
+            0,
+            10
+          )}</span>
             <span class="employee emp-time leave">${absent.checkout_time.substring(
-              11,
-              19
-            )} </span>
+            11,
+            19
+          )} </span>
             `;
         }
       });
@@ -373,13 +378,13 @@ document
           <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
           <span class="employee emp-name checkin">${checkedIn.fname}</span>
           <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-            0,
-            10
-          )}</span>
+          0,
+          10
+        )}</span>
           <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-            11,
-            19
-          )} </span>
+          11,
+          19
+        )} </span>
           `;
       });
     } else if (
@@ -394,13 +399,13 @@ document
               <span class="employee emp-id leave">${checkedout.emp_id}</span>
               <span class="employee emp-name leave">${checkedout.fname}</span>
               <span class="employee emp-date leave">${checkedout.checkout_time.substring(
-                0,
-                10
-              )}</span>
+          0,
+          10
+        )}</span>
               <span class="employee emp-time leave">${checkedout.checkout_time.substring(
-                11,
-                19
-              )} </span>
+          11,
+          19
+        )} </span>
               `;
       });
     } else if (
@@ -418,13 +423,13 @@ document
               <span class="employee emp-id forgot">${absent.emp_id}</span>
               <span class="employee emp-name forgot">${absent.fname}</span>
               <span class="employee emp-date forgot">${absent.checkout_time.substring(
-                0,
-                10
-              )}</span>
+            0,
+            10
+          )}</span>
               <span class="employee emp-time forgot">${absent.checkout_time.substring(
-                11,
-                19
-              )} </span>
+            11,
+            19
+          )} </span>
               `;
         }
       });
@@ -481,13 +486,13 @@ document.getElementById("searchByName").addEventListener("input", async (e) => {
           <span class="employee emp-id forgot">${checkedout.emp_id}</span>
           <span class="employee emp-name forgot">${checkedout.fname}</span>
           <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
-            0,
-            10
-          )}</span>
+          0,
+          10
+        )}</span>
           <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
-            11,
-            19
-          )} </span>
+          11,
+          19
+        )} </span>
           `;
       }
     });
@@ -499,13 +504,13 @@ document.getElementById("searchByName").addEventListener("input", async (e) => {
           <span class="employee emp-id leave">${absent.emp_id}</span>
           <span class="employee emp-name leave">${absent.fname}</span>
           <span class="employee emp-date leave">${absent.checkout_time.substring(
-            0,
-            10
-          )}</span>
+          0,
+          10
+        )}</span>
           <span class="employee emp-time leave">${absent.checkout_time.substring(
-            11,
-            19
-          )} </span>
+          11,
+          19
+        )} </span>
           `;
       }
     });
@@ -544,13 +549,13 @@ document
       <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
       <span class="employee emp-name checkin">${checkedIn.fname}</span>
       <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-        0,
-        10
-      )}</span>
+          0,
+          10
+        )}</span>
       <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-        11,
-        19
-      )} </span>
+          11,
+          19
+        )} </span>
       `;
       });
       //   console.log(data.forgetCheckin);
