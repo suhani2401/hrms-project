@@ -55,11 +55,11 @@ async function getData(url, data) {
             },
             body: JSON.stringify({ data })
         });
-        if (!response.ok) {
-            throw new Error(`Response Status: ${response.status}`);
-        }
+        // if (!response.ok) {
+        //     throw new Error(`Response Status: ${response.status}`);
+        // }
         const result = await response.json();
-        //console.log(result);
+        console.log(result);
         
         return result;
 
@@ -68,3 +68,22 @@ async function getData(url, data) {
     }
 }
 
+async function generalFetchNew(url) {
+
+    try {
+    
+        const response = await fetch(url);
+        const data = await response.json();
+        console.log(data);
+        // generateListOfCandidate(data.data);
+        if(response.ok){
+            // showMsg("jumd6tjyujhnykmy ", "reygtrhythys5 tshys657j5u7tj kyj 5d6yn44dj675h64h5")
+            return data;
+        }else{
+            return false;
+        }
+    } catch (error) {
+        console.log(error);
+
+    }
+}

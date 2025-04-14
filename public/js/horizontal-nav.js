@@ -54,6 +54,9 @@ user_box.addEventListener('click', function (event) {
 
     const span_change_password = document.createElement('span');
     setCSS(span_change_password);
+    span_change_password.addEventListener('click', function () {
+        window.location.href = './change-password';
+    });
     span_change_password.innerHTML = '<i class="fa-solid fa-pencil"></i> Change Password';
 
     const hr = document.createElement('hr');
@@ -67,9 +70,8 @@ user_box.addEventListener('click', function (event) {
     span_log_out.innerHTML = '<i class="fa-solid fa-right-from-bracket" ></i> Log Out';
 
     span_log_out.addEventListener("click", async() => {
-       await generalFetch('/logOut')
-         window.location.href = "/login";
-        
+        await generalFetch('/logOut');
+        window.location.href = "/login";
     })
 
     const span_up_arr = document.createElement('span');
@@ -125,7 +127,12 @@ document.addEventListener("DOMContentLoaded", async() => {
         if(data.document[0].profile_pic){
             document.getElementById('profile-img').innerHTML = `<img src="/uploads/${data.document[0].profile_pic.split('/')[2]}"/>`;
         }
-})
+});
 
+if(window.location.pathname.endsWith('/edit-profile')){
+    document.getElementById('page-title').innerText = 'Edit Profile';
+}
 
-
+if(window.location.pathname.endsWith('/profile')){
+    document.getElementById('page-title').innerText = 'Profile';
+}

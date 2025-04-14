@@ -9,20 +9,24 @@
     <link rel="stylesheet" href="/css/vertical-nav.css">
     <link rel="stylesheet" href="/css/horizontal-nav.css">
     <link rel="stylesheet" href="/css/leaves-hr.css">
+    <link rel="stylesheet" href="/css/dashboard-tab.css">
+    <link rel="stylesheet" href="/css/leave-list.css">
 </head>
 </head>
 <body>
     <%- include('../horizontal-nav'); %>
     <%- include('vertical-nav-hr'); %>
+    <%- include('hr-leaves-tab'); %>
+    <%- include('leave-list'); %>
     <%- include('calender'); %>  
     <%- include('holiday-form-hr'); %>
-
-    <span class="btn-new-holiday" id="add_btn"><i class="fa-solid fa-plus"></i> Add Holidays</span>
-  
+    
+ 
 
     <script src="/js/hrPageJs/vertical-nav-hr.js"></script>
     <script src="/js/manager.js"></script>
     <script src="/js/hrPageJs/leaves-hr.js"></script>
-
+    <script src="/js/hrPageJs/leaves-hr-tab.js"></script>
+    <script src="/js/generalfetch.js"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ nav_dashboard.classList.remove('active-nav-item');
 nav_leaves.classList.remove('active-nav-item');
 
 document.addEventListener("DOMContentLoaded", async () => {
-    document.getElementById("add_btn").addEventListener("click", () => {
+    document.getElementById("add_btn").addEventListener("click", () => { 
         document.getElementById("expenses-claims").classList.toggle('blured');
         document.getElementById("expenses-claim-div").style.display = "block";
     })
@@ -65,20 +65,20 @@ function generateListOfHtml(data) {
 
     let html = ``;
     if (data.length == 0) {
-        html += `<h1>No Expense Claims Yet!!</h1>`
+        html += `<h1>No Expense Claims</h1>`
         document.getElementById("list-applicant").innerHTML = html;
     } else {
         html += ` <span class="header left-top">
-        Title
+        Title <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
     </span>
     <span class="header">
-        Category
+        Category <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
     </span>
     <span class="header">
-        Amount
+        Ammount <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
     </span>
     <span class="header">
-        Bill Date
+        Bill Date <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
     </span>
     <span class="header right-top">
         Status
@@ -109,8 +109,9 @@ function generateListOfHtml(data) {
     document.getElementById("list-applicant").innerHTML = html;
 }
 
+/*--------------------------------Filter Expense By Status------------------------------------- */
 document.getElementById('status').addEventListener("change", async () => {
-     expenseStatus = document.getElementById('status').value ||  "all";
+     expenseStatus = document.getElementById('status').value;
     console.log(expenseStatus);
 
     const formData = new FormData();
@@ -121,7 +122,7 @@ document.getElementById('status').addEventListener("change", async () => {
 
     let html = ``;
     if (status.message == 'No Record Found') {
-        html += `<h1>No Expense Claims Yet!!</h1>`
+        html += `<h1>No Expense Claims</h1>`
         document.getElementById("list-applicant").innerHTML = html;
 
     } else {
@@ -165,7 +166,7 @@ document.getElementById('status').addEventListener("change", async () => {
     document.getElementById("list-applicant").innerHTML = html;
 })
 
-// Search by expense
+/*--------------------------------Expense Search By Title---------------------------------------*/
 document.getElementById("searchbox").addEventListener("input", async (e) => {
     let str = "";
     str += e.target.value;
@@ -180,7 +181,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
     console.log(expense);
     let html = "";
     if (expense.message == 'No Record Found') {
-        html += `<h1>No Expense Claims Yet!!</h1>`
+        html += `<h1>No Expense Claims</h1>`
         document.getElementById("list-applicant").innerHTML = html;
 
     } else {
@@ -224,9 +225,8 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
     document.getElementById("list-applicant").innerHTML = html;
   });
 
-
-const select_duration = document.getElementById('duration');
 const txt_custom_date_range = document.getElementById('custom-date-range');
+const select_duration = document.getElementById('duration');
 
 select_duration.addEventListener('change', function(){
     if(select_duration.value == 'custom'){
@@ -313,6 +313,7 @@ function showDatePopUp(){
     });
 
     const btn_go = document.createElement('span');
+    btn_go.setAttribute("id", "btn_go");
     btn_go.style.backgroundColor = 'var(--blue)';
     btn_go.style.color = 'white';
     btn_go.style.padding = '10px';
@@ -321,8 +322,6 @@ function showDatePopUp(){
     btn_go.style.borderRadius = '10px';
     btn_go.style.cursor = 'pointer';
     btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
-
-    btn_go.addEventListener('click', removeDatePopUp);
 
     const icon_close = document.createElement('span');
     icon_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
@@ -368,4 +367,133 @@ function updateDate(){
     document.getElementById('ip-to-date').setAttribute('min', document.getElementById('ip-from-date').value);
 
     txt_custom_date_range.value = `${document.getElementById('ip-from-date').value || '    -  -  '} ~ ${ document.getElementById('ip-to-date').value || '    -  -  '}`;
-}
+}   
+
+/*--------------------------------Filter Expense By Duration------------------------------------- */
+document.getElementById('duration').addEventListener("change", async () => {
+    let expenseDuration = document.getElementById('duration').value;
+    console.log("Duration",expenseDuration);
+
+    if(expenseDuration == "custom"){
+        document.getElementById('btn_go').addEventListener('click', async function(){
+            if(txt_custom_date_range.value){
+                const custom_date_range_arr = txt_custom_date_range.value.split(' ~ ');
+                const input_from_date = document.getElementById('ip-from-date');
+                console.log(input_from_date);
+                const input_to_date = document.getElementById('ip-to-date');
+
+                input_from_date.value = custom_date_range_arr[0];
+                input_to_date.value = custom_date_range_arr[1];
+    
+                const formData = new FormData();
+                formData.append("from_date", input_from_date.value);
+                formData.append("to_date", input_to_date.value);
+    
+                let custom = await generalFetchPost('/expense/filter-expense-billDate', formData);
+    
+                let html = ``;
+                if (custom.message == 'No Record Found') {
+                    html += `<h1>No Expense Claims</h1>`
+                    document.getElementById("list-applicant").innerHTML = html;
+             
+                } else {
+                    html += ` <span class="header left-top">
+                    Title
+                </span>
+                <span class="header">
+                    Category
+                </span>
+                <span class="header">
+                    Amount
+                </span>
+                <span class="header">
+                    Bill Date
+                </span>
+                <span class="header right-top">
+                    Status
+                </span>`
+             
+                custom.data.forEach(expense => {
+                        html += `
+                     <span class="expenses employee-title">${expense.title}</span>
+                <span class="expenses employee-category">${expense.category}</span>
+                <span class="expenses employee-amount">${expense.amount}</span>
+                <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
+                <span class="expenses employee-action "> `
+                        if (expense.approve_status == "pending") {
+                            html += `<p class="pending"> ${expense.approve_status}</p>`
+                        }
+                        if (expense.approve_status == "approved") {
+                            html += `<p class="approved"> ${expense.approve_status}</p>`
+                        }
+                        if (expense.approve_status == "rejected") {
+                            html += `<p class="rejected"> ${expense.approve_status}</p>`
+                        }
+             
+                        html += ` </span>`
+             
+                    });
+                }
+                document.getElementById("list-applicant").innerHTML = html;
+            }
+    
+            removeDatePopUp();
+        });
+    }else{
+
+
+        removeDatePopUp();
+        const formData = new FormData();
+        formData.append('expenseDuration',expenseDuration);
+     
+        const duration = await generalFetchPost('/expense/filter-expense-billDate', formData);
+        console.log(duration);
+     
+        let html = ``;
+        if (duration.message == 'No Record Found') {
+            html += `<h1>No Expense Claims</h1>`
+            document.getElementById("list-applicant").innerHTML = html;
+     
+        } else {
+            html += ` <span class="header left-top">
+            Title
+        </span>
+        <span class="header">
+            Category
+        </span>
+        <span class="header">
+            Amount
+        </span>
+        <span class="header">
+            Bill Date
+        </span>
+        <span class="header right-top">
+            Status
+        </span>`
+     
+        duration.data.forEach(expense => {
+                html += `
+             <span class="expenses employee-title">${expense.title}</span>
+        <span class="expenses employee-category">${expense.category}</span>
+        <span class="expenses employee-amount">${expense.amount}</span>
+        <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
+        <span class="expenses employee-action "> `
+                if (expense.approve_status == "pending") {
+                    html += `<p class="pending"> ${expense.approve_status}</p>`
+                }
+                if (expense.approve_status == "approved") {
+                    html += `<p class="approved"> ${expense.approve_status}</p>`
+                }
+                if (expense.approve_status == "rejected") {
+                    html += `<p class="rejected"> ${expense.approve_status}</p>`
+                }
+     
+                html += ` </span>`
+     
+            });
+        }
+        document.getElementById("list-applicant").innerHTML = html;
+    }
+})
+
+

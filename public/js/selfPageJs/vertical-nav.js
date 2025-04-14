@@ -1,6 +1,7 @@
 // const vertical_nav = document.getElementById('vertical-nav');
 // const nav_titles = document.querySelectorAll('span.nav-title');
 
+
 const nav_dashboard = document.getElementById('nav-dashboard');
 const nav_hotline = document.getElementById('nav-hotline');
 const nav_attendance = document.getElementById('nav-attendance');
@@ -9,6 +10,22 @@ const nav_expense_claims = document.getElementById('nav-expense-claims');
 const nav_self = document.getElementById('nav-self');
 const nav_manager = document.getElementById('nav-manager');
 
+document.addEventListener("DOMContentLoaded",async()=>{
+
+    const data = await generalFetch("/fetchProfileData");
+    console.log("here",data.company_relations[0].dept);
+    if(data.company_relations[0].dept == 'Hr'){
+        nav_self.style.display = "block";
+        nav_manager.style.display = "block";
+    }else{
+        // nav_self.style.display = "none";
+        // nav_manager.style.display = "none";
+        const vertical_nav = document.getElementById('vertical-nav');
+        vertical_nav.removeChild(nav_self);
+        vertical_nav.removeChild(nav_manager);
+    }
+
+})
 // const i_dashboard = document.getElementById('i-dashboard');
 // const i_hotline = document.getElementById('i-hotline');
 // const i_attendance = document.getElementById('i-attendance');

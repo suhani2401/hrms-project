@@ -129,3 +129,9 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: white;
   cursor: pointer;
 }
+
+
+h1{
+  grid-column: 1/span 6;
+  color: var(--red);
+}
