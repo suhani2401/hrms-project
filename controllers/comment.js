@@ -6,7 +6,7 @@ exports.addComment = async (req, res) => {
 
     try{
         
-        const userId = parseInt(req.cookies.user_id);
+        const userId = req.userId;
         const {data} = req.body;
         
         const commentQuery = `INSERT INTO employee_comments (user_id,comment)
@@ -26,9 +26,7 @@ exports.addComment = async (req, res) => {
 exports.getComments = async(req, res) => {
 
     try{
-        //const userId = parseInt(req.cookies.user_id);
         const userId = req.userId;
-        console.log("user id",userId);
 
         const commentQuery = `SELECT comment from employee_comments 
                               WHERE user_id=${userId} AND DATE(comment_at) = CURDATE()

@@ -7,7 +7,6 @@ exports.attendanceSummary = async(req, res) => {
 
     try{
 
-        //const userId = parseInt(req.cookies.user_id);
         const userId = req.userId;
         const { dateDuration } = req.body.data;
 
