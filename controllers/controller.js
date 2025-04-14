@@ -199,6 +199,8 @@ async function newRegistration(req, res) {
   }
 }
 
+
+
 // --------------       RESET PASSWORD      ------------
 async function resetPassword(req, res) {
   try {
@@ -272,12 +274,12 @@ async function validateLogin(req, res) {
     let sql = `select * from employee_bd where email="${email_id}"`;
     // console.log();
 
-    let [result, index] = await db.query(sql);
+    let [result_, index] = await db.query(sql);
     // console.log("result from login validation: ",index);
-    console.log("user is present in database: ", result);
-    console.log("length of the data: ", result.length);
+    console.log("user is present in database: ", result_);
+    console.log("length of the data: ", result_.length);
 
-    if (result.length == 1) {
+    if (result_.length == 1) {
       let sql1 = `select password from employee_bd where email="${email_id}"`;
 
       let [result, index] = await db.query(sql1);
@@ -305,7 +307,7 @@ async function validateLogin(req, res) {
 
         // let decode=jwt.verify(token,process.env.SECRET_KEY);
         // console.log(decode);
-
+        
         // setting cookie
 
         res.cookie("user_id", result2[0].user_id);
@@ -484,6 +486,8 @@ async function getFile(req, res) {
 }
 
 async function fetchProfileData(req, res, next) {
+
+  try{
   // let email = req.cookies.userId;
   let user_id = req.cookies.user_id;
   // let user_id=83;
@@ -523,6 +527,10 @@ async function fetchProfileData(req, res, next) {
     social_network,
   });
 }
+  catch(error){
+    return sendResponse(res, 400, "error in login", error)
+  }
+}
 async function editProfile(req, res) {
   try {
     console.log("inside edit  profile..");
@@ -533,7 +541,6 @@ async function editProfile(req, res) {
       lname,
       dob,
       marital_status,
-      permanent_address,
       gender,
       bio,
       address,
@@ -552,6 +559,7 @@ async function editProfile(req, res) {
       esic_number,
       aadhar_password,
       aadhar_number,
+      permanent_address
     } = req.body;
     // console.log(req.files.marksheet_file[0].filename);
 
@@ -1007,7 +1015,7 @@ async function changePassword(req, res) {
     let user_id = req.cookies.user_id;
     console.log("user: ", user_id);
 
-    console.log("chang password body: ", req.body);
+    console.log("change password body: ", req.body);
 
     let { oldPassword, newPassword, confirmPassword } = req.body;
 
@@ -1037,7 +1045,7 @@ async function changePassword(req, res) {
       }
     } else {
       console.log("password mismatched");
-      sendResponse(res, 400, "password doesn't match");
+      sendResponse(res, 400, "invalid old password");
     }
   } catch (error) {
     console.log("error from change password: ", error);
@@ -1136,6 +1144,7 @@ async function getExpense(req, res) {
   return sendResponse(res, 200, "Expenses", result);
 }
 
+//-----------------------Listing of Attendance list - HR--------------------------------------------- 
 async function getAttendance(req, res) {
   console.log("get attendance");
 
@@ -1172,33 +1181,52 @@ async function getAttendance(req, res) {
             WHERE DATE(employee_checkin.checkin_time) = Date(now()); `;
 
   let [checkInResult, index1] = await db.query(sql1);
-  console.log("checkin:  ", checkInResult);
+  // console.log("checkin:  ", checkInResult);
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
   let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
-
   let [Rsql21, index21] = await db.query(sql21);
-  console.log("leaveResult:  ", Rsql21);
+  console.log("leaveResult--------------------------:  ", Rsql21);
+
+  let sql21_0 = `select * from employee_checkin WHERE (DATE(checkin_time) = Date(now()))`;
+  let [Rsql21_0, index21_0] = await db.query(sql21_0);
+  console.log("check------------------", Rsql21_0);
+
+  for (i = 0; i < Rsql21.length; i++) {
+    for (j = 0; j < Rsql21_0.length; j++) {
+      if(Rsql21[i].user_id == Rsql21_0[j].user_id){
+        console.log('heeeelooooooooooooo');
+        const update_sql = `delete from employee_leaves where user_id = ${Rsql21[i].user_id}`;
+        await db.query(update_sql);
+      }
+    }
+  }
+
+  let sql21_1 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
+  let [Rsql21_1, index21_1] = await db.query(sql21_1);
+  console.log("leaveResult--------------------------:  ", Rsql21_1);
 
   var leave_arr = [];
 
-  for (i = 0; i < Rsql21.length; i++) {
+  for (i = 0; i < Rsql21_1.length; i++) {
+    // console.log('helllllooooooooooo');
+
     let sql22 = `select employee_bd.fname,employee_bd.emp_id,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
                 from employee_checkin
                 inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
                 WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
 
     let [Rsql22, index22] = await db.query(sql22);
-    console.log("leaveResult of 22 :  ", Rsql22[0]);
+    // console.log("leaveResult of 22 :  ", Rsql22[0]);
     leave_arr.push(Rsql22[0]);
   }
 
-  console.log("this is final leave array: ", leave_arr);
+  // console.log("this is final leave array: ", leave_arr);
 
   let sql = `select * from employee_bd where is_employee='1'`;
   let [bdResult, index] = await db.query(sql);
-  console.log(" this is my result: ", bdResult);
+  // console.log(" this is my result: ", bdResult);
 
   let forgetCheckin = [];
   for (i = 0; i < bdResult.length; i++) {
@@ -1219,12 +1247,12 @@ async function getAttendance(req, res) {
       // yesterday
 
       let [rsql33, index33] = await db.query(sql33);
-      console.log("forgetCheckin  ------ :  ", rsql33[0]);
+      // console.log("forgetCheckin  ------ :  ", rsql33[0]);
       forgetCheckin.push(rsql33[0]);
     }
   }
 
-  console.log("final forget checkin result array: ", forgetCheckin);
+  // console.log("final forget checkin result array: ", forgetCheckin);
 
   return sendResponse(res, 200, "data fetched", {
     checkInResult,
@@ -1245,7 +1273,9 @@ function loginPage(req, res) {
 function setPassword(req, res) {
   res.render("SetPassword");
 }
-
+ function ForgotPassPage(req,res) {
+  res.render("ForgotPasswword")
+}
 function submitdata(req, res) {
   console.log(req.body, req.file);
   res.json("hello");
@@ -1262,6 +1292,7 @@ function setPASS(req, res) {
 }
 
 module.exports = {
+  ForgotPassPage,
   newRegistration,
   homePage,
   validateUserData,

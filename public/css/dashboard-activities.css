@@ -67,7 +67,7 @@
     gap: 10px;
 }
     
-.dashboard-activities .emp-activity-list .emp-activity-list-item span.checked-in{
+.dashboard-activities .emp-activity-list .emp-activity-list-item span.check-in{
     color: var(--green);
     font-weight: bold;
 }
@@ -82,11 +82,18 @@
     font-weight: bold;
 }
     
-.dashboard-activities .emp-activity-list .emp-activity-list-item span.checked-out{
+.dashboard-activities .emp-activity-list .emp-activity-list-item span.check-out{
     color: var(--red);
     font-weight: bold;
 }
     
 .dashboard-activities .emp-activity-list .emp-activity-list-item .time{
     color: var(--l-black);
+}
+
+h2{
+    color: var(--red);
+    text-align: center;
+    width: 100%;
+    /* grid-column: 1/ span 5; */
 }

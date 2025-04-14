@@ -84,17 +84,25 @@
     right: 0;
     top: 10%;
     display: flex;
-    justify-content: flex-end;
+    flex-direction: row-reverse;
+    /* justify-content: flex-end; */
     width: calc(100% - 264.266px);
     gap: 20px;
     padding: 20px;
 }
 
-.filter select {
+.filter select,
+.filter input#custom-date-range {
     border: 1px solid var(--l-blue);
     border-radius: 10px;
     width: 12vw;
     padding: 10px;
+}
+
+.filter input#custom-date-range{
+    display: none;
+    width: 190px;
+    text-align: center;
 }
 
 .filter select:focus {
@@ -190,6 +198,10 @@ td {
     gap: 10px;
 }
 
+.pagination button{
+    cursor: pointer;
+}
+
 .button {
     padding: 5px;
     width: 2.3vw;
@@ -210,3 +222,11 @@ td {
     color: white;
 }
 
+
+.comment{
+    color: white;
+    font-size: 1.2em;
+    padding: 10px;
+    margin-top: 0;
+    border-radius: 17px 17px 0px 0px;
+}

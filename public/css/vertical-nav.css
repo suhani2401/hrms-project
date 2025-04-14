@@ -56,3 +56,8 @@ i.fa-solid.active-nav-item{
     color: var(--green-font);
     transition: 0.5s;
 }
+
+#nav-self,
+#nav-manager{
+    display: none;
+}

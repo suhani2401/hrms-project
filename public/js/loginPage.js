@@ -7,14 +7,26 @@ document.addEventListener("DOMContentLoaded", () => {
             // console.log(window.location.search)
             console.log();
 
-            const response = await generalFetchPost(`/validateLogin`, formdata)
-
-            if(response.data.success == true){
+            let data = await generalFetchPost(`/validateLogin`, formdata)
+            // console.log(data.data[0].emp_id);
+            // console.log(data.data[0].emp_id.indexOf('Hr'));
+            
+            if(data.data.success == true){
                 window.location.href = "/emp/dashboard";
             }
             else{
-                showMsg(title=null,response.message)
+                showMsg(title=null,data.message)
             }
+
+            if(data.data[0].emp_id.indexOf('Hr') != -1 || data.data[0].emp_id.indexOf('Hr') != -1){
+                window.location.href = "/manager/dashboard"
+            }else{
+                window.location.href = "/emp/dashboard"
+            }
+
+            // }
+            // const response = await generalFetchPost(`/validateLogin`, formdata)
+
 
 
 
@@ -30,11 +42,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 500)
 })
 
-function myFunction() {
-    var x = document.getElementById("pass");
-    if (x.type === "password") {
-        x.type = "text";
+function showPassword() {
+    var pass = document.getElementById("pass");
+    if (pass.type === "password") {
+        pass.type = "text";
     } else {
-        x.type = "password";
+        pass.type = "password";
     }
 }

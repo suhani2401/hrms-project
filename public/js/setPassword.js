@@ -15,6 +15,11 @@ function check() {
 const token = localStorage.getItem("token");
 // console.log(token);
 document.addEventListener("DOMContentLoaded", () => {
+
+  const user_email = document.querySelector('.user-email');
+
+  user_email.innerText = window.location.search.split('=')[1];
+
   document.getElementById("submit").addEventListener("click", addPass);
   async function addPass(e) {
     e.preventDefault();
@@ -42,11 +47,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 })
 
-function myFunction() {
-  var x = document.getElementById("password");
-  if (x.type === "password") {
-    x.type = "text";
+function showPassword() {
+  var password = document.getElementById("password");
+  var confirm_password = document.getElementById("confirm_password");
+  var old_password = document?.getElementById("old_password");
+  if (password.type === "password") {
+    password.type = "text";
+    confirm_password.type = "text";
+    old_password ? old_password.type = "text" : '';
   } else {
-    x.type = "password";
+    password.type = "password";
+    confirm_password.type = "password";
+    old_password ? old_password.type = "password" : '';
   }
 }

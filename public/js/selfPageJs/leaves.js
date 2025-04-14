@@ -49,16 +49,17 @@ async function getList() {
 }
 
 function generateListOfHtml(data) {
-  console.log(data);
+    console.log(data);
 
-  let html = ``;
-  if (data.length == 0) {
-    html += `No Leaves applied yet!`;
-    document.getElementById("leave-list-attendance").innerHTML = html;
-  } else {
-    html += `<span class="header left-top">Leave Type</span>
-    <span class="header">Date</span>
-    <span class="header right-top">Status</span>`;
+    let html = ``;
+    if (data.length == 0) {
+        html += `<h1>No Leaves applied</h1>`
+        document.getElementById("leave-list-attendance").innerHTML = html;
+
+    } else {
+        html += `<span class="header left-top">Leave Type <div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+    <span class="header">Date <div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+    <span class="header right-top">Status</span>`
 
     data.forEach((leave) => {
       html += `
@@ -90,8 +91,7 @@ function generateListOfHtml(data) {
   }
 }
 
-//search by leave type
-
+/*----------------------------------Search By Leave Type--------------------------------------- */
 document.getElementById("searchbox").addEventListener("input", async (e) => {
   let str = "";
   str += e.target.value;
@@ -106,10 +106,10 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   console.log(leaves);
   let html = "";
   if(leaves.message == 'No Leaves Found'){
-    html = `<h1>No Leaves applied yet!</h1>`
+    html = `<h1>No Leaves applied</h1>`
   }else{
-      html += `<span class="header left-top">Leave Type</span>
-        <span class="header">Date</span>
+      html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+        <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
         <span class="header right-top">Status</span>`;
       leaves.data.forEach((leave) => {
         html += `
@@ -137,7 +137,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   document.getElementById("leave-list-attendance").innerHTML = html;
 });
 
-// search by duration
+/*----------------------------------Search By Duration Type--------------------------------------- */
 document.getElementById("duration").addEventListener("change", async (e) => {
   let durationType = document.getElementById('duration').value
   console.log(durationType);
@@ -151,10 +151,10 @@ document.getElementById("duration").addEventListener("change", async (e) => {
   console.log(duration);
   let html = "";
   if(duration.message == 'No Records Found.'){
-    html = `<h1>No Leaves applied yet!</h1>`
+    html = `<h1>No Leaves applied</h1>`
   }else{
-      html += `<span class="header left-top">Leave Type</span>
-        <span class="header">Date</span>
+      html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+        <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
         <span class="header right-top">Status</span>`;
       duration.data.forEach((leave) => {
         html += `
@@ -182,7 +182,7 @@ document.getElementById("duration").addEventListener("change", async (e) => {
   document.getElementById("leave-list-attendance").innerHTML = html;
 });
 
-// search by leaveStatus
+/*----------------------------------Search By Leave Status--------------------------------------- */
 document.getElementById("status").addEventListener("change", async (e) => {
     let statusType = document.getElementById('status').value
     console.log(statusType);
@@ -196,10 +196,10 @@ document.getElementById("status").addEventListener("change", async (e) => {
     console.log(status);
     let html = "";
     if(status.message == 'Record Not Found'){
-        html = `<h1>No Leaves applied yet!</h1>`
+        html = `<h1>No Leaves applied</h1>`
   }else{
-      html += `<span class="header left-top">Leave Type</span>
-        <span class="header">Date</span>
+      html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+        <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
         <span class="header right-top">Status</span>`;
         status.data.forEach((leave) => {
           html += `

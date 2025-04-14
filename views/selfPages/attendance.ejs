@@ -17,11 +17,20 @@
         <div class="attendance-emp-status-tab" id="attendance-emp-status-tab">
             
         </div>
-
-        <div class="filter">
+        
+        <div class="filter" id = "filter">
             <select name="duration" id="duration">
                 <option value="Duration">Duration</option>
+                <!-- <option value="all">All</option>
+                <option value="today">Today</option>
+                <option value="yesterday">Yesterday</option>
+                <option value="last7days">Last 7 Days</option>
+                <option value="last30days">Last 30 Days</option>
+                <option value="thismonth">This Month</option>
+                <option value="lastmonth">Last Month</option> -->
+                <option value="custom">Custom Range</option>
             </select>
+            <input type="text" name="custom_date_range" id="custom-date-range" placeholder="Custom Date Range" readonly />
         </div>
 
         <div class="today-attendance-data" id="today-attendance-data">
