@@ -193,7 +193,7 @@ function generateCommentListHtml(data) {
                                                 <input name="checkin_id" value="${
                                                   checkindata.id
                                                 }" hidden>
-<input type="datetime-local" name="chekin_time" id="chekin_time" value="${checkindata.checkin_time.slice(
+            <input type="datetime-local" name="chekin_time" id="chekin_time" value="${checkindata.checkin_time.slice(
                 0,
                 23
               )}" >`;
