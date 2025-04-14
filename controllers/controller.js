@@ -534,7 +534,7 @@ async function editProfile(req, res) {
       lname,
       dob,
       marital_status,
-
+      permanent_address,
       gender,
       bio,
       address,
@@ -643,25 +643,9 @@ async function editProfile(req, res) {
       // all fields are required from user side
       // send other fields in hidden
 
-      if (documents.length) {
-        let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=? WHERE user_id=${user_id}`;
-        console.log(update_document_sql);
-        await db.query(update_document_sql, [
-          driving_license_number,
-          pan_number,
-          voterid_number,
-          uan_number,
-          pf_number,
-          esic_number,
-          aadhar_password,
-          req.files.driving_license_file[0].filename,
-          req.files.pan_file[0].filename,
-          req.files.aadhar_file[0].filename,
-          req.files.voter_id_file[0].filename,
-          req.files.school_leaving_file[0].filename,
-          req.files.marksheet_file[0].filename,
-        ]);
-        console.log(`documents updated`);
+      let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=? WHERE user_id=${user_id}`;
+      if (req.files.driving_license_file == undefined) {
+        dl_file = documents[0].driving_license_file;
       } else {
         dl_file = req.files.driving_license_file[0].path;
       }
@@ -1020,10 +1004,10 @@ async function removeProfilePic(req, res) {
     let user_id = req.cookies.user_id;
     let remove_profile_pic_sql = `UPDATE employee_documents SET profile_pic="" WHERE user_id=${user_id}`;
     await db.query(remove_profile_pic_sql);
-    sendResponse(res,200,"profile pic deleted")
+    sendResponse(res, 200, "profile pic deleted");
   } catch (error) {
     console.log(error, "error from removeprofile pic api");
-    sendResponse(res,500,error);
+    sendResponse(res, 500, error);
   }
 }
 
