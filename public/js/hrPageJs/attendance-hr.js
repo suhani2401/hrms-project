@@ -165,7 +165,7 @@ function generateCommentListHtml(data) {
           let Html = ``;
 
           Html += `
-                 <h2 >Edit Time</h2>
+                 <h2>Edit Time</h2>
                <form id="edit-form-hr-time">
               <div class="lable-input first-row">
                 <label for="emp_id">Employee Id</label>
