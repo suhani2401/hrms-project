@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let list_of_candidate = await generalFetch("/hr/list-data");
   // getListOfCandidates()
 
-  console.log(list_of_candidate);
+//   console.log(list_of_candidate);
 
   generateListOfCandidate(list_of_candidate);
 });
@@ -196,13 +196,14 @@ div.innerHTML = rowHtml;
 
                 document.getElementById("scheduleForm").innerHTML = html;
 
-                document.getElementById(`submit_${candidate.user_id}`).addEventListener("click", () => {
+                document.getElementById(`submit_${candidate.user_id}`).addEventListener("click",async () => {
                     let formdata = new FormData(document.getElementById("schedule-interview"));
                     formdata.append("email", candidate.email);
                     console.log(formdata, formdata.interview_venue);
 
                    
-                    generalFetchPost("/hr/schedule_mail", formdata); 
+                   let result = await generalFetchPost("/hr/schedule_mail", formdata); 
+                   showMsg("Schedule","Interview Scheduled and mail sent sucessfully")
                     document.getElementById("dashboard-main").classList.toggle("blured")
                     document.getElementById("scheduleForm").style.display = "none";
                     }
@@ -251,7 +252,7 @@ div.innerHTML = rowHtml;
 
         document
           .getElementById(`send_${candidate.user_id}`)
-          .addEventListener("click", () => {
+          .addEventListener("click",async () => {
             let formdata = new FormData(
               document.getElementById("employee-details")
             );
@@ -261,8 +262,8 @@ div.innerHTML = rowHtml;
             formdata.append("lname", candidate.lname);
             console.log(formdata);
 
-            generalFetchPost("/hr/update-onboard", formdata);
-
+         let result =  await  generalFetchPost("/hr/update-onboard", formdata);
+            showMsg("Onboard","Employee onboard Mail set Successfully...")
             document.getElementById("approve-form").style.display = "none";
             document
               .getElementById("dashboard-main")
@@ -280,13 +281,14 @@ div.innerHTML = rowHtml;
 
     document
       .getElementById(`reject_${candidate.user_id}`)
-      .addEventListener("click", async () => {
+      .addEventListener("click", async() => {
         let formdata = new FormData();
         formdata.append("user_id", candidate.user_id);
         formdata.append("email", candidate.email);
         console.log(formdata);
 
-        generalFetchPost("/hr/onreject", formdata);
+       await generalFetchPost("/hr/onreject", formdata);
+       showMsg("Rejection","Candidate Rejection Mail set Successfully...")
       });
   });
 }
@@ -357,7 +359,7 @@ async function generateListOfEmployee(data) {
 
           document
             .getElementById(`submit_${employee.user_id}`)
-            .addEventListener("click", () => {
+            .addEventListener("click", async() => {
               let formdata = new FormData(
                 document.getElementById("permission")
               );
@@ -369,7 +371,10 @@ async function generateListOfEmployee(data) {
                 .classList.toggle("blured");
               document.getElementById("permission-form").style.display = "none";
 
-              generalFetchPost("/hr/permission", formdata);
+              let result = await generalFetchPost("/hr/permission", formdata);
+              console.log(result.message);
+              
+              showMsg("Permission added")
             });
           document.getElementById(`cancel`).addEventListener("click", () => {
             document

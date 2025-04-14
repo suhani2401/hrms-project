@@ -270,7 +270,7 @@ module.exports = routes;
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
 const {show_expenses, approve, expenseReject, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
-const {teams, newTeam, endTeam, fetch_team_member, search_by_teamName} = require("../controllers/hr-controller/team")
+const {teams, newTeam, endTeam, fetch_team_member, search_by_teamName, getTeamData, EditTeam} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password");
 const { resignListing, resignApprove, resignReject, resignInsert, basicInforesignation, resignSearchFilter, resignDateFilter } = require("../controllers/hr-controller/resign");
 const { hrDashboardFilterEmployee, hrDashboardFilterCandidate } = require("../controllers/hr-controller/hrDashboardFilter");
@@ -305,6 +305,8 @@ routes.post('/hr/newTeam', uploadNothing,validationForTeam,newTeam);
 routes.post('/hr/endTeam', uploadNothing,endTeam);
 routes.post('/hr/search_by_teamName',uploadNothing,search_by_teamName);
 routes.post('/hr/fetch_team_member', uploadNothing, fetch_team_member);
+routes.post('/hr/getTeamData',getTeamData)
+routes.post('/hr/editTeam',uploadNothing,EditTeam)
 
 //forget password
 

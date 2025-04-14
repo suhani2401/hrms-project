@@ -132,6 +132,15 @@ async function generateHtmlList(data) {
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
       }
       document
+                .getElementById(`reject_${expense.id}`)
+                .addEventListener("click", async () => {
+                    let x = await getData("/hr/reject", {
+                        user_id: expense.user_id,
+                        id: expense.id,
+                    });
+                    getList();
+                });
+      document
         .getElementById(`accept_${expense.id}`)
         .addEventListener("click", async () => {
           let x = await getData("/hr/approve", {
@@ -139,6 +148,7 @@ async function generateHtmlList(data) {
             id: expense.id,
           });
           getList();
+          
         });
     });
   }

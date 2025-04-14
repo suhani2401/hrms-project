@@ -1,4 +1,4 @@
-function showMsg(title, msg){
+function showMsg(title, msg=null){
     const div_msg = document.createElement('div');
     div_msg.style.display = 'flex';
     div_msg.style.flexDirection = 'column';

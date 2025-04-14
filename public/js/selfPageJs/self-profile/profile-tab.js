@@ -4,17 +4,17 @@ const company_relations = document.querySelector('.company-relations');
 const contact_info = document.querySelector('.contact-info');
 const documents = document.querySelector('.documents');
 const social_network = document.querySelector('.social-network');
-const tab_basic_info =  document.getElementById('tab-basic-info');
-const tab_company_relations =  document.getElementById('tab-company-relations');
-const tab_contact_info =  document.getElementById('tab-contact-info');
-const tab_documents =  document.getElementById('tab-documents');
-const tab_social_network =  document.getElementById('tab-social-network');
+const tab_basic_info = document.getElementById('tab-basic-info');
+const tab_company_relations = document.getElementById('tab-company-relations');
+const tab_contact_info = document.getElementById('tab-contact-info');
+const tab_documents = document.getElementById('tab-documents');
+const tab_social_network = document.getElementById('tab-social-network');
 
 activateTab(tab_basic_info);
 
 
-function activateTab(tab){
-    if(tab == tab_basic_info){
+function activateTab(tab) {
+    if (tab == tab_basic_info) {
         basic_info.style.display = 'flex';
         company_relations.style.display = 'none';
         contact_info.style.display = 'none';
@@ -27,9 +27,9 @@ function activateTab(tab){
         tab_documents.classList.remove('active');
         tab_social_network.classList.remove('active');
 
-     
+
     }
-    else if(tab == tab_company_relations){
+    else if (tab == tab_company_relations) {
         company_relations.style.display = 'flex';
         contact_info.style.display = 'none';
         documents.style.display = 'none';
@@ -42,7 +42,7 @@ function activateTab(tab){
         tab_documents.classList.remove('active');
         tab_social_network.classList.remove('active');
     }
-    else if(tab == tab_contact_info){
+    else if (tab == tab_contact_info) {
         contact_info.style.display = 'flex';
         company_relations.style.display = 'none';
         documents.style.display = 'none';
@@ -55,20 +55,20 @@ function activateTab(tab){
         tab_documents.classList.remove('active');
         tab_social_network.classList.remove('active');
     }
-    else if(tab == tab_documents){
+    else if (tab == tab_documents) {
         documents.style.display = 'flex';
         company_relations.style.display = 'none';
         basic_info.style.display = 'none';
         contact_info.style.display = 'none';
         social_network.style.display = 'none';
 
-        tab_documents.classList.add ('active');
+        tab_documents.classList.add('active');
         tab_contact_info.classList.remove('active');
         tab_basic_info.classList.remove('active');
         tab_company_relations.classList.remove('active');
         tab_social_network.classList.remove('active');
     }
-    else{
+    else {
         social_network.style.display = 'flex';
         company_relations.style.display = 'none';
         contact_info.style.display = 'none';
@@ -83,46 +83,46 @@ function activateTab(tab){
     }
 }
 
-tab_basic_info.addEventListener('click', function(){
+tab_basic_info.addEventListener('click', function () {
     activateTab(tab_basic_info);
 });
 
-tab_company_relations.addEventListener('click', function(){
+tab_company_relations.addEventListener('click', function () {
     activateTab(tab_company_relations);
 });
 
-tab_contact_info.addEventListener('click', function(){
+tab_contact_info.addEventListener('click', function () {
     activateTab(tab_contact_info);
 });
 
-tab_documents.addEventListener('click', function(){
+tab_documents.addEventListener('click', function () {
     activateTab(tab_documents);
 });
 
-tab_social_network.addEventListener('click', function(){
+tab_social_network.addEventListener('click', function () {
     activateTab(tab_social_network);
 });
 
 
 
 // document.addEventListener('DOMContentLoaded',()=>{
- 
+
 // })
 
-document.addEventListener('DOMContentLoaded',async()=>{
+document.addEventListener('DOMContentLoaded', async () => {
     const data = await generalFetch("/fetchProfileData");
     console.log(data.company_relations[0]);
-    generateBasic(data.basic_info[0],data.document[0]);
-    generateCompanyRelation(data.company_relations[0],data.work_duration[0])
+    generateBasic(data.basic_info[0], data.document[0]);
+    generateCompanyRelation(data.company_relations[0], data.work_duration[0])
     generateContactInfo(data.contact_info[0])
     generateDocuments(data.document[0])
     socialNetwork(data.social_network[0])
-    
+
 })
 
-function generateBasic(data,photo){
+function generateBasic(data, photo) {
     console.log(photo);
-    
+
     let rowhtml = ``
     rowhtml += ` <div class="div-left">
         <img id="profile_pic" alt="Profile" src="/assets/user_icon.png"
@@ -175,40 +175,40 @@ function generateBasic(data,photo){
     </div>
 `
 
-document.getElementById("basic-info").innerHTML = rowhtml;
+    document.getElementById("basic-info").innerHTML = rowhtml;
 
-document.querySelector('.span-edit-profile').addEventListener('click', function(){
-    window.location.href = './edit-profile';
-    
-});
+    document.querySelector('.span-edit-profile').addEventListener('click', function () {
+        window.location.href = './edit-profile';
 
-if(photo.profile_pic != '-'){
-    document.getElementById("profile_pic").setAttribute("src",photo.profile_pic.substring(6))
+    });
+
+    if (photo.profile_pic != '-' && photo.profile_pic != null) {
+        document.getElementById("profile_pic").setAttribute("src", photo.profile_pic.substring(6))
+    }
+    else {
+        document.getElementById("profile_pic").style.backgroundColor = 'white';
+    }
+
+    document.getElementById("resign").addEventListener("click", async () => {
+        const data = await generalFetch('/getInfoResignation');
+        console.log(data);
+
+        document.getElementById("emp_id").value = data[0].emp_id;
+        document.getElementById("emp_name").value = data[0].fname;
+        document.getElementById("contact").value = data[0].phone;
+        document.getElementById("email").value = data[0].email;
+        // document.getElementById("emp_id").value = data[0].emp_id;
+        document.getElementById("user-profile").classList.toggle("blured");
+        document.getElementById("resignation-form").style.display = "block";
+    })
+    document.getElementById("cancel").addEventListener("click", () => {
+        document.getElementById("user-profile").classList.toggle("blured");
+        document.getElementById("resignation-form").style.display = "none";
+
+    })
 }
-else{
-    document.getElementById("profile_pic").style.backgroundColor = 'white';
-}
 
-document.getElementById("resign").addEventListener("click",async()=>{
-   const data  = await generalFetch('/getInfoResignation');
-   console.log(data);
-   
-    document.getElementById("emp_id").value = data[0].emp_id;
-    document.getElementById("emp_name").value = data[0].fname;
-    document.getElementById("contact").value = data[0].phone;
-    document.getElementById("email").value = data[0].email;
-    // document.getElementById("emp_id").value = data[0].emp_id;
-    document.getElementById("user-profile").classList.toggle("blured");
-    document.getElementById("resignation-form").style.display = "block";
-})
-document.getElementById("cancel").addEventListener("click",()=>{
-    document.getElementById("user-profile").classList.toggle("blured");
-    document.getElementById("resignation-form").style.display = "none";
-    
-})
-}
-
-function generateCompanyRelation(data,duration){
+function generateCompanyRelation(data, duration) {
     let html = ``;
     html += `
       
@@ -229,7 +229,7 @@ function generateCompanyRelation(data,duration){
 
     <div class="div-inner-block">
         <span class="title">Reports To: </span>
-        <span class="value span-reports-to">${data.team_leader_name == null ? '-' : data.team_leader_name }</span>
+        <span class="value span-reports-to">${data.team_leader_name == null ? '-' : data.team_leader_name}</span>
     </div>
 
     <div class="div-inner-block">
@@ -251,7 +251,7 @@ function generateCompanyRelation(data,duration){
     document.getElementById("company-relations").innerHTML = html;
 }
 
-function generateContactInfo(data){
+function generateContactInfo(data) {
     let html = ``;
     html += `
       <div class="div-inner-block">
@@ -284,9 +284,9 @@ function generateContactInfo(data){
     document.getElementById("contact-info").innerHTML = html;
 }
 
-function generateDocuments(data){
+function generateDocuments(data) {
     let html = ``;
-    html+= `  
+    html += `  
     <div class="div-inner-block">
         <span class="title">Driving License Number: </span>
         <span class="value span-driving-license-number">${data.driving_license_number}</span>
@@ -424,11 +424,11 @@ function generateDocuments(data){
     }
 }
 
-function socialNetwork(data){
+function socialNetwork(data) {
 
-let html = ``;
-if(data.slack_username === "-" || !data.slack_username){
-    html+= ` <div class="div-inner-block">
+    let html = ``;
+    if (data.slack_username === "-" || !data.slack_username) {
+        html += ` <div class="div-inner-block">
     <span class="title">Slack: </span>
     <span class="value span-slack">-</span>
 </div>
@@ -450,9 +450,9 @@ if(data.slack_username === "-" || !data.slack_username){
 `
 
 
-document.getElementById('social-network').innerHTML = html
-}else{
-    html+= ` <div class="div-inner-block">
+        document.getElementById('social-network').innerHTML = html
+    } else {
+        html += ` <div class="div-inner-block">
         <span class="title">Slack: </span>
         <span class="value span-slack">${data.slack_username}</span>
     </div>
@@ -472,8 +472,8 @@ document.getElementById('social-network').innerHTML = html
         <span class="value span-linked-in">${data.linkedin_username}</span>
     </div>
     `
-    document.getElementById('social-network').innerHTML = html
-}
+        document.getElementById('social-network').innerHTML = html
+    }
 
 }
 
@@ -481,11 +481,11 @@ document.getElementById('social-network').innerHTML = html
 
 
 
-document.getElementById('submit').addEventListener("click",async()=>{
+document.getElementById('submit').addEventListener("click", async () => {
     let formdata = new FormData(document.getElementById("resignation"));
-    await generalFetchPost('/resign',formdata);
-        document.getElementById("user-profile").classList.toggle("blured");
-        document.getElementById("resignation-form").style.display = "none";
-        location.href = "/emp/profile"
-        
+    await generalFetchPost('/resign', formdata);
+    document.getElementById("user-profile").classList.toggle("blured");
+    document.getElementById("resignation-form").style.display = "none";
+    location.href = "/emp/profile"
+
 })

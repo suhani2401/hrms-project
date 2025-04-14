@@ -111,7 +111,7 @@ img {
   border: 1px solid var(--blue);
 }
 
-.blured > *:not(#add-team-div) {
+.blured > *:not(#add-team-div,#edit-team-div) {
   filter: blur(10px);
   pointer-events: none;
   user-select: none;
@@ -177,7 +177,7 @@ select:focus {
   cursor: pointer;
 }
 
-#memberDiv {
+#memberDiv,#memdiv {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -197,7 +197,7 @@ select:focus {
   cursor: pointer;
 }
 
-#create-team ,.edit-team{
+#create-team ,.edit-team,.create-team{
   background-color: var(--blue);
   color: white;
   border: none;
@@ -208,11 +208,11 @@ select:focus {
   /* border: 1px solid var(--l-blue); */
 }
 
-#create-team:hover {
+#create-team:hover ,.create-team{
   background-color: var(--green);
 }
 
-#cancel ,.delete-team{
+#cancel ,.delete-team,.cancel{
   padding: 5px 14px;
   border-radius: 10px;
   background-color: var(--red);

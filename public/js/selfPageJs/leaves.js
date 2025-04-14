@@ -33,6 +33,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.log(formdata);
 
     generalFetchPost("/submitLeave", formdata);
+    showMsg("Leave","Leave Requsest sent sucessfully")
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "none";
     getList();
