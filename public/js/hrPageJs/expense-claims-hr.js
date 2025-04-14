@@ -168,6 +168,7 @@ async function generateHtmlList (data)
                     getList();
                 });
         });
+    }
 }
 /*----------------------------------Expense Filter By Category--------------------------------- */
 document.getElementById("category").addEventListener("change", async () =>
@@ -176,13 +177,13 @@ document.getElementById("category").addEventListener("change", async () =>
     let formData = new FormData();
     formData.append("category", categoryData);
 
-  const expenseFilterByCategory = await generalFetchPost(
-    "/hr/search_by_category",
-    formData
-  );
-  console.log("Expense ", expenseFilterByCategory);
-  generateHtmlList(expenseFilterByCategory)
-    });
+    const expenseFilterByCategory = await generalFetchPost(
+        "/hr/search_by_category",
+        formData
+    );
+    console.log("Expense ", expenseFilterByCategory);
+    generateHtmlList(expenseFilterByCategory)
+});
 
 /*----------------------------------Expense Filter By Title--------------------------------- */
 document.getElementById("exp_title").addEventListener("input", async (e) =>
@@ -193,10 +194,10 @@ document.getElementById("exp_title").addEventListener("input", async (e) =>
     let formData = new FormData();
     formData.append("expenseTitle", str);
 
-  const expenseFilterByTitle = await generalFetchPost(
-    "/search_by_expname",
-    formData
-  );
-  console.log(expenseFilterByTitle);
-  generateHtmlList(expenseFilterByTitle)
+    const expenseFilterByTitle = await generalFetchPost(
+        "/search_by_expname",
+        formData
+    );
+    console.log(expenseFilterByTitle);
+    generateHtmlList(expenseFilterByTitle);
 })
