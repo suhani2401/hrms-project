@@ -52,6 +52,7 @@ function generateListHtml(data) {
         <span class="header right-top">Time</span>`;
 
     data.checkInResult.forEach((checkedIn) => {
+      const checkin_t = new Date(checkedIn.checkin_time).toLocaleTimeString("en-IN", { timeZone: 'Asia/kolkata', hour12: false})
       html += `
         <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
         <span class="employee emp-name checkin">${checkedIn.fname}</span>
@@ -59,10 +60,7 @@ function generateListHtml(data) {
           0,
           10
         )}</span>
-        <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-          11,
-          19
-        )} </span>
+        <span class="employee emp-time checkin">${checkin_t} </span>
         `;
     });
     // console.log(data.forgetCheckin);
@@ -70,6 +68,8 @@ function generateListHtml(data) {
     data.forgetCheckin.forEach((checkedout) => {
       if (checkedout == undefined) {
       } else {
+
+        const checkout_t = new Date(checkedout.checkout_time).toLocaleTimeString("en-IN", { timeZone: 'Asia/kolkata', hour12: false})
         html += `
             <span class="employee emp-id forgot">${checkedout.emp_id}</span>
             <span class="employee emp-name forgot">${checkedout.fname}</span>
@@ -77,10 +77,7 @@ function generateListHtml(data) {
               0,
               10
             )}</span>
-            <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
-              11,
-              19
-            )} </span>
+            <span class="employee emp-time forgot">${checkout_t} </span>
             `;
       }
     });
@@ -88,6 +85,8 @@ function generateListHtml(data) {
     data.leave_arr.forEach((absent) => {
       if (absent == undefined) {
       } else {
+        const checkout_t = new Date(absent.checkout_time).toLocaleTimeString("en-IN", { timeZone: 'Asia/kolkata', hour12: false})
+      
         html += `
             <span class="employee emp-id leave">${absent.emp_id}</span>
             <span class="employee emp-name leave">${absent.fname}</span>
@@ -95,10 +94,7 @@ function generateListHtml(data) {
               0,
               10
             )}</span>
-            <span class="employee emp-time leave">${absent.checkout_time.substring(
-              11,
-              19
-            )} </span>
+            <span class="employee emp-time leave">${checkout_t} </span>
             `;
       }
     });

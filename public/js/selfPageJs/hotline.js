@@ -32,6 +32,7 @@ document.addEventListener("DOMContentLoaded", myfun2)
 
     const result = await generalFetch('/hotline');
     // console.log(result); 
+    // document.getElementById('Online').classList.add('statusCard');
     
     const tab = document.getElementById('hotline-emp-status-tab');
     tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
@@ -80,6 +81,11 @@ document.addEventListener("DOMContentLoaded", myfun2)
                         </div>
                     </div>`;
                     document.getElementById('Online').classList.add('selected_card');
+                     document.getElementById('Online').classList.add('statusCard');
+                     document.getElementById('onBreak').classList.add('statusCard');
+                     document.getElementById('offline').classList.add('statusCard');
+                     document.getElementById('onLeave').classList.add('statusCard');
+                     document.getElementById('OnWFH').classList.add('statusCard');
     const card = document.getElementById('hotline-cards-list');
 
     const card_data = result.allUserData;
