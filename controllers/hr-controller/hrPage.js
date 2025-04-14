@@ -383,7 +383,7 @@ const setData = async (req, res) => {
       let [updateComment] = await db.query(commentedit)
 
       }
-      sendResponse(res, 200, "breakin data updated", {updateres1,updateComment});
+   //   sendResponse(res, 200, "breakin data updated");
 
     }
     else if (breakin != undefined) {
@@ -395,7 +395,7 @@ const setData = async (req, res) => {
 
       let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
       let [updateComment] = await db.query(commentedit)
-      sendResponse(res, 200, "chekin data updated", {updateres1,updateComment});
+      //sendResponse(res, 200, "chekin data updated", {updateres1,updateComment});
 
     }
 
@@ -410,20 +410,21 @@ const setData = async (req, res) => {
       console.log(updateres2);
       let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
       let [updateComment] = await db.query(commentedit)
-      sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
+    //  sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
     }else{
       let checkoutQuery = `update employee_checkin set checkin_time='${checkin}' where id=${checkin_id}`;
       let [updateres2, index2] = await db.query(checkoutQuery);
       console.log(updateres2);
       let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
       let [updateComment] = await db.query(commentedit)
-      sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
+     // sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
     }
     
+    sendResponse(res, 200, "comment solved");
 
   } catch (error) {
-    console.log(error);
-    sendResponse(res, 500, "data not updated", error);
+    console.log("error in updating",error);
+    sendResponse(res, 500, "Comment not Solved", error);
   }
 }
 

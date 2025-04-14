@@ -225,8 +225,7 @@ function generateCommentListHtml(data) {
             }
             if (breakdata.breakin_time != undefined) {
               Html += `  <label for="breakout_time">Breakout Time</label>
-                                                <input name="breakin_id" value="${breakdata.id
-                }" hidden>
+                          
 
                 <input type="datetime-local" name="breakout_time[]" id="breakout_time"  value="${breakdata.breakout_time.slice(
                   0,
@@ -277,8 +276,12 @@ function generateCommentListHtml(data) {
               date.value = new Date().toJSON().slice(0, 10);
               date = date.value;
               getCommentList(date);
-              // document,getElementById("editForm").reset(); 
-              showMsg("Comment Solved")
+              if (data.statusCode == 200) {
+                // document.getElementById("permission").reset();\
+                showMsg(data.message);
+            } else {
+                showMsg(data.message)
+            }
               document.getElementById("editForm").style.display = "none";
               document
                 .getElementById("dashboard-main")

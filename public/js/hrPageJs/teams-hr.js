@@ -158,6 +158,7 @@ function createHTMLofTeams(teamdata) {
                 // formdata.append("team_id",data.data.lead_details[0].team_id)
                // console.log(formdata,data.data.lead_details[0].team_id);
                 let data = await generalFetchPost('/hr/editTeam',formdata)
+                
                 document.getElementById("teams-main").classList.toggle("blured")
                 document.getElementById("edit-team-div").style.display = "none";
                 await getTeams(); 

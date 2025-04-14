@@ -24,22 +24,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("leave-form").style.display = "none";
   });
 
-  document.getElementById("submit").addEventListener("click", () => {
+  document.getElementById("submit").addEventListener("click", async() => {
     const isHalfChecked = document
       .getElementById("form-leave")
       .querySelector('input[name="is_half"]').checked;
     let formdata = new FormData(document.getElementById("form-leave"));
+    document.getElementById("form-leave").reset();
     formdata.append("half", isHalfChecked ? "1" : "0");
     console.log(formdata);
 
-    generalFetchPost("/submitLeave", formdata);
+  let result = await  generalFetchPost("/submitLeave", formdata);
+  if(result.statusCode == 200){
     showMsg("Leave","Leave Requsest sent sucessfully")
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "none";
-    getList();
+    await getList();
+  }else{
+    showMsg(result.message)
+  }
   });
-
-  await getList();
+   getList();
+  
 });
 
 async function getList() {

@@ -105,11 +105,9 @@ tab_social_network.addEventListener('click', function () {
 
 
 
-// document.addEventListener('DOMContentLoaded',()=>{
 
-// })
-
-document.addEventListener('DOMContentLoaded', async () => {
+async function  selfPage() {
+    
     const data = await generalFetch("/fetchProfileData");
     console.log(data.company_relations[0]);
     generateBasic(data.basic_info[0], data.document[0]);
@@ -117,10 +115,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     generateContactInfo(data.contact_info[0])
     generateDocuments(data.document[0])
     socialNetwork(data.social_network[0])
-
+}
+document.addEventListener('DOMContentLoaded', () => {
+    selfPage();
 })
 
-function generateBasic(data, photo) {
+async function generateBasic(data, photo) {
     console.log(photo);
 
     let rowhtml = ``
@@ -128,7 +128,7 @@ function generateBasic(data, photo) {
         <img id="profile_pic" alt="Profile" src="/assets/user_icon.png"
          />
         <span class="span-edit-profile"><i class="fa-solid fa-pencil"></i> Edit Profile</span>
-        <span class="btn-resign" id="resign">Apply for Resignation</span>
+        <button class="btn-resign" id="resign">Apply for Resignation</button>
     </div>
 
     <div class="div-right">
@@ -176,11 +176,30 @@ function generateBasic(data, photo) {
 `
 
     document.getElementById("basic-info").innerHTML = rowhtml;
+    let result = await generalFetch("/resignationApplied");
+    console.log(result[0]);
+    if(result[0]!= undefined){
+
+        if (result[0].is_applied == 1) {
+            console.log("here");
+    
+            document.getElementById("resign").disabled = true;
+            document.getElementById("resign").style.cursor = "not-allowed";
+            document.getElementById("resign").style.backgroundColor = "#FD8181";
+    
+    
+        } else {
+            console.log("hello");
+            document.getElementById("resign").disabled = false;
+    
+        }
+    }
 
     document.querySelector('.span-edit-profile').addEventListener('click', function () {
         window.location.href = './edit-profile';
 
     });
+
 
     if (photo.profile_pic != '-' && photo.profile_pic != null) {
         document.getElementById("profile_pic").setAttribute("src", photo.profile_pic.substring(6))
@@ -207,7 +226,12 @@ function generateBasic(data, photo) {
 
     })
 }
+// document.addEventListener('DOMContentLoaded',async()=>{
 
+// if(data[0].)
+
+
+// })
 function generateCompanyRelation(data, duration) {
     let html = ``;
     html += `
@@ -483,9 +507,26 @@ function socialNetwork(data) {
 
 document.getElementById('submit').addEventListener("click", async () => {
     let formdata = new FormData(document.getElementById("resignation"));
-    await generalFetchPost('/resign', formdata);
-    document.getElementById("user-profile").classList.toggle("blured");
-    document.getElementById("resignation-form").style.display = "none";
-    location.href = "/emp/profile"
+    let result = await generalFetchPost('/resign', formdata);
+    
+    console.log(result);
+    //    if(result)
+    console.log(result.statusCode);
+    if (result.statusCode == 200) {
+
+        showMsg("Resignation applied");
+        await selfPage();
+        document.getElementById("user-profile").classList.toggle("blured");
+        document.getElementById("resignation-form").style.display = "none";
+    } else {
+        showMsg(result.message);
+
+    }
+
+
+    // location.href = "/emp/profile"
+
+    // if(result.status)
+
 
 })
