@@ -249,7 +249,7 @@ const getAllCheckinData = async (req, res) => {
     let checkQuery = `select * from employee_checkin where checkin_time like '${date}%'`;
     let [result2, index2] = await db.query(checkQuery);
 
-    // console.log(result);
+    // console.log("checkin",result2);
     sendResponse(res, 200, "all checkout data retreived", result2);
 
 
@@ -295,7 +295,7 @@ const getUserBreakinData = async (req, res) => {
       }
       breakinArr.push(obj);
     })
-    // console.log("breakin",breakinArr);
+    console.log("breakin",breakinArr);
     sendResponse(res, 200, "breakin data retreived", breakinArr);
   } catch (error) {
     sendResponse(res, 500, "breakin data not retreived", error);
@@ -349,7 +349,7 @@ const getUserCheckinData = async (req, res) => {
       }
       checkinArr.push(obj);
     })
-    // console.log("checkin",checkinArr);
+    console.log("checkin",checkinArr);
     sendResponse(res, 200, "checkin data retreived", checkinArr);
   } catch (error) {
     sendResponse(res, 500, "checkin data not retreived", error);
@@ -383,6 +383,8 @@ const setData = async (req, res) => {
       let [updateComment] = await db.query(commentedit)
 
       }
+      sendResponse(res, 200, "breakin data updated", {updateres1,updateComment});
+
     }
     else if (breakin != undefined) {
       let updateBreakout = `update employee_breakin set breakin_time='${breakin}', breakout_time='${breakout}' where id=${break_id}`;
@@ -393,6 +395,8 @@ const setData = async (req, res) => {
 
       let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
       let [updateComment] = await db.query(commentedit)
+      sendResponse(res, 200, "chekin data updated", {updateres1,updateComment});
+
     }
 
     // });
@@ -402,6 +406,13 @@ const setData = async (req, res) => {
     
     if(checkout != ""){
       let checkoutQuery = `update employee_checkin set checkin_time='${checkin}',checkout_time='${checkout}' where id=${checkin_id}`;
+      let [updateres2, index2] = await db.query(checkoutQuery);
+      console.log(updateres2);
+      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      let [updateComment] = await db.query(commentedit)
+      sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
+    }else{
+      let checkoutQuery = `update employee_checkin set checkin_time='${checkin}' where id=${checkin_id}`;
       let [updateres2, index2] = await db.query(checkoutQuery);
       console.log(updateres2);
       let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`

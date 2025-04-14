@@ -291,7 +291,7 @@ input:checked + .slider:before {
   /* justify-content: space-between; */
 }
 
-input {
+input ,select{
   /* width: 80%; */
   padding: 10px;
   border-radius: 10px;
