@@ -182,7 +182,7 @@ document.querySelector('.span-edit-profile').addEventListener('click', function(
     
 });
 
-if(photo.profile_pic != '-'){
+if(photo.profile_pic != '-'  && photo.profile_pic != null){
     document.getElementById("profile_pic").setAttribute("src",photo.profile_pic.substring(6))
 }
 else{

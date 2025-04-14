@@ -78,7 +78,16 @@
     grid-template-columns: repeat(2, auto);
     gap: 20px;
 }
-
+.dashboard-main .dashboard-box.today-action .action-btn .thanks-message{
+    width: 60%;
+    text-align: center;
+    background-color: var(--l-green);
+    padding: 3px;
+    border-radius: 10px;
+    color: var(--dark-green);
+    font-weight: 600;
+    font-size: 1.1em;
+}
 .dashboard-main .dashboard-box.today-action .action-btn i{
     padding-right: 10px;
 }
