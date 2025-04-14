@@ -42,25 +42,25 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 async function getList() {
-  let data = await generalFetch("/getLeaves");
-  console.log(data);
+  let data = await generalFetchNew("/getLeaves");
+  console.log("all", data);
 
   generateListOfHtml(data);
 }
 
 function generateListOfHtml(data) {
-  console.log(data);
+  // console.log("inside fun", data.message); 
 
   let html = ``;
-  if (data.length == 0) {
-    html += `<h1>No Leaves applied</h1>`;
+  if (data.message == "No Record Found") {
+    html = `<h1>No Leaves applied</h1>`;
     document.getElementById("leave-list-attendance").innerHTML = html;
   } else {
-    html += `<span class="header left-top" id="leave_type_sorting" onclick='sortByLeavetype()'>Leave Type <div class="sorting"><i class="fa-solid fa-caret-up" id="caret-up"></i><i class="fa-solid fa-caret-down" id="caret-down"></i></div></span>
-    <span class="header" id="date_sorting">Date <div class="sorting"><i class="fa-solid fa-caret-up" id="caret-up"></i><i class="fa-solid fa-caret-down" id="caret-down"></i></div></span>
-    <span class="header right-top">Status</span>`;
+    html += `<span class="header left-top" id="leave_type_sorting" onclick='sortByLeavetype()'>Leave Type <div class="sorting"><i class="fa-solid fa-caret-up" id="up_leave"></i><i class="fa-solid fa-caret-down" id="down_leave"></i></div></span>
+     <span class="header" id="date_sorting" onclick='sortByLeaveDate()'>Date <div class="sorting"><i class="fa-solid fa-caret-up" id="up_date"></i><i class="fa-solid fa-caret-down" id="down_date"></i></div></span>
+     <span class="header right-top">Status</span>`;
 
-    data.forEach((leave) => {
+    data.data.forEach((leave) => {
       html += `
     <span class="leave leave-type ">${leave.leave_type}</span>
     <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
@@ -103,40 +103,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   const leaves = await generalFetchPost("/leave/filter-leave-type", formData);
 
   console.log(leaves);
-  let html = "";
-  if (leaves.message == "No Leaves Found") {
-    html = `<h1>No Leaves applied</h1>`;
-  } else {
-    html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header right-top">Status</span>`;
-    leaves.data.forEach((leave) => {
-      html += `
-        <span class="leave leave-type ">${leave.leave_type}</span>
-        <span class="leave leave-date ">${leave.leave_date.substring(
-          0,
-          10
-        )}</span>
-        <span class="leave leave-action "> `;
-
-      if (leave.status == "pending") {
-        html += `<p class="pending"> ${leave.status}</p>`;
-      }
-      if (leave.status == "approved") {
-        html += `<p class="approved"> ${leave.status}</p>`;
-      }
-      if (leave.status == "rejected") {
-        html += `<p class="rejected"> ${leave.status}</p>`;
-      }
-      if (leave.status == "wfh") {
-        html += `<p class="wfh"> ${leave.status}</p>`;
-      }
-
-      html += ` </span>`;
-    });
-  }
-
-  document.getElementById("leave-list-attendance").innerHTML = html;
+  generateListOfHtml(leaves);
 });
 
 /*----------------------------------Search By Duration Type--------------------------------------- */
@@ -154,40 +121,7 @@ document.getElementById("duration").addEventListener("change", async (e) => {
   );
 
   console.log(duration);
-  let html = "";
-  if (duration.message == "No Records Found.") {
-    html = `<h1>No Leaves applied</h1>`;
-  } else {
-    html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header right-top">Status</span>`;
-    duration.data.forEach((leave) => {
-      html += `
-        <span class="leave leave-type ">${leave.leave_type}</span>
-        <span class="leave leave-date ">${leave.leave_date.substring(
-          0,
-          10
-        )}</span>
-        <span class="leave leave-action "> `;
-
-      if (leave.status == "pending") {
-        html += `<p class="pending"> ${leave.status}</p>`;
-      }
-      if (leave.status == "approved") {
-        html += `<p class="approved"> ${leave.status}</p>`;
-      }
-      if (leave.status == "rejected") {
-        html += `<p class="rejected"> ${leave.status}</p>`;
-      }
-      if (leave.status == "wfh") {
-        html += `<p class="wfh"> ${leave.status}</p>`;
-      }
-
-      html += `</span>`;
-    });
-  }
-
-  document.getElementById("leave-list-attendance").innerHTML = html;
+  generateListOfHtml(duration);
 });
 
 /*----------------------------------Search By Leave Status--------------------------------------- */
@@ -202,41 +136,10 @@ document.getElementById("status").addEventListener("change", async (e) => {
   const status = await generalFetchPost("/leave/filter-leave-status", formData);
 
   console.log(status);
-  let html = "";
-  if (status.message == "Record Not Found") {
-    html = `<h1>No Leaves applied</h1>`;
-  } else {
-    html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header right-top">Status</span>`;
-    status.data.forEach((leave) => {
-      html += `
-          <span class="leave leave-type ">${leave.leave_type}</span>
-          <span class="leave leave-date ">${leave.leave_date.substring(
-            0,
-            10
-          )}</span>
-          <span class="leave leave-action "> `;
-
-      if (leave.status == "pending") {
-        html += `<p class="pending"> ${leave.status}</p>`;
-      }
-      if (leave.status == "approved") {
-        html += `<p class="approved"> ${leave.status}</p>`;
-      }
-      if (leave.status == "rejected") {
-        html += `<p class="rejected"> ${leave.status}</p>`;
-      }
-      if (leave.status == "wfh") {
-        html += `<p class="wfh"> ${leave.status}</p>`;
-      }
-
-      html += `</span>`;
-    });
-  }
-  document.getElementById("leave-list-attendance").innerHTML = html;
+  generateListOfHtml(status);
 });
 
+/*----------------------------------Sorting By Leave Type--------------------------------------- */
 let count = 0;
 const sortByLeavetype = async () => {
   count++;
@@ -250,13 +153,8 @@ const sortByLeavetype = async () => {
       .getAttribute("id");
     console.log(inputFlag);
 
-    if (count > 1) {
-      document.getElementById("up").style.color = "var(--l-black)";
-      document.getElementById("down").style.color = "white";
-    } else {
-      document.getElementById("caret-up").style.color = "var(--l-black)";
-      document.getElementById("caret-down").style.color = "white";
-    }
+    document.getElementById("up_leave").style.color = "var(--l-black)";
+    document.getElementById("down_leave").style.color = "white";
 
     var formData = new FormData();
     formData.append("inputFlag", inputFlag);
@@ -267,13 +165,9 @@ const sortByLeavetype = async () => {
       .getAttribute("id");
     console.log(inputFlag);
 
-    if (count > 1) {
-      document.getElementById("down").style.color = "var(--l-black)";
-      document.getElementById("up").style.color = "white";
-    } else {
-      document.getElementById("caret-down").style.color = "var(--l-black)";
-      document.getElementById("caret-up").style.color = "white";
-    }
+    document.getElementById("down_leave").style.color = "var(--l-black)";
+    document.getElementById("up_leave").style.color = "white";
+
     var formData = new FormData();
     formData.append("inputFlag", inputFlag);
   }
@@ -282,42 +176,45 @@ const sortByLeavetype = async () => {
     formData
   );
   console.log(leaveSortByLeavetype);
+  generateListOfHtml(leaveSortByLeavetype);
+};
 
-  let html = ``;
-  if (leaveSortByLeavetype.message == "No Record Found") {
-    html += `<h1>No Leaves applied</h1>`;
-    document.getElementById("leave-list-attendance").innerHTML = html;
+/*----------------------------------Sorting By Leave Date--------------------------------------- */
+let countDate = 0;
+const sortByLeaveDate = async () => {
+  countDate++;
+  if (countDate % 2 == 0) {
+    console.log(countDate);
+    document
+      .getElementById("date_sorting")
+      .setAttribute("id", "date_desc");
+    var inputFlag = document
+      .getElementById("date_desc")
+      .getAttribute("id");
+    console.log(inputFlag);
+
+    document.getElementById("up_date").style.color = "var(--l-black)";
+    document.getElementById("down_date").style.color = "white";
+
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
   } else {
-    html += `<span class="header left-top" id="leave_type_sorting" onclick='sortByLeavetype()'>Leave Type <div class="sorting"><i class="fa-solid fa-caret-up" id="up"></i><i class="fa-solid fa-caret-down" id="down"></i></div></span>
-    <span class="header" id="date_sorting">Date <div class="sorting"><i class="fa-solid fa-caret-up" id="up"></i><i class="fa-solid fa-caret-down" id="down"></i></div></span>
-    <span class="header right-top">Status</span>`;
+    console.log(countDate);
+    var inputFlag = document
+      .getElementById("date_sorting")
+      .getAttribute("id");
+    console.log(inputFlag);
 
-    leaveSortByLeavetype.data.forEach((leave) => {
-      html += `
-    <span class="leave leave-type ">${leave.leave_type}</span>
-    <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
-    <span class="leave leave-action "> `;
+    document.getElementById("down_date").style.color = "var(--l-black)";
+    document.getElementById("up_date").style.color = "white";
 
-      if (leave.status == "pending") {
-        html += `            <p class="pending"> ${leave.status}</p>
-`;
-      }
-      if (leave.status == "approved") {
-        html += `            <p class="approved"> ${leave.status}</p>
-`;
-      }
-      if (leave.status == "rejected") {
-        html += `            <p class="rejected"> ${leave.status}</p>
-`;
-      }
-      if (leave.status == "wfh") {
-        html += `            <p class="wfh"> ${leave.status}</p>
-`;
-      }
-
-      html += ` </span>`;
-    });
-
-    document.getElementById("leave-list-attendance").innerHTML = html;
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
   }
+  const leaveSortByLeaveDate = await generalFetchPost(
+    "/leave/filter-date-sorting",
+    formData
+  );
+  console.log(leaveSortByLeaveDate);
+  generateListOfHtml(leaveSortByLeaveDate);
 };
