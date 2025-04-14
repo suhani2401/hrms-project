@@ -19,7 +19,7 @@
   gap: 30px;
 }
 
-.search-input > input,
+.search-input>input,
 select {
   width: 15%;
   border-radius: 10px;
@@ -45,9 +45,10 @@ input[type="date"]:hover {
   color: var(--black);
 }
 
-.list-applicant, .list-applicant-history{
-  overflow:scroll;
-  max-height: 70vh;
+.list-applicant,
+.list-applicant-history {
+  overflow: scroll;
+  max-height: 65vh;
   display: grid;
   font-size: 1.2em;
   grid-template-columns: repeat(8, auto);
@@ -63,8 +64,8 @@ input[type="date"]:hover {
   border-radius: 17px 0 0 0;
 }
 
-.list-applicant span.right-top 
-.list-applicant-history span.right-top{
+.list-applicant span.right-top,
+.list-applicant-history span.right-top {
   border-radius: 0 17px 0 0;
 }
 
@@ -88,8 +89,8 @@ input[type="date"]:hover {
   /* border: none; */
 }
 
-.list-applicant .header 
-.list-applicant-history .header{
+.list-applicant .header,
+.list-applicant-history .header {
   /* border-right: 1px solid var(--bLUE); */
   color: white;
   font-weight: 600;
@@ -99,78 +100,111 @@ input[type="date"]:hover {
 
 
 .expenses {
-    padding: 10px 0px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-top:1px solid var(--blue) ;
+  padding: 10px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--blue);
 }
 
 
 .accept {
-    background-color: var(--green);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    padding: 8px;
-      font-size: 1.2em;
-    cursor: pointer;  
-    color: white;
-    border: 1px solid var(--green);
-  }
-
-  .reject {
-    background-color: var(--red);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    padding: 6px;
-    font-size: 1.4em;
-    border: 1px solid var(--red);
-    color: white;
-    cursor: pointer;
-  }
-
-  .action{
-    display: flex;
-    gap: 5px;
-  }
-  a{
-    text-decoration-thickness: 1px;
-  }
-
-  /* select {
-    -webkit-appearance: none;
-  } */
-  
-  select {
-    outline: none;
-  }
-  
-  input[type="date"]::-webkit-calendar-picker-indicator {
-    background: transparent;
-    bottom: 0;
-    color: transparent;
-    cursor: pointer;
-    height: auto;
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: auto;
-  }
-  input {
-    position: relative;
-  }
-  .link{
-    text-decoration: underline;
-    cursor: pointer;
-    color: var(--link-color);
-    font-weight: normal;
-    text-decoration-thickness: 1px;
+  background-color: var(--green);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  font-size: 1.2em;
+  cursor: pointer;
+  color: white;
+  border: 1px solid var(--green);
 }
 
-h2{
+.reject {
+  background-color: var(--red);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  font-size: 1.4em;
+  border: 1px solid var(--red);
+  color: white;
+  cursor: pointer;
+}
+
+.pending {
+  background-color: var(--orange);
+  border-radius: 20px;
+  color: white;
+}
+
+.approved {
+  background-color: var(--green);
+  border-radius: 20px;
+  color: white;
+}
+
+.rejected {
+  background-color: var(--d-red);
+  border-radius: 20px;
+  color: white;
+}
+
+.cancel {
+  background-color: var(--red);
+  border-radius: 20px;
+  color: white;
+}
+
+.action {
+  display: flex;
+  gap: 5px;
+}
+
+p {
+  padding: 5px;
+  width: 100px;
+  margin: 0;
+}
+
+a {
+  text-decoration-thickness: 1px;
+}
+
+/* select {
+    -webkit-appearance: none;
+  } */
+
+select {
+  outline: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: transparent;
+  bottom: 0;
+  color: transparent;
+  cursor: pointer;
+  height: auto;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: auto;
+}
+
+input {
+  position: relative;
+}
+
+.link {
+  text-decoration: underline;
+  cursor: pointer;
+  color: var(--link-color);
+  font-weight: normal;
+  text-decoration-thickness: 1px;
+}
+
+h2 {
   grid-column: 1/ span 8;
   color: var(--red);
 }

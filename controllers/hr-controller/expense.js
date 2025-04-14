@@ -126,17 +126,10 @@ exports.search_by_expname = async(req,res) => {
 
 
 /*---------------------------Expense Search By Status on HR Side----------------------------------- */
-exports.filterExpenseByStatusHr = async(req,res)=>{
-    const {expenseStatus} = req.body;
-    console.log(expenseStatus);
-    try {
-        let sql;
-        if(expenseStatus == 'all'){
-            sql = `select * from employee_expenses order by bill_date desc;`
-        }
-        else{
-            sql = `select * from employee_expenses where approve_status = '${expenseStatus}' order by bill_date desc;`
-        }
+exports.expenseHistory = async(req,res)=>{
+    try
+    {
+        let sql = `select employee_expenses.*,employee_bd.fname,employee_bd.lname from employee_expenses join employee_bd on employee_bd.user_id = employee_expenses.user_id order by employee_expenses.approve_status = 'pending' desc`;
         // console.log(sql);
         let [expenseStatusResult] = await con.query(sql)
 
@@ -146,5 +139,56 @@ exports.filterExpenseByStatusHr = async(req,res)=>{
         return sendResponse(res,200,"Expense By Status filtered Scuccessfully",expenseStatusResult)
     } catch (error) {
         return sendResponse(res,500,"Internal Server Error")
+    }
+}
+
+exports.history_search_by_category = async (req, res) =>
+{
+    console.log("hii");
+    const { category } = req.body;
+    try
+    {
+        let query1;
+        if (category == 'all')
+        {
+            query1 = `select employee_expenses.*,employee_bd.fname,employee_bd.lname from employee_expenses join employee_bd on employee_bd.user_id = employee_expenses.user_id order by employee_expenses.approve_status = 'pending' desc;`
+        } else
+        {
+            query1 = `select employee_expenses.*,employee_bd.fname,employee_bd.lname from employee_expenses join employee_bd on employee_bd.user_id = employee_expenses.user_id where employee_expenses.category = '${category}' order by employee_expenses.approve_status = 'pending' desc;`
+        }
+        // console.log(query1);
+        const [result] = await con.query(query1)
+        if (result.length == 0)
+        {
+            return sendResponse(res, 200, "No Record Found")
+        }
+        console.log(result);
+        sendResponse(res, 200, "search data fetched successfully", result)
+    }
+    catch (error)
+    {
+        sendResponse(res, 500, "error in search data", error)
+    }
+}
+
+exports.history_search_by_expname = async (req, res) =>
+{
+    try
+    {
+        const { expenseTitle } = req.body
+        // console.log(expenseTitle);
+        let query1 = `select employee_expenses.*,employee_bd.fname,employee_bd.lname from employee_expenses join employee_bd on employee_bd.user_id = employee_expenses.user_id where employee_expenses.title like '%${expenseTitle}%' order by employee_expenses.approve_status = 'pending' desc;`
+        // const query1 = `select * from employee_expenses where title like '%${expenseTitle}%';`
+        const [result] = await con.query(query1)
+        if (result.length == 0)
+        {
+            return sendResponse(res, 200, "No Record Found")
+        }
+
+        sendResponse(res, 200, "search by name data fetched successfully", result)
+    }
+    catch (error)
+    {
+        sendResponse(res, 500, "error in fetching search by name data", error)
     }
 }

@@ -266,7 +266,7 @@ module.exports = routes;
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
-const {show_expenses, approve, expenseReject, search_by_category, search_by_expname, filterExpenseByStatusHr} = require("../controllers/hr-controller/expense");
+const {show_expenses, approve, expenseReject, search_by_category, search_by_expname, expenseHistory, history_search_by_category, history_search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
 const {teams, newTeam, endTeam, fetch_team_member, search_by_teamName} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password");
@@ -287,7 +287,9 @@ routes.post('/hr/approve', uploadNothing,approve);
 routes.post('/hr/reject', uploadNothing,expenseReject);
 routes.post('/hr/search_by_category', uploadNothing,search_by_category);
 routes.post('/search_by_expname', uploadNothing,search_by_expname);
-routes.post('/hr/filterExpenseByStatus',uploadNothing,filterExpenseByStatusHr)
+routes.get('/hr/expenseHistory', expenseHistory);
+routes.post('/hr/history_search_by_category', uploadNothing, history_search_by_category);
+routes.post('/history_search_by_expname', uploadNothing, history_search_by_expname);
 
 //hotline
 

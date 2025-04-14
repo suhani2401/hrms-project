@@ -74,15 +74,102 @@ async function getList ()
 {
     let data = await generalFetchNew("/hr/show_expenses");
     console.log("Expense data ", data);
-    generateHtmlList(data);
+    generateHtmlListExpense(data);
+
+    const result = await generalFetchNew("/hr/expenseHistory");
+    console.log("expense History", result);
+    generateHtmlListHistory(result);
 }
 
-//////////////////FETCH REQUEST for expense history////////////////////////////////////                                                                                                                                                                                                                                                                                              
-
-async function generateHtmlList (data)
+async function generateHtmlListHistory (data)
 {
-    console.log("Expesne", data);
+    let html = ``;
+    if (data.message == "No Record Found")
+    {
+        html = `<h2>No requests</h2>`;
+        document.getElementById("list-applicant-history").innerHTML = html;
+    } else
+    {
+        html += `<span class="header left-top">
+        Employee id
+    </span>
+    <span class="header">
+        Employee name
+    </span>
+    <span class="header">
+        Title
+    </span>
+    <span class="header">
+        Category
+    </span>
+    <span class="header">
+        Ammount
+    </span>
+    <span class="header">
+        Bill Date
+    </span>
+    <span class="header">
+        Bill (file)
+    </span>
+    <span class="header right-top">
+        Status
+    </span>
+`;
+        data.data.forEach((expense) =>
+        {
+            html += `
+    <span class="expenses employee-id">${expense.user_id}</span>
+    <span class="expenses employee-name">${expense.fname} ${expense.lname}</span>
+    <span class="expenses employee-title">${expense.title}</span>
+    <span class="expenses employee-category">${expense.category}</span>
+    <span class="expenses employee-amount">${expense.amount}</span>
+    <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
+     <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" id="exp_${expense.id}">View PDF</a></div></span>
+    <span class="expenses employee-action "> `
+            if (expense.approve_status == "pending")
+            {
+                html += `<p class="pending"> ${expense.approve_status}</p>`
+            }
+            if (expense.approve_status == "approved")
+            {
+                html += `<p class="approved"> ${expense.approve_status}</p>`
+            }
+            if (expense.approve_status == "rejected")
+            {
+                html += `<p class="rejected"> ${expense.approve_status}</p>`
+            }
 
+            html += `</span>`;
+        });
+        document.getElementById("list-applicant-history").innerHTML = html;
+
+        data.data.forEach((expense) =>
+        {
+            if (expense.expenseFile)
+            {
+                // document.getElementById("dl-label").style.display = "block";
+                document.getElementById("dl_link").style.display = "block";
+                // document.getElementById("marksheet").value = "";
+                document
+                    .getElementById(`exp_${expense.id}`)
+                    .addEventListener("click", (e) =>
+                    {
+                        e.preventDefault();
+                        console.log(expense.expenseFile);
+                        window.open("/" + expense.expenseFile);
+                        return false;
+                    });
+            } else
+            {
+                // document.getElementById("dl-label").style.display = "none";
+                // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+            }
+        });
+    }
+}
+
+async function generateHtmlListExpense (data)
+{
     let html = ``;
     if (data.message == "No Record Found")
     {
@@ -171,9 +258,9 @@ async function generateHtmlList (data)
     }
 }
 /*----------------------------------Expense Filter By Category--------------------------------- */
-document.getElementById("category").addEventListener("change", async () =>
+document.getElementById("category_expense").addEventListener("change", async () =>
 {
-    let categoryData = document.getElementById("category").value;
+    let categoryData = document.getElementById("category_expense").value;
     let formData = new FormData();
     formData.append("category", categoryData);
 
@@ -181,12 +268,26 @@ document.getElementById("category").addEventListener("change", async () =>
         "/hr/search_by_category",
         formData
     );
-    console.log("Expense ", expenseFilterByCategory);
-    generateHtmlList(expenseFilterByCategory)
+    console.log(expenseFilterByCategory);
+    generateHtmlListExpense(expenseFilterByCategory)
+});
+
+document.getElementById("category_history").addEventListener("change", async () =>
+{
+    let categoryData = document.getElementById("category_history").value;
+    let formData = new FormData();
+    formData.append("category", categoryData);
+
+    const expenseFilterByCategory = await generalFetchPost(
+        "/hr/history_search_by_category",
+        formData
+    );
+    console.log(expenseFilterByCategory);
+    generateHtmlListHistory(expenseFilterByCategory)
 });
 
 /*----------------------------------Expense Filter By Title--------------------------------- */
-document.getElementById("exp_title").addEventListener("input", async (e) =>
+document.getElementById("exp_title_expense").addEventListener("input", async (e) =>
 {
     let str = "";
     str += e.target.value;
@@ -199,5 +300,21 @@ document.getElementById("exp_title").addEventListener("input", async (e) =>
         formData
     );
     console.log(expenseFilterByTitle);
-    generateHtmlList(expenseFilterByTitle);
+    generateHtmlListExpense(expenseFilterByTitle);
+})
+
+document.getElementById("exp_title_history").addEventListener("input", async (e) =>
+{
+    let str = "";
+    str += e.target.value;
+    console.log(str);
+    let formData = new FormData();
+    formData.append("expenseTitle", str);
+
+    const expenseFilterByTitle = await generalFetchPost(
+        "/history_search_by_expname",
+        formData
+    );
+    console.log(expenseFilterByTitle);
+    generateHtmlListHistory(expenseFilterByTitle);
 })
