@@ -123,3 +123,28 @@ exports.search_by_expname = async(req,res) => {
         sendResponse(res,500,"error in fetching search by name data",error)
     }
 }
+
+
+/*---------------------------Expense Search By Status on HR Side----------------------------------- */
+exports.filterExpenseByStatusHr = async(req,res)=>{
+    const {expenseStatus} = req.body;
+    console.log(expenseStatus);
+    try {
+        let sql;
+        if(expenseStatus == 'all'){
+            sql = `select * from employee_expenses order by bill_date desc;`
+        }
+        else{
+            sql = `select * from employee_expenses where approve_status = '${expenseStatus}' order by bill_date desc;`
+        }
+        // console.log(sql);
+        let [expenseStatusResult] = await con.query(sql)
+
+        if(expenseStatusResult.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
+        return sendResponse(res,200,"Expense By Status filtered Scuccessfully",expenseStatusResult)
+    } catch (error) {
+        return sendResponse(res,500,"Internal Server Error")
+    }
+}
