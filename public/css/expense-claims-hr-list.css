@@ -45,7 +45,7 @@ input[type="date"]:hover {
   color: var(--black);
 }
 
-.list-applicant {
+.list-applicant, .list-applicant-history{
   overflow:scroll;
   max-height: 70vh;
   display: grid;
@@ -58,15 +58,38 @@ input[type="date"]:hover {
   border-radius: 20px;
 }
 
-.list-applicant span.left-top {
+.list-applicant span.left-top,
+.list-applicant-history span.left-top {
   border-radius: 17px 0 0 0;
 }
 
-.list-applicant span.right-top {
+.list-applicant span.right-top 
+.list-applicant-history span.right-top{
   border-radius: 0 17px 0 0;
 }
 
-.list-applicant .header {
+.dashboard-main .top-bar-expense-hr-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.dashboard-main .top-bar-expense-hr-right span.btn {
+  border: 1px solid var(--blue);
+  padding: 5px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.dashboard-main .top-bar-expense-hr-right span.btn.active {
+  background-color: var(--blue);
+  color: white;
+  /* border: none; */
+}
+
+.list-applicant .header 
+.list-applicant-history .header{
   /* border-right: 1px solid var(--bLUE); */
   color: white;
   font-weight: 600;
@@ -81,8 +104,7 @@ input[type="date"]:hover {
     align-items: center;
     justify-content: center;
     border-top:1px solid var(--blue) ;
-  
-  }
+}
 
 
 .accept {
