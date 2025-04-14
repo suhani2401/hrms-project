@@ -16,10 +16,10 @@ const cloudinaryConnect = ()=>{
              
             cloud_name: process.env.CLOUDINARY_NAME , 
             api_key: process.env.CLOUDINARY_KEY, 
-            api_secret: process.env.CLOUDINARY_secret
+            api_secret: process.env.CLOUDINARY_SECRET
 
         }); 
-        console.log("connected"); 
+        console.log("connected to cloudinary"); 
     } catch (error) {
         console.log(error);
     }
@@ -47,7 +47,7 @@ const CloudinaryUpload = (buffer) => {
  const handleDriverDocumentCloudinary = async (req, res, next) => {
   console.log("klkl");
 
-  console.log(req.files);
+  console.log(req.file);
   if (!req.file) {
     let count=0
     req.files.forEach(async(file)=>{
@@ -69,6 +69,7 @@ const CloudinaryUpload = (buffer) => {
     
   } else {
     try {
+      console.log(req.file.buffer);
       const result = await CloudinaryUpload(req.file.buffer);
       console.log(result);
       req.file = result;
@@ -79,4 +80,7 @@ const CloudinaryUpload = (buffer) => {
     }
   }
 };
+
+
+
 module.exports ={handleDriverDocumentCloudinary,cloudinaryConnect}

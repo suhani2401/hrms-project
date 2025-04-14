@@ -1,6 +1,6 @@
 const express = require("express");
 const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage } = require("../controllers/controller");
-const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday} = require("../config/multer");
+const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday, uploadnew} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment } = require("../controllers/hr-controller/hrPage");
@@ -29,6 +29,8 @@ const db = require("../config/db");
 const { validatePassword, validationForTeam, holidayValidation, validatePermission, validateOnboard, interViewScheduleVal } = require("../middleware/hrvalidation");
 const { leaveData, birthdays, listing_leave_hr } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
+const { handleDriverDocumentCloudinary } = require("../middleware/cloudinaryMidd");
+const { fileValidator, editProfileValidator } = require("../middleware/fileValidation");
 
 
 // const upload = multer({
@@ -53,7 +55,7 @@ routes.use(cookieParser());
 
 routes.get('/',homePage);
 
-routes.post('/sendData',uploadCv.single("cvFile"),validateUserData,newRegistration)
+routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,handleDriverDocumentCloudinary,validateUserData,newRegistration)
 
 routes.post("/resetPassword",upload.none(),resetPassword)
 
@@ -65,7 +67,7 @@ routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submit
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",validateToken,uploadExpense.single("bill"),empExpVal,submitExpense)
+routes.post("/submitExpense",validateToken,uploadnew.single("bill"),fileValidator,handleDriverDocumentCloudinary,empExpVal,submitExpense)
 
 
 
@@ -87,7 +89,7 @@ routes.get("/fetchProfileData", upload.none(), fetchProfileData);
 
 routes.post(
   "/edit-profile",
-  uploadDocs.fields([
+  uploadnew.fields([
     { name: "profile_pic", maxCount: 1 },
     { name: "driving_license_file", maxCount: 1 },
     { name: "pan_file", maxCount: 1 },
@@ -95,7 +97,7 @@ routes.post(
     { name: "voter_id_file", maxCount: 1 },
     { name: "school_leaving_file", maxCount: 1 },
     { name: "marksheet_file", maxCount: 1 },
-  ]),editProfile
+  ]),editProfileValidator,handleDriverDocumentCloudinary,editProfile
 );
 
 

@@ -123,8 +123,8 @@ async function generateHtmlList(data) {
           .getElementById(`exp_${expense.id}`)
           .addEventListener("click", (e) => {
             e.preventDefault();
-            console.log(expense.expenseFile);
-            window.open("/" + expense.expenseFile);
+            // console.log("expenses..........................",expense.expenseFile);
+           window.location.href = `${expense.expenseFile}`
             return false;
           });
       } else {

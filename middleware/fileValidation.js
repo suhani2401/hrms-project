@@ -1,0 +1,151 @@
+const joi = require('joi')
+const { sendResponse } = require('../helper/sendResponse')
+
+
+const cvSchema = joi.object({
+   
+    
+        mimetype: joi
+          .string()
+          .valid("image/jpeg", "image/png", "image/jpg","application/pdf")
+          .required()
+          .messages({
+            "any.only": "File type must be jpeg, png,pdf, or jpg",
+          }),
+        size: joi
+          .number()
+          .max(10000 * 1024)
+          .required()
+          .messages({
+            "number.max": "File size must be less than or equal to 10 mb",
+          }),
+   
+     
+  });
+  
+
+const editProfileValidator = async(req,res,next)=>{
+    let file = req.files;
+    console.log(file);
+    const files = [req?.files?.driving_license_file && req?.files?.driving_license_file[0] , req?.files?.pan_file && req?.files?.pan_file[0], req?.files?.aadhar_file && req?.files?.aadhar_file[0], req?.files?.voter_id_file && req?.files?.voter_id_file[0], req?.files?.school_leaving_file && req?.files?.school_leaving_file[0], req?.files?.marksheet_file && req?.files?.marksheet_file[0]];
+    console.log(files);
+    files.forEach(async(file)=>{
+
+        try {
+            await cvSchema.validateAsync({
+                mimetype : file.mimetype,
+                size : file.size
+            },{
+                abortEarly:false
+            })
+            //
+            next();
+            console.log("done");
+        } catch (error) {
+            if(error){
+                    const errors = error.details.map((err)=>err.message);
+                    console.log(errors,"99i9iiipoi");
+                    return sendResponse(res,500,"error in holiday validation",{
+                        error: errors
+                    })
+                }
+        }
+        
+    })
+
+}
+const fileValidator = async(req,res,next)=>{
+    console.log("entered filevalidator");
+    let file = req.file;
+    // console.log(req.files);
+    // console.log(req.file);
+    // console.log("This is my File; ",file);
+    // console.log("this is file type",file.mimetype);
+    // let fileType=file.mimetype.split("/")[1];
+    // console.log("file type:",fileType);
+    if(!req.file){
+        return sendResponse(res,500,"error in file validation",{
+            error: "File is required"
+        })
+    }else{
+        try {
+            await cvSchema.validateAsync({
+                mimetype : file.mimetype,
+                size : file.size
+            },{
+                abortEarly:false
+            })
+            //
+            next();
+            console.log("done");
+        } catch (error) {
+            if(error){
+                    const errors = error.details.map((err)=>err.message);
+                    console.log(errors,"99i9iiipoi");
+                    return sendResponse(res,500,"error in holiday validation",{
+                        error: errors
+                    })
+                }
+        }
+        
+    }
+   
+    
+}
+
+module.exports = {fileValidator,editProfileValidator}
+
+
+
+  
+const cvValidation = (req,res,next)=>{
+const data = req.file;
+console.log(data);
+//
+}
+
+// export const fileValidationJoi = (req, res, next) => {
+//   // const { file } = req;
+//   console.log(req.file);
+//   // console.log(file);
+//   if (req?.files) {
+//     // const { RC_BOOK, PUC, Insurance } = req.files;
+//     // console.log("files from middleware");
+//     // console.log(RC_BOOK[0]);
+//     // console.log(PUC[0]);
+//     // console.log(Insurance[0]);
+//     console.log(req?.files);
+    
+//     const files = [req?.files?.RC_BOOK && req?.files?.RC_BOOK[0] , req?.files?.PUC && req?.files?.PUC[0], req?.files?.Insurance && req?.files?.Insurance[0]];
+//     let count = 0;
+//     files.forEach(async (file) => {
+//       try {
+//         const { error } = driverDocumentSchema.validate({
+//           file: file,
+//           size: file.size,
+//         });
+//         if (error) {
+//           return errorResponse(res, 400, error.details[0].message);
+//         }
+//         count++;
+//         if (count === 3) {
+//           next();
+//         }
+//       } catch (error) {
+//         console.log(error);
+//         return errorResponse(res, 500, "Error uploading document");
+//       }
+//     });
+//   } else {
+//     const { error } = driverDocumentSchema.validate({
+//       file: req?.file,
+//       size: req?.file?.size,
+//     });
+
+//     if (error) {
+//       return errorResponse(res, 400, error.details[0].message);
+//     }
+//   }
+
+//   next();
+// };

@@ -462,6 +462,7 @@ document.getElementById("searchByName").addEventListener("input", async (e) => {
       html += `
       <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
       <span class="employee emp-name checkin">${checkedIn.fname}</span>
+
       <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
         0,
         10

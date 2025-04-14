@@ -116,10 +116,13 @@ async function newRegistration(req, res) {
 
   // console.log(fname);
   // console.log(dob);
+
+  
   try {
     // -----------   data insertion for bd -------------
-
-    let sql1 = `insert into employee_bd ( fname, lname, email, gender, address, state, city, phone, emergency_phone, dob, zip_code, expt_ctc, marital_status) values (?,?,?,?,?,?,?,?,?,?,?,?,?) `;
+    let file = req.file;
+    let url = file.secure_url;
+    let sql1 = `insert into employee_bd ( fname, lname, email, gender, address, state, city, phone, emergency_phone, dob, zip_code, expt_ctc, marital_status,cvFile) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?) `;
 
     let [result1, index1] = await db.query(sql1, [
       fname,
@@ -135,6 +138,7 @@ async function newRegistration(req, res) {
       zip_code,
       expt_ctc,
       marital_status,
+      url
     ]);
 
     console.log("result from employee basic details : ", result1);
@@ -416,14 +420,16 @@ async function submitExpense(req, res) {
     let { title, category, description, amount, bill_date, payment_method } =
       req.body;
 
-    let path = req.file.path.split("/");
-    console.log("new path: ", path);
-    path.shift();
-    let expenseFilePath = path.join("/");
-    console.log("new path: ", expenseFilePath);
+    // let path = req.file.path.split("/");
+    // console.log("new path: ", path);
+    // path.shift();
+    // let expenseFilePath = path.join("/");
+    // console.log("new path: ", expenseFilePath);
+    let url = req.file;
+    console.log(url);
 
     let sql2 = `insert into employee_expenses (user_id,title,category,description,amount,bill_date,payment_method,expenseFile) 
-    values ("${user_id}","${title}","${category}","${description}","${amount}","${bill_date}","${payment_method}","${expenseFilePath}")`;
+    values ("${user_id}","${title}","${category}","${description}","${amount}","${bill_date}","${payment_method}","${url.secure_url}")`;
 
     let [result2, index2] = await db.query(sql2);
 
@@ -576,7 +582,7 @@ async function editProfile(req, res) {
       gender,
       bio,
     ]);
-    console.log(`basic info updated`);
+    // console.log(`basic info updated`);
 
     //updating contact info...............................................
     let update_contact_info = `UPDATE employee_bd SET address=?,phone=?,emergency_phone=?,permanent_address=?,emergency_contact_person=? WHERE user_id=${user_id}`;
@@ -587,7 +593,7 @@ async function editProfile(req, res) {
       emergency_contact_person,
       permanent_address,
     ]);
-    console.log(`contact info updated`);
+    // console.log(`contact info updated`);
 
     //updating social network handles........................................
     let social_network_sql = `SELECT * FROM employee_social_network WHERE user_id=${user_id}`;
@@ -619,12 +625,14 @@ async function editProfile(req, res) {
         ]);
       }
     }
-    console.log("social updated...");
+    // console.log("social updated...");
     // console.log(req.files);
     //updating documents...............................................
 
     let documents_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}`;
     const [documents] = await db.query(documents_sql);
+    let files = req.files;
+    console.log("here are the files",files);
     // console.log(documents,"documents.......");
     // if (
     //   driving_license_number == "" &&
@@ -648,90 +656,94 @@ async function editProfile(req, res) {
     // send other fields in hidden
     console.log(documents); 
 
-    if (documents.length) {
-      let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=?,aadhar_number=?,profile_pic=? WHERE user_id=${user_id}`;
-      // console.log(update_document_sql);
-      // console.log(req.files, "req.files......................................");
-      console.log(req.files.driving_license_file == undefined);
-      let dl_file,
-        pan_file,
-        aadhar_file,
-        voter_id_file,
-        school_leaving_file,
-        marksheet_file,
-        profile_pic;
-      ////////////////////////////////////////////////////////
-      if (req.files.driving_license_file == undefined) {
-        dl_file = documents[0].driving_license_file;
-      } else {
-        dl_file = req.files.driving_license_file[0].path;
-      }
-      console.log("dilufile : ", dl_file);
-      ///////////////////////////////////////////////////////////////////////////
-      if (req.files.pan_file == undefined) {
-        pan_file = documents[0].pan_file;
-      } else {
-        pan_file = req.files.pan_file[0].path;
-      }
-      console.log("panfile : ", pan_file);
-      //////////////////////////////////////////////////////////////
-      if (req.files.aadhar_file == undefined) {
-        aadhar_file = documents[0].aadhar_file;
-      } else {
-        aadhar_file = req.files.aadhar_file[0].path;
-      }
-      console.log("aadhar_file : ", aadhar_file);
-      ////////////////////////////////////////////////////////////////////////
-      if (req.files.voter_id_file == undefined) {
-        voter_id_file = documents[0].voter_id_file;
-      } else {
-        voter_id_file = req.files.voter_id_file[0].path;
-      }
-      console.log("voter_id_file : ", voter_id_file);
-      ////////////////////////////////////////////////////////////////////
-      if (req.files.school_leaving_file == undefined) {
-        school_leaving_file = documents[0].school_leaving_file;
-      } else {
-        school_leaving_file = req.files.school_leaving_file[0].path;
-      }
-      console.log("school_leaving_file : ", school_leaving_file);
-      ///////////////////////////////////////////////////////////////////////////
+    // if (documents.length) {
+    //   let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=?,aadhar_number=?,profile_pic=? WHERE user_id=${user_id}`;
+    //   // console.log(update_document_sql);
+    //   // console.log(req.files, "req.files......................................");
+    //   console.log(req.files.driving_license_file == undefined);
+    //   let dl_file,
+    //     pan_file,
+    //     aadhar_file,
+    //     voter_id_file,
+    //     school_leaving_file,
+    //     marksheet_file,
+    //     profile_pic;
+    //   ////////////////////////////////////////////////////////
+    //   if (req.files.driving_license_file == undefined) {
+    //     dl_file = documents[0].driving_license_file;
+    //   } else {
+    //     dl_file = req.files.driving_license_file[0].path;
+    //   }
+    //   console.log("dilufile : ", dl_file);
+    //   ///////////////////////////////////////////////////////////////////////////
+    //   if (req.files.pan_file == undefined) {
+    //     pan_file = documents[0].pan_file;
+    //   } else {
+    //     pan_file = req.files.pan_file[0].path;
+    //   }
+    //   console.log("panfile : ", pan_file);
+    //   //////////////////////////////////////////////////////////////
+    //   if (req.files.aadhar_file == undefined) {
+    //     aadhar_file = documents[0].aadhar_file;
+    //   } else {
+    //     aadhar_file = req.files.aadhar_file[0].path;
+    //   }
+    //   console.log("aadhar_file : ", aadhar_file);
+    //   ////////////////////////////////////////////////////////////////////////
+    //   if (req.files.voter_id_file == undefined) {
+    //     voter_id_file = documents[0].voter_id_file;
+    //   } else {
+    //     voter_id_file = req.files.voter_id_file[0].path;
+    //   }
+    //   console.log("voter_id_file : ", voter_id_file);
+    //   ////////////////////////////////////////////////////////////////////
+    //   if (req.files.school_leaving_file == undefined) {
+    //     school_leaving_file = documents[0].school_leaving_file;
+    //   } else {
+    //     school_leaving_file = req.files.school_leaving_file[0].path;
+    //   }
+    //   console.log("school_leaving_file : ", school_leaving_file);
+    //   ///////////////////////////////////////////////////////////////////////////
 
-      if (req.files.marksheet_file == undefined) {
-        marksheet_file = documents[0].marksheet_file;
-      } else {
-        marksheet_file = req.files.marksheet_file[0].path;
-      }
-      console.log("marksheet_file : ", marksheet_file);
+    //   if (req.files.marksheet_file == undefined) {
+    //     marksheet_file = documents[0].marksheet_file;
+    //   } else {
+    //     marksheet_file = req.files.marksheet_file[0].path;
+    //   }
+    //   console.log("marksheet_file : ", marksheet_file);
 
-      ///////////////////////////////////////////////////////////////////////////
+    //   ///////////////////////////////////////////////////////////////////////////
 
-      if (req.files.profile_pic == undefined) {
-        profile_pic = documents[0].profile_pic;
-      } else {
-        profile_pic = req.files.profile_pic[0].path;
-      }
-      console.log("profile_pic : ", profile_pic);
+    //   if (req.files.profile_pic == undefined) {
+    //     profile_pic = documents[0].profile_pic;
+    //   } else {
+    //     profile_pic = req.files.profile_pic[0].path;
+    //   }
+    //   console.log("profile_pic : ", profile_pic);
 
-      await db.query(update_document_sql, [
-        driving_license_number,
-        pan_number,
-        voterid_number,
-        uan_number,
-        pf_number,
-        esic_number,
-        aadhar_password,
-        // req.files.profile_pic[0].path,
-        dl_file,
-        pan_file,
-        aadhar_file,
-        voter_id_file,
-        school_leaving_file,
-        marksheet_file,
-        aadhar_number,
-        profile_pic,
-      ]);
-      console.log(`documents updated`);
+    //   await db.query(update_document_sql, [
+    //     driving_license_number,
+    //     pan_number,
+    //     voterid_number,
+    //     uan_number,
+    //     pf_number,
+    //     esic_number,
+    //     aadhar_password,
+    //     // req.files.profile_pic[0].path,
+    //     dl_file,
+    //     pan_file,
+    //     aadhar_file,
+    //     voter_id_file,
+    //     school_leaving_file,
+    //     marksheet_file,
+    //     aadhar_number,
+    //     profile_pic,
+    //   ]);
+    //   console.log(`documents updated`);
+
+
+
+
     // } else {
     //   let insert_document_sql = `INSERT INTO employee_documents (user_id,driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
     //   await db.query(insert_document_sql, [
@@ -752,9 +764,9 @@ async function editProfile(req, res) {
     //   ]);
     //   console.log(`documents inserted`);
       // }
-    }
+    // }
 
-    return sendResponse(res, 200, "profile info updated ");
+    // return sendResponse(res, 200, "profile info updated ");
   } catch (error) {
     console.log(error, "error in updating profile ");
     return sendResponse(res, 500, "something went wrong");
