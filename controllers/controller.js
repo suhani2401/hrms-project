@@ -1181,22 +1181,22 @@ async function getAttendance(req, res) {
             WHERE DATE(employee_checkin.checkin_time) = Date(now()); `;
 
   let [checkInResult, index1] = await db.query(sql1);
-  // console.log("checkin:  ", checkInResult);
+  console.log("checkin:  ", checkInResult);
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
   let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
   let [Rsql21, index21] = await db.query(sql21);
-  console.log("leaveResult--------------------------:  ", Rsql21);
+  // console.log("leaveResult--------------------------:  ", Rsql21);
 
   let sql21_0 = `select * from employee_checkin WHERE (DATE(checkin_time) = Date(now()))`;
   let [Rsql21_0, index21_0] = await db.query(sql21_0);
-  console.log("check------------------", Rsql21_0);
+  // console.log("check------------------", Rsql21_0);
 
   for (i = 0; i < Rsql21.length; i++) {
     for (j = 0; j < Rsql21_0.length; j++) {
       if(Rsql21[i].user_id == Rsql21_0[j].user_id){
-        console.log('heeeelooooooooooooo');
+        // console.log('heeeelooooooooooooo');
         const update_sql = `delete from employee_leaves where user_id = ${Rsql21[i].user_id}`;
         await db.query(update_sql);
       }
@@ -1205,7 +1205,7 @@ async function getAttendance(req, res) {
 
   let sql21_1 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
   let [Rsql21_1, index21_1] = await db.query(sql21_1);
-  console.log("leaveResult--------------------------:  ", Rsql21_1);
+  // console.log("leaveResult--------------------------:  ", Rsql21_1);
 
   var leave_arr = [];
 
@@ -1218,11 +1218,12 @@ async function getAttendance(req, res) {
                 WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
 
     let [Rsql22, index22] = await db.query(sql22);
-    // console.log("leaveResult of 22 :  ", Rsql22[0]);
+    console.log("leaveResult of 22 :  ", Rsql22[0]);
     leave_arr.push(Rsql22[0]);
   }
 
   // console.log("this is final leave array: ", leave_arr);
+  // ----------------------------------------------------------   for forgot checkin      -----------------------------------
 
   let sql = `select * from employee_bd where is_employee='1'`;
   let [bdResult, index] = await db.query(sql);
@@ -1247,7 +1248,7 @@ async function getAttendance(req, res) {
       // yesterday
 
       let [rsql33, index33] = await db.query(sql33);
-      // console.log("forgetCheckin  ------ :  ", rsql33[0]);
+      console.log("forgetCheckin  ------ :  ", rsql33[0]);
       forgetCheckin.push(rsql33[0]);
     }
   }
