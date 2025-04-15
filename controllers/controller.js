@@ -1219,41 +1219,25 @@ async function getAttendance(req, res) {
 
   // ------------------------   for checkin  -------------------------------------------------
 
-  let sql1 = `SELECT employee_bd.emp_id, employee_bd.fname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
+  let sql1 = `SELECT employee_bd.emp_id, employee_bd.fname,employee_bd.lname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
             FROM employee_bd
             INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
             WHERE DATE(employee_checkin.checkin_time) = Date(now()); `;
 
   let [checkInResult, index1] = await db.query(sql1);
-  // console.log("checkin:  ", checkInResult);
+  console.log("checkin:  ", checkInResult);
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
   let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
   let [Rsql21, index21] = await db.query(sql21);
-  console.log("leaveResult--------------------------:  ", Rsql21);
+  // console.log("leaveResult--------------------------:  ", Rsql21);
 
-  let sql21_0 = `select * from employee_checkin WHERE (DATE(checkin_time) = Date(now()))`;
-  let [Rsql21_0, index21_0] = await db.query(sql21_0);
-  console.log("check------------------", Rsql21_0);
 
-  for (i = 0; i < Rsql21.length; i++) {
-    for (j = 0; j < Rsql21_0.length; j++) {
-      if(Rsql21[i].user_id == Rsql21_0[j].user_id){
-        console.log('heeeelooooooooooooo');
-        const update_sql = `delete from employee_leaves where user_id = ${Rsql21[i].user_id}`;
-        await db.query(update_sql);
-      }
-    }
-  }
-
-  let sql21_1 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
-  let [Rsql21_1, index21_1] = await db.query(sql21_1);
-  console.log("leaveResult--------------------------:  ", Rsql21_1);
 
   var leave_arr = [];
 
-  for (i = 0; i < Rsql21_1.length; i++) {
+  for (i = 0; i < Rsql21.length; i++) {
     // console.log('helllllooooooooooo');
 
     let sql22 = `select employee_bd.fname,employee_bd.emp_id,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
