@@ -103,7 +103,7 @@ async function generateHtmlListHistory (data)
         Category
     </span>
     <span class="header">
-        Ammount
+        Amount
     </span>
     <span class="header">
         Bill Date
@@ -190,7 +190,7 @@ async function generateHtmlListExpense (data)
         Category
     </span>
     <span class="header">
-        Ammount
+        Amount
     </span>
     <span class="header">
         Bill Date
@@ -209,7 +209,7 @@ async function generateHtmlListExpense (data)
     <span class="expenses employee-name">${expense.fname} ${expense.lname}</span>
     <span class="expenses employee-title">${expense.title}</span>
     <span class="expenses employee-category">${expense.category}</span>
-    <span class="expenses employee-ammount">${expense.amount}</span>
+    <span class="expenses employee-Amount">${expense.amount}</span>
     <span class="expenses employee-bill-date"> ${expense.bill_date}</span>
     <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" id="exp_${expense.id}">View PDF</a></div>
 </span>

@@ -59,7 +59,7 @@ function generateListOfHtml(data) {
 
   let html = ``;
   if (data.message == "No Record Found") {
-    html = `<h1>No Leaves applied</h1>`;
+    html = `<h1>No Leaves found</h1>`;
     document.getElementById("leave-list-attendance").innerHTML = html;
   } else {
     html += `<span class="header left-top" id="leave_type_sorting" onclick='sortByLeavetype()'>Leave Type <div class="sorting"><i class="fa-solid fa-caret-up" id="up_leave"></i><i class="fa-solid fa-caret-down" id="down_leave"></i></div></span>
@@ -113,7 +113,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   generateListOfHtml(leaves);
   // let html = "";
   // if(leaves.message == 'No Leaves Found'){
-  //   html = `<h1>No Leaves applied</h1>`
+  //   html = `<h1>No Leaves found</h1>`
   // }else{
   //     html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
   //       <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
@@ -163,7 +163,7 @@ document.getElementById("duration").addEventListener("change", async (e) => {
   generateListOfHtml(duration);
   // let html = "";
   // if(duration.message == 'No Records Found.'){
-  //   html = `<h1>No Leaves applied</h1>`
+  //   html = `<h1>No Leaves found</h1>`
   // }else{
   //     html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
   //       <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
@@ -301,7 +301,7 @@ const sortByLeaveDate = async () => {
   //   console.log(status);
   //   let html = "";
   //   if(status.message == 'Record Not Found'){
-  //       html = `<h1>No Leaves applied</h1>`
+  //       html = `<h1>No Leaves found</h1>`
   // }else{
   //     html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
   //       <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>

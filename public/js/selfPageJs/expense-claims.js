@@ -83,7 +83,7 @@ function generateListOfHtml(data) {
         Category <div><i class="fa-solid fa-caret-up" id="up_category"></i><i class="fa-solid fa-caret-down" id="down_category"></i></div>
     </span>
     <span class="header" id="amount_sorting" onclick = "sortByExpenseAmount()">
-        Ammount <div><i class="fa-solid fa-caret-up" id="up_amount"></i><i class="fa-solid fa-caret-down" id="down_amount"></i></div>
+        Amount <div><i class="fa-solid fa-caret-up" id="up_amount"></i><i class="fa-solid fa-caret-down" id="down_amount"></i></div>
     </span>
     <span class="header" id = "bill_sorting" onclick = "sortByExpenseBill()">
         Bill Date <div><i class="fa-solid fa-caret-up" id="up_bill"></i><i class="fa-solid fa-caret-down" id="down_bill"></i></div>
