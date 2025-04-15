@@ -29,12 +29,13 @@ document.addEventListener("DOMContentLoaded", async () => {
       .getElementById("form-leave")
       .querySelector('input[name="is_half"]').checked;
     let formdata = new FormData(document.getElementById("form-leave"));
-    document.getElementById("form-leave").reset();
+
     formdata.append("half", isHalfChecked ? "1" : "0");
     console.log(formdata);
 
   let result = await  generalFetchPost("/submitLeave", formdata);
   if(result.statusCode == 200){
+    document.getElementById("form-leave").reset();
     showMsg("Leave","Leave Requsest sent sucessfully")
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "none";

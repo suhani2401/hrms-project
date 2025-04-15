@@ -529,10 +529,14 @@ async function fetchProfileData(req, res, next) {
     return sendResponse(res, 400, "error in login", error);
   }
 }
+
 async function editProfile(req, res) {
   try {
     console.log("inside edit  profile..");
     let user_id = req.cookies.user_id;
+    if(req.fileValidationError){
+      sendResponse(res,500,req.fileValidationError);
+    }
     // let user_id = ;
     const {
       fname,

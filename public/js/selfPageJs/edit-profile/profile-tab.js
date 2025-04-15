@@ -380,7 +380,16 @@ document.getElementById("submit").addEventListener("click", async (e) => {
 
     let result = await generalFetchPost("/edit-profile", formdata)
 
-    location.href = "/emp/profile"
+    
+    if(result.statusCode == 500){
+        showMsg(result.message)
+    }else{
+        showMsg("Updated Profile");
+        setTimeout(()=>{
+
+            location.href = "/emp/profile"
+        },1000)
+    }
 
 
 });
