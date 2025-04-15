@@ -29,7 +29,7 @@ const db = require("../config/db");
 const { validatePassword, validationForTeam, holidayValidation, validatePermission, validateOnboard, interViewScheduleVal } = require("../middleware/hrvalidation");
 const { leaveData, birthdays, listing_leave_hr } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
-const { handleDriverDocumentCloudinary } = require("../middleware/cloudinaryMidd");
+const { handleDriverDocumentCloudinary, editCloudinary } = require("../middleware/cloudinaryMidd");
 const { fileValidator, editProfileValidator } = require("../middleware/fileValidation");
 
 

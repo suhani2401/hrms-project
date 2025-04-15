@@ -539,8 +539,10 @@ async function fetchProfileData(req, res, next) {
 }
 async function editProfile(req, res) {
   try {
-    console.log("inside edit  profile..");
+    console.log("inside editttttttttttttttttttttttttttttttttttttttttttt  profile..");
+    // console.log(req.files);
     let user_id = req.cookies.user_id;
+    console.log(req.body);
     // let user_id = ;
     const {
       fname,
@@ -571,7 +573,7 @@ async function editProfile(req, res) {
 
 
 
-    //updating basic info................................................
+    // //updating basic info................................................
     let update_basic_info = `UPDATE employee_bd SET fname=?,lname=?,dob=?,marital_status=?,gender=?,bio=? WHERE user_id=${user_id}`;
     await db.query(update_basic_info, [
       fname,
@@ -593,7 +595,7 @@ async function editProfile(req, res) {
       emergency_contact_person,
       permanent_address,
     ]);
-    // console.log(`contact info updated`);
+    console.log(`contact info updated`);
 
     //updating social network handles........................................
     let social_network_sql = `SELECT * FROM employee_social_network WHERE user_id=${user_id}`;
@@ -628,150 +630,43 @@ async function editProfile(req, res) {
     // console.log("social updated...");
     // console.log(req.files);
     //updating documents...............................................
+    let docxquery = `update employee_documents set aadhar_number = '${req.body.aadhar_number}',driving_license_number='${req.body.driving_license_number}',
+    pan_number='${req.body.pan_number}',
+    voterid_number='${req.body.voterid_number}' where user_id=${user_id}`
+    let [updatedocxnum] = await db.query(docxquery)
+    console.log("filesssssssss",req.files);
+    let filesarr = req.files;
+    filesarr.forEach(async(file)=>{
+      if(!file){
 
+      }else{
+        let fieldname = file.fieldname;
+        let sql = `update employee_documents set ${fieldname} = '${file.cloudinary.secure_url}' where user_id=${user_id}`
+      // console.log(sql);
+      // console.log(object);
+      const [docsupdate] = await db.query(sql);
+      console.log(docsupdate);
+      }
+    })
     let documents_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}`;
     const [documents] = await db.query(documents_sql);
     let files = req.files;
-    console.log("here are the files",files);
-    // console.log(documents,"documents.......");
-    // if (
-    //   driving_license_number == "" &&
-    //   pan_number == "" &&
-    //   voterid_number == "" &&
-    //   uan_number == "" &&
-    //   pf_number == "" &&
-    //   esic_number == "" &&
-    //   aadhar_password == "" &&
-    //   driving_license_file == "" &&
-    //   pan_file == "" &&
-    //   aadhar_file == "" &&
-    //   voter_id_file == "" &&
-    //   school_leaving_file == "" &&
-    //   marksheet_file == ""
-    // ) {
-    //   //nothing to do
-    // } else {
+    // let url = req.files.url
+    console.log("here are the files",files)
+  // console.log("url",url);    
+    console.log("docs",documents); 
 
-    //   // all fields are required from user side
-    // send other fields in hidden
-    console.log(documents); 
-
-    // if (documents.length) {
-    //   let update_document_sql = `UPDATE employee_documents SET driving_license_number=?,pan_number=?,voterid_number=?,uan_number=?,pf_number=?,esic_number=?,aadhar_password=?,driving_license_file=?,pan_file=?,aadhar_file=?,voter_id_file=?,school_leaving_file=?,marksheet_file=?,aadhar_number=?,profile_pic=? WHERE user_id=${user_id}`;
-    //   // console.log(update_document_sql);
-    //   // console.log(req.files, "req.files......................................");
-    //   console.log(req.files.driving_license_file == undefined);
-    //   let dl_file,
-    //     pan_file,
-    //     aadhar_file,
-    //     voter_id_file,
-    //     school_leaving_file,
-    //     marksheet_file,
-    //     profile_pic;
-    //   ////////////////////////////////////////////////////////
-    //   if (req.files.driving_license_file == undefined) {
-    //     dl_file = documents[0].driving_license_file;
-    //   } else {
-    //     dl_file = req.files.driving_license_file[0].path;
-    //   }
-    //   console.log("dilufile : ", dl_file);
-    //   ///////////////////////////////////////////////////////////////////////////
-    //   if (req.files.pan_file == undefined) {
-    //     pan_file = documents[0].pan_file;
-    //   } else {
-    //     pan_file = req.files.pan_file[0].path;
-    //   }
-    //   console.log("panfile : ", pan_file);
-    //   //////////////////////////////////////////////////////////////
-    //   if (req.files.aadhar_file == undefined) {
-    //     aadhar_file = documents[0].aadhar_file;
-    //   } else {
-    //     aadhar_file = req.files.aadhar_file[0].path;
-    //   }
-    //   console.log("aadhar_file : ", aadhar_file);
-    //   ////////////////////////////////////////////////////////////////////////
-    //   if (req.files.voter_id_file == undefined) {
-    //     voter_id_file = documents[0].voter_id_file;
-    //   } else {
-    //     voter_id_file = req.files.voter_id_file[0].path;
-    //   }
-    //   console.log("voter_id_file : ", voter_id_file);
-    //   ////////////////////////////////////////////////////////////////////
-    //   if (req.files.school_leaving_file == undefined) {
-    //     school_leaving_file = documents[0].school_leaving_file;
-    //   } else {
-    //     school_leaving_file = req.files.school_leaving_file[0].path;
-    //   }
-    //   console.log("school_leaving_file : ", school_leaving_file);
-    //   ///////////////////////////////////////////////////////////////////////////
-
-    //   if (req.files.marksheet_file == undefined) {
-    //     marksheet_file = documents[0].marksheet_file;
-    //   } else {
-    //     marksheet_file = req.files.marksheet_file[0].path;
-    //   }
-    //   console.log("marksheet_file : ", marksheet_file);
-
-    //   ///////////////////////////////////////////////////////////////////////////
-
-    //   if (req.files.profile_pic == undefined) {
-    //     profile_pic = documents[0].profile_pic;
-    //   } else {
-    //     profile_pic = req.files.profile_pic[0].path;
-    //   }
-    //   console.log("profile_pic : ", profile_pic);
-
-    //   await db.query(update_document_sql, [
-    //     driving_license_number,
-    //     pan_number,
-    //     voterid_number,
-    //     uan_number,
-    //     pf_number,
-    //     esic_number,
-    //     aadhar_password,
-    //     // req.files.profile_pic[0].path,
-    //     dl_file,
-    //     pan_file,
-    //     aadhar_file,
-    //     voter_id_file,
-    //     school_leaving_file,
-    //     marksheet_file,
-    //     aadhar_number,
-    //     profile_pic,
-    //   ]);
-    //   console.log(`documents updated`);
-
-
-
-
-    // } else {
-    //   let insert_document_sql = `INSERT INTO employee_documents (user_id,driving_license_number,pan_number,voterid_number,uan_number,pf_number,esic_number,aadhar_password,driving_license_file,pan_file,aadhar_file,voter_id_file,school_leaving_file,marksheet_file) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
-    //   await db.query(insert_document_sql, [
-    //     user_id,
-    //     driving_license_number,
-    //     pan_number,
-    //     voterid_number,
-    //     uan_number,
-    //     pf_number,
-    //     esic_number,
-    //     aadhar_password,
-    //     req.files.driving_license_file[0].filename,
-    //     req.files.pan_file[0].filename,
-    //     req.files.aadhar_file[0].filename,
-    //     req.files.voter_id_file[0].filename,
-    //     req.files.school_leaving_file[0].filename,
-    //     req.files.marksheet_file[0].filename,
-    //   ]);
-    //   console.log(`documents inserted`);
-      // }
-    // }
-
-    // return sendResponse(res, 200, "profile info updated ");
+  
   } catch (error) {
     console.log(error, "error in updating profile ");
-    return sendResponse(res, 500, "something went wrong");
+    return sendResponse(res, 500, "something went wrong")
   }
 }
+
+
+
+
+
 // async function editProfile(req, res) {
 //   try {
 //     console.log("inside edit  profile..");
