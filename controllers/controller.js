@@ -1161,18 +1161,62 @@ async function getAttendance(req, res) {
   var yesterday = new Date(Date.now() - 1);
   // console.log(yesterday);
   let string = String(yesterday);
+  // console.log('safdgghjjk.........................................................', string);
   // console.log(string);
 
   var Ytoday = new Date();
   var yesterday = new Date(Ytoday);
 
-  yesterday.setDate(Ytoday.getDate() - 1);
+  if(Ytoday.getDay() == 1){
+
+  yesterday.setDate(Ytoday.getDate() - 3);
+  }
+  else{
+    yesterday.setDate(Ytoday.getDate() - 1);
+  }
   // console.log("Original Date : ",yesterday);
 
-  var month = Ytoday.getMonth() + 1;
+  var month = String(Ytoday.getMonth() + 1).padStart(2, "0");;
 
   yesterday = yesterday.getFullYear() + "-" + month + "-" + yesterday.getDate();
-  // console.log("Modify Date : ",yesterday);
+  
+
+  let sql0 = `select Date_Format(date, '%Y-%m-%d') as date from holidays`
+  let [holidays] = await db.query(sql0);
+  console.log(holidays);
+  
+  // let prev_working_date;
+  
+  holidays.forEach(item => {
+    // console.log(item.date);
+    if (yesterday == item.date){
+      const prev_working_day = parseInt(yesterday.slice(-2)) - 1;
+
+      yesterday = `${yesterday.substr(0,7)}-${prev_working_day}`;
+
+    }
+  })
+  
+  yesterday = yesterday
+  
+  const yesterday1 = new Date(yesterday)
+  console.log("heloooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",yesterday1.getDay());
+
+  if(yesterday1.getDay() == 0){
+    yesterday1.setDate(yesterday1.getDate() - 2);
+    const month = String(yesterday1.getMonth() + 1).padStart(2, "0");;
+
+    yesterday = yesterday1.getFullYear() + "-" + month + "-" + yesterday1.getDate();
+  }
+  else if(yesterday1.getDay() == 6){
+    yesterday1.setDate(yesterday1.getDate() - 1);
+    const month = String(yesterday1.getMonth() + 1).padStart(2, "0");;
+
+    yesterday = yesterday1.getFullYear() + "-" + month + "-" + yesterday1.getDate();
+  }
+  
+
+  console.log("Modify Date : ",yesterday);
 
   // ------------------------   for checkin  -------------------------------------------------
 

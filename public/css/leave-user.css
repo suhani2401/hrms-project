@@ -353,5 +353,5 @@ h1{
   color: var(--red);
   text-align: center;
   width: 100%;
-  grid-column: 1/ span 3;
+  grid-column: 1/ span 4;
 }

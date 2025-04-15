@@ -1,12 +1,14 @@
 let employeeActivityParent = document.getElementById('emp-activity-list')
+let emp_refresh_btn = document.getElementById('emp_refresh')
 
 function generateHtml(data){
+    employeeActivityParent.innerHTML = " ";
     if(data.message == 'No Employee Activities Available'){
         employeeActivityParent.innerHTML += `<h2>No Employee Activities Available</h2>`
     }else{
         for(let i = 0; i<data.data.length; i++){
             let span_class;
-
+            
             if( data.data[i].activity == 'Check-in'){
                 span_class = 'check-in';
             }
@@ -19,17 +21,21 @@ function generateHtml(data){
             else{
                 span_class = 'check-out';
             }
-
+            
             employeeActivityParent.innerHTML += `
-             <div class="emp-activity-list-item" id="emp-activity">
-                <span class="emp-name" id="emp-name">${data.data[i].name}</span>
-                <span class=${span_class} id="activity-type">${data.data[i].activity}</span>
-                <span class="time" id="time">${data.data[i].time}</span>
+            <div class="emp-activity-list-item" id="emp-activity">
+            <span class="emp-name" id="emp-name">${data.data[i].name}</span>
+            <span class=${span_class} id="activity-type">${data.data[i].activity}</span>
+            <span class="time" id="time">${data.data[i].time}</span>
             </div>`
         }
     }
 }
 
+emp_refresh_btn.addEventListener('click',async()=>{
+    let activitiesData = await generalFetchNew(`/employeeActivities`)
+    generateHtml(activitiesData)
+})
 /*---------------------------------Fetch All Employee Actvities Data--------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("tab-activities").addEventListener("click",async()=>{

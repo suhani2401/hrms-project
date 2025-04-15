@@ -234,3 +234,7 @@ h1{
   grid-column: 1/span 3;
   color: var(--red);
 }
+
+.add-button-hidden{
+  visibility: hidden;
+}

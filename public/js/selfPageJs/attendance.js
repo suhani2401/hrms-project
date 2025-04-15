@@ -16,13 +16,14 @@ nav_expense_claims.classList.remove('active-nav-item');
 let currentPage = 1;
 
 document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById('duration').value = 'Duration'
     const currentDate = new Date();
         const day = currentDate.getDate();
         const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
         const year = currentDate.getFullYear();
-        const date = `${year}-${month}-${day} - ${year}-${month + 1}-${day}`
+        const date = `${year}-${month-1}-${day} - ${year}-${month}-${day+1}`
         console.log(`Today's date is...................... ${date}`);
-    loadAttendanceData(currentPage);
+    loadAttendanceData(currentPage,date);
 
 
     // Add event listeners to pagination buttons after they're created
@@ -46,21 +47,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (newPage !== currentPage) {
                 currentPage = newPage;
-                loadAttendanceData(currentPage);
+                loadAttendanceData(currentPage,date);
             }
         }
     });
 });
 
-async function loadAttendanceData(page) {
+async function loadAttendanceData(page,date) {
     try {
+
+        // document.getElementById('duration').value = 'Duration'
 
         if(page == 'last'){
             page = localStorage.getItem('totalPages')
         }
         const result = await getData('/emp/attendance', {
             // dateDuration: '01-03-2025 - 03-04-2025',
-            dateDuration: '2025-03-01 - 2025-04-28',
+            dateDuration: date,
             currentPage: page
         });
 
@@ -201,7 +204,7 @@ async function loadAttendanceData(page) {
 }
 
 
-// ------------------------------------------------------------------------------------------------------------------------------
+// ----------------------------------------------------------filter----------------------------------------------------------------
 
 
 const txt_custom_date_range = document.getElementById('custom-date-range');
@@ -359,17 +362,98 @@ document.getElementById('filter').addEventListener("change", async () => {
         //     console.log(txt_custom_date_range.value);
         // });
     }
-    else{
+    else if(Duration == 'Duration'){
         txt_custom_date_range.style.display = 'none';
+
+        const currentDate = new Date();
+        const day = currentDate.getDate();
+        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+        const year = currentDate.getFullYear();
+        const date = `${year}-${month}-1 - ${year}-${month}-30`
+        console.log(`Today's date is...................... ${date}`);
+        loadAttendanceData(currentPage,date);
         removeDatePopUp();
     }
+    else if(Duration == 'today'){
+        txt_custom_date_range.style.display = 'none';
+
+        const currentDate = new Date();
+        const day = currentDate.getDate();
+        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+        const year = currentDate.getFullYear();
+        const date = `${year}-${month}-${day} - ${year}-${month}-${day+1}`
+        // console.log(`Today's date is...................... ${date}`);
+        loadAttendanceData(currentPage,date);
+        removeDatePopUp();
+    }
+    else if(Duration == 'yesterday'){
+        txt_custom_date_range.style.display = 'none';
+
+        const currentDate = new Date();
+        const day = currentDate.getDate();
+        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+        const year = currentDate.getFullYear();
+        const date = `${year}-${month}-${day-2} - ${year}-${month}-${day-1}`
+        // console.log(`Today's date is...................... ${date}`);
+        loadAttendanceData(currentPage,date);
+        removeDatePopUp();
+    }
+    else if(Duration == 'last7days'){
+        txt_custom_date_range.style.display = 'none';
+
+        const currentDate = new Date();
+        const day = currentDate.getDate();
+        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+        const year = currentDate.getFullYear();
+        const date = `${year}-${month}-${day-7} - ${year}-${month}-${day+1}`
+        // console.log(`Today's date is...................... ${date}`);
+        loadAttendanceData(currentPage,date);
+        removeDatePopUp();
+    }
+    else if(Duration == 'last30days'){
+        txt_custom_date_range.style.display = 'none';
+
+        const currentDate = new Date();
+        const day = currentDate.getDate();
+        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+        const year = currentDate.getFullYear();
+        const date = `${year}-${month-1}-${day} - ${year}-${month}-${day+1}`
+        // console.log(`Today's date is...................... ${date}`);
+        loadAttendanceData(currentPage,date);
+        removeDatePopUp();
+    }
+    else if(Duration == 'thismonth'){
+        txt_custom_date_range.style.display = 'none';
+
+        const currentDate = new Date();
+        const day = currentDate.getDate();
+        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+        const year = currentDate.getFullYear();
+        const date = `${year}-${month}-1 - ${year}-${month}-30`
+        console.log(`Today's date is...................... ${date}`);
+        loadAttendanceData(currentPage,date);
+        removeDatePopUp();
+    }
+    else if(Duration == 'lastmonth'){
+        txt_custom_date_range.style.display = 'none';
+
+        const currentDate = new Date();
+        const day = currentDate.getDate();
+        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+        const year = currentDate.getFullYear();
+        const date = `${year}-${month-1}-1 - ${year}-${month-1}-30`
+        console.log(`Today's date is...................... ${date}`);
+        loadAttendanceData(currentPage,date);
+        removeDatePopUp();
+    }
+    
 
     btn_go.addEventListener('click', function(){
         removeDatePopUp();
         fromToDate = txt_custom_date_range.value
         // loadAttendanceData2(fromToDate)
         console.log(txt_custom_date_range.value);
-        loadAttendanceData2(fromToDate,currentPage);
+        loadAttendanceData(currentPage,fromToDate);
 
         // Add event listeners to pagination buttons after they're created
         document.addEventListener('click', (e) => {
@@ -393,7 +477,7 @@ document.getElementById('filter').addEventListener("change", async () => {
     
                 if (newPage !== currentPage) {
                     currentPage = newPage;
-                    loadAttendanceData2(fromToDate,currentPage);
+                    loadAttendanceData(currentPage,fromToDate);
                 }
             }
         });
@@ -403,153 +487,3 @@ document.getElementById('filter').addEventListener("change", async () => {
 )
 
 
-async function loadAttendanceData2(fromToDate,page) {
-    try {
-
-        if(page == 'last'){
-            page = localStorage.getItem('totalPages')
-        }
-
-        const result = await getData('/emp/attendance', {
-            dateDuration: fromToDate,
-            currentPage: page
-        });
-        
-        
-
-        const info = result.data.currentData;
-        const totalPages = result.data.totalPages;
-        const totalEntries = result.data.totalEntries;
-        localStorage.setItem("totalPages",totalPages)
-
-        if(page == totalPages){
-            currentPage = totalPages;
-        }
-
-        const employeeStats = result.data.data;
-        let employeeStatsParent = document.getElementById('attendance-emp-status-tab');
-
-        employeeStatsParent.innerHTML = `
-            <div class="days">               
-                <div class="attendance-status">
-                    <span class="status-name">Days</span>
-                    <span class="status-count">${employeeStats.attendance}</span>
-                </div>
-            </div>
-            <div class="late">
-                <div class="attendance-status">
-                    <span class="status-name">Late</span>
-                    <span class="status-count">${employeeStats.late}</span>
-                </div>
-            </div>
-            <div class="absent">
-                <div class="attendance-status">
-                    <span class="status-name">Absent</span>
-                    <span class="status-count">${employeeStats.absent}</span>
-                </div>
-            </div>
-            <div class="half-days">
-                <div class="attendance-status"> 
-                    <span class="status-name">Half Days</span>
-                    <span class="status-count">${employeeStats.halfDays}</span>
-                </div>
-            </div>
-            <div class="total-office">
-                <div class="attendance-status">
-                    <span class="status-name">Total Office</span>
-                    <span class="status-count">${employeeStats.totalOffice}</span>
-                </div>
-            </div>
-            <div class="total-worked">
-                <div class="attendance-status">
-                    <span class="status-name">Total Worked</span>
-                    <span class="status-count">${employeeStats.workedHours}</span>
-                </div>
-            </div>
-            <div class="productivity-ratio">
-                <div class="attendance-status">
-                    <span class="status-name">Productivity Ratio</span>
-                    <span class="status-count">${employeeStats.productivityRatio}</span>
-                </div>
-            </div>
-        `
-
-        // Update table content
-        const table = document.getElementById('attendance-data');
-        // Clear existing rows except header
-        while (table.rows.length > 1) {
-            table.deleteRow(1);
-        }
-        
-
-        info.forEach(ele => {
-            const tr = document.createElement('tr');
-
-            if(parseInt((ele.workingTime).split(' ')[0]) >= 9){
-                tr.innerHTML = `
-                <td>${ele.date}</td>
-                <td>${ele.entryTime}</td>
-                <td>${ele.breakTime}</td>
-                <td>${ele.exitTime}</td>
-                <td><div class="working-hours" id='workingTime'><i class="fa-solid fa-circle" style="color: var(--green); font-size: 0.7em;"></i>${ele.workingTime}</div></td>
-            `;
-                table.appendChild(tr);
-            }
-            else{
-                tr.innerHTML = `
-                <td>${ele.date}</td>
-                <td>${ele.entryTime}</td>
-                <td>${ele.breakTime}</td>
-                <td>${ele.exitTime}</td>
-                <td><div class="working-hours-late" id='workingTime'><i class="fa-solid fa-circle" style="color: var(--red); font-size: 0.7em;"></i>${ele.workingTime}</div></td>
-            `;
-                table.appendChild(tr);
-            }
-        });
-
-        
-        //border radius in last row
-        const last_tr = table.lastElementChild;
-        const first_td = last_tr.firstElementChild;
-        first_td.style.borderRadius = "0 0 0 10px";
-
-        const last_td = last_tr.lastElementChild;
-        last_td.style.borderRadius = "0 0 10px 0"
-
-
-        //update showing entries
-        let showEntryDiv = document.querySelector('.show-entries');
-        if(!showEntryDiv){
-            showEntryDiv = document.createElement('div');
-            showEntryDiv.className = 'show-entries';
-            document.querySelector('.pagination-parent').appendChild(showEntryDiv)
-        }
-        showEntryDiv.innerHTML = `<span>Showing ${(currentPage*5)-4} to ${((currentPage-1)*5)+Object.keys(info).length} of ${totalEntries} entries</span>`
-
-        //update pagination
-        let paginationDiv = document.querySelector('.pagination');
-        if (!paginationDiv) {
-            paginationDiv = document.createElement('div');
-            paginationDiv.className = 'pagination';
-            document.querySelector('.pagination-parent').appendChild(paginationDiv)
-        }
-
-        paginationDiv.innerHTML = `
-            <button class="button" id='<<'><<</button>
-            <button class="button" id='<'><</button>
-            <div class="button" id="page_no">${currentPage}</div>
-            <button class="button" id='>'>></button>
-            <button class="button" id='>>'>>></button>
-        `;
-        
-        // Disable buttons if at first or last page
-        document.getElementById('<<').style.pointerEvents = currentPage === 1 ? 'none' : 'auto';
-        document.getElementById('<').style.pointerEvents = currentPage === 1 ? 'none' : 'auto';
-        document.getElementById('>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
-        document.getElementById('>>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
-        
-
-    } catch (error) {
-        console.error('Error loading attendance data:', error);
-    }
-}
