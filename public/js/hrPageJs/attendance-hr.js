@@ -272,9 +272,15 @@ function generateCommentListHtml(data) {
               Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" value="${checkindata.checkout_time.slice(
                 0,
                 23
-              )}" >`;
+              )}" min="${checkindata.checkin_time.slice(
+                  0,
+                  23
+                )}">`;
             } else {
-              Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" >`;
+              Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" min="${checkindata.checkin_time.slice(
+                  0,
+                  23
+                )}">`;
             }
           });
 
@@ -297,12 +303,18 @@ function generateCommentListHtml(data) {
                 <input type="datetime-local" name="breakout_time[]" id="breakout_time"  value="${breakdata.breakout_time.slice(
                   0,
                   23
-                )}" >`;
+                )}" min="${breakdata.breakin_time.slice(
+                0,
+                23
+              )}" >`;
             } else {
               Html += `
 
                 <label for="breakout_time">Breakout Time</label>
-                <input type="datetime-local" name="breakout_time[]" id="breakout_time" >
+                <input type="datetime-local" name="breakout_time[]" id="breakout_time" min="${breakdata.breakin_time.slice(
+                0,
+                23
+              )}" >
                 `;
             }
           });

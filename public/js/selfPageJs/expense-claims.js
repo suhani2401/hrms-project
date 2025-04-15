@@ -486,3 +486,18 @@ const sortByExpenseBill = async () => {
   console.log(expenseSortByExpenseBill);
   generateListOfHtml(expenseSortByExpenseBill);
 };
+
+
+const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+
+const today_date = current_date_time.split(',')[0];
+
+const bill_date = document.getElementById('bill_date');
+
+bill_date.setAttribute('max', yyyyMMdd(today_date));
+
+function yyyyMMdd(date){
+  const temp_arr = date.split('/');
+
+  return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+}

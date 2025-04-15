@@ -91,7 +91,7 @@ exports.attendanceSummary = async(req, res) => {
                 j++;
             }
             else{
-                if(breakInOutDiffResult[j].finalSum == null){
+                if(breakInOutDiffResult[j]?.finalSum == null){
                     j++;
                 }
                 data = {
