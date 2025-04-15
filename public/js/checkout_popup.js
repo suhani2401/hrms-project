@@ -98,7 +98,7 @@ function removePromptBox(div){
 async function handleClick(){
     const ip_time = document.getElementById('checkout-time');
     if(ip_time.value){
-        showMsg('Success', 'Checkout time inserted');
+        //showMsg('Success', 'Checkout time inserted');
         removePromptBox(document.getElementById('div-checkout-box'));
         const time = ip_time.value;
         let meridiem;
@@ -116,8 +116,8 @@ async function handleClick(){
         const checkOutTime = `${HH}:${MM} ${meridiem}`;
 
         let result =await getData('/check-out',checkOutTime);
+        //showMsg('Success', 'Checkout time inserted');
         location.reload();
-        console.log("result",result);
 
     }
     else{

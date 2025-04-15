@@ -36,16 +36,16 @@ exports.filterLeavesDuration = async(req,res)=>{
             sql = `select * from employee_leaves where user_id = ${userId} and month(leave_date) = month(curdate());`
         }
         else if(durationType == 'last30days'){
-            sql = `select * from employee_leaves where user_id = 99 and leave_date >= date(adddate(NOW(), INTERVAL -30 day)) order by leave_date desc;`
+            sql = `select * from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -30 day)) order by leave_date desc;`
         }
         else if(durationType == 'last3month'){
-            sql = `select * from employee_leaves where user_id = 99 and leave_date >= date(adddate(NOW(), INTERVAL -3 MONTH)) order by leave_date desc;`
+            sql = `select * from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -3 MONTH)) order by leave_date desc;`
         }
         else if(durationType == 'last6month'){
-            sql = `select * from employee_leaves where user_id = 99 and leave_date >= date(adddate(NOW(), INTERVAL -6 MONTH)) order by leave_date desc;`
+            sql = `select * from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -6 MONTH)) order by leave_date desc;`
         }
         else{
-            sql = `select * from employee_leaves  where user_id = 99 and leave_date <= date(adddate(NOW(), INTERVAL -1 year)) order by leave_date desc;`
+            sql = `select * from employee_leaves  where user_id =  ${userId} and leave_date <= date(adddate(NOW(), INTERVAL -1 year)) order by leave_date desc;`
         }
 
         console.log(sql);

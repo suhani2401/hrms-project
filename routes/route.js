@@ -15,12 +15,11 @@ const empExpVal = require("../middleware/emp_expense_validation");
 
 
 // const { homePage } = require("../controllers/controller");
-
-const { checkInTime } = require("../controllers/checkInTime");
+const { checkInTime } = require("../controllers/checkInAndOut");
 // const multer = require('multer');
-const { checkOutTime } = require("../controllers/checkOutTime");
-const { breakInTime } = require("../controllers/breakInTime");
-const { breakOutTime } = require("../controllers/breakOutTime");
+const { checkOutTime } = require("../controllers/checkInAndOut");
+const { breakInTime } = require("../controllers/breakInAndOut");
+const { breakOutTime } = require("../controllers/breakInAndOut");
 const { comment, getComments, addComment } = require("../controllers/comment");
 const { attendance } = require("../controllers/attendance");
 const { attendanceSummary } = require("../controllers/attendanceSummary");

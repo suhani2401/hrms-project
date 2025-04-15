@@ -153,6 +153,7 @@
     text-align: center;
     border-radius: 10px;
     font-size: 1.2em;
+    cursor: pointer;
 }
 
 .hotline-card img {
@@ -191,4 +192,8 @@
 .selected_card{
     border: 3px solid black;
     box-shadow: 0 0 5px 7px var(--shadow);
+}
+
+.statusCard{
+    cursor: pointer;
 }

@@ -24,7 +24,7 @@ const registrationSchema = joi.object({
   expt_ctc: joi
     .string()
     .required()
-    .regex(/^[0-9]$/),
+    .regex(/^[0-9]{1,3}$/),
   marital_status: joi.string().required(),
   qualification: joi.array().items(joi.string().required()).required(),
   board: joi
