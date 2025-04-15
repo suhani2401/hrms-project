@@ -7,7 +7,6 @@ exports.attendance = async(req, res) => {
 
     try{
 
-        //const userId = parseInt(req.cookies.user_id);
         const userId = req.userId;
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
         const [currentDateResult] = await db.query(currentDateQuery);

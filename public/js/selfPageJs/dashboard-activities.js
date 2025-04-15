@@ -2,6 +2,7 @@ let employeeActivityParent = document.getElementById('emp-activity-list')
 let emp_refresh_btn = document.getElementById('emp_refresh')
 
 function generateHtml(data){
+    employeeActivityParent.innerHTML = " ";
     if(data.message == 'No Employee Activities Available'){
         employeeActivityParent.innerHTML += `<h2>No Employee Activities Available</h2>`
     }else{

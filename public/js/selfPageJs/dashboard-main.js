@@ -74,14 +74,7 @@ document.addEventListener('DOMContentLoaded',async() => {
     }
 
     if(isEmpCheckedOut == 1){
-        document.querySelector('.btn-check-out').style.background = 'var(--red)'
-        document.querySelector('.btn-check-out').style.pointerEvents = 'none'
-        document.querySelector('.btn-check-in').style.background = 'var(--l-green)';
-        document.querySelector('.btn-check-in').style.pointerEvents = 'none';
-        document.querySelector('.btn-break-in').style.background = 'var(--l-blue)';
-        document.querySelector('.btn-break-in').style.pointerEvents = 'none'
-        document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
-        document.querySelector('.btn-break-out').style.pointerEvents = 'none'
+        showThanksMessage();
     }
 
 
@@ -164,9 +157,29 @@ async function addComment() {
 
 }
 
+function showThanksMessage() {
+    document.querySelector('.btn-check-out').style.display = 'none';
+    document.querySelector('.btn-check-in').style.display = 'none'; 
+    document.querySelector('.btn-break-out').style.display = 'none';
+    document.querySelector('.btn-break-in').style.display = 'none';
+
+    const parent = document.querySelector('.action-btn');
+    const message = document.createElement('span');
+    message.style.gridColumn = '1/span 2';
+    message.style.display = 'block';
+    message.style.margin = '1.2em auto';
+    message.className = 'thanks-message'
+    message.innerHTML = '<i class="fa-regular fa-face-smile"></i> Thanks for your presence';
+    parent.appendChild(message);
+}
+
 async function checkIn() {
     
     let result = await generalFetch(`/check-in`);
+    if(result == false){
+        showMsg(title=null, 'Something Went Wrong!');
+    }
+
     loadCurrentEmpAttendace();
     document.querySelector('.btn-check-in').style.background = 'var(--l-green)'
     document.querySelector('.btn-check-in').style.pointerEvents = 'none'
@@ -188,15 +201,12 @@ async function  checkOut() {
     const data = await is_confirm('Do you want to check-out?')
     if(data == true){
         let result = await generalFetchPost('/check-out');
+        if(result == false){
+            showMsg(title=null, 'Something Went Wrong!');
+        }
+
         loadCurrentEmpAttendace();
-        document.querySelector('.btn-check-out').style.background = 'var(--red)'
-        document.querySelector('.btn-check-out').style.pointerEvents = 'none'
-        document.querySelector('.btn-check-in').style.background = 'var(--l-green)';
-        document.querySelector('.btn-check-in').style.pointerEvents = 'none';
-        document.querySelector('.btn-break-in').style.background = 'var(--l-blue)';
-        document.querySelector('.btn-break-in').style.pointerEvents = 'none'
-        document.querySelector('.btn-break-out').style.background = 'var(--l-blue)';
-        document.querySelector('.btn-break-out').style.pointerEvents = 'none'
+        showThanksMessage();
         console.log("check out time inserted");
     }
 }
@@ -206,6 +216,10 @@ async function breakIn() {
     const data = await is_confirm('Do you want to break-in?')
     if(data == true){
         let result = await generalFetch('/break-in')
+        if(result == false){
+            showMsg(title=null, 'Something Went Wrong!');
+        }
+
         loadCurrentEmpAttendace();
         document.querySelector('.btn-break-in').style.background = 'var(--l-blue)'
         document.querySelector('.btn-break-in').style.pointerEvents = 'none'
@@ -221,6 +235,10 @@ async function breakOut() {
     const data = await is_confirm('Do you want to break-out?')
     if(data == true){
         let result = await generalFetch('/break-out')
+        if(result == false){
+            showMsg(title=null, 'Something Went Wrong!');
+        }
+        
         loadCurrentEmpAttendace();
         document.querySelector('.btn-break-out').style.background = 'var(--l-blue)'
         document.querySelector('.btn-break-out').style.pointerEvents = 'none'
