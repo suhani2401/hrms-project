@@ -48,45 +48,45 @@ function generateHtmlList(data) {
             <span class="header right-top">
                 Action
             </span>`;
+
+    data.data.forEach((resignation) => {
+      html += `
+                      <span class="employee   employee-id">${resignation.user_id}</span>
+                      <span class="employee  employee-name">${resignation.employee_name}</span>
+                      <span class="employee  employee-contact">${resignation.contact}</span>
+                      <span class="employee  employee-email">${resignation.email}</span>
+                      <span class="employee  employee-reason">${resignation.reason}</span>
+                      <span class="employee  employee-action">
+                          <i id="accept_${resignation.id}" class="fa-solid fa-check accept"></i>
+                          <i id="reject_${resignation.id}" class="fa-solid fa-xmark reject"></i>
+                      </span>`;
+    });
+
+    document.getElementById("list-applicant").innerHTML = html;
+
+    data.data.forEach((resignation) => {
+      document
+        .getElementById(`accept_${resignation.id}`)
+        .addEventListener("click", async () => {
+          const data = await getData("/hr/resign-approve", {
+            id: resignation.id,
+            email: resignation.email,
+            user_id: resignation.user_id,
+          });
+          await getList();
+        });
+      document
+        .getElementById(`reject_${resignation.id}`)
+        .addEventListener("click", async () => {
+          const data = await getData("/hr/resign-reject", {
+            id: resignation.id,
+            email: resignation.email,
+            user_id: resignation.user_id,
+          });
+          await getList();
+        });
+    });
   }
-
-  data.data.forEach((resignation) => {
-    html += `
-            <span class="employee   employee-id">${resignation.user_id}</span>
-            <span class="employee  employee-name">${resignation.employee_name}</span>
-            <span class="employee  employee-contact">${resignation.contact}</span>
-            <span class="employee  employee-email">${resignation.email}</span>
-            <span class="employee  employee-reason">${resignation.reason}</span>
-            <span class="employee  employee-action">
-                <i id="accept_${resignation.id}" class="fa-solid fa-check accept"></i>
-                <i id="reject_${resignation.id}" class="fa-solid fa-xmark reject"></i>
-            </span>`;
-  });
-
-  document.getElementById("list-applicant").innerHTML = html;
-
-  data.data.forEach((resignation) => {
-    document
-      .getElementById(`accept_${resignation.id}`)
-      .addEventListener("click", async () => {
-        const data = await getData("/hr/resign-approve", {
-          id: resignation.id,
-          email: resignation.email,
-          user_id: resignation.user_id,
-        });
-        await getList();
-      });
-    document
-      .getElementById(`reject_${resignation.id}`)
-      .addEventListener("click", async () => {
-        const data = await getData("/hr/resign-reject", {
-          id: resignation.id,
-          email: resignation.email,
-          user_id: resignation.user_id,
-        });
-        await getList();
-      });
-  });
 }
 
 /*-------------------------------Resignation Search By Name-------------------------------------*/
@@ -120,6 +120,6 @@ document
       "/hr/resign-date-filter",
       formData
     );
-    console.log("Search is", searchByDate); 
+    console.log("Search is", searchByDate);
     generateHtmlList(searchByDate);
   });
