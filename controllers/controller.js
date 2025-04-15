@@ -118,7 +118,20 @@ async function newRegistration(req, res) {
 
   // console.log(fname);
   // console.log(dob);
-  try {
+  console.log(email);
+
+  let sql= `select * from employee_bd where email="${email}"`;
+  let [result,index]= await db.query(sql);
+  console.log(result[0]);
+  console.log(result.length);
+
+  if(result.length>=1){
+    console.log("user already exist");
+    return sendResponse(res,500,"Enter diffrerent email address")
+  }
+  
+  else{
+        try {
     // -----------   data insertion for bd -------------
 
     let sql1 = `insert into employee_bd ( fname, lname, email, gender, address, state, city, phone, emergency_phone, dob, zip_code, expt_ctc, marital_status) values (?,?,?,?,?,?,?,?,?,?,?,?,?) `;
@@ -199,6 +212,10 @@ async function newRegistration(req, res) {
     console.log(error);
     return sendResponse(res, 500, "something went wrong");
   }
+  }
+
+
+
 }
 
 // --------------       RESET PASSWORD      ------------
@@ -332,7 +349,7 @@ async function validateLogin(req, res) {
       return sendResponse(res, 400, "invalid credentials", {
         success: false,
       });
-      
+
     }
 
   } catch (error) {
@@ -1016,9 +1033,16 @@ async function editProfile(req, res) {
 //   }
 // }
 
+function setDataFromMidl(req,res,next){
+  console.log("setDataFromMidl");
+  arr=["1","2"];
+  req.list=arr
+  next();
+}
+
 async function changePassword(req, res) {
   console.log("inside change password..");
-
+// console.log("list set:",req.list);
   try {
 
     let user_id = req.cookies.user_id;
@@ -1367,6 +1391,7 @@ module.exports = {
   fetchProfileData,
   editProfile,
   removeProfilePic,
+  setDataFromMidl,
 
   logOut,
   changePassword,
