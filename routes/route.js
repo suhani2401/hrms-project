@@ -83,7 +83,7 @@ routes.get("/getFile",getFile)
 // routes.post("/update",uploadCv.none(),updateHrData)
 // routes.post('/sendData',upload.single("cvFile"),submitdata);
 
-routes.get("/fetchProfileData", upload.none(), fetchProfileData);
+routes.get("/fetchProfileData", upload.none(), validateToken,fetchProfileData);
 
 routes.post(
   "/edit-profile",
