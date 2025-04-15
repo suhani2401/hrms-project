@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", async () => {
            getList();
 
        }else{
-        showMsg(result.message)
+        showMsg("",result.message)
        }
 
     })
@@ -100,7 +100,8 @@ function generateListOfHtml(data) {
     <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
     <span class="expenses employee-action "> `
             if (expense.approve_status == "pending") {
-                html += `<p class="pending"> ${expense.approve_status}</p>`
+                html += `         <div class="pending-div"> <p class="pending"> ${expense.approve_status}</p>  <i id="cancel-${expense.id}" class="fa-solid fa-xmark reject"></i></div>
+`
             }
             if (expense.approve_status == "approved") {
                 html += `<p class="approved"> ${expense.approve_status}</p>`
@@ -115,6 +116,16 @@ function generateListOfHtml(data) {
     }
     
     document.getElementById("list-applicant").innerHTML = html;
+    data.data.forEach((expense) => {
+      if(expense.approve_status == "pending"){
+        document.getElementById(`cancel-${expense.id}`).addEventListener("click",async()=>{
+          if(await is_confirm("Want To Cancel Applied Expense ?")){
+            console.log("hehe");
+            
+          }
+        })
+      }
+  });
 }
 
 /*--------------------------------Filter Expense By Status------------------------------------- */

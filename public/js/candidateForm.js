@@ -40,7 +40,7 @@ async function sendData() {
    if(result.statusCode == 500){
     console.log("here");
     
-    showMsg(result.message)                                                                                                                                                                                                                                 
+    showMsg("",result.message)                                                                                                                                                                                                                                 
    }else{
        showMsg("Registered","Thank you for Registration We will get back to you")
        document.getElementById("candidateDetails").reset();

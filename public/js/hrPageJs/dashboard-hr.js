@@ -209,7 +209,7 @@ async function generateListOfCandidate(data) {
                         document.getElementById("employee-details").reset();
 
                     } else {
-                        showMsg(result.data.error)
+                        showMsg("",result.data.error)
                     }
                     document.getElementById("approve-form").style.display = "none";
                     document

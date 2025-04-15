@@ -390,9 +390,9 @@ document.getElementById("submit").addEventListener("click", async (e) => {
 
 
     if (result.statusCode == 500) {
-        showMsg(result.message)
+        showMsg("",result.message)
     } else {
-        showMsg("Updated Profile");
+        showMsg("","Updated Profile");
         setTimeout(() => {
 
             location.href = "/emp/profile"

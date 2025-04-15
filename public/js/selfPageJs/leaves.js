@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("leave-form").style.display = "none";
     await getList();
   }else{
-    showMsg(result.message)
+    showMsg("",result.message)
   }
   });
    getList();
@@ -82,14 +82,14 @@ function generateListOfHtml(data) {
      <span class="header">Reason</span><span class="header right-top">Status</span>`;
 
     data.data.forEach((leave) => {
-      html += `
+      html += `  
     <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
     <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
     <span class="leave leave-reason ">${leave.leave_reason}</span>
     <span class="leave leave-action "> `;
 
       if (leave.status == "pending") {
-        html += `            <p class="pending"> ${leave.status}</p>
+        html += `           <div class="pending-div"> <p class="pending"> ${leave.status}</p>  <i id="cancel-${leave.id}" class="fa-solid fa-xmark reject"></i></div>
 `;
       }
       if (leave.status == "approved") {
@@ -107,9 +107,19 @@ function generateListOfHtml(data) {
 
       html += ` </span>`;
     });
-
-    document.getElementById("leave-list-attendance").innerHTML = html;
   }
+  document.getElementById("leave-list-attendance").innerHTML = html;
+  
+  data.data.forEach((leave) => {
+    if(leave.status == "pending"){
+      document.getElementById(`cancel-${leave.id}`).addEventListener("click",async()=>{
+        if(await is_confirm("Want To Cancel Leave ?")){
+          console.log("hehe");
+          
+        }
+      })
+    }
+});
 }
 
 /*----------------------------------Search By Leave Type--------------------------------------- */
