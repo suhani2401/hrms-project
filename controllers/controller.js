@@ -314,14 +314,27 @@ async function validateLogin(req, res) {
         res.cookie("email_id", req.body.email);
         res.cookie("token", token);
         // res.json("password validated...");
+
+        console.log("sending response...");
         return sendResponse(res, 200, "login successful", { success: true });
-      } else {
+      }
+       else {
         console.log("password invalid");
         return sendResponse(res, 400, "invalid credentials", {
           success: false,
         });
       }
     }
+
+    else{
+      console.log("user is not present in database...");
+
+      return sendResponse(res, 400, "invalid credentials", {
+        success: false,
+      });
+      
+    }
+
   } catch (error) {
     console.log("Error: ", error);
     return sendResponse(res, 500, "something went wrong");

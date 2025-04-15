@@ -104,7 +104,7 @@ routes.post("/removeprofilepic",validateToken,removeProfilePic);
 
 routes.get("/logOut",logOut)
 
-routes.post("/changePassword",upload.none(),changePassValidation,changePassword)
+routes.post("/changePassword",upload.none(),changePassword)
 
 // insert query parameter...
 routes.post("/removeFile",validateToken,removeFile);
