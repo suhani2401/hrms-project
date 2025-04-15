@@ -14,6 +14,19 @@ nav_hotline.classList.remove("active-nav-item");
 nav_dashboard.classList.remove("active-nav-item");
 nav_expense_claims.classList.remove("active-nav-item");
 
+
+const picker = document.getElementById('date1');
+picker.addEventListener('input', function(e){
+  console.log("here");
+  
+  var day = new Date(this.value).getUTCDay();
+  if([6,0].includes(day)){
+    e.preventDefault();
+    this.value = '';
+    showMsg("","Not allowed to apply leave on weekends...!!!");
+  }
+});
+
 document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("add_btn").addEventListener("click", () => {
     document.getElementById("leave-main-div").classList.toggle("blured");
@@ -29,9 +42,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       .getElementById("form-leave")
       .querySelector('input[name="is_half"]').checked;
     let formdata = new FormData(document.getElementById("form-leave"));
-
+   
     formdata.append("half", isHalfChecked ? "1" : "0");
     console.log(formdata);
+
 
   let result = await  generalFetchPost("/submitLeave", formdata);
   if(result.statusCode == 200){

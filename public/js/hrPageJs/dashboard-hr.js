@@ -60,7 +60,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   let list_of_employee = await generalFetchNew("/hr/list-employee");
   console.log(list_of_employee);
   generateListOfEmployee(list_of_employee);
-
+  async function getListOfCandidate() {
+    
+  }
   let list_of_candidate = await generalFetchNew("/hr/list-data");
   console.log(list_of_candidate);
   generateListOfCandidate(list_of_candidate);
@@ -234,7 +236,8 @@ async function generateListOfCandidate(data) {
 
              let result =    await generalFetchPost("/hr/onreject", formdata);
                 if (result.statusCode == 200) {
-                    showMsg("Rejection", "Candidate Rejection Mail set Successfully...")
+                    showMsg("Rejection", "Candidate Rejection Mail set Successfully...");
+                    
                     
                 } else {
                     showMsg(result.data.error)

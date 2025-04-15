@@ -40,7 +40,7 @@ const registrationSchema = joi.object({
     .items(joi.string().required())
     .required(),
 
-
+  //cvFile: joi.string().required(),
   company_name: joi.array().items(joi.string()),
   from_date: joi
     .array()
