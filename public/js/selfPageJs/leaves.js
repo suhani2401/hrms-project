@@ -110,39 +110,39 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   const leaves = await generalFetchPost("/leave/filter-leave-type", formData);
 
   console.log(leaves);
-  // generateListOfHtml(leaves);
-  let html = "";
-  if(leaves.message == 'No Leaves Found'){
-    html = `<h1>No Leaves applied</h1>`
-  }else{
-      html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header">Reason</span><span class="header right-top">Status</span>`;
-      leaves.data.forEach((leave) => {
-        html += `
-        <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
-        <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
-    <span class="leave leave-reason ">${leave.leave_reason}</span>
-        <span class="leave leave-action "> `;
+  generateListOfHtml(leaves);
+  // let html = "";
+  // if(leaves.message == 'No Leaves Found'){
+  //   html = `<h1>No Leaves applied</h1>`
+  // }else{
+  //     html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+  //       <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+  //       <span class="header">Reason</span><span class="header right-top">Status</span>`;
+  //     leaves.data.forEach((leave) => {
+  //       html += `
+  //       <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
+  //       <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
+  //   <span class="leave leave-reason ">${leave.leave_reason}</span>
+  //       <span class="leave leave-action "> `;
     
-        if (leave.status == "pending") {
-          html += `<p class="pending"> ${leave.status}</p>`;
-        }
-        if (leave.status == "approved") {
-          html += `<p class="approved"> ${leave.status}</p>`;
-        }
-        if (leave.status == "rejected") {
-          html += `<p class="rejected"> ${leave.status}</p>`;
-        }
-        if (leave.status == "wfh") {
-          html += `<p class="wfh"> ${leave.status}</p>`;
-        }
+  //       if (leave.status == "pending") {
+  //         html += `<p class="pending"> ${leave.status}</p>`;
+  //       }
+  //       if (leave.status == "approved") {
+  //         html += `<p class="approved"> ${leave.status}</p>`;
+  //       }
+  //       if (leave.status == "rejected") {
+  //         html += `<p class="rejected"> ${leave.status}</p>`;
+  //       }
+  //       if (leave.status == "wfh") {
+  //         html += `<p class="wfh"> ${leave.status}</p>`;
+  //       }
     
-        html += ` </span>`;
-      });
-  }
+  //       html += ` </span>`;
+  //     });
+  // }
 
-  document.getElementById("leave-list-attendance").innerHTML = html;
+  // document.getElementById("leave-list-attendance").innerHTML = html;
 });
 
 /*----------------------------------Search By Duration Type--------------------------------------- */
@@ -160,39 +160,39 @@ document.getElementById("duration").addEventListener("change", async (e) => {
   );
 
   console.log(duration);
-  // generateListOfHtml(duration);
-  let html = "";
-  if(duration.message == 'No Records Found.'){
-    html = `<h1>No Leaves applied</h1>`
-  }else{
-      html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
-        <span class="header">Reason</span><span class="header right-top">Status</span>`;
-      duration.data.forEach((leave) => {
-        html += `
-        <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
-        <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
-        <span class="leave leave-reason ">${leave.leave_reason}</span>
-        <span class="leave leave-action "> `;
+  generateListOfHtml(duration);
+  // let html = "";
+  // if(duration.message == 'No Records Found.'){
+  //   html = `<h1>No Leaves applied</h1>`
+  // }else{
+  //     html += `<span class="header left-top">Leave Type<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+  //       <span class="header">Date<div class="sorting"><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div></span>
+  //       <span class="header">Reason</span><span class="header right-top">Status</span>`;
+  //     duration.data.forEach((leave) => {
+  //       html += `
+  //       <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
+  //       <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
+  //       <span class="leave leave-reason ">${leave.leave_reason}</span>
+  //       <span class="leave leave-action "> `;
     
-        if (leave.status == "pending") {
-          html += `<p class="pending"> ${leave.status}</p>`;
-        }
-        if (leave.status == "approved") {
-          html += `<p class="approved"> ${leave.status}</p>`;
-        }
-        if (leave.status == "rejected") {
-          html += `<p class="rejected"> ${leave.status}</p>`;
-        }
-        if (leave.status == "wfh") {
-          html += `<p class="wfh"> ${leave.status}</p>`;
-        }
+  //       if (leave.status == "pending") {
+  //         html += `<p class="pending"> ${leave.status}</p>`;
+  //       }
+  //       if (leave.status == "approved") {
+  //         html += `<p class="approved"> ${leave.status}</p>`;
+  //       }
+  //       if (leave.status == "rejected") {
+  //         html += `<p class="rejected"> ${leave.status}</p>`;
+  //       }
+  //       if (leave.status == "wfh") {
+  //         html += `<p class="wfh"> ${leave.status}</p>`;
+  //       }
     
-        html += `</span>`;
-      });
-  }
+  //       html += `</span>`;
+  //     });
+  // }
 
-  document.getElementById("leave-list-attendance").innerHTML = html;
+  // document.getElementById("leave-list-attendance").innerHTML = html;
 });
 
 /*----------------------------------Search By Leave Status--------------------------------------- */
