@@ -27,9 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Add event listeners to pagination buttons after they're created
     document.addEventListener('click', (e) => {
-
-        
-
         const target = e.target;
         if (target.classList.contains('button')) {
 
@@ -61,14 +58,11 @@ async function loadAttendanceData(page) {
         if(page == 'last'){
             page = localStorage.getItem('totalPages')
         }
-
         const result = await getData('/emp/attendance', {
             // dateDuration: '01-03-2025 - 03-04-2025',
             dateDuration: '2025-03-01 - 2025-04-28',
             currentPage: page
         });
-        
-        
 
         const info = result.data.currentData;
         const totalPages = result.data.totalPages;
@@ -133,7 +127,6 @@ async function loadAttendanceData(page) {
         while (table.rows.length > 1) {
             table.deleteRow(1);
         }
-        
 
         info.forEach(ele => {
             const tr = document.createElement('tr');

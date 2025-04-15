@@ -11,13 +11,15 @@ const listData = async (req, res) => {
     let getDataQuery = `select * from employee_bd where is_employee is null order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
-
+    if(result.length == 0){
+      return sendResponse(res,200,"No Record Found")
+    }
     // console.log(result);
-    sendResponse(res, 200, "list data of pending state", result);
+    return sendResponse(res, 200, "list data of pending state", result);
   } catch (error) {
     // console.log(error);
 
-    sendResponse(res, 500, "list data not retreived", error);
+    return sendResponse(res, 500, "list data not retreived", error);
   }
 };
 
@@ -29,13 +31,15 @@ const listEmployee = async (req, res) => {
     let getDataQuery = `select * from employee_bd where is_employee = 1 order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
-
+    if(result.length == 0){
+      return sendResponse(res,200,"No Record Found")
+    }
     // console.log(result);
-    sendResponse(res, 200, "list data of pending state", result);
+    return sendResponse(res, 200, "list data of pending state", result);
   } catch (error) {
     // console.log(error);
 
-    sendResponse(res, 500, "list data not retreived", error);
+    return sendResponse(res, 500, "list data not retreived", error);
   }
 };
 

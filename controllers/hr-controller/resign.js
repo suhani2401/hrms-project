@@ -26,6 +26,9 @@ const resignListing = async (req, res) => {
         
         let sql = `select * from employee_resign where is_approve is null`
         let [result] = await db.query(sql);
+        if(result.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
         sendResponse(res, 200, "listing of resign", result);
         // console.log(result);
     } catch (error) {
@@ -125,7 +128,7 @@ const basicInforesignation = async (req, res) => {
         let user_id = req.cookies.user_id;
         let query = `select emp_id,fname,phone,email from employee_bd where user_id = ${user_id}`;
         let [result] = await db.query(query);
-
+      
         sendResponse(res, 200, "basic info fetched for resignaion", result);
 
     } catch (error) {

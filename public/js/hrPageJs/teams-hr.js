@@ -15,11 +15,7 @@ nav_leaves.classList.remove('active-nav-item');
 nav_expense_claims.classList.remove('active-nav-item');
 nav_resignation.classList.remove('active-nav-item')
 
-
-
-
-
-// document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {
     getTeams();
     document.getElementById("add_btn").addEventListener("click", () => {
         document.getElementById("teams-main").classList.toggle("blured")
@@ -38,19 +34,17 @@ nav_resignation.classList.remove('active-nav-item')
         await getTeams();
     });
 
-// });
+});
 
 async function getTeams() {
     // console.log("here");
-
-    let teamdata = await generalFetch("/hr/teams");
+    
+    let teamdata = await generalFetchNew("/hr/teams");
     createHTMLofTeams(teamdata);
 
-    document.querySelectorAll('.team-card > .img-container > img, .team-card > .details > p').forEach(card => {
-        card.addEventListener('click', function () {
-            if (card.outerHTML.startsWith('<p>')) {
-
-
+    document.querySelectorAll('.team-card > .img-container > img, .team-card > .details > p').forEach(card=>{
+        card.addEventListener('click', function(){
+            if(card.outerHTML.startsWith('<p>')){
                 showTeamInfo(card.parentNode.parentNode);
             }
             else {
@@ -61,14 +55,14 @@ async function getTeams() {
 }
 
 function createHTMLofTeams(teamdata) {
-    console.log(teamdata);
+    // console.log(teamdata);
 
     let rowhtml = ``;
-    if (teamdata.length === 0) {
-        rowhtml += `<h1>No Teams to Display</h1>`
+    if(teamdata.message == "No Record Found"){
+        rowhtml+= `<h1>No Teams to Display</h1>`
         document.getElementById("list-of-teams").innerHTML = rowhtml;
-    } else {
-        teamdata.forEach(team => {
+    }else{
+        teamdata.data.forEach(team => {
 
             rowhtml += ` <div class="team-card">
                         <div class="img-container">
@@ -88,7 +82,7 @@ function createHTMLofTeams(teamdata) {
         });
 
         document.getElementById("list-of-teams").innerHTML = rowhtml;
-        teamdata.forEach(team => {
+        teamdata.data.forEach(team => {
             document.getElementById(`delete-team-${team.team_id}`).addEventListener("click", async () => {
                 let formdata = new FormData();
                 formdata.append("team_id", team.team_id)
@@ -97,87 +91,6 @@ function createHTMLofTeams(teamdata) {
             })
         })
     }
-
-    teamdata.forEach((team) => {
-        document.getElementById(`edit-team-${team.team_id}`).addEventListener("click", async () => {
-            let data = await getData('/hr/getTeamData', team.team_id);
-            console.log(data.data.lead_details[0].team_id);
-
-            document.getElementById("teams-main").classList.toggle("blured")
-            document.getElementById("edit-team-div").style.display = "block";
-
-
-            let html = ``
-            html += ` <h2>Edit Team</h2>`
-            data.data.lead_details.forEach(lead_details => {
-
-                html += ` <form id="team-edit-form">
-           <div class="formdiv">
-           <input type="text" name="team_id" value="${data.data.lead_details[0].team_id}" hidden >
-               <input type="text" name="emp_id"  placeholder="Leader Id" value="${lead_details.emp_id}">
-    
-                     <input type="text" name="name"  placeholder="Leader Name" value="${lead_details.name}">
-                     <input type="text" name="team_name"  placeholder="Team Name" value="${lead_details.team_name}">
-                </div>`
-            })
-
-            html += `   <div id="memdiv" class="formdiv">`
-            data.data.teamData.forEach(team_mem => {
-                html += `
-               <div id="dynamic-field">
-                    <input type="text" name="member_emp_id[]"  placeholder="Employee ID" value="${team_mem.emp_id}">
-                   <input type="text" name="member_name[]" placeholder="Member Name" value="${team_mem.name}" >
-                    <input type="text" name="role[]"  placeholder="Member Role" value="${team_mem.role}">
-                   
-                                    <button type="button" class="remove-button" onclick="removeField(this)"><i class="fa-solid fa-minus" style="color: white;"></i></button>
-                                     <button type="button" class="add-button" onclick="addMembers()"><i
-                            class="fa-solid fa-plus"></i></button>
-
-            </div>`
-
-
-            })
-            html += `
-    </div>
-      </form>
-    <div class="btns"> 
-        <button type="button" class="create-team" id="editTeam_${data.data.lead_details[0].team_id}">Edit</button>
-         <button type="button" class="cancel" id="cancel-${data.data.lead_details[0].team_id}">Cancel</button>
-    </div>`
-
-            document.getElementById("edit-team-div").innerHTML = html;
-
-
-            document.getElementById(`cancel-${data.data.lead_details[0].team_id}`).addEventListener("click", () => {
-                document.getElementById("teams-main").classList.toggle("blured")
-                document.getElementById("edit-team-div").style.display = "none";
-            })
-            document.getElementById(`editTeam_${data.data.lead_details[0].team_id}`).addEventListener("click",async()=>{
-                let formdata = new FormData(document.getElementById("team-edit-form"));
-
-                // formdata.append("team_id",data.data.lead_details[0].team_id)
-               // console.log(formdata,data.data.lead_details[0].team_id);
-                let data = await generalFetchPost('/hr/editTeam',formdata)
-                
-                document.getElementById("teams-main").classList.toggle("blured")
-                document.getElementById("edit-team-div").style.display = "none";
-                await getTeams(); 
-                
-            })
-        })
-    })
-
-    //        
-
-    //             <!-- <div class="formdiv">
-    //                 <label for="member">Members:</label>
-    //                 <input type="text" name="members" id="members" placeholder="No Of Members">
-    //             </div> -->
-
-
-    //             
-
-   
 }
 
 
@@ -194,11 +107,6 @@ async function showTeamInfo(team) {
 
     const team_data = await getData('/hr/fetch_team_member', team_name)
     console.log("team_data", team_data);
-
-
-
-
-    // console.log(lead_name);
 
     const div_team_info = document.createElement('div');
     div_team_info.style.display = 'grid';
@@ -412,42 +320,6 @@ document.getElementById('searchbox').addEventListener('input', async (e) => {
     // console.log("Formdata val",formData);
 
     let searchByTeamName = await generalFetchPost('/hr/search_by_teamName', formData);
-    console.log("Search is", searchByTeamName);
-
-    let rowhtml = ``;
-    if (searchByTeamName.message == 'No Record Found') {
-        rowhtml += `<h1>No Teams to Display</h1>`
-        document.getElementById("list-of-teams").innerHTML = rowhtml;
-    } else {
-        searchByTeamName.data.forEach(team => {
-
-            rowhtml += ` <div class="team-card">
-                        <div class="img-container">
-                            <img src="/assets/logo.svg" alt="">
-                        </div>
-                        <div class="details">
-                            <p>Team Name : ${team.team_name}</p>
-                            <p>Created At : ${team.start_date}</p>
-                            <p>Lead Name : ${team.name}</p>
-                            <p>Members : ${team.no_of_members}</p>
-                            <div class="btns">
-                                <button class="edit-team" id="edit-team-${team.team_id}">Edit</button>
-                                <button class="delete-team" id="delete-team-${team.team_id}">Delete</button>
-                            </div>
-                        </div>
-                    </div>`
-        });
-
-        document.getElementById("list-of-teams").innerHTML = rowhtml;
-        searchByTeamName.data.forEach(team => {
-            document.getElementById(`delete-team-${team.team_id}`).addEventListener("click", async () => {
-                let formdata = new FormData();
-                formdata.append("team_id", team.team_id)
-                await generalFetchPost('/hr/endTeam', formdata);
-                await getTeams();
-            })
-        })
-    }
+    console.log("Search is",searchByTeamName);
+    createHTMLofTeams(searchByTeamName)
 })
-
-
