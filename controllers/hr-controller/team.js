@@ -94,9 +94,13 @@ catch(error){
 exports.endTeam = async(req,res) => {
 
     try{    
+        console.log("gekJHXDg");
+        
     const team_id = parseInt(req.body.team_id);
+    console.log(team_id);
+    
 
-    const query1 = `update team_lead set end_date = CURRENT_TIMESTAMP where team_id = ${team_id}`
+    const query1 = `delete  from team_lead  where team_id = ${team_id}`
     await con.query(query1)
 
     // res.send("done...")
@@ -190,7 +194,7 @@ exports.EditTeam = async(req,res)=>{
     
         const count = (typeof(data.member_name) == 'string') ? 1 : parseInt(data.member_name.length);
     
-        const query1 = `insert into team_lead(emp_id, name, team_name, no_of_members) values(?,?,?,?)`
+        const query1 = `insert into team_lead(emp_id, name, team_name, no_of_members) values(?,?,?,?) `
         const values = [data.emp_id, data.name, data.team_name, count]
         
         const [result] = await con.query(query1, values)
