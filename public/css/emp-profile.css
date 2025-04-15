@@ -22,6 +22,7 @@
     border-radius: 20px;
     height: 100%;
     overflow: auto;
+    object-fit: cover;
 }
 
 .emp-profile-container .div-basic-contact-info{
@@ -122,4 +123,10 @@
 .emp-profile-container .emp-info .div-bottom span.span-bio-txt{
     display: block;
     text-align: justify;
+}
+
+h2.no-user{
+    text-align: center;
+    color: var(--red);
+    width: 100%;
 }

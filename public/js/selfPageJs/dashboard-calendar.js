@@ -142,27 +142,31 @@ function makeCalendar(mon){
     document.querySelectorAll('.date').forEach(elem=>{
         elem.innerText = '';
         elem.style.backgroundColor = 'var(--tab-bg)';
+
+        const new_elem = elem.cloneNode(true);
+        elem.replaceWith(new_elem);
+
         if(count > 7){
             count = 1;
         }
         if(count == 1 || count == 7){
-            elem.style.color = 'var(--d-red)';
-            elem.addEventListener('click', function(){
+            new_elem.style.color = 'var(--d-red)';
+            new_elem.addEventListener('click', function(){
                 
-                if(Array.from(btn_birthday.classList).includes('active') && elem.innerText != ''){
+                if(Array.from(btn_birthday.classList).includes('active') && new_elem.innerText != ''){
                     // let leaveData = await getData('')
                   
-                    showList(this, 'birthdays');
+                    showList(new_elem, 'birthdays');
                 }
             });
         }
         else{
-            elem.addEventListener('click', function(){
-                if(Array.from(btn_birthday.classList).includes('active') && elem.innerText != ''){
-                    showList(this, 'birthdays');
+            new_elem.addEventListener('click', function(){
+                if(Array.from(btn_birthday.classList).includes('active') && new_elem.innerText != ''){
+                    showList(new_elem, 'birthdays');
                 }
-                else if(elem.innerText != ''){
-                    showList(this, 'leaves');
+                else if(new_elem.innerText != ''){
+                    showList(new_elem, 'leaves');
                 }
             });
         }

@@ -69,7 +69,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   overflow: auto;
   height: fit-content;
   display: grid;
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(4, auto);
   border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
   border-radius: 20px;

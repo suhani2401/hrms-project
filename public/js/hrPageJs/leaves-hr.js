@@ -146,16 +146,19 @@ function makeCalendar(mon) {
         elem.innerText = '';
         elem.style.backgroundColor = 'var(--tab-bg)';
 
+        const new_elem = elem.cloneNode(true);
+        elem.replaceWith(new_elem);
+
         if (count > 7) {
             count = 1;
         }
         if (count == 1 || count == 7) {
-            elem.style.color = 'var(--d-red)';
+            new_elem.style.color = 'var(--d-red)';
         }
         else {
-            elem.addEventListener('click', function () {
-                if (elem.innerText != '') {
-                    showList(this);
+            new_elem.addEventListener('click', function () {
+                if (new_elem.innerText != '') {
+                    showList(new_elem);
                 }
             });
         }
@@ -535,7 +538,7 @@ function generateHTML(data) {
             html += `
         <span class="leave employee-id">${leave.emp_id}</span>
     <span class="leave employee-name">${leave.fname} ${leave.lname}</span>
-    <span class="leave employee-type">${leave.leave_type}</span>
+    <span class="leave employee-type">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
     <span class="leave employee-reason">${leave.leave_reason}</span>
     <span class="leave employee-date">${leave.date}</span>
     <span class="leave employee-action">
