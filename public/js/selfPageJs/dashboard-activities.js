@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("tab-activities").addEventListener("click",async()=>{
         let activitiesData = await generalFetch(`/employeeActivities`)
 
+        employeeActivityParent.innerHTML = " "
         if(activitiesData.message == 'No Employee Activities Available'){
             employeeActivityParent.innerHTML += `<h2>No Record Found</h2>`
         }else{
@@ -49,7 +50,7 @@ document.getElementById("filter-with-name").addEventListener("input",async(e)=>{
 
     let result = await generalFetchPost('/searchEmployeeeActivitiesByName',formdata)
     // console.log('Search',result.data[0]);
-
+    employeeActivityParent.innerHTML = " "
     if(result.message == 'No Record Found'){
         employeeActivityParent.innerHTML += `<h2>No Record Found</h2>`
     }
@@ -327,6 +328,7 @@ function showTimePopUp(){
 
         const searchemployeeActivitiesByTime = await generalFetchPost('/searchemployeeActivitiesByTime', formData);
         // console.log(searchemployeeActivitiesByTime);
+        employeeActivityParent.innerHTML  = " "
         if(searchemployeeActivitiesByTime.message == 'No Record Found'){
             employeeActivityParent.innerHTML += `<h2>No Record Found</h2>`
         }else{

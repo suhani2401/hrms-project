@@ -74,6 +74,8 @@ exports.attendanceSummary = async(req, res) => {
         //if break in data not available then add break 0 minutes
         let j =0;
         let breakOutData = []
+        console.log("1",checkInOutDiffResult);
+        console.log("2",breakInOutDiffResult);
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
             let data;
 
@@ -89,6 +91,9 @@ exports.attendanceSummary = async(req, res) => {
                 j++;
             }
             else{
+                if(breakInOutDiffResult[j].finalSum == null){
+                    j++;
+                }
                 data = {
                     dayList : checkInOutDiffResult[i].dayList,
                     finalSum : parseFloat(0.000)
@@ -97,6 +102,7 @@ exports.attendanceSummary = async(req, res) => {
             }
 
         }
+
 
         let checkInOutDiff = [];
         let lateCount = 0;
