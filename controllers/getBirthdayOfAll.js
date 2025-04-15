@@ -78,7 +78,7 @@ exports.getBirthdayOfAll = async (req, res) => {
       curr_date: today.toISOString().split("T")[0],
       totalBirthday,
     };
-    console.log(resData);
+    // console.log(resData);
 
     sendResponse(res,200,"Birthday fetched successfully",resData);
   } catch (error) {
