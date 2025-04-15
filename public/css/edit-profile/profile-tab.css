@@ -29,3 +29,18 @@
     /* color: white; */
     cursor: pointer;
 }
+
+
+.basic-info .div-right span.btn-next-basic-info,
+.contact-info span.btn-next-contact-info,
+.documents span.btn-next-documents,
+.social-network button#submit{
+    width: fit-content;
+    padding: 10px 25px;
+    background-color: var(--blue);
+    border-radius: 20px;
+    margin-left: auto;
+    user-select: none;
+    color: white;
+    cursor: pointer;
+}

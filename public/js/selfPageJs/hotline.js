@@ -1,6 +1,6 @@
-const page_title = document.getElementById('page-title');
+const page_title = document.getElementById("page-title");
 
-page_title.innerText = 'Hotline';
+page_title.innerText = "Hotline";
 
 // i_hotline.classList.add('active-nav-item');
 // i_attendance.classList.remove('active-nav-item');
@@ -8,33 +8,92 @@ page_title.innerText = 'Hotline';
 // i_leaves.classList.remove('active-nav-item');
 // i_expense_claims.classList.remove('active-nav-item');
 
-nav_hotline.classList.add('active-nav-item');
-nav_attendance.classList.remove('active-nav-item');
-nav_dashboard.classList.remove('active-nav-item');
-nav_leaves.classList.remove('active-nav-item');
-nav_expense_claims.classList.remove('active-nav-item');
+nav_hotline.classList.add("active-nav-item");
+nav_attendance.classList.remove("active-nav-item");
+nav_dashboard.classList.remove("active-nav-item");
+nav_leaves.classList.remove("active-nav-item");
+nav_expense_claims.classList.remove("active-nav-item");
 
-var department = document.getElementById('department')
-var designation = document.getElementById('designation')
-var s_name = document.getElementById('name')
-var refresh = document.getElementById('refresh')
+var department = document.getElementById("department");
+var designation = document.getElementById("designation");
+var s_name = document.getElementById("name");
+var refresh = document.getElementById("refresh");
 
-document.addEventListener("DOMContentLoaded", myfun2)
-    
-    async function myfun2(){
+const generateHTML = (data) => {
+  const card = document.getElementById("hotline-cards-list");
 
-        s_name.value = ""
-        department.value = ""
-        designation.value = ""
+  // console.log(data);
+  const card_data = data.allUserData ? data.allUserData : data.data;
 
-    // Function to fetch and display data
+  card.innerHTML = ``;
 
+  // console.log(card_data[2].cur_status);
+  let i = 0;
+  card_data.forEach((ele) => {
+    const profile = ele.profile_pic ? ele.profile_pic : "/uploads/image.png";
 
-    const result = await generalFetch('/hotline');
-    // console.log(result); 
-    
-    const tab = document.getElementById('hotline-emp-status-tab');
-    tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
+    card.innerHTML += `<div class="hotline-card" id="hotline-${ele.user_id}">
+                                <span class="status" id="${
+                                  ele.cur_status
+                                }${i}"></span>
+                                <img src="/uploads/${
+                                  profile.split("/")[2]
+                                }" alt="">
+                                <span class="department">${ele.dept}</span>
+                                <h3>${ele.fname} ${ele.lname}</h3>
+                                <span class="designation">${
+                                  ele.designation
+                                }</span>
+                            </div>`;
+    const id = document
+      .getElementById(`${ele.cur_status}${i}`)
+      .getAttribute("id", `${ele.cur_status}${i}`);
+    // console.log(id);
+
+    if (id.includes("Offline")) {
+      document.getElementById(`${id}`).innerHTML =
+        '<i class="fa-solid fa-circle" id="circle" style="color: var(--l-black); font-size: 0.8em;"></i>';
+      document.getElementById(`${id}`).innerHTML += "Offline";
+    } else if (id.includes("OnBreak")) {
+      document.getElementById(`${id}`).innerHTML =
+        '<i class="fa-solid fa-circle" id="circle" style="color: var(--blue); font-size: 0.8em;"></i>';
+      document.getElementById(`${id}`).innerHTML += "OnBreak";
+    } else if (id.includes("OnLeave")) {
+      document.getElementById(`${id}`).innerHTML =
+        '<i class="fa-solid fa-circle" id="circle" style="color: var(--red); font-size: 0.8em;"></i>';
+      document.getElementById(`${id}`).innerHTML += "OnLeave";
+    } else {
+      document.getElementById(`${id}`).innerHTML =
+        '<i class="fa-solid fa-circle" id="circle" style="color: var(--green); font-size: 0.8em;"></i>';
+      document.getElementById(`${id}`).innerHTML += "Online";
+    }
+    i++;
+  });
+  card_data.forEach((ele) => {
+    // console.log("hello...");
+    document
+      .getElementById(`hotline-${ele.user_id}`)
+      .addEventListener("click", function () {
+        window.location.href = `./emp-profile?user_id=${ele.user_id}`;
+        // console.log(ele.user_id);
+      });
+  });
+};
+
+document.addEventListener("DOMContentLoaded", myfun2);
+
+async function myfun2() {
+  s_name.value = "";
+  department.value = "";
+  designation.value = "";
+
+  // Function to fetch and display data
+
+  const result = await generalFetch("/hotline");
+  console.log(result);
+
+  const tab = document.getElementById("hotline-emp-status-tab");
+  tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
                         <div class="status-img">
                             <i class="fa-solid fa-users"></i>
                         </div>
@@ -79,198 +138,52 @@ document.addEventListener("DOMContentLoaded", myfun2)
                             <span class="status-count">${result.onLeave_length}</span>
                         </div>
                     </div>`;
-                    document.getElementById('Online').classList.add('selected_card');
-    const card = document.getElementById('hotline-cards-list');
-
-    const card_data = result.allUserData;
-
-    card.innerHTML= ``
-    // console.log(card_data);
-    
-    // console.log(card_data[2].cur_status);
-    let i = 0;
-    card_data.forEach(ele => {
-        const profile = (ele.profile_pic) ? ele.profile_pic : '/uploads/image.png';
-
-        
-        card.innerHTML += `<div class="hotline-card" id="hotline-${ele.user_id}">
-                                <span class="status" id="${ele.cur_status}${i}"></span>
-                                <img src="/uploads/${profile.split('/')[2]}" alt="">
-                                <span class="department">${ele.dept}</span>
-                                <h3>${ele.fname} ${ele.lname}</h3>
-                                <span class="designation">${ele.designation}</span>
-                            </div>`
-        const id = document.getElementById(`${ele.cur_status}${i}`).getAttribute('id', `${ele.cur_status}${i}`)
-        // console.log(id);
-        
-        if (id.includes("Offline")) {            
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--l-black); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'Offline';
-        }
-        else if (id.includes("OnBreak")) {
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--blue); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'OnBreak';
-        }
-        else if (id.includes("OnLeave")) {
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--red); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'OnLeave';
-        }
-        else {
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--green); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'Online';
-        }
-        i++
-    });
-    card_data.forEach(ele => {
-        // console.log("hello...");
-       document.getElementById(`hotline-${ele.user_id}`).addEventListener('click', function(){
-            window.location.href = `./emp-profile?user_id=${ele.user_id}`;
-            // console.log(ele.user_id);
-        });
-    })
-   
-};
-
-async function curStatus(c_status){
-
-    const array1 = ['Online','onBreak','OnWFH','offline','onLeave']
-
-    array1.forEach(ele => {
-        document.getElementById(ele).classList.remove('selected_card');
-    });
-
-    document.getElementById(c_status).classList.add('selected_card');
-
-    // console.log('status is',c_status);
-
-    const result = await getData('/status', {c_status:c_status})
-    // console.log('status result', result);
-
-    const card = document.getElementById('hotline-cards-list');
-
-    const card_data = result.data;
-    card.innerHTML = ``
-    // console.log(card_data);
-    
-    // console.log(card_data[2].cur_status);
-    let i = 0;
-    card_data.forEach(ele => {
-        const profile = (ele.profile_pic) ? ele.profile_pic : '/uploads/image.png';
-
-        
-        card.innerHTML += `<div class="hotline-card" id="hotline-${ele.user_id}">
-                                <span class="status" id="${ele.cur_status}${i}"></span>
-                                <img src="/uploads/${profile.split('/')[2]}" alt="">
-                                <span class="department">${ele.dept}</span>
-                                <h3>${ele.fname} ${ele.lname}</h3>
-                                <span class="designation">${ele.designation}</span>
-                            </div>`
-        const id = document.getElementById(`${ele.cur_status}${i}`).getAttribute('id', `${ele.cur_status}${i}`)
-        // console.log(id);
-        
-        if (id.includes("Offline")) {            
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--l-black); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'Offline';
-        }
-        else if (id.includes("OnBreak")) {
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--blue); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'OnBreak';
-        }
-        else if (id.includes("OnLeave")) {
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--red); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'OnLeave';
-        }
-        else {
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--green); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'Online';
-        }
-        i++
-    });
-
-    card_data.forEach(ele => {
-        // console.log("hello...");
-       document.getElementById(`hotline-${ele.user_id}`).addEventListener('click', function(){
-            window.location.href = `./emp-profile?user_id=${ele.user_id}`;
-            // console.log(ele.user_id);
-        });
-    })
+  document.getElementById("Online").classList.add("selected_card");
+  generateHTML(result);
 }
 
+async function curStatus(c_status) {
+  const array1 = ["Online", "onBreak", "OnWFH", "offline", "onLeave"];
 
+  array1.forEach((ele) => {
+    document.getElementById(ele).classList.remove("selected_card");
+  });
 
-async function myfun(){
+  document.getElementById(c_status).classList.add("selected_card");
 
-    const array1 = ['Online','onBreak','OnWFH','offline','onLeave']
+  // console.log('status is',c_status);
 
-    array1.forEach(ele => {
-        document.getElementById(ele).classList.remove('selected_card');
-    });
+  const result = await getData("/status", { c_status: c_status });
+  // console.log('status result', result);
 
-    const dept = document.getElementById('department').value;
-    const designation = document.getElementById('designation').value;
-    const name = document.getElementById('name') ? document.getElementById('name').value : ""
-
-    // console.log(name);
-
-    const result = await getData('/search_by_dept', {dept,designation,name});
-
-    // console.log('search result', result);
-
-    const card = document.getElementById('hotline-cards-list');
-
-    const card_data = result.data;
-    card.innerHTML = ``
-    // console.log(card_data);
-    
-    // console.log(card_data[2].cur_status);
-    let i = 0;
-    card_data.forEach(ele => {
-        const profile = (ele.profile_pic) ? ele.profile_pic : '/uploads/image.png';
-
-        
-        card.innerHTML += `<div class="hotline-card" id="hotline-${ele.user_id}">
-                                <span class="status" id="${ele.cur_status}${i}"></span>
-                                <img src="/uploads/${profile.split('/')[2]}" alt="">
-                                <span class="department">${ele.dept}</span>
-                                <h3>${ele.fname} ${ele.lname}</h3>
-                                <span class="designation">${ele.designation}</span>
-                            </div>`
-        const id = document.getElementById(`${ele.cur_status}${i}`).getAttribute('id', `${ele.cur_status}${i}`)
-        // console.log(id);
-        
-        if (id.includes("Offline")) {            
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--l-black); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'Offline';
-        }
-        else if (id.includes("OnBreak")) {
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--blue); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'OnBreak';
-        }
-        else if (id.includes("OnLeave")) {
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--red); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'OnLeave';
-        }
-        else {
-            document.getElementById(`${id}`).innerHTML = '<i class="fa-solid fa-circle" id="circle" style="color: var(--green); font-size: 0.8em;"></i>'
-            document.getElementById(`${id}`).innerHTML += 'Online';
-        }
-        i++
-    });
-
-    card_data.forEach(ele => {
-        // console.log("hello...");
-       document.getElementById(`hotline-${ele.user_id}`).addEventListener('click', function(){
-            window.location.href = `./emp-profile?user_id=${ele.user_id}`;
-            // console.log(ele.user_id);
-        });
-    })
+  generateHTML(result);
 }
 
-department.addEventListener('change',myfun);
+async function myfun() {
+  const array1 = ["Online", "onBreak", "OnWFH", "offline", "onLeave"];
+
+  array1.forEach((ele) => {
+    document.getElementById(ele).classList.remove("selected_card");
+  });
+
+  const dept = document.getElementById("department").value;
+  const designation = document.getElementById("designation").value;
+  const name = document.getElementById("name")
+    ? document.getElementById("name").value
+    : "";
+
+  // console.log(name);
+
+  const result = await getData("/search_by_dept", { dept, designation, name });
+
+  // console.log('search result', result);
+
+  generateHTML(result);
+}
+
+department.addEventListener("change", myfun);
 // department.addEventListener('click',myfun);
 // document.getElementById('dept').addEventListener('click',myfun)
-designation.addEventListener('change',myfun);
-s_name.addEventListener('keyup',myfun);
-refresh.addEventListener('click',myfun2);
-
-
+designation.addEventListener("change", myfun);
+s_name.addEventListener("keyup", myfun);
+refresh.addEventListener("click", myfun2);

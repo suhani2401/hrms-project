@@ -60,7 +60,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .list-applicant {
-  height: fit-content;
+  max-height: 70vh;
   overflow: auto;
   display: grid;
   font-size: 1.2em;
@@ -128,4 +128,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--red);
   color: white;
   cursor: pointer;
+}
+
+
+h1{
+  grid-column: 1/span 6;
+  color: var(--red);
 }

@@ -29,7 +29,7 @@ exports.currentAttendance = async(req,res)=>{
                   FROM employee_bd AS e
                   LEFT JOIN employee_breakin AS b ON e.user_id = b.user_id
                   WHERE (DATE(b.breakout_time) = CURDATE() AND e.user_id = ${userId}) AND b.breakout_time IS NOT NULL
-                  ORDER BY activity_time ASC;`
+                  ORDER BY activity_time DESC;`
   
       let [attendanceResult] = await conn.query(sql);
       // console.log(attendanceResult);

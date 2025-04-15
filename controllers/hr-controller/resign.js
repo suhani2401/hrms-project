@@ -9,8 +9,8 @@ const resignInsert = async (req, res) => {
         let user_id = req.cookies.user_id;
         console.log(data);
 
-        let sql = `insert into employee_resign(user_id,employee_id,employee_name,contact,email,reason)values(?,?,?,?,?,?)`
-        let [result] = await db.query(sql, [user_id, data.emp_id, data.emp_name, data.contact, data.email, data.reason])
+        let sql = `insert into employee_resign(user_id,employee_id,employee_name,contact,email,reason,is_applied)values(?,?,?,?,?,?,?)`
+        let [result] = await db.query(sql, [user_id, data.emp_id, data.emp_name, data.contact, data.email, data.reason,1])
         console.log(result);
         sendResponse(res, 200, "Insert into resignation", result);
 
@@ -26,6 +26,9 @@ const resignListing = async (req, res) => {
         
         let sql = `select * from employee_resign where is_approve is null`
         let [result] = await db.query(sql);
+        if(result.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
         sendResponse(res, 200, "listing of resign", result);
         // console.log(result);
     } catch (error) {
@@ -65,7 +68,7 @@ const resignReject = async(req,res)=>{
         console.log(req.body);
         
         // let user_id = req.body;
-        let sql = `update employee_resign set is_approve=0 where id=${req.body.data.id}`
+        let sql = `update employee_resign set is_approve=0, is_applied = 0 where id=${req.body.data.id}`
         let [result] = await db.query(sql)
         sendMail(
             `${req.body.data.email}`,
@@ -85,9 +88,14 @@ const resignReject = async(req,res)=>{
 
 const resignSearchFilter = async (req, res) => {
     try {
-        let name = req.body;
-        let sql = `select * from employee_resign where employee_name like '${name}%'`
+        let {name} = req.body;
+        console.log("Name is ",req.body);
+        let sql = `select * from employee_resign where employee_name like '%${name}%' and is_approve is null`
+        console.log(sql);
         let [result] = await db.query(sql)
+        if(result.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
         sendResponse(res, 200, "filter on name on employee resign list", result);
 
     } catch (error) {
@@ -96,36 +104,16 @@ const resignSearchFilter = async (req, res) => {
     }
 }
 
-dateFormat("02-04-2025");
-function dateFormat(date) {
-    //   console.log(date);
-    let datestr = date
-    if (datestr.search("/") != -1) {
-        let arr = datestr.split('/')
-        // console.log(arr);
-        let str = arr[2] + "-" + arr[1] + "-" + arr[0];
-        // console.log(str);
-        return str;
-    } else if (datestr.search("-")) {
-        let arr = datestr.split('-')
-        // console.log(arr);
-        let str = arr[2] + "-" + arr[1] + "-" + arr[0];
-        // console.log(str);
-        return str;
-
-    }
-    // console.log(datestr.search("-"));
-
-}
-
-
 const resignDateFilter = async (req, res) => {
     try {
-        let date = req.query.date
-        let newdate = dateFormat(date)
-        // console.log(newdate);
-        let sql = `select * from employee_resign where resign_date like '${newdate}%'`
+        let {date} = req.body
+        console.log("Date is",date);
+        let sql = `select * from employee_resign where resign_date like '${date}%' and is_approve is null`
+        // console.log(sql);
         let [result] = await db.query(sql)
+        if(result.length == 0){
+            return sendResponse(res,200,"No Record Found")
+        }
         sendResponse(res, 200, "filter on name on employee resign list", result);
 
     } catch (error) {
@@ -140,7 +128,7 @@ const basicInforesignation = async (req, res) => {
         let user_id = req.cookies.user_id;
         let query = `select emp_id,fname,phone,email from employee_bd where user_id = ${user_id}`;
         let [result] = await db.query(query);
-
+      
         sendResponse(res, 200, "basic info fetched for resignaion", result);
 
     } catch (error) {
@@ -148,4 +136,20 @@ const basicInforesignation = async (req, res) => {
 
     }
 }
-module.exports = { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert, basicInforesignation ,resignReject}
+
+const resignationApplied = async (req,res)=>{
+    try {
+        let use_id = req.cookies.user_id;
+        let query = `select * from employee_resign where user_id = ${use_id} and is_applied = 1`;
+        const [result] = await db.query(query);
+        console.log(result);
+        
+        sendResponse(res,200,"resignation applied",result)
+
+    } catch (error) {
+        console.log(error);
+        
+        sendResponse(res,500,"error while fetching resignation",error)
+    }
+}
+module.exports = { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert, basicInforesignation ,resignReject ,resignationApplied}

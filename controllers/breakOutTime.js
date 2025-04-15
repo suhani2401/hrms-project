@@ -4,36 +4,55 @@ const { sendResponse } = require("../helper/sendResponse");
 
 
 exports.breakOutTime = async (req, res) => {
-
     try{
+        //const userId = parseInt(req.cookies.user_id);
+        const userId = req.userId;
+        console.log("user id",userId);
         
-        const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
-        const [currentDateResult] = await db.query(currentDateQuery);
-        
-        const currentTimestamp = currentDateResult[0].todayDate;
+        const empValidQuery = `SELECT checkin_time AS checkedIn,checkout_time AS checkedOut FROM employee_checkin
+                                WHERE user_id = ${userId} AND DATE(checkin_time) = curdate();`
 
-        const userId = parseInt(req.cookies.user_id);
+        const [empValidResult] = await db.query(empValidQuery);
 
-        const breakOutIdQuery = `SELECT id FROM employee_breakin 
-                                where user_id=${userId}
-                                order by id DESC limit 1`
+        const empOnBreakQuery = `SELECT breakin_time AS breakInTime,breakout_time AS breakOutTime FROM employee_breakin 
+                                where user_id = ${userId} AND DATE(breakin_time) = CURDATE()
+                                order by breakin_time DESC
+                                limit 1;`
 
-        const [breakOutIdResult] = await db.query(breakOutIdQuery);
-        const checkOutId = breakOutIdResult[0].id;
+        const [empOnBreakResult] = await db.query(empOnBreakQuery);
 
-        const breakOutQuery = `UPDATE employee_breakin 
-                               SET breakout_time = '${currentTimestamp}'
-                               WHERE user_id = ${userId} AND id = ${checkOutId}`
+        if(empValidResult[0].checkedIn !== null && empValidResult[0].checkedOut == null &&
+        empOnBreakResult[0].breakInTime !== null && empOnBreakResult[0].breakOutTime == null){
             
-        const [breakOutResult] = await db.query(breakOutQuery)
-                
-        
+            const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
+            const [currentDateResult] = await db.query(currentDateQuery);
+            
+            const currentTimestamp = getISTTime(currentDateResult[0].todayDate);
 
-        sendResponse(res,200,"break out time inserted!")
+
+            const breakOutIdQuery = `SELECT id FROM employee_breakin 
+                                    where user_id=${userId}
+                                    order by id DESC limit 1`
+
+            const [breakOutIdResult] = await db.query(breakOutIdQuery);
+            const checkOutId = breakOutIdResult[0].id;
+
+            const breakOutQuery = `UPDATE employee_breakin 
+                                SET breakout_time = '${currentTimestamp}'
+                                WHERE user_id = ${userId} AND id = ${checkOutId}`
+                
+            const [breakOutResult] = await db.query(breakOutQuery)
+
+            sendResponse(res,200,"break out time inserted!")
+
+        }
+        else {
+            sendResponse(res,400,"Something went wrong!")
+        }
 
     }
     catch(err) {
-        console.log("err at post break out time api!");
+        console.log("err at post break out time api!",err);
         sendResponse(res,500,"err at post break out time api!",err)
     }
 

@@ -11,7 +11,7 @@
     background-color: var(--tab-bg);
     margin: 20px;
     border-radius: 20px;
-    row-gap: 20px;
+    row-gap: 17.5px;
     /* justify-content: center; */
     border: 1px solid var(--blue);
 }
@@ -62,6 +62,7 @@
     font-weight: normal;
     text-decoration-thickness: 1px;
 }
+
 .documents .div-inner-block span.status-active{
     background-color: var(--green);
     /* border: 1px solid var(--l-blue); */
@@ -99,4 +100,22 @@
 label{
     cursor: pointer;
     color: var(--blue);
+}
+
+.documents .div-inner-block .div-file-right-section{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.documents .div-inner-block .div-file-right-section span.btn-remove{
+    border-radius: 20px;
+    background-color: var(--red);
+    color: white;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.documents .div-inner-block .div-file-right-section span.btn-remove:hover{
+    background-color: var(--d-red);
 }

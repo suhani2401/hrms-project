@@ -1,4 +1,5 @@
 const db = require("../config/db");
+const { getISTTime } = require("../helper/getISTTime");
 const { sendResponse } = require("../helper/sendResponse");
 
 
@@ -6,17 +7,31 @@ exports.attendanceSummary = async(req, res) => {
 
     try{
 
-        const userId = parseInt(req.cookies.user_id);
-        const d = new Date();
-        const date = d.getDate();
-        const month = d.getMonth()+1;
-        const year = d.getFullYear();
-
+        //const userId = parseInt(req.cookies.user_id);
+        const userId = req.userId;
+        console.log("user id",userId);
         const { dateDuration } = req.body.data;
+
+        const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
+        const [currentDateResult] = await db.query(currentDateQuery);
         
-        const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
-        const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
-        //const month = 3;
+        const currentTimestamp = currentDateResult[0].todayDate;
+
+         const datearray = dateDuration.split(" ");
+         console.log(datearray);
+
+         const startDate = datearray[0];
+         const endDate = datearray[2];
+
+        
+        // const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
+        // const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
+        // const month = 3;
+
+        console.log("dateduration", dateDuration);
+
+        console.log("startdate", startDate);
+        console.log("enddate", endDate);
 
         //check-in time and check-out time difference in time
         const checkInOutDiffQuery = `SELECT DAY(checkin_time) AS dayList,checkin_time AS checkInTime,user_id,IFNULL(checkout_time,"-") AS checkOutTime,
@@ -72,7 +87,11 @@ exports.attendanceSummary = async(req, res) => {
         let breakOutData = []
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
             let data;
-            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList){
+
+            /*match day of check in/out diff with break in/out data make suitable data break in out to compare with check in/out diff
+            also if emp only break in then the diff is null so it goes into else also day not match means 
+            there is no entry of break in out then it also goes in else*/
+            if(checkInOutDiffResult[i].dayList == breakInOutDiffResult[j]?.dayList && breakInOutDiffResult[j].finalSum !== null){
                 data = {
                     dayList : breakInOutDiffResult[j]?.dayList,
                     finalSum : breakInOutDiffResult[j].finalSum
@@ -83,7 +102,7 @@ exports.attendanceSummary = async(req, res) => {
             else{
                 data = {
                     dayList : checkInOutDiffResult[i].dayList,
-                    finalSum : "0.000"
+                    finalSum : parseFloat(0.000)
                 }
                 breakOutData.push(data)
             }
@@ -122,16 +141,6 @@ exports.attendanceSummary = async(req, res) => {
             checkInOutDiff.push(data);
 
             attendanceCount++;
-
-            const checkIn = String(checkInOutDiffResult[i].checkInTime)
-            const checkInArray = checkIn.split(' ');
-            const hour = checkInArray[4].slice(0,2);
-            const minute = checkInArray[4].slice(3,5);
-            
-            //late count after 10:30
-            if(hour >= 10 && minute > 30){
-                lateCount++;
-            }
         }
 
         //employee summary data
@@ -139,6 +148,23 @@ exports.attendanceSummary = async(req, res) => {
         let workedMinutes = 0;
         let todayWorkedMinutes = 0;
         for(let i=0; i<Object.keys(checkInOutDiff).length; i++ ){
+
+            //late count of employee
+            const checkIn = String(checkInOutDiff[i].checkInTimestamp)
+            const checkInArray = checkIn.split(' ');
+            const hours = checkInArray[4].slice(0,2);
+            const minute = checkInArray[4].slice(3,5);
+            
+            if(hours >= 10 ){
+                if(hours == 10){
+                    if(minute > 30){
+                        lateCount++;
+                    }
+                }
+                else{
+                    lateCount++;
+                }
+            }
 
             //date 
             const date_ = new Date(checkInOutDiff[i].checkInTimestamp);
@@ -198,12 +224,12 @@ exports.attendanceSummary = async(req, res) => {
                 //if employee did not checked-out
                 if(isEmployeeOnBreak == '1'){
                     //if employee on break then it increase real-time breakTime
-                    let onBreakBreakTime = parseFloat(d-breakInTimeOnBreak)/60000;
+                    let onBreakBreakTime = parseFloat(currentTimestamp-breakInTimeOnBreak)/60000;
                     breakTime_ = parseFloat(breakTime_ + onBreakBreakTime);
                 }
                 //measure todayworked minutes for showing real-time
                 let checkInTimeCurrentDay = checkInOutDiff[i].checkInTimestamp;
-                todayWorkedMinutes = (parseFloat(d - checkInTimeCurrentDay)/60000)-breakTime_;
+                todayWorkedMinutes = (parseFloat(currentTimestamp - checkInTimeCurrentDay)/60000)-breakTime_;
             }
                 
             let breakTime;
@@ -253,7 +279,6 @@ exports.attendanceSummary = async(req, res) => {
             result.push(data)
             
         }
-        
         const workedHours = (workedMinutes+todayWorkedMinutes)/60;
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const totalWorkingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`
@@ -283,10 +308,12 @@ exports.attendanceSummary = async(req, res) => {
         const startIndex = (currentPage - 1) * 5;
         const endIndex = (currentPage * 5)
 
+        const totalEntries = result.length;
+
         const currentData = result.slice(startIndex, endIndex)
         console.log("current data", currentData);
 
-        sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages });
+        sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages ,totalEntries });
 
     }
     catch(err) {

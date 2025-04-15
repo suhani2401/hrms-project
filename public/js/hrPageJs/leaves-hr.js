@@ -25,62 +25,62 @@ const months = [
     'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'
 ]
 
-function getMonth(mon){
+function getMonth(mon) {
     return months[mon];
 }
 
-function getDay(date){
+function getDay(date) {
     const dt = new Date(date);
-    return dt.toLocaleString('en-IN', {weekday: 'long'});
+    return dt.toLocaleString('en-IN', { weekday: 'long' });
 }
 
-function getDayCount(day){
-    switch(day){
-        case 'Sunday' : return 1;
-        case 'Monday' : return 2;
-        case 'Tuesday' : return 3;
-        case 'Wednesday' : return 4;
-        case 'Thursday' : return 5;
-        case 'Friday' : return 6;
-        case 'Saturday' : return 7;
+function getDayCount(day) {
+    switch (day) {
+        case 'Sunday': return 1;
+        case 'Monday': return 2;
+        case 'Tuesday': return 3;
+        case 'Wednesday': return 4;
+        case 'Thursday': return 5;
+        case 'Friday': return 6;
+        case 'Saturday': return 7;
     }
 }
 
-function getPrevMonth(month){
-    switch(month){
-        case 'January' : return 'none';
-        case 'February' : return 'January';
-        case 'March' : return 'February';
-        case 'April' : return 'March';
-        case 'May' : return 'April';
-        case 'June' : return 'May';
-        case 'July' : return 'June';
-        case 'August' : return 'July';
-        case 'September' : return 'August';
-        case 'October' : return 'September';
-        case 'November' : return 'October';
-        case 'December' : return 'November';
+function getPrevMonth(month) {
+    switch (month) {
+        case 'January': return 'none';
+        case 'February': return 'January';
+        case 'March': return 'February';
+        case 'April': return 'March';
+        case 'May': return 'April';
+        case 'June': return 'May';
+        case 'July': return 'June';
+        case 'August': return 'July';
+        case 'September': return 'August';
+        case 'October': return 'September';
+        case 'November': return 'October';
+        case 'December': return 'November';
     }
 }
 
-function getNextMonth(month){
-    switch(month){
-        case 'January' : return 'February';
-        case 'February' : return 'March';
-        case 'March' : return 'April';
-        case 'April' : return 'May';
-        case 'May' : return 'June';
-        case 'June' : return 'July';
-        case 'July' : return 'August';
-        case 'August' : return 'September';
-        case 'September' : return 'October';
-        case 'October' : return 'November';
-        case 'November' : return 'December';
-        case 'December' : return 'none';
+function getNextMonth(month) {
+    switch (month) {
+        case 'January': return 'February';
+        case 'February': return 'March';
+        case 'March': return 'April';
+        case 'April': return 'May';
+        case 'May': return 'June';
+        case 'June': return 'July';
+        case 'July': return 'August';
+        case 'August': return 'September';
+        case 'September': return 'October';
+        case 'October': return 'November';
+        case 'November': return 'December';
+        case 'December': return 'none';
     }
 }
 
-function getDaysInMonth(year, month){
+function getDaysInMonth(year, month) {
     return new Date(year, month, 0).getDate();
 }
 
@@ -127,60 +127,38 @@ const month_starting_day = {
 
 let cur_month = month;
 
-function makeCalendar(mon){
+function makeCalendar(mon) {
 
-    if(mon == 'January'){
+    if (mon == 'January') {
         btn_prev_month.style.backgroundColor = 'var(--l-black)';
     }
-    else if(mon == 'December'){
+    else if (mon == 'December') {
         btn_next_month.style.backgroundColor = 'var(--l-black)';
     }
-    else{
+    else {
         btn_prev_month.style.backgroundColor = 'var(--icon-color)';
         btn_next_month.style.backgroundColor = 'var(--icon-color)';
     }
 
 
     let count = 1;
-    document.querySelectorAll('.date').forEach(elem=>{
+    document.querySelectorAll('.date').forEach(elem => {
         elem.innerText = '';
         elem.style.backgroundColor = 'var(--tab-bg)';
 
-        if(count > 7){
+        const new_elem = elem.cloneNode(true);
+        elem.replaceWith(new_elem);
+
+        if (count > 7) {
             count = 1;
         }
-        if(count == 1 || count == 7){
-            elem.style.color = 'var(--d-red)';
+        if (count == 1 || count == 7) {
+            new_elem.style.color = 'var(--d-red)';
         }
-        else{
-            elem.addEventListener('click', function(){
-                if(elem.innerText != ''){
-                    showList(this, [
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                    ]);
+        else {
+            new_elem.addEventListener('click', function () {
+                if (new_elem.innerText != '') {
+                    showList(new_elem);
                 }
             });
         }
@@ -190,57 +168,99 @@ function makeCalendar(mon){
     current_month.innerText = `${mon}, ${year}`;
     const day_count = getDayCount(month_starting_day[mon]);
     // console.log(day_count);
-    for(i = day_count, j = 1; j <= days_in_month[mon];i++,j++){
+    for (i = day_count, j = 1; j <= days_in_month[mon]; i++, j++) {
         let span = document.querySelector(`.date-box-${i}`);
         span.innerText = j;
         // console.log(i, j);
 
         // console.log(month, cur_month);
 
-        if(month == cur_month && span.innerText == today.getDate()){
+        if (month == cur_month && span.innerText == today.getDate()) {
             span.style.backgroundColor = 'var(--highlight)';
         }
     }
 }
 
-makeCalendar(month);
-
 btn_prev_month.addEventListener('click', function(){
     let prev_month = getPrevMonth(cur_month);
 
-    if(prev_month != 'none'){
+    if (prev_month != 'none') {
         cur_month = prev_month;
         makeCalendar(prev_month);
+        // let leavesData = await getData('/hr/all-leaves',{year :year,
+        //     month : prev_month
+        // });
+        // console.log(leavesData);
     }
+    // console.log(prev_month, year);
+
+
 });
 
 btn_next_month.addEventListener('click', function(){
     // let cur_month = month;
     let next_month = getNextMonth(cur_month);
 
-    if(next_month != 'none'){
+    if (next_month != 'none') {
         cur_month = next_month;
         makeCalendar(next_month);
+        // let leavesData = await getData('/hr/all-leaves',{year :year,
+        //     month : next_month
+        // });
+        // console.log(leavesData);
     }
+    console.log(next_month, year);
 });
 
-function nth(n){
-    if(n > 3 && n < 21){
+function nth(n) {
+    if (n > 3 && n < 21) {
         return `${n}th`;
     }
-    else if(n.slice(-1) == '1'){
+    else if (n.slice(-1) == '1') {
         return `${n}st`;
     }
-    if(n.slice(-1) == '2'){
+    if (n.slice(-1) == '2') {
         return `${n}nd`;
     }
-    if(n.slice(-1) == '3'){
+    if (n.slice(-1) == '3') {
         return `${n}rd`;
     }
     return `${n}th`;
 }
 
-function showList(date_elem, list_of_names){
+function capitalizeFirstLetter(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+}
+
+async function showList(date_elem) {
+    console.log(`${date_elem.innerText} ${cur_month} ${year}`);
+    let leavesData = await getData('/hr/all-leaves', {
+        year: year,
+        month: cur_month,
+        date: date_elem.innerText
+    });
+    // console.log('dgdgs', leavesData);
+
+    const merged_arr = [...leavesData.data.approved, ...leavesData.data.pending, ...leavesData.data.rejected];
+
+    // console.log(merged_arr);
+
+    const list_of_names = [];
+
+    for (const obj of merged_arr) {
+        // console.log(obj.user_id, obj.fname, obj.lname, obj.status);
+        list_of_names.push({
+            emp_id: obj.emp_id,
+            user_id: obj.user_id,
+            fname: obj.fname,
+            lname: obj.lname,
+            status: obj.status,
+            reason: obj.leave_reason,
+            leave_type: obj.leave_type
+        });
+    }
+
+    console.log(list_of_names);
 
     const div_list = document.createElement('div');
     div_list.style.display = 'flex';
@@ -257,7 +277,7 @@ function showList(date_elem, list_of_names){
     div_list.style.justifyContent = 'center';
     div_list.style.gap = '15px';
     div_list.style.width = '550px';
-    div_list.style.height = '50%';
+    div_list.style.height = '30%';
     div_list.style.zIndex = '100';
     div_list.classList.add('div-calendar-date');
 
@@ -272,9 +292,9 @@ function showList(date_elem, list_of_names){
     span_close.style.fontSize = '2em';
     span_close.style.cursor = 'pointer';
 
-    span_close.addEventListener('click', function(){
+    span_close.addEventListener('click', function () {
         document.body.removeChild(div_list);
-        document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem=>{
+        document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem => {
             elem.style.filter = 'blur(0)';
             elem.style.pointerEvents = 'initial';
             elem.style.userSelect = 'initial';
@@ -308,52 +328,85 @@ function showList(date_elem, list_of_names){
     div_list_container.style.marginTop = '45px';
     div_list_container.style.overflow = 'auto';
 
-    list_of_names.forEach(name=>{
-        const span_name = document.createElement('span');
-        span_name.style.backgroundColor = 'var(--blue)';
-        span_name.style.color = 'white';
-        span_name.style.padding = '5px';
-        span_name.style.paddingRight = '10px';
-        span_name.style.cursor = 'pointer';
-        span_name.style.borderRadius = '5px';
-        span_name.innerText = name;
-        span_name.addEventListener('click', function(){
-            showLeaveInfo({
-                'Employee ID': '1',
-                'Employee Name': span_name.innerText,
-                'Date': date_to_be_shown,
-                'Leave Type': 'Full Day Leave',
-                'Reason': 'Family Function',
-                'Status': 'Pending'
+    if (list_of_names.length > 0) {
+        list_of_names.forEach(obj => {
+            const span_name = document.createElement('span');
+
+            if (obj.status == 'approved') {
+                span_name.style.backgroundColor = 'var(--green)';
+            }
+            else if (obj.status == 'pending') {
+                span_name.style.backgroundColor = 'var(--orange)';
+            }
+            else {
+                span_name.style.backgroundColor = 'var(--d-red)';
+            }
+
+            span_name.style.color = 'white';
+            span_name.style.padding = '5px';
+            // span_name.style.paddingRight = '10px';
+            span_name.style.cursor = 'pointer';
+            span_name.style.borderRadius = '5px';
+            // span_name.style.textAlign = 'center';
+            span_name.innerText = `${capitalizeFirstLetter(obj.fname)} ${capitalizeFirstLetter(obj.lname)}`;
+            span_name.addEventListener('click', function () {
+                showLeaveInfo({
+                    'Employee ID': obj.emp_id || '-',
+                    'Employee Name': span_name.innerText || '-',
+                    'Date': date_to_be_shown || '-',
+                    'Leave Type': obj.leave_type || '-',
+                    'Reason': obj.reason || '-',
+                    'Status': capitalizeFirstLetter(obj.status) || '-'
+                });
             });
+            div_list_container.appendChild(span_name);
         });
+    }
+    else {
+        const span_name = document.createElement('span');
+        span_name.style.color = 'var(--blue)';
+        span_name.style.fontSize = '1.2em';
+        span_name.style.fontWeight = '600';
+        span_name.innerText = 'No Leave Applications';
         div_list_container.appendChild(span_name);
-    });
+    }
+
 
     div_list.appendChild(span_close);
     div_list.appendChild(span_date);
     div_list.appendChild(div_list_container);
 
-    document.querySelectorAll(`.div-calendar-date`).forEach(elem=>{
+    document.querySelectorAll(`.div-calendar-date`).forEach(elem => {
         document.body.removeChild(elem);
     });
 
     document.body.appendChild(div_list);
 
-    document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem=>{
+    document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem => {
         elem.style.filter = 'blur(3px)';
         elem.style.pointerEvents = 'none';
         elem.style.userSelect = 'none';
     });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+
+    makeCalendar(month);
+    // let leavesData = await getData('/hr/all-leaves',{year :year,
+    //     month : cur_month
+    // });
+    // console.log("entered dom load");
+
+
     document.getElementById("add_btn").addEventListener("click", () => {
         document.getElementById("dashboard-calendar").classList.toggle("blured");
+        document.getElementById("dashboard-lists").classList.toggle("blured");
         document.getElementById("holiday-form-hr").style.display = "block"
     })
     document.getElementById("cancel").addEventListener("click", () => {
         document.getElementById("dashboard-calendar").classList.toggle("blured");
+        document.getElementById("dashboard-lists").classList.toggle("blured");
+
         document.getElementById("holiday-form-hr").style.display = "none"
     })
 
@@ -362,11 +415,9 @@ document.addEventListener("DOMContentLoaded", () => {
         console.log(formdata);
 
         generalFetchPost('/publicHolidays', formdata)
-            document.getElementById("dashboard-calendar").classList.toggle("blured");
-            document.getElementById("holiday-form-hr").style.display = "none"
-        
-            
-
+        document.getElementById("dashboard-calendar").classList.toggle("blured");
+        document.getElementById("dashboard-lists").classList.toggle("blured");
+        document.getElementById("holiday-form-hr").style.display = "none"
     })
 
 })
@@ -384,7 +435,7 @@ fileInput.addEventListener("change", () => {
     };
 });
 
-function showLeaveInfo(obj){
+function showLeaveInfo(obj) {
     console.log(obj);
 
     const div_leave_info = document.createElement('div');
@@ -408,7 +459,7 @@ function showLeaveInfo(obj){
     const left_arrow = document.createElement('span');
     left_arrow.innerHTML = '<i class="fa-solid fa-left-long"></i>';
     left_arrow.style.position = 'absolute';
-    left_arrow.style.top = '20px';
+    left_arrow.style.top = '110px';
     left_arrow.style.left = '-11px';
     left_arrow.style.color = 'white';
     left_arrow.style.fontSize = '2em';
@@ -422,22 +473,96 @@ function showLeaveInfo(obj){
         key_elem.innerText = key + ':';
         key_elem.style.color = 'var(--l-black)';
 
-        
+
         const val = document.createElement('span');
         val.innerText = obj[key];
 
         // if(key == 'Status'){
         //     if(obj[key] == 'Pending')
         // }
-        
+
         div_leave_info.appendChild(key_elem);
         div_leave_info.appendChild(val);
     }
 
-    document.querySelectorAll(`.div-leave-info`).forEach(elem=>{
+    document.querySelectorAll(`.div-leave-info`).forEach(elem => {
         document.body.removeChild(elem);
     });
 
     document.body.appendChild(div_leave_info);
 
+}
+
+getList();
+async function getList() {
+
+
+    const data = await generalFetch('/hr/leave-listing');
+    console.log(data);
+
+    generateHTML(data);
+}
+
+
+
+function generateHTML(data) {
+    console.log("here");
+
+    let html = ``;
+    if (data.pending.length == 0) {
+        html += `<h2>No requests for leaves</h2>`
+        document.getElementById("dashboard-lists").innerHTML = html; 
+    }
+    else {
+        console.log('helooooooooooo.....');
+        html += `<span class="header left-top">
+        Employee id
+    </span>
+    <span class="header">
+        Employee name
+    </span>
+    <span class="header">
+        Leave Type
+    </span>
+    <span class="header">
+        Reason
+    </span>
+    <span class="header">
+        Leave Date
+    </span>
+    <span class="header right-top">
+        Action
+    </span>
+`
+        data.pending.forEach(leave => {
+            html += `
+        <span class="leave employee-id">${leave.emp_id}</span>
+    <span class="leave employee-name">${leave.fname} ${leave.lname}</span>
+    <span class="leave employee-type">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
+    <span class="leave employee-reason">${leave.leave_reason}</span>
+    <span class="leave employee-date">${leave.date}</span>
+    <span class="leave employee-action">
+        <div class="action">
+            <i id="accept_${leave.leave_id}" class="fa-solid fa-check accept"></i>
+            <i id="reject_${leave.leave_id}" class="fa-solid fa-xmark reject"></i>
+        </div>
+    </span>
+`
+
+        });
+
+        document.getElementById("leave-list").innerHTML = html;
+
+        data.pending.forEach(leave => {
+            document.getElementById(`accept_${leave.leave_id}`).addEventListener("click", async () => {
+                let x = await getData("/hr/approve-leave", { status: "approved", id: leave.leave_id });
+                await getList();
+            })
+
+            document.getElementById(`reject_${leave.leave_id}`).addEventListener("click", async () => {
+                let x = await getData("/hr/approve-leave", { status: "rejected", id: leave.leave_id });
+                await getList()
+            })
+        })
+    }
 }

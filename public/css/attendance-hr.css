@@ -83,6 +83,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-weight: 600;
   padding: 20px;
   background-color: var(--blue);
+  /* position: sticky; */
+  /* top: 0; */
 }
 
 .header.left-top {
@@ -101,14 +103,21 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-top: 1px solid var(--blue);
 }
 
-.emp-list-attendance .abs {
-  background-color: #eecdcd;
+.emp-list-attendance .checkin {
+  background-color: var(--l-green);
 }
-.emp-list-attendance .pre {
-  background-color: #b3e7b7;
+
+.emp-list-attendance .forgot {
+  background-color: var(--l-orange);
+}
+
+.emp-list-attendance .leave {
+  background-color: var(--red);
 }
 
 .emp-list-attendance-edit {
+  height: fit-content;
+  overflow: auto;
   display: grid;
   border: 1px solid var(--l-blue);
   border-radius: 20px;
@@ -138,7 +147,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   width: 15%;
   border-radius: 10px;
   height: 50px;
-  text-align: center;
+  /* text-align: center; */
   outline: none;
   background-color: var(--tab-bg);
   border: 1px solid var(--l-blue);
@@ -158,7 +167,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   background-color: var(--green);
 }
 .leave{
-  background-color: var(--d-red);
+  background-color:var(--red);
 }
 #editForm {
   top: 50%;
@@ -173,7 +182,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border: 1px solid var(--blue);
 }
 
-.blured > *:not(#editForm) {
+.blured > *:not(#editForm,#data-for-comment-solve) {
   filter: blur(10px);
   pointer-events: none;
   user-select: none;}
@@ -223,16 +232,16 @@ input:focus {
   display: flex;
 }
 
-h2 {
+/* .comment {
   background-color: var(--blue);
   color: white;
   font-size: 1.2em;
   padding: 10px;
   margin-top: 0;
   border-radius: 17px 17px 0px 0px;
-}
+} */
 
-#edit {
+.edit {
   padding: 15px 30px;
   border-radius: 10px;
   background-color: var(--blue);
@@ -242,7 +251,7 @@ h2 {
   color: white;
   font-size: 1.2em;
 }
-#edit:hover {
+.edit:hover {
   background-color: var(--green);
 }
 
@@ -309,4 +318,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 input {
   position: relative;
+}
+
+#data-for-comment-solve{
+  display: none;
+}
+
+#comment-div{
+  display: grid;
+  grid-template-columns: repeat(2,auto);
+}
+
+h2.comment{
+  grid-column: 1/span 4;
 }

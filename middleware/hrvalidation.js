@@ -26,6 +26,24 @@ const validatePassword = (req,res,next)=>{
     next();
 
 }
+const holidayValidation = (req,res,next)=>{
+const data = req.body;
+console.log(data);
+let {error} = holidaySchema.validate({
+    holiday_name : data.holiday_name,
+    holiday_date : data.holiday_date
+},{
+    abortEarly:false
+})
+if(error){
+    const errors = error.details.map((err)=>err.message);
+    console.log(errors);
+    return sendResponse(res,500,"error in holiday validation",{
+        error: errors
+    })
+}
+next();
+}
 
 
 
@@ -39,11 +57,24 @@ const validationForTeam=(req,res,next)=>{
         name:joi.string().required(),
         team_name:joi.string().required(),
         // member_id:joi.string().required(),
-        member_emp_id:joi.string().required(),
-        member_name:joi.string().required(),
-        role:joi.string().required()
+     //   member_id: joi.array().items(joi.string()),
+        member_emp_id:joi.array().items(joi.string()),
+        member_name:joi.array().items(joi.string()),
+        role:joi.array().items(joi.string()),
     })
 
+//   company_name: joi.array().items(joi.string()),
+//   from_date: joi
+//     .array()
+//     .items(joi.number()),
+//   to_date: joi
+//     .array()
+//     .items(joi.number())
+//   ,
+//   percentage: joi
+//     .array()
+//     .items(joi.string())
+//   ,
     let {error}=teamValSchema.validate({
         emp_id:req.body.emp_id,
         name:req.body.name,
@@ -71,6 +102,16 @@ const validationForTeam=(req,res,next)=>{
     }
 
 }
+const passwordSchema1 = joi.object({
+    password : joi.string().required(),
+    confirm_password : joi.string().required()
+})
+
+const holidaySchema = joi.object({
+    holiday_name : joi.string().required(),
+    holiday_date : joi.date().required()
+})
+
 
 
 
@@ -183,4 +224,4 @@ const validatePermission=(req,res,next)=>{
 
 
 
-module.exports = {validatePassword,validationForTeam,interViewScheduleVal,validateOnboard,validatePermission};
+module.exports = {validatePassword,holidayValidation,validationForTeam,interViewScheduleVal,validateOnboard,validatePermission};

@@ -143,109 +143,30 @@ function makeCalendar(mon){
         elem.innerText = '';
         elem.style.backgroundColor = 'var(--tab-bg)';
 
+        const new_elem = elem.cloneNode(true);
+        elem.replaceWith(new_elem);
+
         if(count > 7){
             count = 1;
         }
         if(count == 1 || count == 7){
-            elem.style.color = 'var(--d-red)';elem.addEventListener('click', function(){
-                if(Array.from(btn_birthday.classList).includes('active') && elem.innerText != ''){
-                    showList(this, [
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                    ]);
+            new_elem.style.color = 'var(--d-red)';
+            new_elem.addEventListener('click', function(){
+                
+                if(Array.from(btn_birthday.classList).includes('active') && new_elem.innerText != ''){
+                    // let leaveData = await getData('')
+                  
+                    showList(new_elem, 'birthdays');
                 }
             });
         }
         else{
-            elem.addEventListener('click', function(){
-                if(elem.innerText != ''){
-                    showList(this, [
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                        'Anjali Rai',
-                        'Suhani Patel',
-                        'Parmita Upadhyay',
-                        'Parth Bhavsar',
-                        'Akshay Sangani',
-                        'Swapnil Singh',
-                        'Hiren Parmar',
-                        'Sagar Dihora',
-                        'Nitesh Bind',
-                    ]);
+            new_elem.addEventListener('click', function(){
+                if(Array.from(btn_birthday.classList).includes('active') && new_elem.innerText != ''){
+                    showList(new_elem, 'birthdays');
+                }
+                else if(new_elem.innerText != ''){
+                    showList(new_elem, 'leaves');
                 }
             });
         }
@@ -270,12 +191,25 @@ function makeCalendar(mon){
 
 makeCalendar(month);
 
+
 btn_prev_month.addEventListener('click', function(){
     let prev_month = getPrevMonth(cur_month);
 
     if(prev_month != 'none'){
         cur_month = prev_month;
         makeCalendar(prev_month);
+        // if(!Array.from(btn_birthday.classList).includes('active')){
+
+        //     let data = await getData('/hr/all-leaves',{year :year,
+        //         month : prev_month
+        //     });
+        // console.log(data);
+
+        // }else{
+        //     let birthdays = await getData('/hr/birthdays',{year:year,month:prev_month});
+        //     console.log(birthdays);
+        // }
+        
     }
 });
 
@@ -283,9 +217,22 @@ btn_next_month.addEventListener('click', function(){
     // let cur_month = month;
     let next_month = getNextMonth(cur_month);
 
+   
     if(next_month != 'none'){
         cur_month = next_month;
         makeCalendar(next_month);
+        // if(!Array.from(btn_birthday.classList).includes('active')){
+
+        //     let data = await getData('/hr/all-leaves',{year :year,
+        //         month : next_month
+        //     });
+        //    console.log(data);
+
+        // }else{
+        //     let birthdays = await getData('/hr/birthdays',{year:year,month:next_month});
+        //     console.log(birthdays);
+        // }
+        
     }
 });
 
@@ -305,7 +252,46 @@ function nth(n){
     return `${n}th`;
 }
 
-function showList(date_elem, list_of_names){
+function capitalizeFirstLetter(val) {
+    return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+}
+
+async function showList(date_elem, what_to_list){
+
+    console.log(`${nth(date_elem.innerText)} ${cur_month}, ${year}`, what_to_list);
+    
+    let data = await getData(`/hr/${what_to_list=='birthdays' ? what_to_list : 'all-leaves'}`,{year :year,
+        month : cur_month,
+        date: date_elem.innerText
+    });
+    // console.log(data);
+    let list_of_names = [];
+
+    if(what_to_list =='birthdays'){
+        list_of_names = data.data;
+    }
+    else{
+        const merged_arr = [...data.data.approved, ...data.data.pending, ...data.data.rejected];
+    
+        // console.log(merged_arr);
+    
+    
+        for (const obj of merged_arr) {
+            // console.log(obj.user_id, obj.fname, obj.lname, obj.status);
+            list_of_names.push({
+                emp_id: obj.emp_id,
+                user_id: obj.user_id,
+                fname: obj.fname,
+                lname: obj.lname,
+                status: obj.status,
+                reason: obj.leave_reason,
+                leave_type: obj.leave_type
+            });
+        }
+    }
+
+
+    console.log(list_of_names);
 
     const div_list = document.createElement('div');
     div_list.style.display = 'flex';
@@ -322,7 +308,7 @@ function showList(date_elem, list_of_names){
     div_list.style.justifyContent = 'center';
     div_list.style.gap = '15px';
     div_list.style.width = '550px';
-    div_list.style.height = '50%';
+    div_list.style.height = '30%';
     div_list.style.zIndex = '100';
     div_list.classList.add('div-calendar-date');
 
@@ -339,6 +325,11 @@ function showList(date_elem, list_of_names){
 
     span_close.addEventListener('click', function(){
         document.body.removeChild(div_list);
+        document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem=>{
+            elem.style.filter = 'blur(0)';
+            elem.style.pointerEvents = 'initial';
+            elem.style.userSelect = 'initial';
+        });
     });
 
     const span_date = document.createElement('span');
@@ -367,20 +358,44 @@ function showList(date_elem, list_of_names){
     div_list_container.style.marginTop = '45px';
     div_list_container.style.overflow = 'auto';
 
-    list_of_names.forEach(name=>{
-        const span_name = document.createElement('span');
-        span_name.style.backgroundColor = 'var(--blue)';
-        span_name.style.color = 'white';
-        span_name.style.padding = '5px';
-        span_name.style.paddingRight = '10px';
-        span_name.style.cursor = 'pointer';
-        span_name.style.borderRadius = '5px';
-        span_name.innerText = name;
-        span_name.addEventListener('click', function(){
-            window.location.href = './emp-profile?user_id=83';
+    if(list_of_names.length > 0){
+        list_of_names.forEach(obj=>{
+            const span_name = document.createElement('span');
+    
+            if(obj?.status == 'approved'){
+                span_name.style.backgroundColor = 'var(--green)';
+            }
+            else if(obj?.status == 'pending'){
+                span_name.style.backgroundColor = 'var(--orange)';
+            }
+            else if(obj?.status == 'rejected'){
+                span_name.style.backgroundColor = 'var(--d-red)';
+            }
+            else{
+                span_name.style.backgroundColor = 'var(--birthday-bg)';
+            }
+            
+            span_name.style.color = 'white';
+            span_name.style.padding = '5px';
+            // span_name.style.paddingRight = '10px';
+            span_name.style.cursor = 'pointer';
+            span_name.style.borderRadius = '5px';
+            // span_name.style.textAlign = 'center';
+            span_name.innerText = `${capitalizeFirstLetter(obj.fname)} ${capitalizeFirstLetter(obj.lname)}`;
+            span_name.addEventListener('click', function(){
+                window.location.href = `./emp-profile?user_id=${obj.user_id}`;
+            });
+            div_list_container.appendChild(span_name);
         });
+    }
+    else{
+        const span_name = document.createElement('span');      
+        span_name.style.color = 'var(--blue)';
+        span_name.style.fontSize = '1.2em';
+        span_name.style.fontWeight = '600';
+        span_name.innerText = what_to_list == 'birthdays' ? 'No Birthdays' : 'No Leave Applications';
         div_list_container.appendChild(span_name);
-    });
+    }
 
     div_list.appendChild(span_close);
     div_list.appendChild(span_date);
@@ -391,4 +406,10 @@ function showList(date_elem, list_of_names){
     });
 
     document.body.appendChild(div_list);
+    
+    document.querySelectorAll('body > *:not(.div-calendar-date)').forEach(elem=>{
+        elem.style.filter = 'blur(3px)';
+        elem.style.pointerEvents = 'none';
+        elem.style.userSelect = 'none';
+    });
 }

@@ -5,16 +5,8 @@ const { sendResponse } = require("../helper/sendResponse");
 
 //localhost:3000/publicHolidays
 exports.holidays = async (req, res) => {
-  console.log("hellooo");
   const { holiday_name, holiday_date } = req.body;
-
-  // console.log("inside controller  ....................");
-  // console.log(holiday_name, holiday_date);
-  // console.log("Uploaded file is ", req.file);
-  // console.log('holiday',req.body);
-
-  // console.log(holiday_name, holiday_date);
-  // console.log("Uploaded file is ", req.file);
+  console.log(req.body);
 
   if (!req.file) {
     return sendResponse(res, 400, "No file uploaded");
@@ -33,15 +25,19 @@ exports.holidays = async (req, res) => {
       holidayResult
     );
   } catch (error) {
+    console.log(error);
     return sendResponse(res, 500, "Failed to insert holiday", error);
   }
 };
 
 // localhost:3000/holidaysAll?page=1
 exports.getHolidays = async (req, res) => {
+  const date = new Date()
+  let year = date.getFullYear()
   try {
     let sqlCnt = `select count(*) as holidayCnt from holidays where is_deleted = false;`;
-    let sql = `select id, holiday,DATE_FORMAT(date, '%d/%m/%Y') AS FormattedDate, holiday_image from holidays where is_deleted = false limit 1 offset ?;`;
+    let sql = `select id, holiday,DATE_FORMAT(date, '%d/%m/%Y') AS FormattedDate, holiday_image from holidays 
+              where is_deleted = false and date like '%${year}%' limit 1 offset ?;`;
 
     let [countResult] = await conn.query(sqlCnt);
     let totalHoliday = countResult[0].holidayCnt;
@@ -49,7 +45,12 @@ exports.getHolidays = async (req, res) => {
     let offset = page - (1 % totalHoliday);
 
     let [holidayAllResult] = await conn.query(sql, [offset]);
-    let formattedDate = convertDateFormat(holidayAllResult[0].FormattedDate);
+    // console.log(sql);
+    // console.log(holidayAllResult);
+    if(holidayAllResult.length == 0){
+      return sendResponse(res,200,"No Holiday Found")
+    }
+    let formattedDate = convertDateFormat(holidayAllResult[0].FormattedDate); 
     return sendResponse(res, 200, "All public holidays get successfully", {
       holidayAllResult,
       formattedDate,
@@ -95,6 +96,22 @@ exports.deleteHolidays = async (req, res) => {
     return sendResponse(res, 500, "Failed To Delete Holiday", error);
   }
 };
+
+
+exports.viewHolidays = async (req,res) => {
+  try{
+  const query1 = `select id, holiday,DATE_FORMAT(date, '%d/%m/%Y') AS FormattedDate, holiday_image from holidays where is_deleted = false`
+  const [holidayResult]= await conn.query(query1)
+
+  sendResponse(res,200,"holidays fetched successfully",holidayResult)
+  }
+  catch(error){
+    console.log(error);
+    sendResponse(res,500,"error in fetching holiday data",error);
+
+  }
+  
+}
 
 function convertDateFormat(date) {
   const temp_arr = date.split("/");

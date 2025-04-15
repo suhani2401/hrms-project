@@ -42,7 +42,7 @@
 }
 
 .attendance-status {
-    font-size: 2.5vh;
+    font-size: 2.2vh;
     font-weight: 600;
     color: var(--tab-font);
     display: flex;
@@ -84,17 +84,25 @@
     right: 0;
     top: 10%;
     display: flex;
-    justify-content: flex-end;
+    flex-direction: row-reverse;
+    /* justify-content: flex-end; */
     width: calc(100% - 264.266px);
     gap: 20px;
     padding: 20px;
 }
 
-.filter select {
+.filter select,
+.filter input#custom-date-range {
     border: 1px solid var(--l-blue);
     border-radius: 10px;
     width: 12vw;
     padding: 10px;
+}
+
+.filter input#custom-date-range{
+    display: none;
+    width: 190px;
+    text-align: center;
 }
 
 .filter select:focus {
@@ -148,11 +156,14 @@ td {
     gap: 5px;
     justify-content: space-around;
     padding: 4px;
-    width: 8vw;
+    /* width: 8vw; */
+    /* width: 67px; */
+    width: fit-content;
     align-items: center;
     color: var(--red);
     border-radius: 20px;
-    border: 1px solid var(--red);
+    border: 2px solid var(--red);
+    font-weight: bold;
 }
 
 .working-hours {
@@ -162,26 +173,60 @@ td {
     gap: 5px;
     justify-content: space-around;
     padding: 4px;
-    width: 8vw;
+    /* width: 8vw; */
+    width: fit-content;
+    /* width: 66px; */
     align-items: center;
     color: var(--green);
     border-radius: 20px;
-    border: 1px solid var(--green);
+    border: 2px solid var(--green);
+    font-weight: bold;
+}
+
+.pagination-parent {
+    display: flex;
+    justify-content: space-between;
+}
+
+.show-entries{
+    font-size: 0.9rem;
+    color: var(--tab-font);
 }
 
 .pagination {
     display: flex;
-    justify-content: flex-end;
     gap: 10px;
 }
 
-.button {
-    padding: 7px;
-    width: 2vw;
-    color: var(--tab-font);
-    text-align: center;
-    border-radius: 7px;
-    border: 0.5px solid var(--l-black);
-    background-color: var(--tab-bg);
+.pagination button{
+    cursor: pointer;
 }
 
+.button {
+    padding: 5px;
+    width: 2.3vw;
+    color: var(--tab-font);
+    text-align: center;
+    border-radius: 10px;
+    border: 0.5px solid var(--l-black);
+    background-color: var(--tab-bg);
+    border: none;
+}
+.button:hover {
+    background-color: var(--l-blue);
+    color: white;
+}
+
+#page_no{
+    background-color: var(--blue);
+    color: white;
+}
+
+
+.comment{
+    color: white;
+    font-size: 1.2em;
+    padding: 10px;
+    margin-top: 0;
+    border-radius: 17px 17px 0px 0px;
+}

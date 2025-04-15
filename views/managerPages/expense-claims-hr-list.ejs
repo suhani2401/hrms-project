@@ -1,43 +1,26 @@
 <div class="dashboard-main" id="dashboard-main">
-    <div class="search-input">
-        <select name="categrory" id="categrory" placeholder="Categrory">
-            <option value="medical">Medical</option>
-            <option value="traveling">Traveling</option>
+    <div class="search-input" id="expense">
+        <select name="category" id="category_expense" placeholder="Category">
+            <option value="all">All</option>
             <option value="food">Food</option>
+            <option value="medical">Medical</option>
+            <option value="fun">Fun</option>
         </select>
-        <input type="text" name="emp_name" id="emp_name" placeholder="Employee Name">
+        <select name="category" id="category_history" placeholder="Category">
+            <option value="all">All</option>
+            <option value="food">Food</option>
+            <option value="medical">Medical</option>
+            <option value="fun">Fun</option>
+        </select>
+        <input type="text" name="exp_title" id="exp_title_expense" placeholder="Expense Title">
+        <input type="text" name="exp_title" id="exp_title_history" placeholder="Expense Title">
+    </div>
+    <div class="top-bar-expense-hr-right">
+        <span class="btn-expense-claim btn">Expenses</span>
+        <span class="btn-expense-history btn">History</span>
     </div>
 
-    <div class="list-applicant" id="list-applicant">
-        <span class="header left-top">
-            Employee id
-        </span>
-        <span class="header">
-            Employee name
-        </span>
-        <span class="header">
-            Title
-        </span>
-        <span class="header">
-            Category
-        </span>
-        <span class="header">
-            Ammount
-        </span>
-        <span class="header">
-            Bill Date
-        </span>
-        <span class="header">
-            Bill (file)
-        </span>
-        <span class="header right-top">
-            Action
-        </span>
-
-
-
-
-
-    </div>
+    <div class="list-applicant" id="list-applicant"></div>
+    <div class="list-applicant-history" id="list-applicant-history"></div>
 
 </div>

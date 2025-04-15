@@ -26,14 +26,12 @@ exports.addComment = async (req, res) => {
 exports.getComments = async(req, res) => {
 
     try{
-        const userId = parseInt(req.cookies.user_id);
-        const d = new Date();
-        const date = d.getDate();
-        const month = d.getMonth()+1;
-        const year = d.getFullYear();
+        //const userId = parseInt(req.cookies.user_id);
+        const userId = req.userId;
+        console.log("user id",userId);
 
         const commentQuery = `SELECT comment from employee_comments 
-                              WHERE user_id=${userId} AND DAY(comment_at) = ${date} AND MONTH(comment_at) = ${month} AND YEAR(comment_at) = ${year}
+                              WHERE user_id=${userId} AND DATE(comment_at) = CURDATE()
                               order by comment_at DESC`
 
         const [commentResult] = await db.query(commentQuery)                                 

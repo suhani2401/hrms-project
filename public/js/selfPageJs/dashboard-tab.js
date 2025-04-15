@@ -2,6 +2,7 @@ const dashboard_main = document.querySelector('.dashboard-main');
 const dashboard_activities = document.querySelector('.dashboard-activities');
 const dashboard_calendar = document.querySelector('.dashboard-calendar');
 const dashboard_more = document.querySelector('.dashboard-more');
+const dashboard_more_view_all = document.querySelector('.dashboard-more.div-view-all-holidays');
 
 const tab_today_action =  document.getElementById('tab-today-action');
 const tab_activities =  document.getElementById('tab-activities');
@@ -16,6 +17,7 @@ function activateTab(tab){
         dashboard_activities.style.display = 'none';
         dashboard_calendar.style.display = 'none';
         dashboard_more.style.display = 'none';
+        dashboard_more_view_all.style.display = 'none';
 
         tab_today_action.classList.add('active');
         tab_activities.classList.remove('active');
@@ -27,6 +29,7 @@ function activateTab(tab){
         dashboard_calendar.style.display = 'none';
         dashboard_more.style.display = 'none';
         dashboard_main.style.display = 'none';
+        dashboard_more_view_all.style.display = 'none';
 
         tab_activities.classList.add('active');
         tab_today_action.classList.remove('active');
@@ -38,6 +41,7 @@ function activateTab(tab){
         dashboard_activities.style.display = 'none';
         dashboard_more.style.display = 'none';
         dashboard_main.style.display = 'none';
+        dashboard_more_view_all.style.display = 'none';
 
         tab_calendar.classList.add('active');
         tab_today_action.classList.remove('active');

@@ -22,8 +22,11 @@
   display: flex;
 }
 
-.search-input select{
-  width: 171px;
+.search-input select,
+input {
+  width: 10vw;
+  outline: none;
+  border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
 }
 
@@ -34,7 +37,7 @@ textarea:focus {
 }
 
 ::placeholder {
-  font-size: 1.2em;
+  font-size: 1em;
   color: var(--black);
 }
 
@@ -60,7 +63,7 @@ textarea:focus {
 
 
 .list-applicant {
-  height: 70vh;
+  height: fit-content;
   overflow: scroll;
   display: grid;
   font-size: 1.2em;
@@ -85,7 +88,25 @@ textarea:focus {
   color: white;
   font-weight: 600;
   padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
   background-color: var(--blue);
+}
+
+.fa-caret-up {
+  font-size: 12px;
+  position: relative;
+  right: -10px;
+  top: -5px;
+  color: var(--l-black);
+}
+
+.fa-caret-down {
+  font-size: 12px;
+  position: relative;
+  right: -2.5px;
+  color: var(--l-black);
 }
 
 .expenses {
@@ -103,7 +124,7 @@ textarea:focus {
 }
 
 .approved {
-  background-color: var(--l-green);
+  background-color: var(--green);
   border-radius: 20px;
   color: white;
 }
@@ -128,7 +149,7 @@ p {
 
 #expenses-claim-div {
   overflow: auto;
-  height: 70vh;
+  height: 60vh;
   text-align: center;
   align-items: center;
   top: 58%;
@@ -280,4 +301,11 @@ input#custom-date-range{
   width: 200px;
   text-align: center;
   display: none;
+}
+
+h1{
+  color: var(--red);
+  text-align: center;
+  width: 100%;
+  grid-column: 1/ span 5;
 }

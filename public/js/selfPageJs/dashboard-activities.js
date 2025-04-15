@@ -1,56 +1,65 @@
-// const { json } = require("body-parser");
-
 let employeeActivityParent = document.getElementById('emp-activity-list')
+let emp_refresh_btn = document.getElementById('emp_refresh')
 
-document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("tab-activities").addEventListener("click",async()=>{
-        let activitiesData = await generalFetch(`/employeeActivities`)
-
-        for(let i = 0; i<activitiesData.length; i++){
+function generateHtml(data){
+    if(data.message == 'No Employee Activities Available'){
+        employeeActivityParent.innerHTML += `<h2>No Employee Activities Available</h2>`
+    }else{
+        for(let i = 0; i<data.data.length; i++){
             let span_class;
-
-            if( activitiesData[i].activity == 'Check-in'){
-                span_class = 'checked-in';
+            
+            if( data.data[i].activity == 'Check-in'){
+                span_class = 'check-in';
             }
-            else if(activitiesData[i].activity == 'Break-in'){
+            else if(data.data[i].activity == 'Break-in'){
                 span_class = 'break-in';
             }
-            else if(activitiesData[i].activity == 'Break-out'){
+            else if(data.data[i].activity == 'Break-out'){
                 span_class = 'break-out';
             }
             else{
-                span_class = 'checked-out';
+                span_class = 'check-out';
             }
-
+            
             employeeActivityParent.innerHTML += `
-             <div class="emp-activity-list-item" id="emp-activity">
-                <span class="emp-name" id="emp-name">${activitiesData[i].name}</span>
-                <span class=${span_class} id="activity-type">${activitiesData[i].activity}</span>
-                <span class="time" id="time">${activitiesData[i].time}</span>
+            <div class="emp-activity-list-item" id="emp-activity">
+            <span class="emp-name" id="emp-name">${data.data[i].name}</span>
+            <span class=${span_class} id="activity-type">${data.data[i].activity}</span>
+            <span class="time" id="time">${data.data[i].time}</span>
             </div>`
         }
+    }
+}
+
+emp_refresh_btn.addEventListener('click',async()=>{
+    let activitiesData = await generalFetchNew(`/employeeActivities`)
+    generateHtml(activitiesData)
+})
+/*---------------------------------Fetch All Employee Actvities Data--------------------------- */
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("tab-activities").addEventListener("click",async()=>{
+        let activitiesData = await generalFetchNew(`/employeeActivities`)
+        generateHtml(activitiesData)
     })
 })
 
-let searchData = document.getElementById('filter-with-name').value
-console.log("hiii");
-document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById('filter-with-name').addEventListener('input',async(e)=>{
+/*---------------------------------Employee Actvities Search By Name--------------------------- */
+document.getElementById("filter-with-name").addEventListener("input",async(e)=>{
+    employeeActivityParent.innerHTML = ""
 
-        let formdata = new FormData();
-        console.log(e.target.value);
-        let str = " "
-        str += e.target.value;
-        console.log('str is', str);
+    let formdata = new FormData();
+    // console.log(e.target.value);
+    let str = " "
+    str += e.target.value;
+    // console.log('str is', str);
 
-        formdata.append("name", str)
+    formdata.append("name", str)
 
-        console.log('1111111',formdata);
+    let result = await generalFetchPost('/searchEmployeeeActivitiesByName',formdata)
+    // console.log('Search',result.data[0]);
+    generateHtml(result)
+})
 
-        let data = await generalFetchPost('/searchEmployeeeActivitiesByName',formdata)
-        console.log(data);
-    })
-});
 
 const filter_with_time = document.getElementById('filter-with-time');
 
@@ -82,12 +91,14 @@ function showTimePopUp(){
 
     const span_from_time = document.createElement('span');
     span_from_time.innerText = 'From:';
+    span_from_time.setAttribute('id','from_time')
     span_from_time.style.color = 'var(--blue);'
     span_from_time.style.fontWeight = 'bold;'
     span_from_time.style.fontSize = '1em';
 
     const span_to_time = document.createElement('span');
     span_to_time.innerText = 'To:';
+    span_to_time.setAttribute('id','to_time')
     span_to_time.style.color = 'var(--blue);'
     span_to_time.style.fontWeight = 'bold;'
     span_to_time.style.fontSize = '1em';
@@ -281,7 +292,28 @@ function showTimePopUp(){
     btn_go.style.cursor = 'pointer';
     btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
 
-    btn_go.addEventListener('click', removeTimePopUp);
+/*---------------------------------Employee Actvities Search By Time--------------------------- */
+    btn_go.addEventListener('click',   async () => {
+        employeeActivityParent.innerHTML = '';
+        const time = document.getElementById("filter-with-time").value;
+        // console.log(time);
+
+        const from_time = convert(time.split('~')[0]);
+        const to_time = convert(time.split('~')[1].trim());
+        // console.log(to_time);
+        // console.log(from_time);
+
+        let formData = new FormData();
+        formData.append("from_time",from_time);
+        formData.append("to_time",to_time);
+
+        const searchemployeeActivitiesByTime = await generalFetchPost('/searchemployeeActivitiesByTime', formData);
+        // console.log(searchemployeeActivitiesByTime);
+        generateHtml(searchemployeeActivitiesByTime)
+
+        removeTimePopUp();
+        
+    });
 
     const icon_close = document.createElement('span');
     icon_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
@@ -351,6 +383,23 @@ function showTimePopUp(){
         }
     }
 }
+
+// This function will convert the time in 24 hrs format
+const convert = (time12h) => {
+    const [time, modifier] = time12h.split(' ');
+  
+    let [hours, minutes] = time.split(':');
+  
+    if (hours === '12') {
+      hours = '00';
+    }
+  
+    if (modifier === 'PM') {
+      hours = parseInt(hours, 10) + 12;
+    }
+  
+    return `${hours}:${minutes}`;
+  }
 
 function numberFormat(num){
     if(num.length == 1){
