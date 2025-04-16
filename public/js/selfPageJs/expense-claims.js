@@ -117,7 +117,7 @@ function generateListOfHtml(data) {
         });
         data.data.forEach((expense) => {
           if(expense.approve_status == "pending"){
-            document.getElementById(`cancel-${expense.id}`).addEventListener("click",async()=>{
+            document?.getElementById(`cancel-${expense.id}`)?.addEventListener("click",async()=>{
               let confirm = await is_confirm("Want To Cancel Applied Expense ?")
               if(confirm){
               const result = await getData("/cancel-expense",{exp_id:expense.id}) 
