@@ -93,6 +93,7 @@ getProfileData();
 async function getProfileData() {
     const data = await generalFetch("/fetchProfileData");
     console.log(data.document[0].profile_pic);
+    console.log("this is edit dob",data.basic_info[0].editDob)
 
     if (data.document[0].profile_pic != '-' && data.document[0].profile_pic != null) {
         document.getElementById('show-img').src = data.document[0].profile_pic.substring(6)
@@ -109,7 +110,7 @@ async function getProfileData() {
     document.getElementById('marital_status').value = data.basic_info[0].marital_status;
     if (data.basic_info[0].bio) {
 
-        document.getElementById('bio').value = data.basic_info[0].bio;
+        document.getElementById('bio').value = data.basic_info[0].bio
     } else {
         document.getElementById('bio').value = "";
     }
@@ -196,7 +197,9 @@ async function getProfileData() {
         btn_remove_driving_license.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("dl_pdf").addEventListener("click", () => {
-            window.open(data.document[0].driving_license_file.substring(6));
+            // window.open(data.document[0].driving_license_file.substring(6));
+            window.location.href = data.document[0].driving_license_file
+
             return false;
         })
     }
@@ -212,7 +215,8 @@ async function getProfileData() {
         btn_remove_pan.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("pan_pdf").addEventListener("click", () => {
-            window.open(data.document[0].pan_file.substring(6));
+            // window.open(data.document[0].pan_file.substring(6));
+            window.location.href = data.document[0].pan_file
             return false;
         })
     }
@@ -227,7 +231,8 @@ async function getProfileData() {
         btn_remove_aadhar.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("aadhar_pdf").addEventListener("click", () => {
-            window.open(data.document[0].pan_file.substring(6));
+            // window.open(data.document[0].pan_file.substring(6))
+            window.location.href = data.document[0].aadhar_file
             return false;
         })
     }
@@ -244,7 +249,9 @@ async function getProfileData() {
         btn_remove_voter_id.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("voter_pdf").addEventListener("click", () => {
-            window.open(data.document[0].voter_id_file.substring(6));
+            // window.open(data.document[0].voter_id_file.substring(6));
+            window.location.href = data.document[0].voter_id_file
+
             return false;
         })
     }
@@ -259,7 +266,9 @@ async function getProfileData() {
         btn_remove_school_lc.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         document.getElementById("leaving_pdf").addEventListener("click", () => {
-            window.open(data.document[0].school_leaving_file.substring(6));
+            // window.open(data.document[0].school_leaving_file.substring(6));
+            window.location.href = data.document[0].school_leaving_file
+
             return false;
         })
     }
