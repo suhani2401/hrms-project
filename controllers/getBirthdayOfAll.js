@@ -8,7 +8,7 @@ const { sendResponse } = require("../helper/sendResponse");
 exports.getBirthdayOfAll = async (req, res) => {
   try {
     const today = new Date();
-    let formattedToday = today.toLocaleTimeString("en-GB",{day : '2-digit',month : 'short'})
+    let formattedToday = today.toLocaleTimeString("en-IN",{day : '2-digit',month : 'short'})
     // console.log(formattedToday.split(',')[0]);
 
     let sqlCnt = `SELECT count(*) as sqlCnt FROM employee_bd WHERE (
@@ -25,7 +25,7 @@ exports.getBirthdayOfAll = async (req, res) => {
 
     // SQL query to get upcoming birthdays within the next 30 days
     let sql = `
-      select employee_bd.user_id, employee_bd.fname, employee_bd.lname,
+      select employee_bd.user_id, employee_bd.fname, employee_bd.lname,employee_bd.dept,
       DATE_FORMAT (employee_bd.dob, '%d %b') AS short_dob, employee_documents.profile_pic from 
       employee_bd left join employee_documents on employee_bd.user_id = employee_documents.user_id
 
