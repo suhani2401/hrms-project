@@ -26,7 +26,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname,'public')));
 app.use(express.json());
 app.set("view engine","ejs");
-const port = 5040;
+const port = 3000;
 cloudinaryConnect();
 app.get('/hr',(req,res)=>{
     res.render('hrpr');
