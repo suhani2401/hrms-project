@@ -121,6 +121,10 @@ function generateListOfHtml(data) {
         html += `            <p class="wfh"> ${leave.status}</p>
 `;
       }
+      if (leave.status == "canceled") {
+        html += `            <p class="canceled"> ${leave.status}</p>
+`;
+      }
 
       html += ` </span>`;
     });
@@ -131,8 +135,14 @@ function generateListOfHtml(data) {
     if(leave.status == "pending"){
       document.getElementById(`cancel-${leave.id}`).addEventListener("click",async()=>{
         if(await is_confirm("Want To Cancel Leave ?")){
-          console.log("hehe");
-          
+         const result = await getData("/cancel-leave",{leave_id:leave.id})
+          console.log(result);
+          if(result.statusCode === 500){
+            showMsg("",result.message)
+          }  else{
+            showMsg("","Leave canceled")
+          }
+          await getList();  
         }
       })
     }

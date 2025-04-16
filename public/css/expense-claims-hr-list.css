@@ -131,7 +131,11 @@ input[type="date"]:hover {
   color: white;
   cursor: pointer;
 }
-
+.canceled{
+  background-color: var(--red);
+  border-radius: 20px;
+  color: white;
+}
 .pending {
   background-color: var(--orange);
   border-radius: 20px;

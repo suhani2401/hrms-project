@@ -412,6 +412,24 @@ async function submitLeave(req, res) {
   }
 }
 
+
+async function cancelLeave(req,res) {
+  try {
+      console.log(req.body);
+      let query = `update employee_leaves set is_canceled = 1,status = "canceled" where id = ${req.body.data.leave_id}`;
+      let [result] = await db.query(query);
+      console.log(result);
+      
+      return sendResponse(res, 200, "Leave canceled");
+
+  } catch (error) {
+    console.log(error);
+    return sendResponse(res, 500, "error in cancel leave",error);
+
+    
+  }
+}
+
 // --------------------  EXPENSE  FORM --------------------------------
 async function submitExpense(req, res) {
   console.log("inside the expense form...");
@@ -452,6 +470,23 @@ async function submitExpense(req, res) {
   } catch (error) {
     console.log("Error in expense form: ", error);
     return sendResponse(res, 500, error.message);
+  }
+}
+
+async function cancelExpense(req,res) {
+  try {
+      console.log(req.body);
+      let query = `update employee_expenses set is_canceled = 1,approve_status = "canceled" where id = ${req.body.data.exp_id} `;
+      let [result] = await db.query(query);
+      console.log(result);
+      
+      return sendResponse(res, 200, "Leave canceled");
+
+  } catch (error) {
+    console.log(error);
+    return sendResponse(res, 500, "error in cancel leave",error);
+
+    
   }
 }
 
@@ -1262,6 +1297,8 @@ async function removeProfilePic(req, res) {
 
 module.exports = {
   ForgotPassPage,
+  cancelExpense,
+  cancelLeave,
   newRegistration,
   homePage,
   validateUserData,
