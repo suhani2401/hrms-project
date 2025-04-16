@@ -55,7 +55,7 @@ routes.use(cookieParser());
 
 routes.get('/',homePage);
 
-routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,handleDriverDocumentCloudinary,validateUserData,newRegistration)
+routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary,validateUserData,newRegistration)
 
 routes.post("/resetPassword",upload.none(),resetPassword)
 

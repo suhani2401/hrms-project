@@ -1057,10 +1057,10 @@ async function getExpense(req, res) {
   console.log("inside the get expense...");
   try {
     let user_id = req.cookies.user_id;
-    console.log(user_id);
+    // console.log(user_id);
     let sql = `select * from employee_expenses where user_id=${user_id} order by id desc`;
     let [result, index] = await db.query(sql);
-    console.log(" employee expenses:", result);
+    // console.log(" employee expenses:", result);
 
     if (result.length == 0) {
       return sendResponse(res, 200, "No Record Found");

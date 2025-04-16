@@ -571,7 +571,7 @@ async function generateHtmlListHistory (data)
 
     <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
 
-     <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" id="exp_${expense.id}">View PDF</a></div></span>
+     <span class="expenses employee-bill-file">    <div id="dl_link1">  <a class="link" id="historyexp_${expense.id}">View PDF</a></div></span>
 
     <span class="expenses employee-action "> `
 
@@ -623,13 +623,13 @@ async function generateHtmlListHistory (data)
 
                 // document.getElementById("dl-label").style.display = "block";
 
-                document.getElementById("dl_link").style.display = "block";
+                document.getElementById("dl_link1").style.display = "block";
 
                 // document.getElementById("marksheet").value = "";
 
                 document
 
-                    .getElementById(`exp_${expense.id}`)
+                    .getElementById(`historyexp_${expense.id}`)
 
                     .addEventListener("click", (e) =>
 
@@ -638,9 +638,8 @@ async function generateHtmlListHistory (data)
                         e.preventDefault();
 
                         console.log(expense.expenseFile);
-
-                        window.open( expense.expenseFile);
-                        // window.location.href = 
+                        window.open(expense.expenseFile)
+                        // window.location.href = `${expense.expenseFile}`
 
                         return false;
 
@@ -748,7 +747,7 @@ async function generateHtmlListExpense (data)
 
     <span class="expenses employee-bill-date"> ${expense.bill_date}</span>
 
-    <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" id="exp_${expense.id}">View PDF</a></div>
+    <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" target='_blank' href='${expense.expenseFile}' id="exp_${expense.id}"  >View PDF</a></div>
 
 </span>
 
@@ -770,69 +769,70 @@ async function generateHtmlListExpense (data)
 
         document.getElementById("list-applicant").innerHTML = html;
 
-        data.data.forEach((expense) =>
+        // data.data.forEach((expense) =>
 
-        {
+        // {
 
-            if (expense.expenseFile)
+        //     if (expense.expenseFile)
 
-            {
+        //     {
 
-                // document.getElementById("dl-label").style.display = "block";
+        //         // document.getElementById("dl-label").style.display = "block";
 
-                document.getElementById("dl_link").style.display = "block";
+        //         document.getElementById("dl_link").style.display = "block";
 
-                // document.getElementById("marksheet").value = "";
+        //         // document.getElementById("marksheet").value = "";
 
-                document
+        //         // document
 
-                    .getElementById(`exp_${expense.id}`)
+        //         //     .getElementById(`exp_${expense.id}`)
 
-                    .addEventListener("click", (e) =>
+        //         //     .addEventListener("click", (e) =>
 
-                    {
+        //         //     {
 
-                        e.preventDefault();
+        //         //         e.preventDefault();
 
-                        console.log(expense.expenseFile);
+        //         //         console.log(expense.expenseFile);
 
-                        window.open("/" + expense.expenseFile);
+        //         //         window.open(expense.expenseFile);
+                        
 
-                        return false;
+        //         //         return false;
 
-                    });
+        //         //     });
 
-            } else
+        //     } else
 
-            {
+        //     {
 
-                // document.getElementById("dl-label").style.display = "none";
+        //         // document.getElementById("dl-label").style.display = "none";
 
-                // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        //         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
 
-            }
+        //     }
 
-            document
+        //     document
 
-                .getElementById(`accept_${expense.id}`)
+        //         .getElementById(`accept_${expense.id}`)
 
-                .addEventListener("click", async () =>
+        //         .addEventListener("click", async () =>
 
-                {
+        //         {
 
-                    let x = await getData("/hr/approve", {
+        //             let x = await getData("/hr/approve", {
 
-                        user_id: expense.user_id,
+        //                 user_id: expense.user_id,
 
-                        id: expense.id,
+        //                 id: expense.id,
 
-                    });
+        //             });
 
-                    getList();
+        //             getList();
 
-                });
+        //         });
 
-        });
+        // });
 
     }
 
@@ -868,7 +868,6 @@ document.getElementById("category_history").addEventListener("change", async () 
 
 {
 
-281282283284285286287288289290291292293294295296297298299300301302303304305306307308309310311312313314315316317318319320321322323324325
     let categoryData = document.getElementById("category_history").value;
     let formData = new FormData();
     formData.append("category", categoryData);
