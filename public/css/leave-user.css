@@ -78,11 +78,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .leave-list-attendance .header {
   color: white;
   font-weight: 600;
-  padding: 20px;
+  padding: 10px;
   display: flex;
   justify-content: center;
   gap: 30px;
   background-color: var(--blue);
+  cursor: pointer;
 }
 
 .header.left-top {

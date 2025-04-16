@@ -143,30 +143,46 @@ async function generateHtmlListHistory (data)
         });
         document.getElementById("list-applicant-history").innerHTML = html;
 
-        data.data.forEach((expense) =>
-        {
-            if (expense.expenseFile)
-            {
-                // document.getElementById("dl-label").style.display = "block";
-                document.getElementById("dl_link").style.display = "block";
-                // document.getElementById("marksheet").value = "";
-                document
-                    .getElementById(`exp_${expense.id}`)
-                    .addEventListener("click", (e) =>
-                    {
-                        e.preventDefault();
-                        console.log(expense.expenseFile);
-                        window.open("/" + expense.expenseFile);
-                        return false;
-                    });
-            } else
-            {
-                // document.getElementById("dl-label").style.display = "none";
-                // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-            }
+    document.getElementById("list-applicant").innerHTML = html;
+    // if (expense.expenseFile) {
+    //     // document.getElementById("dl-label").style.display = "block";
+    //     document.getElementById("dl_link").style.display = "block";
+    //     // document.getElementById("marksheet").value = "";
+    //     document.getElementById("exp").addEventListener("click", () => {
+    //         window.open(expense.expenseFile);
+    //         return false;
+    //     })
+    // } else {
+    //     // document.getElementById("dl-label").style.display = "none";
+    //     // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+    // }
+    data.data.forEach((expense) => {
+      if (expense.expenseFile) {
+        // document.getElementById("dl-label").style.display = "block";
+        document.getElementById("dl_link").style.display = "block";
+        // document.getElementById("marksheet").value = "";
+        document
+          .getElementById(`exp_${expense.id}`)
+          .addEventListener("click", (e) => {
+            e.preventDefault();
+            // console.log("expenses..........................",expense.expenseFile);
+           window.location.href = `${expense.expenseFile}`
+            return false;
+          });
+      } else {
+        // document.getElementById("dl-label").style.display = "none";
+        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+      }
+      document
+        .getElementById(`accept_${expense.id}`)
+        .addEventListener("click", async () => {
+          let x = await getData("/hr/approve", {
+            user_id: expense.user_id,
+            id: expense.id,
+          });
+          getList();
         });
-    }
-}
+    })
 
 async function generateHtmlListExpense (data)
 {
@@ -303,7 +319,7 @@ document.getElementById("exp_title_expense").addEventListener("input", async (e)
     generateHtmlListExpense(expenseFilterByTitle);
 })
 
-document.getElementById("exp_title_history").addEventListener("input", async (e) =>
+document.getElementById("exp_title_expense").addEventListener("input", async (e) =>
 {
     let str = "";
     str += e.target.value;
@@ -316,5 +332,21 @@ document.getElementById("exp_title_history").addEventListener("input", async (e)
         formData
     );
     console.log(expenseFilterByTitle);
-    generateHtmlListHistory(expenseFilterByTitle);
+    generateHtmlListExpense(expenseFilterByTitle);
 })
+
+// document.getElementById("exp_title_history").addEventListener("input", async (e) =>
+// {
+//     let str = "";
+//     str += e.target.value;
+//     console.log(str);
+//     let formData = new FormData();
+//     formData.append("expenseTitle", str);
+
+//     const expenseFilterByTitle = await generalFetchPost(
+//         "/history_search_by_expname",
+//         formData
+//     );
+//     console.log(expenseFilterByTitle);
+//     generateHtmlListHistory(expenseFilterByTitle);
+// })

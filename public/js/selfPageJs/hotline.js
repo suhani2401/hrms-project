@@ -15,9 +15,12 @@ nav_leaves.classList.remove("active-nav-item");
 nav_expense_claims.classList.remove("active-nav-item");
 
 var department = document.getElementById("department");
+department.classList.add('statusCard')
 var designation = document.getElementById("designation");
+designation.classList.add('statusCard')
 var s_name = document.getElementById("name");
 var refresh = document.getElementById("refresh");
+refresh.classList.add('statusCard')
 
 const generateHTML = (data) => {
   const card = document.getElementById("hotline-cards-list");
@@ -90,7 +93,14 @@ async function myfun2() {
   // Function to fetch and display data
 
   const result = await generalFetch("/hotline");
-  console.log(result);
+  console.log(".......................................",result);
+  if(result == false){
+    window.location.href = '../login';
+}
+
+  // if(result == false){
+  //   window.location.href = '../login';
+  // }
 
   const tab = document.getElementById("hotline-emp-status-tab");
   tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
@@ -138,7 +148,13 @@ async function myfun2() {
                             <span class="status-count">${result.onLeave_length}</span>
                         </div>
                     </div>`;
-  document.getElementById("Online").classList.add("selected_card");
+                    document.getElementById("Online").classList.add("selected_card");
+                    
+                    document.getElementById('Online').classList.add("statusCard")
+                    document.getElementById('onLeave').classList.add("statusCard")
+                    document.getElementById('offline').classList.add("statusCard")
+                    document.getElementById('OnWFH').classList.add("statusCard")
+                    document.getElementById('onBreak').classList.add("statusCard")
   generateHTML(result);
 }
 
