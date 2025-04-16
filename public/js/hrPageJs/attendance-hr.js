@@ -35,14 +35,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 //   await getList();
 // });
 
+function convertTZ (date, tzString)
+{
+  return new Date((typeof date === "string" ? new Date(date) : date).toLocaleString("en-US", { timeZone: tzString }));
+}
+
 async function getList() {
   let data = await generalFetchNew("/getAttendance");
   console.log(data);
   generateListHtml(data);
 }
 
-function generateListHtml(data) {
+function generateListHtml (data)
+{
   let html = ``;
+  let timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (data.message == "") {
       html += `<h1>No data found</h1>`;
       document.getElementById("emp-list-attendance").innerHTML = html;
@@ -51,55 +58,43 @@ function generateListHtml(data) {
         <span class="header">Employee Name</span>
         <span class="header">Date</span>
         <span class="header right-top">Time</span>`;
-
-      data.data.checkInResult.forEach((checkedIn) => {
+      
+      data.data.checkInResult.forEach((checkedIn) =>
+      {
+        const convertedDate = convertTZ(checkedIn.checkin_time, timeZone);
         html += `
         <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
         <span class="employee emp-name checkin">${checkedIn.fname} ${checkedIn.lname}</span>
-        <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-        0,
-        10
-      )}</span>
-        <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-        11,
-        19
-      )} </span>
+        <span class="employee emp-date checkin">${convertedDate.toLocaleDateString()}</span>
+        <span class="employee emp-time checkin">${convertedDate.toLocaleTimeString()} </span>
         `;
       });
       //   console.log(data.forgetCheckin);
 
       data.data.forgetCheckin.forEach((checkedout) => {
         if (checkedout == undefined) {
-        } else {
+        } else
+        {
+          const convertedDate = convertTZ(checkedout.checkout_time, timeZone);
           html += `
             <span class="employee emp-id forgot">${checkedout.emp_id}</span>
             <span class="employee emp-name forgot">${checkedout.fname} ${checkedout.lname}</span>
-            <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
-          0,
-          10
-        )}</span>
-            <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
-          11,
-          19
-        )} </span>
+            <span class="employee emp-date forgot">${convertedDate.toLocaleDateString()}</span>
+            <span class="employee emp-time forgot">${convertedDate.toLocaleTimeString()} </span>
             `;
         }
       });
 
       data.data.leave_arr.forEach((absent) => {
         if (absent == undefined) {
-        } else {
+        } else
+        {
+          const convertedDate = convertTZ(absent.checkout_time, timeZone);
           html += `
             <span class="employee emp-id leave">${absent.emp_id}</span>
             <span class="employee emp-name leave">${absent.fname} ${absent.lname}</span>
-            <span class="employee emp-date leave">${absent.checkout_time.substring(
-          0,
-          10
-        )}</span>
-            <span class="employee emp-time leave">${absent.checkout_time.substring(
-          11,
-          19
-        )} </span>
+            <span class="employee emp-date leave">${convertedDate.toLocaleDateString()}</span>
+            <span class="employee emp-time leave">${convertedDate.toLocaleTimeString()} </span>
             `;
         }
       });
@@ -109,18 +104,13 @@ function generateListHtml(data) {
       <span class="header">Date</span>
       <span class="header right-top">Time</span>`;
       data.data.forEach((checkedIn) => {
-        console.log(checkedIn);
+        // console.log(checkedIn);
+        const convertedDate = convertTZ(checkedIn.checkin_time, timeZone);
         html += `
           <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
           <span class="employee emp-name checkin">${checkedIn.fname} ${checkedIn.lname}</span>
-          <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-            0,
-            10
-          )}</span>
-          <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-            11,
-            19
-          )} </span>
+          <span class="employee emp-date checkin">${convertedDate.toLocaleDateString()}</span>
+          <span class="employee emp-time checkin">${convertedDate.toLocaleTimeString()} </span>
           `;
       });
     } else if (
@@ -130,18 +120,14 @@ function generateListHtml(data) {
         <span class="header">Employee Name</span>
         <span class="header">Date</span>
         <span class="header right-top">Time</span>`;
-      data.data.forEach((checkedout) => {
+      data.data.forEach((checkedout) =>
+      {
+        const convertedDate = convertTZ(checkedout.checkout_time, timeZone);
         html += `
               <span class="employee emp-id leave">${checkedout.emp_id}</span>
               <span class="employee emp-name leave">${checkedout.fname} ${checkedout.lname}</span>
-              <span class="employee emp-date leave">${checkedout.checkout_time.substring(
-                0,
-                10
-              )}</span>
-              <span class="employee emp-time leave">${checkedout.checkout_time.substring(
-                11,
-                19
-              )} </span>
+              <span class="employee emp-date leave">${convertedDate.toLocaleDateString()}</span>
+              <span class="employee emp-time leave">${convertedDate.toLocaleTimeString()} </span>
               `;
       });
     } else if (
@@ -154,18 +140,13 @@ function generateListHtml(data) {
       data.data.forEach((absent) => {
         if (absent == undefined) {
         } else {
-          console.log("filter", absent);
+          // console.log("filter", absent);
+          const convertedDate = convertTZ(absent.checkout_time, timeZone);
           html += `
               <span class="employee emp-id forgot">${absent.emp_id}</span>
               <span class="employee emp-name forgot">${absent.fname} ${absent.lname}</span>
-              <span class="employee emp-date forgot">${absent.checkout_time.substring(
-                0,
-                10
-              )}</span>
-              <span class="employee emp-time forgot">${absent.checkout_time.substring(
-                11,
-                19
-              )} </span>
+              <span class="employee emp-date forgot">${convertedDate.toLocaleDateString()}</span>
+              <span class="employee emp-time forgot">${convertedDate.toLocaleTimeString()} </span>
               `;
         }
       });
