@@ -138,52 +138,38 @@ async function generateHtmlListHistory (data)
             {
                 html += `<p class="rejected"> ${expense.approve_status}</p>`
             }
-
+            if (expense.approve_status == "canceled")
+            {
+                html += `<p class="canceled"> ${expense.approve_status}</p>`
+            }
             html += `</span>`;
         });
         document.getElementById("list-applicant-history").innerHTML = html;
-
-    document.getElementById("list-applicant").innerHTML = html;
-    // if (expense.expenseFile) {
-    //     // document.getElementById("dl-label").style.display = "block";
-    //     document.getElementById("dl_link").style.display = "block";
-    //     // document.getElementById("marksheet").value = "";
-    //     document.getElementById("exp").addEventListener("click", () => {
-    //         window.open(expense.expenseFile);
-    //         return false;
-    //     })
-    // } else {
-    //     // document.getElementById("dl-label").style.display = "none";
-    //     // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-    // }
-    data.data.forEach((expense) => {
-      if (expense.expenseFile) {
-        // document.getElementById("dl-label").style.display = "block";
-        document.getElementById("dl_link").style.display = "block";
-        // document.getElementById("marksheet").value = "";
-        document
-          .getElementById(`exp_${expense.id}`)
-          .addEventListener("click", (e) => {
-            e.preventDefault();
-            // console.log("expenses..........................",expense.expenseFile);
-           window.location.href = `${expense.expenseFile}`
-            return false;
-          });
-      } else {
-        // document.getElementById("dl-label").style.display = "none";
-        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-      }
-      document
-        .getElementById(`accept_${expense.id}`)
-        .addEventListener("click", async () => {
-          let x = await getData("/hr/approve", {
-            user_id: expense.user_id,
-            id: expense.id,
-          });
-          getList();
+        data.data.forEach((expense) =>
+        {
+            if (expense.expenseFile)
+            {
+                // document.getElementById("dl-label").style.display = "block";
+                document.getElementById("dl_link").style.display = "block";
+                // document.getElementById("marksheet").value = "";
+                document
+                    .getElementById(`exp_${expense.id}`)
+                    .addEventListener("click", (e) =>
+                    {
+                        e.preventDefault();
+                        console.log(expense.expenseFile);
+                        window.open(expense.expenseFile);
+                        // window.location.href = 
+                        return false;
+                    });
+            } else
+            {
+                // document.getElementById("dl-label").style.display = "none";
+                // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+            }
         });
-    })
-        }    }
+    }
+}
 
 async function generateHtmlListExpense (data)
 {
