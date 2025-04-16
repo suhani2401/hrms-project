@@ -98,7 +98,7 @@ const validationForTeam=(req,res,next)=>{
     }
 
     else{
-        next();
+        next()
     }
 
 }

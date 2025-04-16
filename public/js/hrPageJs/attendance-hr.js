@@ -36,75 +36,135 @@ document.addEventListener("DOMContentLoaded", async () => {
 // });
 
 async function getList() {
-  let data = await generalFetch("/getAttendance");
+  let data = await generalFetchNew("/getAttendance");
   console.log(data);
   generateListHtml(data);
 }
 
 function generateListHtml(data) {
   let html = ``;
-  if (data.length == 0) {
-    html += `<h1>No data found</h1>`;
-  } else {
-    html += ` <span class="header left-top">Employee id</span>
+    if (data.message == "") {
+      html += `<h1>No data found</h1>`;
+      document.getElementById("emp-list-attendance").innerHTML = html;
+    } else if (data.message == "data fetched") {
+      html += ` <span class="header left-top">Employee id</span>
         <span class="header">Employee Name</span>
         <span class="header">Date</span>
         <span class="header right-top">Time</span>`;
 
-    data.checkInResult.forEach((checkedIn) => {
-      html += `
-        <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
-        <span class="employee emp-name checkin">${checkedIn.fname}</span>
-        <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-        0,
-        10
-      )}</span>
-        <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-        11,
-        19
-      )} </span>
-        `;
-    });
-    // console.log(data.forgetCheckin);
+      data.data.checkInResult.forEach((checkedIn) => {
+        const checkin_t = new Date(checkedIn.checkin_time).toLocaleTimeString("en-IN", { timeZone: 'Asia/kolkata', hour12: false})
+        html += `
+          <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
+          <span class="employee emp-name checkin">${checkedIn.fname}</span>
+          <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
+            0,
+            10
+          )}</span>
+          <span class="employee emp-time checkin">${checkin_t} </span>
+          `;
+      });
+      //   console.log(data.forgetCheckin);
 
-    data.forgetCheckin.forEach((checkedout) => {
-      if (checkedout == undefined) {
-      } else {
+      data.data.forgetCheckin.forEach((checkedout) => {
+        if (checkedout == undefined) {
+        } else {
+          const checkout_t = checkedout.checkout_time != null ? new Date(checkedout.checkout_time).toLocaleTimeString("en-IN", { timeZone: 'Asia/kolkata', hour12: false}) : '-'
         html += `
             <span class="employee emp-id forgot">${checkedout.emp_id}</span>
             <span class="employee emp-name forgot">${checkedout.fname}</span>
             <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
-          0,
-          10
-        )}</span>
-            <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
-          11,
-          19
-        )} </span>
+              0,
+              10
+            )}</span>
+            <span class="employee emp-time forgot">- </span>
             `;
-      }
-    });
+        }
+      });
 
-    data.leave_arr.forEach((absent) => {
-      if (absent == undefined) {
-      } else {
+      data.data.leave_arr.forEach((absent) => {
+        if (absent == undefined) {
+        } else {
+          const checkout_t = new Date(absent.checkout_time).toLocaleTimeString("en-IN", { timeZone: 'Asia/kolkata', hour12: false})
+      
+          html += `
+              <span class="employee emp-id leave">${absent.emp_id}</span>
+              <span class="employee emp-name leave">${absent.fname}</span>
+              <span class="employee emp-date leave">${absent.checkout_time.substring(
+                0,
+                10
+              )}</span>
+              <span class="employee emp-time leave"> - </span>
+              `;
+        }
+      });
+    } else if (data.message == "Attendance Filter By Check in done") {
+      html += ` <span class="header left-top">Employee id</span>
+      <span class="header">Employee Name</span>
+      <span class="header">Date</span>
+      <span class="header right-top">Time</span>`;
+      data.data.forEach((checkedIn) => {
+        console.log(checkedIn);
+        const checkin_t = new Date(checkedIn.checkin_time).toLocaleTimeString("en-IN", { timeZone: 'Asia/kolkata', hour12: false})
         html += `
-            <span class="employee emp-id leave">${absent.emp_id}</span>
-            <span class="employee emp-name leave">${absent.fname}</span>
-            <span class="employee emp-date leave">${absent.checkout_time.substring(
-          0,
-          10
-        )}</span>
-            <span class="employee emp-time leave">${absent.checkout_time.substring(
-          11,
-          19
-        )} </span>
-            `;
-      }
-    });
-
+          <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
+          <span class="employee emp-name checkin">${checkedIn.fname} ${checkedIn.lname}</span>
+          <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
+            0,
+            10
+          )}</span>
+          <span class="employee emp-time checkin">${checkin_t} </span>
+          `;
+      });
+    } else if (
+      data.message == "Attendance Filter By Check out done"
+    ) {
+      html += ` <span class="header left-top">Employee id</span>
+        <span class="header">Employee Name</span>
+        <span class="header">Date</span>
+        <span class="header right-top">Time</span>`;
+      data.data.forEach((checkedout) => {
+        html += `
+              <span class="employee emp-id leave">${checkedout.emp_id}</span>
+              <span class="employee emp-name leave">${checkedout.fname} ${checkedout.lname}</span>
+              <span class="employee emp-date leave">${checkedout.checkout_time.substring(
+                0,
+                10
+              )}</span>
+              <span class="employee emp-time leave">${checkedout.checkout_time.substring(
+                11,
+                19
+              )} </span>
+              `;
+      });
+    } else if (
+      data.message == "Attendance Filter By Forget Check in done"
+    ) {
+      html += ` <span class="header left-top">Employee id</span>
+        <span class="header">Employee Name</span>
+        <span class="header">Date</span>
+        <span class="header right-top">Time</span>`;
+      data.data.forEach((absent) => {
+        if (absent == undefined) {
+        } else {
+          console.log("filter", absent);
+          html += `
+              <span class="employee emp-id forgot">${absent.emp_id}</span>
+              <span class="employee emp-name forgot">${absent.fname} ${absent.lname}</span>
+              <span class="employee emp-date forgot">${absent.checkout_time.substring(
+                0,
+                10
+              )}</span>
+              <span class="employee emp-time forgot">${absent.checkout_time.substring(
+                11,
+                19
+              )} </span>
+              `;
+        }
+      });
+    } else {
+    }
     document.getElementById("emp-list-attendance").innerHTML = html;
-  }
 }
 
 async function getCommentList(date) {
@@ -205,9 +265,15 @@ function generateCommentListHtml(data) {
               Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" value="${checkindata.checkout_time.slice(
                 0,
                 23
-              )}" >`;
+              )}" min="${checkindata.checkin_time.slice(
+                  0,
+                  23
+                )}">`;
             } else {
-              Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" >`;
+              Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" min="${checkindata.checkin_time.slice(
+                  0,
+                  23
+                )}">`;
             }
           });
 
@@ -225,18 +291,23 @@ function generateCommentListHtml(data) {
             }
             if (breakdata.breakin_time != undefined) {
               Html += `  <label for="breakout_time">Breakout Time</label>
-                                                <input name="breakin_id" value="${breakdata.id
-                }" hidden>
+                          
 
                 <input type="datetime-local" name="breakout_time[]" id="breakout_time"  value="${breakdata.breakout_time.slice(
                   0,
                   23
-                )}" >`;
+                )}" min="${breakdata.breakin_time.slice(
+                0,
+                23
+              )}" >`;
             } else {
               Html += `
 
                 <label for="breakout_time">Breakout Time</label>
-                <input type="datetime-local" name="breakout_time[]" id="breakout_time" >
+                <input type="datetime-local" name="breakout_time[]" id="breakout_time" min="${breakdata.breakin_time.slice(
+                0,
+                23
+              )}" >
                 `;
             }
           });
@@ -277,8 +348,12 @@ function generateCommentListHtml(data) {
               date.value = new Date().toJSON().slice(0, 10);
               date = date.value;
               getCommentList(date);
-              // document,getElementById("editForm").reset(); 
-              showMsg("Comment Solved")
+              if (data.statusCode == 200) {
+                // document.getElementById("permission").reset();\
+                showMsg("",data.message);
+            } else {
+                showMsg("",data.message)
+            }
               document.getElementById("editForm").style.display = "none";
               document
                 .getElementById("dashboard-main")
@@ -305,137 +380,7 @@ document
       formData
     );
     console.log(activityStatus);
-
-    let html = ``;
-    if (activityStatus.message == "") {
-      html += `<h1>No data found</h1>`;
-      document.getElementById("emp-list-attendance").innerHTML = html;
-    } else if (activityStatus.message == "data fetched") {
-      html += ` <span class="header left-top">Employee id</span>
-        <span class="header">Employee Name</span>
-        <span class="header">Date</span>
-        <span class="header right-top">Time</span>`;
-
-      activityStatus.data.checkInResult.forEach((checkedIn) => {
-        html += `
-        <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
-        <span class="employee emp-name checkin">${checkedIn.fname}</span>
-        <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-          0,
-          10
-        )}</span>
-        <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-          11,
-          19
-        )} </span>
-        `;
-      });
-      //   console.log(data.forgetCheckin);
-
-      activityStatus.data.forgetCheckin.forEach((checkedout) => {
-        if (checkedout == undefined) {
-        } else {
-          html += `
-            <span class="employee emp-id forgot">${checkedout.emp_id}</span>
-            <span class="employee emp-name forgot">${checkedout.fname}</span>
-            <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
-            0,
-            10
-          )}</span>
-            <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
-            11,
-            19
-          )} </span>
-            `;
-        }
-      });
-
-      activityStatus.data.leave_arr.forEach((absent) => {
-        if (absent == undefined) {
-        } else {
-          html += `
-            <span class="employee emp-id leave">${absent.emp_id}</span>
-            <span class="employee emp-name leave">${absent.fname}</span>
-            <span class="employee emp-date leave">${absent.checkout_time.substring(
-            0,
-            10
-          )}</span>
-            <span class="employee emp-time leave">${absent.checkout_time.substring(
-            11,
-            19
-          )} </span>
-            `;
-        }
-      });
-    } else if (activityStatus.message == "Attendance Filter By Check in done") {
-      html += ` <span class="header left-top">Employee id</span>
-      <span class="header">Employee Name</span>
-      <span class="header">Date</span>
-      <span class="header right-top">Time</span>`;
-      activityStatus.data.forEach((checkedIn) => {
-        console.log(checkedIn);
-        html += `
-          <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
-          <span class="employee emp-name checkin">${checkedIn.fname}</span>
-          <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-          0,
-          10
-        )}</span>
-          <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-          11,
-          19
-        )} </span>
-          `;
-      });
-    } else if (
-      activityStatus.message == "Attendance Filter By Check out done"
-    ) {
-      html += ` <span class="header left-top">Employee id</span>
-        <span class="header">Employee Name</span>
-        <span class="header">Date</span>
-        <span class="header right-top">Time</span>`;
-      activityStatus.data.forEach((checkedout) => {
-        html += `
-              <span class="employee emp-id leave">${checkedout.emp_id}</span>
-              <span class="employee emp-name leave">${checkedout.fname}</span>
-              <span class="employee emp-date leave">${checkedout.checkout_time.substring(
-          0,
-          10
-        )}</span>
-              <span class="employee emp-time leave">${checkedout.checkout_time.substring(
-          11,
-          19
-        )} </span>
-              `;
-      });
-    } else if (
-      activityStatus.message == "Attendance Filter By Forget Check in done"
-    ) {
-      html += ` <span class="header left-top">Employee id</span>
-        <span class="header">Employee Name</span>
-        <span class="header">Date</span>
-        <span class="header right-top">Time</span>`;
-      activityStatus.data.forEach((absent) => {
-        if (absent == undefined) {
-        } else {
-          console.log("filter", absent);
-          html += `
-              <span class="employee emp-id forgot">${absent.emp_id}</span>
-              <span class="employee emp-name forgot">${absent.fname}</span>
-              <span class="employee emp-date forgot">${absent.checkout_time.substring(
-            0,
-            10
-          )}</span>
-              <span class="employee emp-time forgot">${absent.checkout_time.substring(
-            11,
-            19
-          )} </span>
-              `;
-        }
-      });
-    } else {
-    }
-    document.getElementById("emp-list-attendance").innerHTML = html;
+    generateListHtml(activityStatus)
   });
 
 /*---------------------------------Attendance Search By Employee Name------------------------ */
@@ -452,71 +397,7 @@ document.getElementById("searchByName").addEventListener("input", async (e) => {
     formData
   );
   console.log(hrAttendanceSearchByName);
-
-  let html = ``;
-  if (hrAttendanceSearchByName.message == "") {
-    html = `<h1>No data found</h1>`;
-    document.getElementById("emp-list-attendance").innerHTML = html;
-  } else if (hrAttendanceSearchByName.message == "data fetched") {
-    html += ` <span class="header left-top">Employee id</span>
-      <span class="header">Employee Name</span>
-      <span class="header">Date</span>
-      <span class="header right-top">Time</span>`;
-
-    hrAttendanceSearchByName.data.checkInResult.forEach((checkedIn) => {
-      html += `
-      <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
-      <span class="employee emp-name checkin">${checkedIn.fname}</span>
-      <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-        0,
-        10
-      )}</span>
-      <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-        11,
-        19
-      )} </span>
-      `;
-    });
-    //   console.log(data.forgetCheckin);
-
-    hrAttendanceSearchByName.data.forgetCheckin.forEach((checkedout) => {
-      if (checkedout == undefined) {
-      } else {
-        html += `
-          <span class="employee emp-id forgot">${checkedout.emp_id}</span>
-          <span class="employee emp-name forgot">${checkedout.fname}</span>
-          <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
-          0,
-          10
-        )}</span>
-          <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
-          11,
-          19
-        )} </span>
-          `;
-      }
-    });
-
-    hrAttendanceSearchByName.data.leave_arr.forEach((absent) => {
-      if (absent == undefined) {
-      } else {
-        html += `
-          <span class="employee emp-id leave">${absent.emp_id}</span>
-          <span class="employee emp-name leave">${absent.fname}</span>
-          <span class="employee emp-date leave">${absent.checkout_time.substring(
-          0,
-          10
-        )}</span>
-          <span class="employee emp-time leave">${absent.checkout_time.substring(
-          11,
-          19
-        )} </span>
-          `;
-      }
-    });
-  } else {
-  }
-  document.getElementById("emp-list-attendance").innerHTML = html;
+  generateListHtml(hrAttendanceSearchByName)
 });
 
 /*---------------------------------Attendance Filter By Date----------------------------------- */
@@ -533,71 +414,7 @@ document
       formData
     );
     console.log(hrAttendanceFilterByDate);
-
-    let html = ``;
-    if (hrAttendanceFilterByDate.message !== "data fetched") {
-      html = `<h1>No data found</h1>`;
-      document.getElementById("emp-list-attendance").innerHTML = html;
-    } else if (hrAttendanceFilterByDate.message == "data fetched") {
-      html += ` <span class="header left-top">Employee id</span>
-      <span class="header">Employee Name</span>
-      <span class="header">Date</span>
-      <span class="header right-top">Time</span>`;
-
-      hrAttendanceFilterByDate.data.checkInResult.forEach((checkedIn) => {
-        html += `
-      <span class="employee emp-id checkin">${checkedIn.emp_id}</span>
-      <span class="employee emp-name checkin">${checkedIn.fname}</span>
-      <span class="employee emp-date checkin">${checkedIn.checkin_time.substring(
-          0,
-          10
-        )}</span>
-      <span class="employee emp-time checkin">${checkedIn.checkin_time.substring(
-          11,
-          19
-        )} </span>
-      `;
-      });
-      //   console.log(data.forgetCheckin);
-
-      hrAttendanceFilterByDate.data.forgetCheckin.forEach((checkedout) => {
-        if (checkedout == undefined) {
-        } else {
-          html += `
-          <span class="employee emp-id forgot">${checkedout.emp_id}</span>
-          <span class="employee emp-name forgot">${checkedout.fname}</span>
-          <span class="employee emp-date forgot">${checkedout.checkout_time.substring(
-            0,
-            10
-          )}</span>
-          <span class="employee emp-time forgot">${checkedout.checkout_time.substring(
-            11,
-            19
-          )} </span>
-          `;
-        }
-      });
-
-      hrAttendanceFilterByDate.data.leave_arr.forEach((absent) => {
-        if (absent == undefined) {
-        } else {
-          html += `
-          <span class="employee emp-id leave">${absent.emp_id}</span>
-          <span class="employee emp-name leave">${absent.fname}</span>
-          <span class="employee emp-date leave">${absent.checkout_time.substring(
-            0,
-            10
-          )}</span>
-          <span class="employee emp-time leave">${absent.checkout_time.substring(
-            11,
-            19
-          )} </span>
-          `;
-        }
-      });
-    } else {
-    }
-    document.getElementById("emp-list-attendance").innerHTML = html;
+    generateListHtml(hrAttendanceFilterByDate)
   });
 
 // const tbl_resolve_comments = document.getElementById('emp-list-attendance-edit');

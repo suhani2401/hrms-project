@@ -7,9 +7,7 @@ exports.attendanceSummary = async(req, res) => {
 
     try{
 
-        //const userId = parseInt(req.cookies.user_id);
         const userId = req.userId;
-        console.log("user id",userId);
         const { dateDuration } = req.body.data;
 
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
@@ -23,15 +21,6 @@ exports.attendanceSummary = async(req, res) => {
          const startDate = datearray[0];
          const endDate = datearray[2];
 
-        
-        // const startDate = dateDuration.slice(6,10) +'-'+ dateDuration.slice(3,5) +'-'+ dateDuration.slice(0,2);
-        // const endDate = parseInt(dateDuration.slice(19,23))+1 +'-'+ dateDuration.slice(16,18) +'-'+ dateDuration.slice(13,15)
-        // const month = 3;
-
-        console.log("dateduration", dateDuration);
-
-        console.log("startdate", startDate);
-        console.log("enddate", endDate);
 
         //check-in time and check-out time difference in time
         const checkInOutDiffQuery = `SELECT DAY(checkin_time) AS dayList,checkin_time AS checkInTime,user_id,IFNULL(checkout_time,"-") AS checkOutTime,
@@ -85,6 +74,8 @@ exports.attendanceSummary = async(req, res) => {
         //if break in data not available then add break 0 minutes
         let j =0;
         let breakOutData = []
+        console.log("1",checkInOutDiffResult);
+        console.log("2",breakInOutDiffResult);
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
             let data;
 
@@ -100,6 +91,9 @@ exports.attendanceSummary = async(req, res) => {
                 j++;
             }
             else{
+                if(breakInOutDiffResult[j]?.finalSum == null){
+                    j++;
+                }
                 data = {
                     dayList : checkInOutDiffResult[i].dayList,
                     finalSum : parseFloat(0.000)
@@ -108,6 +102,7 @@ exports.attendanceSummary = async(req, res) => {
             }
 
         }
+
 
         let checkInOutDiff = [];
         let lateCount = 0;
@@ -181,15 +176,7 @@ exports.attendanceSummary = async(req, res) => {
             const date = `${formattedDay}-${formattedMonth}-${date_.getFullYear()}`;
 
             //check in time 
-            const entryTime_ = date_.toLocaleTimeString();
-
-            let entryHour = entryTime_.split(':')[0];
-            if(entryHour < 10){
-                entryHour = '0' + entryHour;
-            }
-            let entryMinutes = entryTime_.split(':')[1];
-            let entryMeridiem = entryTime_.slice(entryTime_.length-2);
-            const entryTime = `${entryHour}:${entryMinutes} ${entryMeridiem}`;
+            const entryTime = date_.toLocaleTimeString("en-US",{hour : '2-digit',minute : '2-digit'});
 
             //check out time 
             let existTime;
@@ -197,15 +184,7 @@ exports.attendanceSummary = async(req, res) => {
                 existTime = '-';
             }
             else{
-                const existTime_ = new Date(checkInOutDiff[i].checkOutTimestamp).toLocaleTimeString();
-                let existHour = existTime_.split(':')[0];
-                if(existHour < 10){
-                    existHour = '0' + existHour;
-                }
-                let existMinutes = existTime_.split(':')[1];
-   
-                let existMeridiem = existTime_.slice(existTime_.length-2);
-                existTime = `${existHour}:${existMinutes} ${existMeridiem}`;
+                existTime = new Date(checkInOutDiff[i].checkOutTimestamp).toLocaleTimeString("en-US",{hour : '2-digit',minute : '2-digit'});
             }
 
 

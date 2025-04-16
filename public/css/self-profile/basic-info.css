@@ -39,7 +39,7 @@
     cursor: pointer;
 }
 
-.basic-info .div-left span.btn-resign{
+.basic-info .div-left .btn-resign{
     margin: 10px 0;
     padding: 10px;
     border-radius: 10px;
@@ -47,6 +47,7 @@
     text-align: center;
     background-color: var(--d-red);
     cursor: pointer;
+    border: none;
 }
 
 .basic-info .div-right{
@@ -100,4 +101,15 @@
 
 .basic-info .div-right .div-inner-block span.status-active i{
     padding: 0 10px;
+}
+#resignbtn{
+    /* margin: 10px 0;
+    padding: 10px; */
+    /* border: none;
+    border-radius: 10px;
+    color: white;
+    text-align: center; */
+    /* background-color: var(--d-red); */
+    /* background-color: transparent;
+    cursor: pointer; */
 }

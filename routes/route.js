@@ -1,6 +1,6 @@
 const express = require("express");
 const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic } = require("../controllers/controller");
-const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday} = require("../config/multer");
+const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday, uploadnew} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment } = require("../controllers/hr-controller/hrPage");
@@ -11,15 +11,15 @@ const empLeaveValidation = require("../middleware/emp_leaves_validation");
 
 const empExpVal = require("../middleware/emp_expense_validation");
 
-
+ 
 
 
 // const { homePage } = require("../controllers/controller");
-const { checkInTime } = require("../controllers/checkInTime");
+const { checkInTime } = require("../controllers/checkInAndOut");
 // const multer = require('multer');
-const { checkOutTime } = require("../controllers/checkOutTime");
-const { breakInTime } = require("../controllers/breakInTime");
-const { breakOutTime } = require("../controllers/breakOutTime");
+const { checkOutTime } = require("../controllers/checkInAndOut");
+const { breakInTime } = require("../controllers/breakInAndOut");
+const { breakOutTime } = require("../controllers/breakInAndOut");
 const { comment, getComments, addComment } = require("../controllers/comment");
 const { attendance } = require("../controllers/attendance");
 const { attendanceSummary } = require("../controllers/attendanceSummary");
@@ -29,6 +29,8 @@ const db = require("../config/db");
 const { validatePassword, validationForTeam, holidayValidation, validatePermission, validateOnboard, interViewScheduleVal } = require("../middleware/hrvalidation");
 const { leaveData, birthdays, listing_leave_hr } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
+const { handleDriverDocumentCloudinary, editCloudinary } = require("../middleware/cloudinaryMidd");
+const { fileValidator, editProfileValidator } = require("../middleware/fileValidation");
 
 
 // const upload = multer({
@@ -53,7 +55,7 @@ routes.use(cookieParser());
 
 routes.get('/',homePage);
 
-routes.post('/sendData',uploadCv.single("cvFile"),validateUserData,newRegistration)
+routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,handleDriverDocumentCloudinary,validateUserData,newRegistration)
 
 routes.post("/resetPassword",upload.none(),resetPassword)
 
@@ -61,11 +63,14 @@ routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
+
 routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submitLeave)
+routes.post("/cancel-expense",validateToken,cancelExpense);
+routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",validateToken,uploadExpense.single("bill"),empExpVal,submitExpense)
+routes.post("/submitExpense",validateToken,uploadnew.single("bill"),fileValidator,handleDriverDocumentCloudinary,empExpVal,submitExpense)
 
 
 
@@ -78,16 +83,16 @@ routes.get("/file",(req,res)=>{
 routes.get("/getFile",getFile)
 
 
-// for example
+// for examplez
 
 // routes.post("/update",uploadCv.none(),updateHrData)
 // routes.post('/sendData',upload.single("cvFile"),submitdata);
 
-routes.get("/fetchProfileData", upload.none(), fetchProfileData);
+routes.get("/fetchProfileData", upload.none(), validateToken,fetchProfileData);
 
 routes.post(
   "/edit-profile",
-  uploadDocs.fields([
+  uploadnew.fields([
     { name: "profile_pic", maxCount: 1 },
     { name: "driving_license_file", maxCount: 1 },
     { name: "pan_file", maxCount: 1 },
@@ -95,7 +100,7 @@ routes.post(
     { name: "voter_id_file", maxCount: 1 },
     { name: "school_leaving_file", maxCount: 1 },
     { name: "marksheet_file", maxCount: 1 },
-  ]),editProfile
+  ]),editProfileValidator,handleDriverDocumentCloudinary,editProfile
 );
 
 
@@ -217,7 +222,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 /*------------------------------------User DashBoard----------------------------------------------*/
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
-routes.get('/currentAttendanceData',upload.none(),currentAttendance)
+routes.get('/currentAttendanceData', validateToken,upload.none(),currentAttendance)
 routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
@@ -231,22 +236,22 @@ routes.post('/deleteHoliday',deleteHolidays)
 
 
 /*------------------------------------User Leaves Filter--------------------------------------------*/
-routes.post('/leave/filter-leave-type',upload.none(),filterLeavesType)
-routes.post('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
-routes.post('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
-routes.get('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
-routes.get('/leave/filter-date-sorting',upload.none(),byDateSorting)
+routes.post('/leave/filter-leave-type',upload.none(),validateToken,filterLeavesType)
+routes.post('/leave/filter-leave-duration',upload.none(),validateToken,filterLeavesDuration)
+routes.post('/leave/filter-leave-status',upload.none(),validateToken,filterLeaveStatus)
+routes.post('/leave/filter-leaveType-sorting',upload.none(),validateToken,leaveTypeSorting)
+routes.post('/leave/filter-date-sorting',upload.none(),validateToken,byDateSorting)
 
 
 
 /*------------------------------------User Expenses Filter--------------------------------------------*/
-routes.post('/expense/filter-expense',upload.none(),filterExpensesByType)
-routes.post('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
-routes.post('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
-routes.get('/expense/filter-expenseType-sorting',upload.none(),expenseTypeSorting)
-routes.get('/expense/filter-expenseCategory-sorting',upload.none(),expenseCategorySorting)
-routes.get('/expense/filter-expenseAmount-sorting',upload.none(),expenseAmountSorting)
-routes.get('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSorting)
+routes.post('/expense/filter-expense',upload.none(),validateToken,filterExpensesByType)
+routes.post('/expense/filter-expense-status',upload.none(),validateToken,filterExpenseByStatus)
+routes.post('/expense/filter-expense-billDate',upload.none(),validateToken,filterExpenseByBillDate)
+routes.post('/expense/filter-expenseType-sorting',upload.none(),validateToken,expenseTypeSorting)
+routes.post('/expense/filter-expenseCategory-sorting',upload.none(),validateToken,expenseCategorySorting)
+routes.post('/expense/filter-expenseAmount-sorting',upload.none(),validateToken,expenseAmountSorting)
+routes.post('/expense/filter-expenseBill-sorting',upload.none(),validateToken,expenseBillSorting)
 
 
 routes.get('/check-in',upload.none(),validateToken,checkInTime)
@@ -268,14 +273,30 @@ module.exports = routes;
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
-const {show_expenses, approve, expenseReject, search_by_category, search_by_expname} = require("../controllers/hr-controller/expense");
+const {show_expenses, approve, expenseReject, search_by_category, search_by_expname, expenseHistory, history_search_by_category, history_search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
 const {teams, newTeam, endTeam, fetch_team_member, search_by_teamName, getTeamData, EditTeam} = require("../controllers/hr-controller/team")
 const {forget_password, forget_reset_password} = require("../controllers/hr-controller/forget_password");
-const { resignListing, resignApprove, resignReject, resignInsert, basicInforesignation, resignSearchFilter, resignDateFilter } = require("../controllers/hr-controller/resign");
+const { resignListing, resignApprove, resignReject, resignInsert, basicInforesignation, resignSearchFilter, resignDateFilter, resignationApplied } = require("../controllers/hr-controller/resign");
 const { hrDashboardFilterEmployee, hrDashboardFilterCandidate } = require("../controllers/hr-controller/hrDashboardFilter");
 const { hrAttendanceFilterByActivityStatus, hrAttendanceSearchByName, hrAttendanceFilterByDate } = require("../controllers/hr-controller/hrAttendanceFilter");
+const resignationValidation = require("../middleware/resignation_validation");
+const multer = require("multer");
+const { sendResponse } = require("../helper/sendResponse");
 // const routes = express.Router();
+
+
+routes.use((err,req,res,next)=>{
+  if(err instanceof multer.MulterError){
+    console.log("error from files",err.message);
+    return sendResponse(res,400,err.message);
+  }
+  else if(err){
+    console.log(err);                                                                                                                                                                                                                                
+    return sendResponse(res,500,err.message);
+  }
+  next();
+});
 
 // scheduling mail
 
@@ -289,11 +310,14 @@ routes.post('/hr/approve', uploadNothing,approve);
 routes.post('/hr/reject', uploadNothing,expenseReject);
 routes.post('/hr/search_by_category', uploadNothing,search_by_category);
 routes.post('/search_by_expname', uploadNothing,search_by_expname);
+routes.get('/hr/expenseHistory', expenseHistory);
+routes.post('/hr/history_search_by_category', uploadNothing, history_search_by_category);
+routes.post('/history_search_by_expname', uploadNothing, history_search_by_expname);
 
 //hotline
 
 
-routes.get('/hotline', hotline2);
+routes.get('/hotline', validateToken,hotline2);
 routes.post('/status', uploadNothing,status);
 routes.post('/search_by_dept', uploadNothing,search_by_dept);
 // routes.get('/show_profile', show_profile);
@@ -312,9 +336,9 @@ routes.post('/hr/editTeam',uploadNothing,EditTeam)
 
 routes.post('/forget_password', uploadNothing,forget_password);
 routes.post('/forget_reset_password',uploadNothing,forget_reset_password);
-
+routes.get('/resignationApplied',resignationApplied)
 routes.get('/getInfoResignation',basicInforesignation)
-routes.post('/resign',uploadNothing,resignInsert)
+routes.post('/resign',uploadNothing,resignationValidation,resignInsert)
 routes.get('/hr/resign-listing',resignListing)
 routes.post('/hr/resign-approve',resignApprove)
 routes.post('/hr/resign-reject',resignReject)

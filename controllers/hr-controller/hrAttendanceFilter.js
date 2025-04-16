@@ -38,7 +38,7 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
     if (activityStatus == "all") {
       // ------------ for checkin  -------------
 
-      let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
+      let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname,employee_bd.lname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
     FROM employee_bd
     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
     WHERE DATE(employee_checkin.checkin_time) = Date(now());`;
@@ -56,7 +56,7 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
       var leave_arr = [];
 
       for (i = 0; i < Rsql21.length; i++) {
-        let sql22 = `select employee_bd.emp_id,employee_bd.fname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
+        let sql22 = `select employee_bd.emp_id,employee_bd.fname,employee_bd.lname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
                 from employee_checkin
                 inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
                 WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
@@ -86,7 +86,7 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
 
         if (rsql31.length == 0 && rsql32.length == 0) {
           // console.log("inside...");
-          let sql33 = `SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkout_time
+          let sql33 = `SELECT employee_bd.emp_id, employee_bd.fname,employee_bd.lname, employee_checkin.checkout_time
                       FROM employee_bd
                     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
                     WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;
@@ -109,7 +109,7 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
 
     // -----------------------ACTIVITY STATUS : CHECKIN-----------------------------------------
     else if (activityStatus == "checkin") {
-      sql = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
+      sql = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname,employee_bd.lname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
     FROM employee_bd
     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
     WHERE DATE(employee_checkin.checkin_time) = Date(now());`;
@@ -134,7 +134,7 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
       var leave_arr = [];
 
       for (i = 0; i < Rsql21.length; i++) {
-        sql = `select employee_bd.emp_id,employee_bd.fname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
+        sql = `select employee_bd.emp_id,employee_bd.fname,employee_bd.lname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
                           from employee_checkin
                           inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
                           WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
@@ -170,7 +170,7 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
           //  console.log('hi');
 
           // console.log("inside...");
-          sql = `SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkout_time
+          sql = `SELECT employee_bd.emp_id, employee_bd.fname, employee_bd.lname,employee_checkin.checkout_time
                   FROM employee_bd
                   INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
                   WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;
@@ -204,10 +204,10 @@ exports.hrAttendanceSearchByName = async (req, res) => {
   try {
     // ------------ for checkin  -------------
 
-    let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
+    let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname, employee_bd.lname,DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
 FROM employee_bd
 INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
-WHERE DATE(employee_checkin.checkin_time) = Date(now()) and (employee_bd.fname like "%${empName}%" or employee_bd.lname like "%${empName}%");`;
+WHERE DATE(employee_checkin.checkin_time) = Date(now()) and (employee_bd.fname like "${empName}%" or employee_bd.lname like "${empName}%");`;
 
     let [checkInResult, index1] = await db.query(sql1);
     // console.log("checkin:  ", checkInResult);
@@ -223,7 +223,7 @@ WHERE DATE(employee_checkin.checkin_time) = Date(now()) and (employee_bd.fname l
 
     for (i = 0; i < Rsql21.length; i++) {
 
-      let sql22 = `select employee_bd.emp_id,employee_bd.fname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
+      let sql22 = `select employee_bd.emp_id,employee_bd.fname,employee_bd.lname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
             from employee_checkin
             inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
             WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' ) and (employee_bd.fname like "%${empName}%" or employee_bd.lname like "%${empName}%");`;
@@ -253,7 +253,7 @@ WHERE DATE(employee_checkin.checkin_time) = Date(now()) and (employee_bd.fname l
       let [rsql32, index32] = await db.query(sql32);
       if (rsql31.length == 0 && rsql32.length == 0) {
         // console.log("inside...");
-        let sql33 = `SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkout_time
+        let sql33 = `SELECT employee_bd.emp_id, employee_bd.fname, employee_bd.lname,employee_checkin.checkout_time
                   FROM employee_bd
                 INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
                 WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}') and (employee_bd.fname like "%${empName}%" or employee_bd.lname like "%${empName}%")`;
@@ -287,7 +287,7 @@ exports.hrAttendanceFilterByDate = async (req, res) => {
   try {
     // ----------------------------ACTIVITY STATUS : ALL-----------------------------------------
    // ------------   for checkin      --------------
-      let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS checkin_date,employee_checkin.checkin_time 
+      let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname,employee_bd.lname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS checkin_date,employee_checkin.checkin_time 
     FROM employee_bd
     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
     WHERE DATE(employee_checkin.checkin_time) = '${date}';`;
@@ -305,7 +305,7 @@ exports.hrAttendanceFilterByDate = async (req, res) => {
       var leave_arr = [];
 
       for (i = 0; i < Rsql21.length; i++) {
-        let sql22 = `select employee_bd.emp_id,employee_bd.fname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
+        let sql22 = `select employee_bd.emp_id,employee_bd.fname,employee_bd.lname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
                 from employee_checkin
                 inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
                 WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}');`;
@@ -334,7 +334,7 @@ exports.hrAttendanceFilterByDate = async (req, res) => {
 
         if (rsql31.length == 0 && rsql32.length == 0) {
           // console.log("inside...");
-          let sql33 = `SELECT employee_bd.emp_id, employee_bd.fname, employee_checkin.checkout_time
+          let sql33 = `SELECT employee_bd.emp_id, employee_bd.fname, employee_bd.lname,employee_checkin.checkout_time
                       FROM employee_bd
                     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
                     WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;

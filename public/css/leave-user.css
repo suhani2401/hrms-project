@@ -22,7 +22,7 @@
 
 .search-input > select,
 input {
-  width: 15%;
+  /* width: 15%; */
   border-radius: 10px;  
   padding: 10px;
   outline: none;
@@ -69,7 +69,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   overflow: auto;
   height: fit-content;
   display: grid;
-  grid-template-columns: repeat(3, auto);
+  grid-template-columns: repeat(4, auto);
   border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
   border-radius: 20px;
@@ -78,11 +78,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .leave-list-attendance .header {
   color: white;
   font-weight: 600;
-  padding: 20px;
+  padding: 10px;
   display: flex;
   justify-content: center;
   gap: 30px;
   background-color: var(--blue);
+  cursor: pointer;
 }
 
 .header.left-top {
@@ -352,5 +353,30 @@ h1{
   color: var(--red);
   text-align: center;
   width: 100%;
-  grid-column: 1/ span 3;
+  grid-column: 1/ span 4;
+}
+
+.pending-div{
+  display: flex;
+  gap: 10px;
+}
+.reject {
+  background-color: var(--red);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  font-size: 1.3em;
+  border: 1px solid var(--red);
+  color: white;
+  cursor: pointer;
+}
+.reject:hover{
+  background-color: var(--d-red);
+
+}
+.canceled{
+  background-color: var(--red);
+  border-radius: 20px;
+  color: white;
 }

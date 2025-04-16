@@ -12,10 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
             // console.log(data.data[0].emp_id.indexOf('Hr'));
             
             if(data.data.success == true){
+                showMsg("login Sucessfull",data.message)
                 window.location.href = "/emp/dashboard";
+
             }
             else{
-                showMsg(title=null,data.message)
+                showMsg(null,data.message)
             }
 
             if(data.data[0].emp_id.indexOf('Hr') != -1 || data.data[0].emp_id.indexOf('Hr') != -1){

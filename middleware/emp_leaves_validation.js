@@ -1,4 +1,5 @@
 const joi = require("joi");
+const { sendResponse } = require("../helper/sendResponse");
 
 const emp_leave_validation = joi.object({
   leave_type: joi.string().required(),
@@ -14,7 +15,7 @@ async function empLeaveValidation(req, res, next) {
   try {
     console.log("i am inside empLeaveValidation");
     const { leave_type, date, leave_reason, half } = req.body;
-    const response = emp_leave_validation.validateAsync({
+    const response =await emp_leave_validation.validateAsync({
       leave_type,
       date,
       leave_reason,
