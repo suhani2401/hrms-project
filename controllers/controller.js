@@ -655,13 +655,15 @@ async function editProfile(req, res) {
       if(!file){
 
       }else{
-        let fieldname = file.fieldname;
-        let sql = `update employee_documents set ${fieldname} = '${file.cloudinary.secure_url}' where user_id=${user_id}`
-      // console.log(sql);
-      // console.log(object);
-      const [docsupdate] = await db.query(sql);
-      console.log(docsupdate);
-      }
+          let fieldname = file.fieldname;
+          let sql = `update employee_documents set ${fieldname} = '${file.cloudinary.secure_url}' where user_id=${user_id}`
+        // console.log(sql);
+        // console.log(object);
+        const [docsupdate] = await db.query(sql);
+        console.log(docsupdate);
+        }
+      
+      
     })
     let documents_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}`;
     const [documents] = await db.query(documents_sql);
