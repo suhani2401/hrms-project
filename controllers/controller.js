@@ -278,7 +278,7 @@ async function validateLogin(req, res) {
     let email_id = req.body.email;
     console.log("id for login: ", email_id);
 
-    let sql = `select * from employee_bd where email="${email_id}"`;
+    let sql = `select * from employee_bd where email="${email_id}" and is_employee = 1`;
     // console.log();
 
     let [result_, index] = await db.query(sql);
@@ -328,6 +328,11 @@ async function validateLogin(req, res) {
           success: false,
         });
       }
+    }
+    else{
+      return sendResponse(res, 400, "invalid credentials", {
+        success: false,
+      });
     }
   } catch (error) {
     console.log("Error: ", error);
@@ -459,8 +464,10 @@ async function validateToken(req, res, next) {
     next();
   } catch (error) {
     console.log("Error from token validation: ", error.message);
+
     // res.json("Access Denied...")
     sendResponse(res, 400, error.message);
+    // res.redirect('../login');
   }
 }
 
@@ -1285,11 +1292,13 @@ async function getAttendance(req, res) {
     let [rsql32, index32] = await db.query(sql32);
 
     if (rsql31.length == 0 && rsql32.length == 0) {
-      // console.log("inside...");
+      console.log("inside...");
       let sql33 = `SELECT employee_bd.emp_id, employee_bd.fname,employee_bd.lname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS   checkout_date ,employee_checkin.checkout_time
                       FROM employee_bd
                     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
-                    WHERE (DATE(employee_checkin.checkout_time) = '${yesterday}' and employee_bd.user_id = '${bdResult[i].user_id}')`;
+                    WHERE employee_bd.user_id = '${bdResult[i].user_id}' order by checkout_date desc limit 1`;
+
+     
       // yesterday
 
       let [rsql33, index33] = await db.query(sql33);

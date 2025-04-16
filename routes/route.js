@@ -217,7 +217,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 /*------------------------------------User DashBoard----------------------------------------------*/
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
-routes.get('/currentAttendanceData',upload.none(),currentAttendance)
+routes.get('/currentAttendanceData', validateToken,upload.none(),currentAttendance)
 routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
@@ -312,7 +312,7 @@ routes.post('/history_search_by_expname', uploadNothing, history_search_by_expna
 //hotline
 
 
-routes.get('/hotline', hotline2);
+routes.get('/hotline', validateToken,hotline2);
 routes.post('/status', uploadNothing,status);
 routes.post('/search_by_dept', uploadNothing,search_by_dept);
 // routes.get('/show_profile', show_profile);
