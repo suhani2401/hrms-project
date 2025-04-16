@@ -223,7 +223,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
 routes.get('/currentAttendanceData', validateToken,upload.none(),currentAttendance)
-routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
+routes.post('/publicHolidays',uploadnew.single("file"),fileValidator,holidayValidation,DocumentCloudinary,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 // routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)

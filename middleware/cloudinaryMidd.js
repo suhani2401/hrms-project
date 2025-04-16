@@ -53,6 +53,8 @@ const handleDriverDocumentCloudinary = async (req, res, next) => {
   console.log("klkl");
 console.log(req.files);
 const files = [
+  req?.files?.profile_pic !== undefined &&
+  req?.files?.profile_pic[0],
   req?.files?.driving_license_file !== undefined &&
     req?.files?.driving_license_file[0],
   req?.files?.pan_file !== undefined && req?.files?.pan_file[0],
@@ -81,7 +83,7 @@ const files = [
           
           console.log('a inc',count);
           
-          if(count === 5){
+          if(count === 6){
             console.log('next from clo');
             req.files=files
             
@@ -97,7 +99,7 @@ const files = [
           errorResponse(res, 500, "Error uploading document");
         }
       }else{
-        if(count === 5  ){
+        if(count === 6){
           console.log('next from clo');
           req.files=files
 
