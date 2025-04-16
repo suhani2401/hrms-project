@@ -277,7 +277,22 @@ const { resignListing, resignApprove, resignReject, resignInsert, basicInforesig
 const { hrDashboardFilterEmployee, hrDashboardFilterCandidate } = require("../controllers/hr-controller/hrDashboardFilter");
 const { hrAttendanceFilterByActivityStatus, hrAttendanceSearchByName, hrAttendanceFilterByDate } = require("../controllers/hr-controller/hrAttendanceFilter");
 const resignationValidation = require("../middleware/resignation_validation");
+const multer = require("multer");
+const { sendResponse } = require("../helper/sendResponse");
 // const routes = express.Router();
+
+
+routes.use((err,req,res,next)=>{
+  if(err instanceof multer.MulterError){
+    console.log("error from files",err.message);
+    return sendResponse(res,400,err.message);
+  }
+  else if(err){
+    console.log(err);                                                                                                                                                                                                                                
+    return sendResponse(res,500,err.message);
+  }
+  next();
+});
 
 // scheduling mail
 

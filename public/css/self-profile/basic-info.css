@@ -47,6 +47,7 @@
     text-align: center;
     background-color: var(--d-red);
     cursor: pointer;
+    border: none;
 }
 
 .basic-info .div-right{
