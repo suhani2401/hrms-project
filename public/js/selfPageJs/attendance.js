@@ -18,11 +18,29 @@ let currentPage = 1;
 document.addEventListener("DOMContentLoaded", () => {
       document.getElementById('duration').value = 'Duration'
     const currentDate = new Date();
-        const day = currentDate.getDate();
-        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-        const year = currentDate.getFullYear();
-        const date = `${year}-${month-1}-${day} - ${year}-${month}-${day+1}`
-        console.log(`Today's date is...................... ${date}`);
+
+    let day = currentDate.getDate();
+    const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+    const year = currentDate.getFullYear();
+    const din = currentDate.getDay();
+    let day1 = ''
+    if(din == 1){
+        day1 = day
+    }
+    if(din == 2){
+        day1 = day-1
+    }
+    if(din == 3){
+        day1 = day-2
+    }
+    if(din == 4){
+        day1 = day-3
+    }
+    if(din == 5){
+        day1 = day-4
+    }
+    const date = `${year}-${month}-${day1} - ${year}-${month}-${day+1}`
+    console.log(`Today's date is...................... ${date}`);
     loadAttendanceData(currentPage,date);
 
 
@@ -129,6 +147,14 @@ async function loadAttendanceData(page,date) {
         // Clear existing rows except header
         while (table.rows.length > 1) {
             table.deleteRow(1);
+        }
+
+        console.log("info length", info.length);
+
+        if(info.length == 0){
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<h3 style = "color: var(--blue);">&nbsp;&nbsp;&nbsp;No data found</h3>`
+            table.appendChild(tr);
         }
 
         info.forEach(ele => {
@@ -369,7 +395,25 @@ document.getElementById('filter').addEventListener("change", async () => {
         const day = currentDate.getDate();
         const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
         const year = currentDate.getFullYear();
-        const date = `${year}-${month}-1 - ${year}-${month}-30`
+        const din = currentDate.getDay();
+        let day1 = ''
+        if(din == 1){
+            day1 = day
+        }
+        if(din == 2){
+            day1 = day-1
+        }
+        if(din == 3){
+            day1 = day-2
+        }
+        if(din == 4){
+            day1 = day-3
+        }
+        if(din == 5){
+            day1 = day-4
+        }
+        const date = `${year}-${month}-${day1} - ${year}-${month}-${day+1}`
+        // const date = `${year}-${month}-${day-4} - ${year}-${month}-${day+1}`
         console.log(`Today's date is...................... ${date}`);
         loadAttendanceData(currentPage,date);
         removeDatePopUp();
@@ -393,7 +437,15 @@ document.getElementById('filter').addEventListener("change", async () => {
         const day = currentDate.getDate();
         const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
         const year = currentDate.getFullYear();
-        const date = `${year}-${month}-${day-2} - ${year}-${month}-${day-1}`
+
+        let date = `${year}-${month}-${day-1} - ${year}-${month}-${day}`
+        if((day == 1) && (month ==1 || month == 2 || month == 4 || month == 6 || month == 8 || month == 9 || month == 11)){
+             date = `${year}-${month-1}-31 - ${year}-${month}-${day}`
+        }
+
+        if((day == 1) && (month ==3 || month == 5 || month == 7 || month == 10 || month == 12)){
+            date = `${year}-${month-1}-30 - ${year}-${month}-${day}`
+       }
         // console.log(`Today's date is...................... ${date}`);
         loadAttendanceData(currentPage,date);
         removeDatePopUp();
@@ -401,11 +453,14 @@ document.getElementById('filter').addEventListener("change", async () => {
     else if(Duration == 'last7days'){
         txt_custom_date_range.style.display = 'none';
 
-        const currentDate = new Date();
-        const day = currentDate.getDate();
-        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-        const year = currentDate.getFullYear();
-        const date = `${year}-${month}-${day-7} - ${year}-${month}-${day+1}`
+        // const currentDate = new Date();
+        // const day = currentDate.getDate();
+        // const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+        // const year = currentDate.getFullYear();
+        // const date = `${year}-${month}-${day-6} - ${year}-${month}-${day+1}`
+
+        const date = await setdate();
+        console.log(date);
         // console.log(`Today's date is...................... ${date}`);
         loadAttendanceData(currentPage,date);
         removeDatePopUp();
@@ -485,5 +540,31 @@ document.getElementById('filter').addEventListener("change", async () => {
 
     }
 )
+
+async function setdate(){
+    let currentDate = new Date();
+    let day = currentDate.getDate();
+    let month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+    let year = currentDate.getFullYear();
+    let date = `${year}-${month}-${day-6} - ${year}-${month}-${day+1}`
+
+    if((day < 7) && (month ==3 || month == 5 || month == 7 || month == 10 || month == 12)){
+        
+        let day1 = 30 - (6-day)
+        date = `${year}-${month-1}-${day1} - ${year}-${month}-${day+1}`
+    }
+
+    if((day < 7)  && (month ==1 || month == 2 || month == 4 || month == 6 || month == 8 || month == 9 || month == 11)){
+        
+        let day1 = 31 - (6-day)
+        date = `${year}-${month-1}-${day1} - ${year}-${month}-${day+1}`
+    }
+    // console.log(date);
+    return date
+
+
+}
+
+
 
 
