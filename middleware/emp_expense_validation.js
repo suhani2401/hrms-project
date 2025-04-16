@@ -3,7 +3,7 @@ const emp_exp_val=joi.object({
   title:joi.string().required(),
   description:joi.string().required(),
   category:joi.string().required(),
-  amount:joi.string().required().pattern(new RegExp(/^[0-9]*$/)),
+  amount:joi.string().required().pattern(new RegExp(/^[0-9]*$/)).message("Amount must be in digits only"),
   bill_date:joi.string().required(),
   merchent:joi.string().required(),
   payment_method:joi.string().required()
