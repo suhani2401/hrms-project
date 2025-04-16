@@ -127,10 +127,11 @@ document.addEventListener("DOMContentLoaded", async() => {
         </span>`
         if(data.document[0].profile_pic != '-'){
             document.getElementById('profile-img').innerHTML = `<img src="${data.document[0].profile_pic}"/>`;
-        }else{
-            document.getElementById('profile-img').innerHTML = `<img src="../../../assets/user_icon.png"/>`;
-
         }
+        // else{
+        //     document.getElementById('profile-img').innerHTML = `<img src="../../../assets/user_icon.png"/>`;
+
+        // }
 });
 
 if(window.location.pathname.endsWith('/edit-profile')){
