@@ -122,43 +122,26 @@ async function generateHtmlListHistory (data)
     <span class="expenses employee-name">${expense.fname} ${expense.lname}</span>
     <span class="expenses employee-title">${expense.title}</span>
     <span class="expenses employee-category">${expense.category}</span>
-    <span class="expenses employee-ammount">${expense.amount}</span>
-    <span class="expenses employee-bill-date"> ${expense.bill_date}</span>
-    <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" id="exp_${expense.id}">View PDF</a></div>
-</span>
-    <span class="expenses employee-action">
-        <div class="action">
-            <i id="accept_${expense.id}" class="fa-solid fa-check accept"></i>
-            <i id="reject_${expense.id}" class="fa-solid fa-xmark reject"></i>
-        </div>
-    </span>
-`;
+    <span class="expenses employee-amount">${expense.amount}</span>
+    <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
+     <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" id="exp_${expense.id}">View PDF</a></div></span>
+    <span class="expenses employee-action "> `
+            if (expense.approve_status == "pending")
+            {
+                html += `<p class="pending"> ${expense.approve_status}</p>`
+            }
+            if (expense.approve_status == "approved")
+            {
+                html += `<p class="approved"> ${expense.approve_status}</p>`
+            }
+            if (expense.approve_status == "rejected")
+            {
+                html += `<p class="rejected"> ${expense.approve_status}</p>`
+            }
+
+            html += `</span>`;
         });
-        document.getElementById("list-applicant").innerHTML = html;
-
-    //     data.forEach((expense) => {
-    //       document
-    //         .getElementById(`accept_${expense.id}`)
-    //         .addEventListener("click", async () => {
-    //           let x = await getData("/hr/approve", {
-    //             user_id: expense.user_id,
-    //             id: expense.id,
-    //           });
-    //           getList();
-    //         });
-
-    //       document
-    //         .getElementById(`reject_${expense.id}`)
-    //         .addEventListener("click", async () => {
-    //           let x = await getData("/hr/reject", {
-    //             user_id: expense.user_id,
-    //             id: expense.id,
-    //           });
-    //           getList();
-    //         });
-    //     });
-    //   }
-    // }
+        document.getElementById("list-applicant-history").innerHTML = html;
 
     document.getElementById("list-applicant").innerHTML = html;
     // if (expense.expenseFile) {
@@ -182,8 +165,8 @@ async function generateHtmlListHistory (data)
           .getElementById(`exp_${expense.id}`)
           .addEventListener("click", (e) => {
             e.preventDefault();
-            console.log(expense.expenseFile);
-            window.open("/" + expense.expenseFile);
+            // console.log("expenses..........................",expense.expenseFile);
+           window.location.href = `${expense.expenseFile}`
             return false;
           });
       } else {
@@ -199,9 +182,7 @@ async function generateHtmlListHistory (data)
           });
           getList();
         });
-    });
-  }
-}
+    })
 
 async function generateHtmlListExpense (data)
 {
@@ -338,7 +319,7 @@ document.getElementById("exp_title_expense").addEventListener("input", async (e)
     generateHtmlListExpense(expenseFilterByTitle);
 })
 
-document.getElementById("exp_title_history").addEventListener("input", async (e) =>
+document.getElementById("exp_title_expense").addEventListener("input", async (e) =>
 {
     let str = "";
     str += e.target.value;
@@ -351,5 +332,21 @@ document.getElementById("exp_title_history").addEventListener("input", async (e)
         formData
     );
     console.log(expenseFilterByTitle);
-    generateHtmlListHistory(expenseFilterByTitle);
+    generateHtmlListExpense(expenseFilterByTitle);
 })
+
+// document.getElementById("exp_title_history").addEventListener("input", async (e) =>
+// {
+//     let str = "";
+//     str += e.target.value;
+//     console.log(str);
+//     let formData = new FormData();
+//     formData.append("expenseTitle", str);
+
+//     const expenseFilterByTitle = await generalFetchPost(
+//         "/history_search_by_expname",
+//         formData
+//     );
+//     console.log(expenseFilterByTitle);
+//     generateHtmlListHistory(expenseFilterByTitle);
+// })
