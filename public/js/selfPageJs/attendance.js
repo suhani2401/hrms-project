@@ -393,7 +393,7 @@ document.getElementById('filter').addEventListener("change", async () => {
         const day = currentDate.getDate();
         const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
         const year = currentDate.getFullYear();
-        const date = `${year}-${month}-${day-2} - ${year}-${month}-${day-1}`
+        const date = `${year}-${month}-${day-1} - ${year}-${month}-${day}`
         // console.log(`Today's date is...................... ${date}`);
         loadAttendanceData(currentPage,date);
         removeDatePopUp();

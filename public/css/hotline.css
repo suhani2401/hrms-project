@@ -96,10 +96,10 @@
     padding: 20px;
 }
 
-.filter select {
+.filter select{
     border-radius: 10px;
-    width: 15vw;
-    border: 1px solid var(--l-blue);
+    width: 20vw;
+    border: none;
     padding: 10px;
 }
 
@@ -112,8 +112,8 @@
 .filter input[type="text"] {
     padding: 10px;
     width: 12vw;
-    border: 1px solid var(--l-blue);
     border-radius: 10px;
+    border: none;
     background-color: #ebebeb;
 }
 
@@ -126,7 +126,7 @@
     color: white;
     width: 2.6vw;
     height: 5.3vh;
-    padding-top: 5px;
+    padding: 5px;
     font-size: 1.2em;
     background-color: var(--blue);
     text-align: center;
