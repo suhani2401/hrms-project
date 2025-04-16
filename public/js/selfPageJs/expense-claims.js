@@ -109,6 +109,9 @@ function generateListOfHtml(data) {
             if (expense.approve_status == "rejected") {
                 html += `<p class="rejected"> ${expense.approve_status}</p>`
             }
+            if (expense.approve_status == "canceled") {
+              html += `<p class="canceled"> ${expense.approve_status}</p>`
+          }
 
             html += `</span>`
 
@@ -119,9 +122,15 @@ function generateListOfHtml(data) {
     data.data.forEach((expense) => {
       if(expense.approve_status == "pending"){
         document.getElementById(`cancel-${expense.id}`).addEventListener("click",async()=>{
-          if(await is_confirm("Want To Cancel Applied Expense ?")){
-            console.log("hehe");
-            
+          let confirm = await is_confirm("Want To Cancel Applied Expense ?")
+          if(confirm){
+          const result = await getData("/cancel-expense",{exp_id:expense.id}) 
+          if(result.statusCode === 500){
+            showMsg("",result.message)
+          }  else{
+            showMsg("","Expense canceled")
+          }
+          await getList();         
           }
         })
       }
