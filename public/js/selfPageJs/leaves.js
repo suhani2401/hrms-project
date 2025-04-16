@@ -14,11 +14,41 @@ nav_hotline.classList.remove("active-nav-item");
 nav_dashboard.classList.remove("active-nav-item");
 nav_expense_claims.classList.remove("active-nav-item");
 
+
+const picker = document.getElementById('date1');
+picker.addEventListener('input', function(e){
+  console.log("here");
+  
+  var day = new Date(this.value).getUTCDay();
+  if([6,0].includes(day)){
+    e.preventDefault();
+    this.value = '';
+    showMsg("","Not allowed to apply leave on weekends...!!!");
+  }
+});
+
 document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("add_btn").addEventListener("click", () => {
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "block";
+
+    const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+  
+    const today_date = current_date_time.split(',')[0];
+  
+    const leave_date = document.getElementById('date1');
+  
+    leave_date.setAttribute('min', yyyyMMdd(today_date));
+  
+    function yyyyMMdd(date){
+      const temp_arr = date.split('/');
+  
+      return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+    }
   });
+
+
+
   document.getElementById("cancel").addEventListener("click", () => {
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "none";
@@ -29,18 +59,20 @@ document.addEventListener("DOMContentLoaded", async () => {
       .getElementById("form-leave")
       .querySelector('input[name="is_half"]').checked;
     let formdata = new FormData(document.getElementById("form-leave"));
-    document.getElementById("form-leave").reset();
+   
     formdata.append("half", isHalfChecked ? "1" : "0");
     console.log(formdata);
 
+
   let result = await  generalFetchPost("/submitLeave", formdata);
   if(result.statusCode == 200){
+    document.getElementById("form-leave").reset();
     showMsg("Leave","Leave Requsest sent sucessfully")
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "none";
     await getList();
   }else{
-    showMsg(result.message)
+    showMsg("",result.message)
   }
   });
    getList();
@@ -67,14 +99,14 @@ function generateListOfHtml(data) {
      <span class="header">Reason</span><span class="header right-top">Status</span>`;
 
     data.data.forEach((leave) => {
-      html += `
+      html += `  
     <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
     <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
     <span class="leave leave-reason ">${leave.leave_reason}</span>
     <span class="leave leave-action "> `;
 
       if (leave.status == "pending") {
-        html += `            <p class="pending"> ${leave.status}</p>
+        html += `           <div class="pending-div"> <p class="pending"> ${leave.status}</p>  <i id="cancel-${leave.id}" class="fa-solid fa-xmark reject"></i></div>
 `;
       }
       if (leave.status == "approved") {
@@ -92,9 +124,19 @@ function generateListOfHtml(data) {
 
       html += ` </span>`;
     });
-
-    document.getElementById("leave-list-attendance").innerHTML = html;
   }
+  document.getElementById("leave-list-attendance").innerHTML = html;
+  
+  data.data.forEach((leave) => {
+    if(leave.status == "pending"){
+      document.getElementById(`cancel-${leave.id}`).addEventListener("click",async()=>{
+        if(await is_confirm("Want To Cancel Leave ?")){
+          console.log("hehe");
+          
+        }
+      })
+    }
+});
 }
 
 /*----------------------------------Search By Leave Type--------------------------------------- */

@@ -21,6 +21,9 @@ let empBirthday;
 document.addEventListener('DOMContentLoaded',async() => {
 
     const attendanceResult = await generalFetch('/attendance');
+    if(attendanceResult == false){
+        window.location.href = '../login';
+    }
 
     let monthlyRecords = document.querySelector('.monthly-record');
 

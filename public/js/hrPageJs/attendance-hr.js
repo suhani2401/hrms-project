@@ -80,7 +80,7 @@ function generateListHtml (data)
             <span class="employee emp-id forgot">${checkedout.emp_id}</span>
             <span class="employee emp-name forgot">${checkedout.fname} ${checkedout.lname}</span>
             <span class="employee emp-date forgot">${convertedDate.toLocaleDateString()}</span>
-            <span class="employee emp-time forgot">${convertedDate.toLocaleTimeString()} </span>
+            <span class="employee emp-time forgot">---</span>
             `;
         }
       });
@@ -94,7 +94,7 @@ function generateListHtml (data)
             <span class="employee emp-id leave">${absent.emp_id}</span>
             <span class="employee emp-name leave">${absent.fname} ${absent.lname}</span>
             <span class="employee emp-date leave">${convertedDate.toLocaleDateString()}</span>
-            <span class="employee emp-time leave">${convertedDate.toLocaleTimeString()} </span>
+            <span class="employee emp-time leave">---</span>
             `;
         }
       });
@@ -127,7 +127,7 @@ function generateListHtml (data)
               <span class="employee emp-id leave">${checkedout.emp_id}</span>
               <span class="employee emp-name leave">${checkedout.fname} ${checkedout.lname}</span>
               <span class="employee emp-date leave">${convertedDate.toLocaleDateString()}</span>
-              <span class="employee emp-time leave">${convertedDate.toLocaleTimeString()} </span>
+              <span class="employee emp-time leave">---</span>
               `;
       });
     } else if (
@@ -146,7 +146,7 @@ function generateListHtml (data)
               <span class="employee emp-id forgot">${absent.emp_id}</span>
               <span class="employee emp-name forgot">${absent.fname} ${absent.lname}</span>
               <span class="employee emp-date forgot">${convertedDate.toLocaleDateString()}</span>
-              <span class="employee emp-time forgot">${convertedDate.toLocaleTimeString()} </span>
+              <span class="employee emp-time forgot">---</span>
               `;
         }
       });
@@ -253,9 +253,15 @@ function generateCommentListHtml(data) {
               Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" value="${checkindata.checkout_time.slice(
                 0,
                 23
-              )}" >`;
+              )}" min="${checkindata.checkin_time.slice(
+                  0,
+                  23
+                )}">`;
             } else {
-              Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" >`;
+              Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" min="${checkindata.checkin_time.slice(
+                  0,
+                  23
+                )}">`;
             }
           });
 
@@ -278,12 +284,18 @@ function generateCommentListHtml(data) {
                 <input type="datetime-local" name="breakout_time[]" id="breakout_time"  value="${breakdata.breakout_time.slice(
                   0,
                   23
-                )}" >`;
+                )}" min="${breakdata.breakin_time.slice(
+                0,
+                23
+              )}" >`;
             } else {
               Html += `
 
                 <label for="breakout_time">Breakout Time</label>
-                <input type="datetime-local" name="breakout_time[]" id="breakout_time" >
+                <input type="datetime-local" name="breakout_time[]" id="breakout_time" min="${breakdata.breakin_time.slice(
+                0,
+                23
+              )}" >
                 `;
             }
           });
@@ -326,9 +338,9 @@ function generateCommentListHtml(data) {
               getCommentList(date);
               if (data.statusCode == 200) {
                 // document.getElementById("permission").reset();\
-                showMsg(data.message);
+                showMsg("",data.message);
             } else {
-                showMsg(data.message)
+                showMsg("",data.message)
             }
               document.getElementById("editForm").style.display = "none";
               document

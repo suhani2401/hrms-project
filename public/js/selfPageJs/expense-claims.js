@@ -43,19 +43,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.getElementById("submit").addEventListener("click",async () => {
         let formdata = new FormData(document.getElementById("expenses-claim-form"));
-        document.getElementById("expenses-claim-form").reset();
+        
         console.log(formdata);
 
        const result =  await generalFetchPost('/submitExpense', formdata)
        if(result.statusCode ==200){
            showMsg("expense","Expense Request sent Successfully")
-   
+           document.getElementById("expenses-claim-form").reset();
            document.getElementById("expenses-claims").classList.toggle('blured');
            document.getElementById("expenses-claim-div").style.display = "none";
            getList();
 
        }else{
-        showMsg(result.message)
+        showMsg("",result.message)
        }
 
     })
@@ -100,7 +100,8 @@ function generateListOfHtml(data) {
     <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
     <span class="expenses employee-action "> `
             if (expense.approve_status == "pending") {
-                html += `<p class="pending"> ${expense.approve_status}</p>`
+                html += `         <div class="pending-div"> <p class="pending"> ${expense.approve_status}</p>  <i id="cancel-${expense.id}" class="fa-solid fa-xmark reject"></i></div>
+`
             }
             if (expense.approve_status == "approved") {
                 html += `<p class="approved"> ${expense.approve_status}</p>`
@@ -115,6 +116,16 @@ function generateListOfHtml(data) {
     }
     
     document.getElementById("list-applicant").innerHTML = html;
+    data.data.forEach((expense) => {
+      if(expense.approve_status == "pending"){
+        document.getElementById(`cancel-${expense.id}`).addEventListener("click",async()=>{
+          if(await is_confirm("Want To Cancel Applied Expense ?")){
+            console.log("hehe");
+            
+          }
+        })
+      }
+  });
 }
 
 /*--------------------------------Filter Expense By Status------------------------------------- */
@@ -486,3 +497,18 @@ const sortByExpenseBill = async () => {
   console.log(expenseSortByExpenseBill);
   generateListOfHtml(expenseSortByExpenseBill);
 };
+
+
+const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+
+const today_date = current_date_time.split(',')[0];
+
+const bill_date = document.getElementById('bill_date');
+
+bill_date.setAttribute('max', yyyyMMdd(today_date));
+
+function yyyyMMdd(date){
+  const temp_arr = date.split('/');
+
+  return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+}

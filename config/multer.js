@@ -3,23 +3,33 @@ const path=require("path")
 
 const upload = multer({ dest: './public/photo' })
 
+const storage = multer.memoryStorage();
+
+const uploadnew = multer({ storage: storage, });
+
+
 const multerStorageForCv=multer.diskStorage({
   destination:(req,file,cb)=>{
     cb(null,"./public/cvFile")
   },
   filename:(req,file,cb)=>{
     // console.log(req);
-    console.log("This is my File; ",file);
-    console.log("this is file type",file.mimetype);
-    let fileType=file.mimetype.split("/")[1];
-    console.log("file type:",fileType);
-    
-    if(fileType=="pdf"){
-      const fileName=`${req.body.fname}${Date.now()}${path.extname(file.originalname)}`;
-      console.log(fileName);
-      cb(null,fileName)
+    if(!file){
+      cb(new Error("Please upload CV file"))
     }else{
-      cb(new Error("Please upload pdf file"))
+
+      console.log("This is my File; ",file);
+      console.log("this is file type",file.mimetype);
+      let fileType=file.mimetype.split("/")[1];
+      console.log("file type:",fileType);
+      
+      if(fileType=="pdf"){
+        const fileName=`${req.body.fname}${Date.now()}${path.extname(file.originalname)}`;
+        console.log(fileName);
+        cb(null,fileName)
+      }else{
+        cb(new Error("Please upload pdf file"))
+      }
     }
 
   }
@@ -125,5 +135,5 @@ const multerStorageForHolidays = multer.diskStorage({
 
 
 
-module.exports={upload,uploadCv,uploadExpense,uploadDocs,uploadHoliday};
+module.exports={upload,uploadCv,uploadExpense,uploadDocs,uploadHoliday,uploadnew};
                       

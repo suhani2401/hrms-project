@@ -22,7 +22,7 @@
 
 .search-input > select,
 input {
-  width: 15%;
+  /* width: 15%; */
   border-radius: 10px;  
   padding: 10px;
   outline: none;
@@ -354,4 +354,25 @@ h1{
   text-align: center;
   width: 100%;
   grid-column: 1/ span 4;
+}
+
+.pending-div{
+  display: flex;
+  gap: 10px;
+}
+.reject {
+  background-color: var(--red);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  font-size: 1.3em;
+  border: 1px solid var(--red);
+  color: white;
+  cursor: pointer;
+}
+
+.cancel-leave:hover{
+  background-color: var(--d-red);
+
 }

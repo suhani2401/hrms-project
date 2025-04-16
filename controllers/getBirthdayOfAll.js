@@ -8,7 +8,7 @@ const { sendResponse } = require("../helper/sendResponse");
 exports.getBirthdayOfAll = async (req, res) => {
   try {
     const today = new Date();
-    let formattedToday = today.toLocaleTimeString("en-GB",{day : '2-digit',month : 'short'})
+    let formattedToday = today.toLocaleTimeString("en-IN",{day : '2-digit',month : 'short'})
     // console.log(formattedToday.split(',')[0]);
 
     let sqlCnt = `SELECT count(*) as sqlCnt FROM employee_bd WHERE (
@@ -25,8 +25,10 @@ exports.getBirthdayOfAll = async (req, res) => {
 
     // SQL query to get upcoming birthdays within the next 30 days
     let sql = `
-      SELECT fname, lname, dept, DATE_FORMAT(dob, '%d %b') AS short_dob 
-      FROM employee_bd
+      select employee_bd.user_id, employee_bd.fname, employee_bd.lname,employee_bd.dept,
+      DATE_FORMAT (employee_bd.dob, '%d %b') AS short_dob, employee_documents.profile_pic from 
+      employee_bd left join employee_documents on employee_bd.user_id = employee_documents.user_id
+
       WHERE (
           -- Finding current month's remaining birthdays
           (MONTH(dob) = MONTH(CURDATE()) AND DAY(dob) >= DAY(CURDATE()))
@@ -72,9 +74,11 @@ exports.getBirthdayOfAll = async (req, res) => {
       lname: result[0].lname,
       dept: result[0].dept,
       short_dob:  string,
+      profile_pic : result[0].profile_pic,
       curr_date: today.toISOString().split("T")[0],
       totalBirthday,
     };
+    // console.log(resData);
 
     sendResponse(res,200,"Birthday fetched successfully",resData);
   } catch (error) {
