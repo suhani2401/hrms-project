@@ -33,7 +33,7 @@ select {
   padding: 10px;
   outline: none;
   background-color: var(--tab-bg);
-  border: 1px solid var(--l-blue);
+  border: none;
 }
 
 input:focus,
@@ -104,15 +104,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .emp-list-attendance .checkin {
-  background-color: var(--l-green);
+  background-color: var(--low-green)
 }
 
 .emp-list-attendance .forgot {
-  background-color: var(--l-orange);
+  background-color: var(--low-orange)
 }
 
 .emp-list-attendance .leave {
-  background-color: var(--red);
+  background-color: var(--low-red)
 }
 
 .emp-list-attendance-edit {
