@@ -38,7 +38,7 @@ textarea:focus {
 
 ::placeholder {
   font-size: 1em;
-  color: var(--black);
+  /* color: var(--black); */
 }
 
 .btn-container{
@@ -328,4 +328,13 @@ h1{
   border: 1px solid var(--red);
   color: white;
   cursor: pointer;
+}
+.reject:hover {
+  background-color: var(--d-red);
+}
+
+.canceled{
+  background-color: var(--red);
+  border-radius: 20px;
+  color: white;
 }

@@ -1,7 +1,7 @@
 const express = require("express");
 const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday, uploadnew} = require("../config/multer");
-const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
+const { submitdata ,loginPage,loginuser,setPassword,setPASS, cancelLeave,cancelExpense} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment } = require("../controllers/hr-controller/hrPage");
 // const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
@@ -63,7 +63,10 @@ routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
+
 routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submitLeave)
+routes.post("/cancel-expense",validateToken,cancelExpense);
+routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 

@@ -598,6 +598,10 @@ async function generateHtmlListHistory (data)
                 html += `<p class="rejected"> ${expense.approve_status}</p>`
 
             }
+            if (expense.approve_status == "canceled")
+                {
+                    html += `<p class="canceled"> ${expense.approve_status}</p>`
+                }
 
             if (expense.approve_status == "canceled")
 

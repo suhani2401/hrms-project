@@ -232,13 +232,24 @@ async function loadAttendanceData(page,date) {
 
 // ----------------------------------------------------------filter----------------------------------------------------------------
 
-
 const txt_custom_date_range = document.getElementById('custom-date-range');
 const select_duration = document.getElementById('filter');
 
+function yyyyMMdd(date){
+    const temp_arr = date.split('/');
+  
+    return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+}
 
+txt_custom_date_range.addEventListener('focus', function(){
+    txt_custom_date_range.style.outline = '2px solid var(--blue)';
+});
+
+txt_custom_date_range.addEventListener('blur', function(){
+    txt_custom_date_range.style.outline = 'none';
+});
+  
 function showDatePopUp(){
-    console.log("hjrgfbedsjkeryghnkescdjlrhjnc");
     const div_date_pop_up = document.createElement('div');
     div_date_pop_up.style.display = 'flex';
     div_date_pop_up.style.flexDirection = 'column';
@@ -262,6 +273,10 @@ function showDatePopUp(){
     span_from_date.style.fontWeight = 'bold;'
     span_from_date.style.fontSize = '1em';
 
+    const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+  
+    const today_date = current_date_time.split(',')[0];
+
     const span_to_date = document.createElement('span');
     span_to_date.innerText = 'To:';
     span_to_date.style.color = 'var(--blue);'
@@ -278,6 +293,8 @@ function showDatePopUp(){
     input_from_date.style.width = '100%';
     input_from_date.style.textAlign = 'center';
     input_from_date.style.fontSize = '1em';
+  
+    input_from_date.setAttribute('max', yyyyMMdd(today_date));
 
     input_from_date.addEventListener('change', updateDate);
 
@@ -300,6 +317,8 @@ function showDatePopUp(){
     input_to_date.style.width = '100%';
     input_to_date.style.textAlign = 'center';
     input_to_date.style.fontSize = '1em';
+  
+    input_to_date.setAttribute('max', yyyyMMdd(today_date));
 
     input_to_date.addEventListener('change', updateDate);
 
