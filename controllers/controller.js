@@ -1156,7 +1156,7 @@ async function getAttendance(req, res) {
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
-  let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
+  let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
   let [Rsql21, index21] = await db.query(sql21);
   // console.log("leaveResult--------------------------:  ", Rsql21);
 
