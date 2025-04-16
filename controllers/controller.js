@@ -11,6 +11,9 @@ const { send } = require("process");
 
 async function validateUserData(req, res, next) {
   try {
+    if(!req.file){
+      return sendResponse(res,500,"Please upload Your Resume")
+    }
     console.log(req.body);
     const {
       fname,
@@ -35,6 +38,8 @@ async function validateUserData(req, res, next) {
       to_date,
       designation,
     } = req.body;
+
+    // let path = req.files
     const response = await registrationSchema.validateAsync({
       fname,
       lname,
@@ -53,8 +58,12 @@ async function validateUserData(req, res, next) {
       board,
       passing_year,
       percentage,
+    
     });
-    console.log(response);
+  
+    // console.log(path);
+    // console.log("44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
+    // console.log(response);
     let companyLength = company_name.length;
 
     let qualificationLength = qualification.length;
@@ -415,23 +424,27 @@ async function submitExpense(req, res) {
 
     let { title, category, description, amount, bill_date, payment_method } =
       req.body;
+    if(!req.file){
+      return sendResponse(res, 500, "Please upload bill pdf");
+    }else{
 
-    let path = req.file.path.split("/");
-    console.log("new path: ", path);
-    path.shift();
-    let expenseFilePath = path.join("/");
-    console.log("new path: ", expenseFilePath);
-
-    let sql2 = `insert into employee_expenses (user_id,title,category,description,amount,bill_date,payment_method,expenseFile) 
-    values ("${user_id}","${title}","${category}","${description}","${amount}","${bill_date}","${payment_method}","${expenseFilePath}")`;
-
-    let [result2, index2] = await db.query(sql2);
-
-    console.log("data inserted in expense form: ", result2);
-    return sendResponse(res, 200, "data inserted expense form");
+      let path = req.file.path.split("/");
+      console.log("new path: ", path);
+      path.shift();
+      let expenseFilePath = path.join("/");
+      console.log("new path: ", expenseFilePath);
+  
+      let sql2 = `insert into employee_expenses (user_id,title,category,description,amount,bill_date,payment_method,expenseFile) 
+      values ("${user_id}","${title}","${category}","${description}","${amount}","${bill_date}","${payment_method}","${expenseFilePath}")`;
+  
+      let [result2, index2] = await db.query(sql2);
+  
+      console.log("data inserted in expense form: ", result2);
+      return sendResponse(res, 200, "data inserted expense form");
+    }
   } catch (error) {
     console.log("Error in expense form: ", error);
-    return sendResponse(res, 500, "something went wrong");
+    return sendResponse(res, 500, error.message);
   }
 }
 
@@ -529,10 +542,14 @@ async function fetchProfileData(req, res, next) {
     return sendResponse(res, 400, "error in login", error);
   }
 }
+
 async function editProfile(req, res) {
   try {
     console.log("inside edit  profile..");
     let user_id = req.cookies.user_id;
+    if(req.fileValidationError){
+      sendResponse(res,500,req.fileValidationError);
+    }
     // let user_id = ;
     const {
       fname,

@@ -309,3 +309,22 @@ h1{
   width: 100%;
   grid-column: 1/ span 5;
 }
+
+#filename{
+  margin-left: 70px;
+}
+.pending-div{
+  display: flex;
+  gap: 10px;
+}
+.reject {
+  background-color: var(--red);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  padding:5px;
+  font-size: 1.3em;
+  border: 1px solid var(--red);
+  color: white;
+  cursor: pointer;
+}

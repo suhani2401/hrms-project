@@ -40,9 +40,9 @@ nav_resignation.classList.remove('active-nav-item')
         console.log(result);
         
         if(result.statusCode == 200){
-            showMsg("Team created")
+            showMsg("","Team created")
         }else{
-            showMsg(result.data.error)
+            showMsg("",result.data.error)
             
 
         }

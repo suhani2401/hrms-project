@@ -357,9 +357,9 @@ function generateCommentListHtml(data) {
               getCommentList(date);
               if (data.statusCode == 200) {
                 // document.getElementById("permission").reset();\
-                showMsg(data.message);
+                showMsg("",data.message);
             } else {
-                showMsg(data.message)
+                showMsg("",data.message)
             }
               document.getElementById("editForm").style.display = "none";
               document

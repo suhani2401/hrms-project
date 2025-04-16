@@ -514,12 +514,12 @@ document.getElementById('submit').addEventListener("click", async () => {
     console.log(result.statusCode);
     if (result.statusCode == 200) {
 
-        showMsg("Resignation applied");
+        showMsg("","Resignation applied");
         await selfPage();
         document.getElementById("user-profile").classList.toggle("blured");
         document.getElementById("resignation-form").style.display = "none";
     } else {
-        showMsg(result.message);
+        showMsg("",result.message);
 
     }
 

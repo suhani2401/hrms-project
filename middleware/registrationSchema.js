@@ -10,21 +10,21 @@ const registrationSchema = joi.object({
   city: joi.string().required(),
   phone: joi
     .string()
-    .pattern(new RegExp(/^[0-9]{10}$/))
+    .pattern(new RegExp(/^[0-9]{10}$/)).message("Phone no is not valid")
     .required(),
   emergency_phone: joi
     .string()
-    .regex(/^[0-9]{10}$/)
+    .regex(/^[0-9]{10}$/).message("Emergency Phone no is not valid")
     .required(),
   dob: joi.string().required(),
   zip_code: joi
     .string()
     .required()
-    .regex(/^[0-9]{6}$/),
+    .regex(/^[0-9]{6}$/).message("ZipCode must be 6 digit"),
   expt_ctc: joi
     .string()
     .required()
-    .regex(/^[0-9]$/),
+    .regex(/^[0-9]{1,3}$/).message("Expected CTC must be number"),
   marital_status: joi.string().required(),
   qualification: joi.array().items(joi.string().required()).required(),
   board: joi
@@ -40,7 +40,7 @@ const registrationSchema = joi.object({
     .items(joi.string().required())
     .required(),
 
-
+  //cvFile: joi.string().required(),
   company_name: joi.array().items(joi.string()),
   from_date: joi
     .array()
