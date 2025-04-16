@@ -510,7 +510,7 @@ async function getFile(req, res) {
 async function fetchProfileData(req, res, next) {
   try {
     // let email = req.cookies.userId;
-    let user_id = req.cookies.user_id;
+    let user_id = req.userId;
     // let user_id=83;
     let company_relations_sql = `SELECT batch,dept,designation,DATE_FORMAT(joining_date, '%d/%m/%Y') AS FormattedJoiningDate, DATE_FORMAT(DATE_ADD(joining_date, INTERVAL 3 MONTH), '%d/%m/%Y') AS ProbationEndDate,team_leader_name FROM employee_bd  WHERE user_id = ${user_id} `;
 

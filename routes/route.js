@@ -85,7 +85,7 @@ routes.get("/getFile",getFile)
 // routes.post("/update",uploadCv.none(),updateHrData)
 // routes.post('/sendData',upload.single("cvFile"),submitdata);
 
-routes.get("/fetchProfileData", upload.none(), fetchProfileData);
+routes.get("/fetchProfileData", upload.none(), validateToken,fetchProfileData);
 
 routes.post(
   "/edit-profile",
@@ -233,22 +233,22 @@ routes.post('/deleteHoliday',deleteHolidays)
 
 
 /*------------------------------------User Leaves Filter--------------------------------------------*/
-routes.post('/leave/filter-leave-type',upload.none(),filterLeavesType)
-routes.post('/leave/filter-leave-duration',upload.none(),filterLeavesDuration)
-routes.post('/leave/filter-leave-status',upload.none(),filterLeaveStatus)
-routes.post('/leave/filter-leaveType-sorting',upload.none(),leaveTypeSorting)
-routes.post('/leave/filter-date-sorting',upload.none(),byDateSorting)
+routes.post('/leave/filter-leave-type',upload.none(),validateToken,filterLeavesType)
+routes.post('/leave/filter-leave-duration',upload.none(),validateToken,filterLeavesDuration)
+routes.post('/leave/filter-leave-status',upload.none(),validateToken,filterLeaveStatus)
+routes.post('/leave/filter-leaveType-sorting',upload.none(),validateToken,leaveTypeSorting)
+routes.post('/leave/filter-date-sorting',upload.none(),validateToken,byDateSorting)
 
 
 
 /*------------------------------------User Expenses Filter--------------------------------------------*/
-routes.post('/expense/filter-expense',upload.none(),filterExpensesByType)
-routes.post('/expense/filter-expense-status',upload.none(),filterExpenseByStatus)
-routes.post('/expense/filter-expense-billDate',upload.none(),filterExpenseByBillDate)
-routes.post('/expense/filter-expenseType-sorting',upload.none(),expenseTypeSorting)
-routes.post('/expense/filter-expenseCategory-sorting',upload.none(),expenseCategorySorting)
-routes.post('/expense/filter-expenseAmount-sorting',upload.none(),expenseAmountSorting)
-routes.post('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSorting)
+routes.post('/expense/filter-expense',upload.none(),validateToken,filterExpensesByType)
+routes.post('/expense/filter-expense-status',upload.none(),validateToken,filterExpenseByStatus)
+routes.post('/expense/filter-expense-billDate',upload.none(),validateToken,filterExpenseByBillDate)
+routes.post('/expense/filter-expenseType-sorting',upload.none(),validateToken,expenseTypeSorting)
+routes.post('/expense/filter-expenseCategory-sorting',upload.none(),validateToken,expenseCategorySorting)
+routes.post('/expense/filter-expenseAmount-sorting',upload.none(),validateToken,expenseAmountSorting)
+routes.post('/expense/filter-expenseBill-sorting',upload.none(),validateToken,expenseBillSorting)
 
 
 routes.get('/check-in',upload.none(),validateToken,checkInTime)

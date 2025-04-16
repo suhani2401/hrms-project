@@ -4,7 +4,7 @@ const { sendResponse } = require("../helper/sendResponse");
 /*----------------------------Search Section of Filter Expenses-------------------------------- */
 exports.filterExpensesByType = async(req,res)=>{
     // const {userId , expenseType} = req.body;
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {expense} = req.body;
     // console.log(userId,expense);
     try {
@@ -23,9 +23,9 @@ exports.filterExpensesByType = async(req,res)=>{
 
 exports.filterExpenseByStatus = async(req,res)=>{
     // const {userId , expenseStatus} = req.body;
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {expenseStatus} = req.body;
-    // console.log(userId,expenseStatus);
+    console.log(userId,expenseStatus);
     try {
         let sql;
         if(expenseStatus == 'all'){
@@ -47,7 +47,7 @@ exports.filterExpenseByStatus = async(req,res)=>{
 }
 
 exports.filterExpenseByBillDate = async(req,res)=>{
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {expenseDuration,from_date, to_date} = req.body;
     console.log(userId,expenseDuration,from_date,to_date);
     try {
@@ -91,9 +91,9 @@ exports.filterExpenseByBillDate = async(req,res)=>{
 
 /*-----------------------------Sorting Section of Filter Expense----------------------------- */
 exports.expenseTypeSorting = async(req,res)=>{
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {inputFlag} = req.body;
-    console.log(userId,inputFlag);
+    // console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
@@ -116,9 +116,9 @@ exports.expenseTypeSorting = async(req,res)=>{
 }
 
 exports.expenseCategorySorting = async(req,res)=>{
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {inputFlag} = req.body;
-    console.log(userId,inputFlag);
+    // console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
@@ -141,9 +141,9 @@ exports.expenseCategorySorting = async(req,res)=>{
 }
 
 exports.expenseAmountSorting = async(req,res)=>{
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {inputFlag} = req.body;
-    console.log(userId,inputFlag);
+    // console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
@@ -166,9 +166,9 @@ exports.expenseAmountSorting = async(req,res)=>{
 }
 
 exports.expenseBillSorting = async(req,res)=>{
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {inputFlag} = req.body;
-    console.log(userId,inputFlag);
+    // console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
