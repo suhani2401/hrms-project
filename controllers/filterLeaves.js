@@ -87,10 +87,10 @@ exports.leaveTypeSorting = async(req,res)=>{
         let sql;
         //input flag will come from button id.
         if(inputFlag == 'leave_type_sorting'){
-            sql = `select * from employee_leaves where user_id = ${userId} order by leave_type;`
+            sql = `select * from employee_leaves where user_id = ${userId} order by leave_type,leave_date ;`
         }
         else{
-            sql = `select * from employee_leaves where user_id = ${userId} order by leave_type desc;`
+            sql = `select * from employee_leaves where user_id = ${userId} order by leave_type desc,leave_date desc;`
         }
         // console.log(sql);
         let [leaveTypeSortingResult] = await conn.query(sql)
