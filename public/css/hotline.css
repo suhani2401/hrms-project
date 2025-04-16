@@ -103,10 +103,6 @@
     padding: 10px;
 }
 
-.filter option {
-    border-radius: 10px;
-}
-
 .filter select:focus,
 .filter input[type="text"]:focus {
     outline: none;
