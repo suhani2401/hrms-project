@@ -120,7 +120,7 @@ const files = [
 
 
  const DocumentCloudinary = async (req, res, next) => {
-  console.log("klkl");
+  console.log("new cloudinary");
 
   console.log(req.files);
   if (!req.file) {

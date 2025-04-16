@@ -38,7 +38,7 @@ textarea:focus {
 
 ::placeholder {
   font-size: 1em;
-  color: var(--black);
+  /* color: var(--black); */
 }
 
 .btn-container{

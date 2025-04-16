@@ -49,15 +49,16 @@ function showMsg(title, msg=null){
 
     div_line.appendChild(blue_line);
 
-    let perct = 0;
+    let perct = 10;
 
     const interval = setInterval(()=>{
         perct += 10;
         blue_line.style.width = `${perct}%`;
+        console.log(blue_line.style.width);
         if(perct == 100){
             blue_line.style.borderRadius = '0 0 10px 10px';
         }
-    }, 500);
+    }, 200);
 
     div_msg.appendChild(span_title);
     div_msg.appendChild(span_msg);
@@ -72,5 +73,5 @@ function showMsg(title, msg=null){
     setTimeout(()=>{
         document.body.removeChild(div_msg);
         clearInterval(interval);
-    }, 5500);
+    }, 2000);
 }

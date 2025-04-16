@@ -63,6 +63,7 @@ document.getElementById("filter-with-name").addEventListener("input",async(e)=>{
 
 
 const filter_with_time = document.getElementById('filter-with-time');
+// const dashboard_activities = document.querySelector('.dashboard-activities');
 
 // filter_with_time.style.color = 'var(--blue)';
 
@@ -326,7 +327,8 @@ function showTimePopUp(){
     icon_close.style.color = 'var(--blue)';
 
     icon_close.addEventListener('click', function(){
-        document.body.removeChild(div_time_pop_up);
+        dashboard_activities.removeChild(div_time_pop_up);
+        // document.body.removeChild(div_time_pop_up);
     });
 
     div_time_pop_up.appendChild(span_from_time);
@@ -336,7 +338,8 @@ function showTimePopUp(){
     div_time_pop_up.appendChild(btn_go);
     div_time_pop_up.appendChild(icon_close);
 
-    document.body.appendChild(div_time_pop_up);
+    dashboard_activities.appendChild(div_time_pop_up);
+    // document.body.appendChild(div_time_pop_up);
 
     // setTimeout(() => {
     //     if(document.contains(document.getElementById('div-show-time-pop-up'))){
@@ -434,9 +437,10 @@ function updateTime(){
     input_to_time_HH.value = validateTime(input_to_time_HH.value, 12);
     input_to_time_MM.value = validateTime(input_to_time_MM.value, 59);
 
-    filter_with_time.value = `${numberFormat(input_from_time_HH.value) || '--'}:${numberFormat(input_from_time_MM.value) || '--'} ${numberFormat(select_from_time.value) || '--'} ~ ${numberFormat(input_to_time_HH.value) || '--'}:${numberFormat(input_to_time_MM.value) || '--'} ${numberFormat(select_to_time.value) || '--'}`;
+    filter_with_time.value = `${numberFormat(input_from_time_HH.value) || '00'}:${numberFormat(input_from_time_MM.value) || '00'} ${numberFormat(select_from_time.value) || '00'} ~ ${numberFormat(input_to_time_HH.value) || '00'}:${numberFormat(input_to_time_MM.value) || '00'} ${numberFormat(select_to_time.value) || '00'}`;
 }
 
 function removeTimePopUp(){
-    document.body.removeChild(document.getElementById('div-show-time-pop-up'));
+    dashboard_activities.removeChild(document.getElementById('div-show-time-pop-up'));
+    // document.body.removeChild(document.getElementById('div-show-time-pop-up'));
 }
