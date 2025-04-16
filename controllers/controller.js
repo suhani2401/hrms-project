@@ -1040,7 +1040,7 @@ async function getLeaves(req, res) {
     let user_id = req.cookies.user_id;
     // let user_id=1;
     console.log("user id for leaves: ", user_id);
-    let sql = `select * from employee_leaves where user_id='${user_id}' `;
+    let sql = `select * from employee_leaves where user_id='${user_id}' order by leave_date desc `;
     let [result, index] = await db.query(sql);
     console.log(" employee leaves:", result);
 
@@ -1058,7 +1058,7 @@ async function getExpense(req, res) {
   try {
     let user_id = req.cookies.user_id;
     console.log(user_id);
-    let sql = `select * from employee_expenses where user_id=${user_id} order by id desc`;
+    let sql = `select * from employee_expenses where user_id=${user_id} order by bill_date desc`;
     let [result, index] = await db.query(sql);
     console.log(" employee expenses:", result);
 
