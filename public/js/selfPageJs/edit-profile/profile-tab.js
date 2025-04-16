@@ -96,7 +96,7 @@ async function getProfileData() {
     console.log("this is edit dob",data.basic_info[0].editDob)
 
     if (data.document[0].profile_pic != '-' && data.document[0].profile_pic != null) {
-        document.getElementById('show-img').src = data.document[0].profile_pic.substring(6)
+        document.getElementById('show-img').src = data.document[0].profile_pic
     }
     else {
         show_img.src = "../../../assets/user_icon.png";

@@ -1,7 +1,7 @@
 const express = require("express");
 const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic, cancelExpense, cancelLeave } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday, uploadnew} = require("../config/multer");
-const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
+const { submitdata ,loginPage,loginuser,setPassword,setPASS, cancelLeave,cancelExpense} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment } = require("../controllers/hr-controller/hrPage");
 // const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
@@ -224,7 +224,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
 routes.get('/currentAttendanceData', validateToken,upload.none(),currentAttendance)
-routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
+routes.post('/publicHolidays',uploadnew.single("file"),fileValidator,holidayValidation,DocumentCloudinary,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 // routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
