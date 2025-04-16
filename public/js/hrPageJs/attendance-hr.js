@@ -236,7 +236,7 @@ function generateCommentListHtml(data) {
 
           //if(userCheckData)
           userCheckData.data.forEach((checkindata) => {
-            if (checkindata.checkin_time != undefined) {
+            if (checkindata.checkin_time != undefined || checkindata.checkin_time != null) {
               console.log(checkindata.checkin_time.slice(-1));
               Html += `<label for="chekin_time">Checkin Time</label>
                                                 <input name="checkin_id" value="${checkindata.id
@@ -249,7 +249,7 @@ function generateCommentListHtml(data) {
               Html += `<label for="chekin_time">Checkin Time</label><input type="datetime-local" name="chekin_time" id="chekin_time" >`;
             }
 
-            if (checkindata.checkout_time != undefined) {
+            if (checkindata.checkout_time != undefined || checkindata.checkout_time != null) {
               Html += `<label for="checkout_time">Checkout Time</label><input type="datetime-local" name="checkout_time" id="checkout_time" value="${checkindata.checkout_time.slice(
                 0,
                 23
@@ -266,9 +266,9 @@ function generateCommentListHtml(data) {
           });
 
           userBreakData.data.forEach((breakdata) => {
-            if (breakdata.breakout_time != undefined) {
+            if (breakdata.breakin_time != undefined || breakdata.breakin_time !=null) {
               Html += `<label for="breakin_time">Breakin Time</label>
-                        <input name="breakin_id" value="${breakdata.id}" hidden>
+                        <input name="breakin_id[]" value="${breakdata.id}" hidden>
                 <input type="datetime-local" name="breakin_time[]" id="breakin_time" value="${breakdata.breakin_time.slice(
                 0,
                 23
@@ -277,7 +277,7 @@ function generateCommentListHtml(data) {
               Html += ` <label for="breakin_time">Breakin Time</label>
                 <input type="datetime-local" name="breakin_time[]" id="breakin_time" >`;
             }
-            if (breakdata.breakin_time != undefined) {
+            if (breakdata.breakout_time != undefined || breakdata.breakout_time != null)  {
               Html += `  <label for="breakout_time">Breakout Time</label>
                           
 

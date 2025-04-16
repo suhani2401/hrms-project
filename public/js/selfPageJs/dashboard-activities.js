@@ -305,15 +305,23 @@ function showTimePopUp(){
         // console.log(to_time);
         // console.log(from_time);
 
-        let formData = new FormData();
-        formData.append("from_time",from_time);
-        formData.append("to_time",to_time);
+        if(from_time > to_time){
+            showMsg('', '"From time" is greater than "To time"');
+            input_to_time_HH.value = '';
+            input_to_time_MM.value = '';
+        }
+        else{
+            let formData = new FormData();
+            formData.append("from_time",from_time);
+            formData.append("to_time",to_time);
+    
+            const searchemployeeActivitiesByTime = await generalFetchPost('/searchemployeeActivitiesByTime', formData);
+            // console.log(searchemployeeActivitiesByTime);
+            generateHtml(searchemployeeActivitiesByTime)
+    
+            removeTimePopUp();
+        }
 
-        const searchemployeeActivitiesByTime = await generalFetchPost('/searchemployeeActivitiesByTime', formData);
-        // console.log(searchemployeeActivitiesByTime);
-        generateHtml(searchemployeeActivitiesByTime)
-
-        removeTimePopUp();
         
     });
 

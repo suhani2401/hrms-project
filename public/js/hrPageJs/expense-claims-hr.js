@@ -227,8 +227,9 @@ async function generateHtmlListExpense (data)
 `;
         });
         document.getElementById("list-applicant").innerHTML = html;
-        // data.data.forEach((expense) =>
-        // {
+
+        data.data.forEach((expense) =>
+        {
         //     if (expense.expenseFile)
         //     {
         //         // document.getElementById("dl-label").style.display = "block";
@@ -248,17 +249,27 @@ async function generateHtmlListExpense (data)
         //         // document.getElementById("dl-label").style.display = "none";
         //         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
         //     }
-        //     document
-        //         .getElementById(`accept_${expense.id}`)
-        //         .addEventListener("click", async () =>
-        //         {
-        //             let x = await getData("/hr/approve", {
-        //                 user_id: expense.user_id,
-        //                 id: expense.id,
-        //             });
-        //             getList();
-        //         });
-        // });
+            document
+                .getElementById(`accept_${expense.id}`)
+                .addEventListener("click", async () =>
+                {
+                    let x = await getData("/hr/approve", {
+                        user_id: expense.user_id,
+                        id: expense.id,
+                    });
+                    getList();
+                });
+            document
+                .getElementById(`reject_${expense.id}`)
+                .addEventListener("click", async () =>
+                {
+                    let x = await getData("/hr/reject", {
+                        user_id: expense.user_id,
+                        id: expense.id,
+                    });
+                    getList();
+                });
+        });
     }
 }
 

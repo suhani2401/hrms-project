@@ -153,7 +153,7 @@ async function loadAttendanceData(page,date) {
 
         if(info.length == 0){
             const tr = document.createElement('tr');
-            tr.innerHTML = `<h3 style = "color: var(--blue);">&nbsp;&nbsp;&nbsp;No data found</h3>`
+            tr.innerHTML = `<h3 style = "color: var(--red); text-align: center;">&nbsp;&nbsp;&nbsp;No data found</h3>`
             table.appendChild(tr);
         }
 
