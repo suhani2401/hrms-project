@@ -371,8 +371,12 @@ h1{
   color: white;
   cursor: pointer;
 }
-
-.cancel-leave:hover{
+.reject:hover{
   background-color: var(--d-red);
 
+}
+.canceled{
+  background-color: var(--red);
+  border-radius: 20px;
+  color: white;
 }

@@ -63,7 +63,10 @@ routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
+
 routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submitLeave)
+routes.post("/cancel-expense",validateToken,cancelExpense);
+routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 
