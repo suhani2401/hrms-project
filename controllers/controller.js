@@ -11,9 +11,7 @@ const { send } = require("process");
 
 async function validateUserData(req, res, next) {
   try {
-    if(!req.file){
-      return sendResponse(res,500,"Please upload Your Resume")
-    }
+   
     console.log(req.body);
     const {
       fname,
@@ -60,7 +58,9 @@ async function validateUserData(req, res, next) {
       percentage,
     
     });
-  
+  //  if(!req.file){
+  //     return sendResponse(res,500,"Please upload Your Resume")
+  //   }
     // console.log(path);
     // console.log("44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
     // console.log(response);
@@ -98,6 +98,9 @@ async function validateUserData(req, res, next) {
 async function newRegistration(req, res) {
   console.log("user registration form data: ", req.body);
   // console.log("this is my file: ",req.file);
+  // if(!req.file){
+  //   return sendResponse(res,500,"Please Upload Your CV File")
+  // }
 
   const {
     fname,
@@ -705,7 +708,7 @@ async function editProfile(req, res) {
   //   console.log("here are the files",files)
   // // console.log("url",url);    
   //   console.log("docs",documents); 
-
+    return sendResponse(res,200,"Profile updated...!!!")
   
   } catch (error) {
     console.log(error, "error in updating profile ");

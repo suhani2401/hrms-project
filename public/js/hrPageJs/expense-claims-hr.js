@@ -187,7 +187,7 @@ async function generateHtmlListHistory (data)
           getList();
         });
     })
-
+    }}
 async function generateHtmlListExpense (data)
 {
     let html = ``;
