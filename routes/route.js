@@ -233,22 +233,22 @@ routes.post('/deleteHoliday',deleteHolidays)
 
 
 /*------------------------------------User Leaves Filter--------------------------------------------*/
-routes.post('/leave/filter-leave-type',upload.none(),validateToken,filterLeavesType)
-routes.post('/leave/filter-leave-duration',upload.none(),validateToken,filterLeavesDuration)
-routes.post('/leave/filter-leave-status',upload.none(),validateToken,filterLeaveStatus)
-routes.post('/leave/filter-leaveType-sorting',upload.none(),validateToken,leaveTypeSorting)
-routes.post('/leave/filter-date-sorting',upload.none(),validateToken,byDateSorting)
+routes.post('/leave/filter-leave-type',validateToken,upload.none(),filterLeavesType)
+routes.post('/leave/filter-leave-duration',validateToken,upload.none(),filterLeavesDuration)
+routes.post('/leave/filter-leave-status',validateToken,upload.none(),filterLeaveStatus)
+routes.post('/leave/filter-leaveType-sorting',validateToken,upload.none(),leaveTypeSorting)
+routes.post('/leave/filter-date-sorting',validateToken,upload.none(),byDateSorting)
 
 
 
 /*------------------------------------User Expenses Filter--------------------------------------------*/
-routes.post('/expense/filter-expense',upload.none(),validateToken,filterExpensesByType)
-routes.post('/expense/filter-expense-status',upload.none(),validateToken,filterExpenseByStatus)
-routes.post('/expense/filter-expense-billDate',upload.none(),validateToken,filterExpenseByBillDate)
-routes.post('/expense/filter-expenseType-sorting',upload.none(),validateToken,expenseTypeSorting)
-routes.post('/expense/filter-expenseCategory-sorting',upload.none(),validateToken,expenseCategorySorting)
-routes.post('/expense/filter-expenseAmount-sorting',upload.none(),validateToken,expenseAmountSorting)
-routes.post('/expense/filter-expenseBill-sorting',upload.none(),validateToken,expenseBillSorting)
+routes.post('/expense/filter-expense',validateToken,upload.none(),filterExpensesByType)
+routes.post('/expense/filter-expense-status',validateToken,upload.none(),filterExpenseByStatus)
+routes.post('/expense/filter-expense-billDate',validateToken,upload.none(),filterExpenseByBillDate)
+routes.post('/expense/filter-expenseType-sorting',validateToken,upload.none(),expenseTypeSorting)
+routes.post('/expense/filter-expenseCategory-sorting',validateToken,upload.none(),expenseCategorySorting)
+routes.post('/expense/filter-expenseAmount-sorting',validateToken,upload.none(),expenseAmountSorting)
+routes.post('/expense/filter-expenseBill-sorting',validateToken,upload.none(),expenseBillSorting)
 
 
 routes.get('/check-in',upload.none(),validateToken,checkInTime)
