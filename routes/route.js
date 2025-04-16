@@ -53,13 +53,13 @@ routes.use(cookieParser());
 
 
 
-routes.get('/',homePage);
+// routes.get('/',homePage);
 
-routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary,validateUserData,newRegistration)
+// routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary,validateUserData,newRegistration)
 
-routes.post("/resetPassword",upload.none(),resetPassword)
+// routes.post("/resetPassword",upload.none(),resetPassword)
 
-routes.post("/validateLogin",upload.none(),validateLogin)
+// routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
@@ -106,7 +106,7 @@ routes.post(
 
 routes.post("/removeprofilepic",validateToken,removeProfilePic);
 
-routes.get("/logOut",logOut)
+//routes.get("/logOut",logOut)
 
 routes.post("/changePassword",upload.none(),changePassword)
 
@@ -119,11 +119,12 @@ routes.get("/getExpense",validateToken,getExpense);
 routes.get("/getAttendance",validateToken,getAttendance);
 
 
-routes.get('/login',loginPage);
-routes.post('/login-handle',loginuser);
-routes.get('/set-password',setPassword);
-routes.post('/setPass',setPASS);
-routes.get('/forgot-Password',ForgotPassPage)
+// routes.get('/login',loginPage);
+// routes.post('/login-handle',loginuser);
+// routes.get('/set-password',setPassword);
+
+// routes.post('/setPass',setPASS);
+// routes.get('/forgot-Password',ForgotPassPage)
 
 routes.get("/logOut",logOut)
 

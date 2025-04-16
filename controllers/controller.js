@@ -282,6 +282,11 @@ async function validateLogin(req, res) {
     console.log("data for login validation: ", req.body);
     let userPassword = req.body.password;
 
+    // if(req.body.role){
+    //   console.log("inside //////////////////////////////////////////////////////////////////////",req.body.role);
+    //   req.role = req.body.role
+    // }
+
     let email_id = req.body.email;
     console.log("id for login: ", email_id);
 
@@ -290,7 +295,7 @@ async function validateLogin(req, res) {
 
     let [result_, index] = await db.query(sql);
     // console.log("result from login validation: ",index);
-    console.log("user is present in database: ", result_);
+    console.log("user is present in database: ", result_[0].dept);
     console.log("length of the data: ", result_.length);
 
     if (result_.length == 1) {
@@ -312,8 +317,13 @@ async function validateLogin(req, res) {
         let [result2, index2] = await db.query(sql2);
         console.log(result2);
 
+        if(req.body.role){
+        console.log("inside //////////////////////////////////////////////////////////////////////",req.body.role);
+        req.role = req.body.role
+    }
+
         let token = jwt.sign(
-          { user_id: result2[0].user_id, email: email_id },
+          { user_id: result2[0].user_id, email: email_id,role:result_[0].dept },
           process.env.SECRET_KEY,
           { expiresIn: "30days" }
         );

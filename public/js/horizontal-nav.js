@@ -71,6 +71,7 @@ user_box.addEventListener('click', function (event) {
 
     span_log_out.addEventListener("click", async() => {
         await generalFetch('/logOut');
+        location.reload()
         window.location.href = "/login";
     })
 

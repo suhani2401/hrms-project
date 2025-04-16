@@ -603,13 +603,7 @@ async function generateHtmlListHistory (data)
                     html += `<p class="canceled"> ${expense.approve_status}</p>`
                 }
 
-            if (expense.approve_status == "canceled")
-
-                {
-
-                    html += `<p class="canceled"> ${expense.approve_status}</p>`
-
-                }
+    
 
             html += `</span>`;
 
@@ -773,9 +767,9 @@ async function generateHtmlListExpense (data)
 
         document.getElementById("list-applicant").innerHTML = html;
 
-        // data.data.forEach((expense) =>
+        data.data.forEach((expense) =>
 
-        // {
+        {
 
         //     if (expense.expenseFile)
 
@@ -816,27 +810,46 @@ async function generateHtmlListExpense (data)
 
         //     }
 
-        //     document
+            document
 
-        //         .getElementById(`accept_${expense.id}`)
+                .getElementById(`accept_${expense.id}`)
 
-        //         .addEventListener("click", async () =>
+                .addEventListener("click", async () =>
 
-        //         {
+                {
 
-        //             let x = await getData("/hr/approve", {
+                    let x = await getData("/hr/approve", {
 
-        //                 user_id: expense.user_id,
+                        user_id: expense.user_id,
 
-        //                 id: expense.id,
+                        id: expense.id,
 
-        //             });
+                    });
 
-        //             getList();
+                    getList();
 
-        //         });
+                });
+            document
 
-        // });
+                .getElementById(`reject_${expense.id}`)
+
+                .addEventListener("click", async () =>
+
+                {
+
+                    let x = await getData("/hr/reject", {
+
+                        user_id: expense.user_id,
+
+                        id: expense.id,
+
+                    });
+
+                    getList();
+
+                });
+
+        });
 
     }
 
