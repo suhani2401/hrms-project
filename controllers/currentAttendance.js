@@ -6,7 +6,7 @@ const { sendResponse } = require("../helper/sendResponse");
 //localhost:3000/currentAttendance
 exports.currentAttendance = async(req,res)=>{
     try {
-      const userId = parseInt(req.cookies.user_id);
+      const userId = parseInt(req.userId);
 
       // SQL query for user attendance
       let sql = ` SELECT e.user_id, e.fname, e.lname,c.checkin_time AS activity_time, 'Checked-in' 

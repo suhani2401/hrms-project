@@ -13,55 +13,48 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 })
 
-/*------------------------------------Birthday Pagination------------------------------------------ */
-document.getElementById("birthday-prev").addEventListener("click",async()=>{
-    console.log("I clicked prev button");
-    birthdayPage = birthdayPage <=1 ? totalBirthday : birthdayPage -1;
-    await getBirthday(birthdayPage);
-}) 
-
-document.getElementById("birthday-next").addEventListener("click",async()=>{
-    console.log("I clicked next button");
-    birthdayPage = birthdayPage >= totalBirthday ? 1: birthdayPage + 1;
-    await getBirthday(birthdayPage);
-})
-
-/*-------------------------------------Holiday Pagination------------------------------------------ */
-document.getElementById("holiday-prev").addEventListener("click",async()=>{
-    console.log("I clicked holiday prev button");
-    console.log("Total holiday ",totalHoliday);
-    holidayPage = holidayPage <=1 ? totalHoliday : holidayPage -1;
-    console.log("While prev clicked",holidayPage);
-    await getHoliday(holidayPage);
-}) 
-
-document.getElementById("holiday-next").addEventListener("click",async()=>{
-    console.log("I clicked holiday next button");
-    console.log('th',totalHoliday);
-    console.log('hp',holidayPage);
-    holidayPage = holidayPage >= totalHoliday ? 1: holidayPage + 1;
-    console.log("While next clicked",holidayPage);
-    await getHoliday(holidayPage);
-})
-
 async function getBirthday(page) {
     console.log("Birthday Page is ",page);
     try {
         let birthdayData = await generalFetch(`/getBirthDayOfAll?page=${page}`)
+
+        let string = `${birthdayData.profile_pic}`
+        let image = (birthdayData.profile_pic) ? string.slice(6) : '/assets/vk.jpeg'; 
+        // console.log("Birthday ",image);
+
+        let dept = (birthdayData.dept) ? birthdayData.dept : '-';
+
         if(birthdayData && birthdayData.fname){
             totalBirthday = birthdayData.totalBirthday || 1;
-            document.getElementById("name").innerHTML = birthdayData.fname +" "+ birthdayData.lname
-            // document.getElementById("dept").innerHTML = birthdayData.dept
-            document.getElementById("date").innerHTML = birthdayData.short_dob
-            if(birthdayData.dept){
-                document.getElementById("dept").innerHTML = birthdayData.dept
-            }else{
-                document.getElementById("dept").innerHTML = '-'
-            }
+
+            const card = `<span class="title">Upcoming Birthday</span>
+                          <img id="img" src="${image}" alt="User Profile"/>
+                          <span class="user-name">${birthdayData.fname} ${birthdayData.lname}</span>
+                          <span class="dept" id="dept">${dept}</span>
+                          <span class="show-date" id="date">${birthdayData.short_dob}</span>
+                          <div class="btn-container">
+                            <span class="btn btn-prev" onclick='prev()' ><i class="fa-solid fa-angle-left"></i></span>
+                            <span class="btn btn-next" onclick="next()"><i class="fa-solid fa-angle-right"></i></span>
+                          </div>`;
+            document.getElementById('div-upcoming-birthday').innerHTML = card;
         }
     } catch (error) {
         console.log("Error loading birthday data",error);
     }
+}
+
+
+/*------------------------------------Birthday Pagination------------------------------------------ */
+async function prev() {
+  console.log("I clicked prev button");
+  birthdayPage = birthdayPage <=1 ? totalBirthday : birthdayPage -1;
+  await getBirthday(birthdayPage);
+}
+
+async function next() {
+  console.log("I clicked next button");
+  birthdayPage = birthdayPage >= totalBirthday ? 1: birthdayPage + 1;
+  await getBirthday(birthdayPage);
 }
 
 async function getHoliday(holidaypage) {
@@ -83,6 +76,25 @@ async function getHoliday(holidaypage) {
         console.log("Error loading holiday data",error);
     }
 }
+
+
+/*-------------------------------------Holiday Pagination------------------------------------------ */
+document.getElementById("holiday-prev").addEventListener("click",async()=>{
+  console.log("I clicked holiday prev button");
+  console.log("Total holiday ",totalHoliday);
+  holidayPage = holidayPage <=1 ? totalHoliday : holidayPage -1;
+  console.log("While prev clicked",holidayPage);
+  await getHoliday(holidayPage);
+}) 
+
+document.getElementById("holiday-next").addEventListener("click",async()=>{
+  console.log("I clicked holiday next button");
+  console.log('th',totalHoliday);
+  console.log('hp',holidayPage);
+  holidayPage = holidayPage >= totalHoliday ? 1: holidayPage + 1;
+  console.log("While next clicked",holidayPage);
+  await getHoliday(holidayPage);
+})
 
 const div_view_all_holidays = document.querySelector('.div-view-all-holidays.dashboard-more');
 const dashboard_more_1 = document.querySelector('.dashboard-more');

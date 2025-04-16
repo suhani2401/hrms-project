@@ -4,7 +4,7 @@ const { sendResponse } = require("../helper/sendResponse");
 /*----------------------------Search Section of Filter Leaves-------------------------------- */
 exports.filterLeavesType = async(req,res)=>{
     // const {userId,leaveType} = req.body;
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {leave_type} = req.body;
     console.log(userId,leave_type);
     try {
@@ -24,7 +24,7 @@ exports.filterLeavesType = async(req,res)=>{
 exports.filterLeavesDuration = async(req,res)=>{
     // const {userId, durationType} = req.body;
     // console.log(userId,durationType);
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {durationType} = req.body;
     console.log(userId,durationType);
     try {
@@ -62,7 +62,7 @@ exports.filterLeavesDuration = async(req,res)=>{
 exports.filterLeaveStatus = async(req,res)=>{
     // const {userId,leaveStatus} = req.body;
     // console.log(userId,leaveStatus);
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {leaveStatus} = req.body;
     console.log(userId,leaveStatus);
     try {
@@ -85,7 +85,7 @@ exports.filterLeaveStatus = async(req,res)=>{
 
 /*-----------------------------Sorting Section of Filter leaves----------------------------- */
 exports.leaveTypeSorting = async(req,res)=>{
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {inputFlag} = req.body;
     console.log(userId,inputFlag);
     try {
@@ -109,7 +109,7 @@ exports.leaveTypeSorting = async(req,res)=>{
 }
 
 exports.byDateSorting = async(req,res)=>{
-    const userId = req.cookies.user_id;
+    const userId = req.userId;
     const {inputFlag} = req.body;
     console.log(userId,inputFlag);
     try {
