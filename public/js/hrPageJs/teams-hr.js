@@ -19,7 +19,7 @@ nav_resignation.classList.remove('active-nav-item')
 
 
 
-document.addEventListener("DOMContentLoaded", () => {
+// document.addEventListener("DOMContentLoaded", () => {
     getTeams();
     document.getElementById("add_btn").addEventListener("click", () => {
         document.getElementById("teams-main").classList.toggle("blured")
@@ -30,30 +30,40 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("add-team-div").style.display = "none";
     })
 
-    document.getElementById("create-team").addEventListener("click", () => {
-        getTeams();
+    document.getElementById("create-team").addEventListener("click", async() => {
         let formdata = new FormData(document.getElementById("team-add-form"));
-        const res = generalFetchPost("/hr/newTeam", formdata);
+        document.getElementById("team-add-form").reset();
+        const result =await generalFetchPost("/hr/newTeam", formdata);
         document.getElementById("teams-main").classList.toggle("blured")
         document.getElementById("add-team-div").style.display = "none";
-    });   
-    
-});
+        await getTeams();
+        console.log(result);
+        
+        if(result.statusCode == 200){
+            showMsg("","Team created")
+        }else{
+            showMsg("",result.data.error)
+            
+
+        }
+    });
+
+// });
 
 async function getTeams() {
     // console.log("here");
-    
+
     let teamdata = await generalFetch("/hr/teams");
     createHTMLofTeams(teamdata);
 
-    document.querySelectorAll('.team-card > .img-container > img, .team-card > .details > p').forEach(card=>{
-        card.addEventListener('click', function(){
-            if(card.outerHTML.startsWith('<p>')){
-                
-            
+    document.querySelectorAll('.team-card > .img-container > img, .team-card > .details > p').forEach(card => {
+        card.addEventListener('click', function () {
+            if (card.outerHTML.startsWith('<p>')) {
+
+
                 showTeamInfo(card.parentNode.parentNode);
             }
-            else{
+            else {
                 showTeamInfo(card.parentNode.parentNode);
             }
         });
@@ -64,10 +74,10 @@ function createHTMLofTeams(teamdata) {
     console.log(teamdata);
 
     let rowhtml = ``;
-    if(teamdata.length === 0){
-        rowhtml+= `<h1>No Teams to Display</h1>`
+    if (teamdata === null) {
+        rowhtml += `<h1>No Teams to Display</h1>`
         document.getElementById("list-of-teams").innerHTML = rowhtml;
-    }else{
+    } else {
         teamdata.forEach(team => {
 
             rowhtml += ` <div class="team-card">
@@ -86,24 +96,108 @@ function createHTMLofTeams(teamdata) {
                         </div>
                     </div>`
         });
-    
+
         document.getElementById("list-of-teams").innerHTML = rowhtml;
         teamdata.forEach(team => {
             document.getElementById(`delete-team-${team.team_id}`).addEventListener("click", async () => {
                 let formdata = new FormData();
                 formdata.append("team_id", team.team_id)
-                await generalFetchPost('/hr/endTeam', formdata);
-                await getTeams();
+                if(await is_confirm("Are you sure You want to delete team ?")){
+                    await generalFetchPost('/hr/endTeam', formdata);
+                    await getTeams();
+                }else{
+                    await getTeams();
+                }
+            })
+        })
+        teamdata.forEach((team) => {
+            document.getElementById(`edit-team-${team.team_id}`).addEventListener("click", async () => {
+                let data = await getData('/hr/getTeamData', team.team_id);
+                console.log(data.data.lead_details[0].team_id);
+    
+                document.getElementById("teams-main").classList.toggle("blured")
+                document.getElementById("edit-team-div").style.display = "block";
+    
+    
+                let html = ``
+                html += ` <h2>Edit Team</h2>`
+                data.data.lead_details.forEach(lead_details => {
+    
+                    html += ` <form id="team-edit-form">
+               <div class="formdiv">
+               <input type="text" name="team_id" value="${data.data.lead_details[0].team_id}" hidden >
+                   <input type="text" name="emp_id"  placeholder="Leader Id" value="${lead_details.emp_id}">
+        
+                         <input type="text" name="name"  placeholder="Leader Name" value="${lead_details.name}">
+                         <input type="text" name="team_name"  placeholder="Team Name" value="${lead_details.team_name}">
+                    <button type="button" class="add-button" onclick="addMembers()"><i
+                    class="fa-solid fa-plus" ></i></button>
+                    </div>`
+                })
+    
+                html += `   <div id="memdiv" class="formdiv">`
+                data.data.teamData.forEach(team_mem => {
+                    html += `
+                   <div id="dynamic-field">
+                        <input type="text" name="member_emp_id[]"  placeholder="Employee ID" value="${team_mem.emp_id}">
+                       <input type="text" name="member_name[]" placeholder="Member Name" value="${team_mem.name}" >
+                        <input type="text" name="role[]"  placeholder="Member Role" value="${team_mem.role}">
+                       
+                                        <button type="button" class="remove-button" onclick="removeField(this)"><i class="fa-solid fa-minus" style="color: white;"></i></button>
+                                         <button type="button" class="add-button" onclick="addMembers()"><i
+                                class="fa-solid fa-plus"></i></button>
+    
+                </div>`
+    
+    
+                })
+                html += `
+        </div>
+          </form>
+        <div class="btns"> 
+            <button type="button" class="create-team" id="editTeam_${data.data.lead_details[0].team_id}">Edit</button>
+             <button type="button" class="cancel" id="cancel-${data.data.lead_details[0].team_id}">Cancel</button>
+        </div>`
+    
+                document.getElementById("edit-team-div").innerHTML = html;
+    
+    
+                document.getElementById(`cancel-${data.data.lead_details[0].team_id}`).addEventListener("click", () => {
+                    document.getElementById("teams-main").classList.toggle("blured")
+                    document.getElementById("edit-team-div").style.display = "none";
+                })
+                document.getElementById(`editTeam_${data.data.lead_details[0].team_id}`).addEventListener("click",async()=>{
+                    let formdata = new FormData(document.getElementById("team-edit-form"));
+                    document.getElementById("team-edit-form").reset();
+    
+                    // formdata.append("team_id",data.data.lead_details[0].team_id)
+                   // console.log(formdata,data.data.lead_details[0].team_id);
+                    let data = await generalFetchPost('/hr/editTeam',formdata)
+                    document.getElementById("teams-main").classList.toggle("blured")
+                    document.getElementById("edit-team-div").style.display = "none";
+                    await getTeams(); 
+                    
+                })
             })
         })
     }
+    
+
+    //        
+
+    //             <!-- <div class="formdiv">
+    //                 <label for="member">Members:</label>
+    //                 <input type="text" name="members" id="members" placeholder="No Of Members">
+    //             </div> -->
 
 
+    //             
 
-
+   
 }
 
-async function showTeamInfo(team){
+
+async function showTeamInfo(team) {
     // console.log(team);
 
     const team_info = team.querySelectorAll('.details > p');
@@ -114,12 +208,12 @@ async function showTeamInfo(team){
     const lead_name = team_info[2].innerHTML.split(': ')[1];
     console.log(team_name);
 
-    const team_data= await getData('/hr/fetch_team_member', team_name)
+    const team_data = await getData('/hr/fetch_team_member', team_name)
     console.log("team_data", team_data);
 
-    
 
-   
+
+
     // console.log(lead_name);
 
     const div_team_info = document.createElement('div');
@@ -142,17 +236,17 @@ async function showTeamInfo(team){
     const lbl_team_name = document.createElement('span');
     lbl_team_name.innerText = 'Team Name: ';
     lbl_team_name.style.color = 'var(--l-black)';
-    
+
     const span_team_name = document.createElement('span');
     span_team_name.innerText = team_name;
 
     const lbl_lead_name = document.createElement('span');
     lbl_lead_name.innerText = 'Team Lead: ';
     lbl_lead_name.style.color = 'var(--l-black)';
-    
+
     const span_lead_name = document.createElement('span');
     span_lead_name.innerText = lead_name;
-    
+
     div_team_info.appendChild(lbl_team_name);
     div_team_info.appendChild(span_team_name);
     div_team_info.appendChild(lbl_lead_name);
@@ -241,7 +335,7 @@ async function showTeamInfo(team){
         emp_role.innerText = member.role || '-';
         last_row_emp_role = emp_role;
 
-        
+
         div_member_table.appendChild(emp_id);
 
         div_member_table.appendChild(emp_name);
@@ -252,7 +346,7 @@ async function showTeamInfo(team){
     last_row_emp_id.style.borderRadius = '0 0 0 15px';
     last_row_emp_role.style.borderRadius = '0 0 15px 0';
 
-    document.querySelectorAll(`.div-team-info`).forEach(elem=>{
+    document.querySelectorAll(`.div-team-info`).forEach(elem => {
         document.body.removeChild(elem);
     });
 
@@ -267,10 +361,10 @@ async function showTeamInfo(team){
     icon_close.style.fontSize = '2em';
     icon_close.style.color = 'var(--blue)';
 
-    icon_close.addEventListener('click', function(){
+    icon_close.addEventListener('click', function () {
         document.body.removeChild(div_team_info);
 
-        document.querySelectorAll('body > *:not(.div-team-info)').forEach(elem=>{
+        document.querySelectorAll('body > *:not(.div-team-info)').forEach(elem => {
             elem.style.filter = 'blur(0)';
             elem.style.pointerEvents = 'initial';
             elem.style.userSelect = 'initial';
@@ -280,7 +374,7 @@ async function showTeamInfo(team){
     div_team_info.appendChild(icon_close);
     document.body.appendChild(div_team_info);
 
-    document.querySelectorAll('body > *:not(.div-team-info)').forEach(elem=>{
+    document.querySelectorAll('body > *:not(.div-team-info)').forEach(elem => {
         elem.style.filter = 'blur(3px)';
         elem.style.pointerEvents = 'none';
         elem.style.userSelect = 'none';
@@ -299,33 +393,50 @@ function addMember() {
     console.log(memdiv);
 
     const newTeam = `<div id="dynamic-field">
-        <input type="text" name="member_emp_id[]" id="member_id" placeholder="Employee ID">
-        <input type="text" name="member_name[]" id="member_name" placeholder="Member Name">
-        <input type="text" name="role[]" id="role" placeholder="Member Role">
+        <input type="text" name="member_emp_id[]"  placeholder="Employee ID">
+        <input type="text" name="member_name[]"  placeholder="Member Name">
+        <input type="text" name="role[]" placeholder="Member Role">
         <button type="button" class="remove-button" onclick="removeField(this)"><i class="fa-solid fa-minus" style="color: white;"></i></button>
+        </div> `
+
+    memdiv.insertAdjacentHTML('beforeend', newTeam);
+}
+function addMembers() {
+
+    const memdiv = document.getElementById("memdiv");
+
+    console.log(memdiv);
+
+    const newTeam = `<div id="dynamic-field">
+        <input type="text" name="member_emp_id[]"  placeholder="Employee ID">
+        <input type="text" name="member_name[]"  placeholder="Member Name">
+        <input type="text" name="role[]" placeholder="Member Role">
+        <button type="button" class="remove-button" onclick="removeField(this)"><i class="fa-solid fa-minus" style="color: white;"></i></button>
+        <button type="button" class="add-button" onclick="addMembers()"><i
+                                class="fa-solid fa-plus"></i></button>
         </div> `
 
     memdiv.insertAdjacentHTML('beforeend', newTeam);
 }
 
 /*-----------------------------------Team Search By teamName-------------------------------------*/
-document.getElementById('searchbox').addEventListener('input',async(e)=>{
+document.getElementById('searchbox').addEventListener('input', async (e) => {
     let str = '';
     str += e.target.value;
     console.log(str);
-    
+
     const formData = new FormData();
-    formData.append('teamName',str)
+    formData.append('teamName', str)
     // console.log("Formdata val",formData);
 
     let searchByTeamName = await generalFetchPost('/hr/search_by_teamName', formData);
-    console.log("Search is",searchByTeamName);
+    console.log("Search is", searchByTeamName);
 
     let rowhtml = ``;
-    if(searchByTeamName.message == 'No Record Found'){
-        rowhtml+= `<h1>No Teams to Display</h1>`
+    if (searchByTeamName.message == 'No Record Found') {
+        rowhtml += `<h1>No Teams to Display</h1>`
         document.getElementById("list-of-teams").innerHTML = rowhtml;
-    }else{
+    } else {
         searchByTeamName.data.forEach(team => {
 
             rowhtml += ` <div class="team-card">
@@ -344,7 +455,7 @@ document.getElementById('searchbox').addEventListener('input',async(e)=>{
                         </div>
                     </div>`
         });
-    
+
         document.getElementById("list-of-teams").innerHTML = rowhtml;
         searchByTeamName.data.forEach(team => {
             document.getElementById(`delete-team-${team.team_id}`).addEventListener("click", async () => {
@@ -356,3 +467,4 @@ document.getElementById('searchbox').addEventListener('input',async(e)=>{
         })
     }
 })
+

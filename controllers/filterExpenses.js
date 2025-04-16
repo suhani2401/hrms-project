@@ -91,12 +91,13 @@ exports.filterExpenseByBillDate = async(req,res)=>{
 
 /*-----------------------------Sorting Section of Filter Expense----------------------------- */
 exports.expenseTypeSorting = async(req,res)=>{
-    const {userId,inputFlag} = req.body;
+    const userId = req.cookies.user_id;
+    const {inputFlag} = req.body;
     console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
-        if(inputFlag == 0){
+        if(inputFlag == "expense_type_sorting"){
             sql = `select * from employee_expenses where user_id = ${userId} order by title;`
         }
         else{
@@ -115,12 +116,13 @@ exports.expenseTypeSorting = async(req,res)=>{
 }
 
 exports.expenseCategorySorting = async(req,res)=>{
-    const {userId,inputFlag} = req.body;
+    const userId = req.cookies.user_id;
+    const {inputFlag} = req.body;
     console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
-        if(inputFlag == 0){
+        if(inputFlag == "category_sorting"){
             sql = `select * from employee_expenses where user_id = ${userId} order by category;`
         }
         else{
@@ -139,12 +141,13 @@ exports.expenseCategorySorting = async(req,res)=>{
 }
 
 exports.expenseAmountSorting = async(req,res)=>{
-    const {userId,inputFlag} = req.body;
+    const userId = req.cookies.user_id;
+    const {inputFlag} = req.body;
     console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
-        if(inputFlag == 0){
+        if(inputFlag == "amount_sorting"){
             sql = `select * from employee_expenses where user_id = ${userId} order by amount + 0 ;`
         }
         else{
@@ -163,12 +166,13 @@ exports.expenseAmountSorting = async(req,res)=>{
 }
 
 exports.expenseBillSorting = async(req,res)=>{
-    const {userId,inputFlag} = req.body;
+    const userId = req.cookies.user_id;
+    const {inputFlag} = req.body;
     console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
-        if(inputFlag == 0){
+        if(inputFlag == "bill_sorting"){
             sql = `select * from employee_expenses where user_id = ${userId} order by bill_date;`
         }
         else{

@@ -67,7 +67,7 @@ exports.hotline2 = async(req, res) => {
 
 
         //On Break
-    const query12 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on eb.user_id = ec.user_id where checkout_time is null and breakout_time is null and date(checkin_time) = curdate();`
+    const query12 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on eb.user_id = ec.user_id where checkout_time is null and breakout_time is null and date(checkin_time) = curdate() and date(breakin_time) = curdate();`
     
     const [OnBreakData] = await con.query(query12)
 
@@ -92,7 +92,7 @@ exports.hotline2 = async(req, res) => {
     var array1 =[];
 
     if(array2.length != 0){
-        const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) and eb.user_id not in(${array2})`
+        const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on eb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) and eb.user_id not in(${array2})`
         
 
         const [OnlineData] = await con.query(query11)
@@ -108,7 +108,7 @@ exports.hotline2 = async(req, res) => {
 
     }
     else{
-        const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on bb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) `
+        const query11 = `select distinct(eb.user_id) from employee_bd eb left join employee_breakin bb on eb.user_id = bb.user_id left join employee_checkin ec on eb.user_id = ec.user_id where (checkout_time is null and date(checkin_time) = curdate()) `
         
 
         const [OnlineData] = await con.query(query11)

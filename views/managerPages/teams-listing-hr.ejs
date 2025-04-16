@@ -85,6 +85,8 @@
 
                 <input type="text" name="name" id="name" placeholder="Leader Name">
                 <input type="text" name="team_name" id="team_name" placeholder="Team Name">
+                <button type="button" class="add-button-hidden" onclick="addMember()"><i
+                    class="fa-solid fa-plus" ></i></button>
             </div>
 
             <!-- <div class="formdiv">
@@ -95,9 +97,9 @@
 
             <div id="memberDiv" class="formdiv">
                 <div id="dynamic-field">
-                    <input type="text" name="member_emp_id" id="member_id" placeholder="Employee ID">
-                    <input type="text" name="member_name" id="member_name" placeholder="Member Name">
-                    <input type="text" name="role" id="role" placeholder="Member Role">
+                    <input type="text" name="member_emp_id[]" id="member_id" placeholder="Employee ID">
+                    <input type="text" name="member_name[]" id="member_name" placeholder="Member Name">
+                    <input type="text" name="role[]" id="role" placeholder="Member Role">
                     <button type="button" class="add-button" onclick="addMember()"><i
                             class="fa-solid fa-plus"></i></button>
                 </div>
@@ -107,7 +109,7 @@
             <button type="button" id="create-team">Create</button>
             <button type="button" id="cancel">Cancel</button>
         </div>
-
-
     </div>
+
+    <div class="add-team-div" id="edit-team-div"></div>
 </div>

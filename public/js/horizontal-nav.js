@@ -124,8 +124,11 @@ document.addEventListener("DOMContentLoaded", async() => {
         <span class="user-email user-info" id="user-email">
             ${data.basic_info[0].email}
         </span>`
-        if(data.document[0].profile_pic){
+        if(data.document[0].profile_pic != '-'){
             document.getElementById('profile-img').innerHTML = `<img src="/uploads/${data.document[0].profile_pic.split('/')[2]}"/>`;
+        }else{
+            document.getElementById('profile-img').innerHTML = `<img src="../../../assets/user_icon.png"/>`;
+
         }
 });
 

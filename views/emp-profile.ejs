@@ -15,61 +15,65 @@
     <%- include('./selfPages/vertical-nav'); %>
 
     <div class="emp-profile-container">
+        <% if(profile_data.length > 0) { %>
 
-        <% profile_data.forEach(function(item) { %>
+            <% profile_data.forEach(function(item) { %>
 
-            <% const profile = (item.profile_pic) ? item.profile_pic : '/uploads/image.png';%>
-        <div class="div-img">
-            <img src="/uploads/<%=profile.split('/')[2]%>" alt="Employee Profile"/>
-        </div>
-        <div class="div-basic-contact-info">
-            <div class="div-basic-info">
-                <span class="div-title">Basic Information</span>
-                <span class="title">Employee ID: </span>
-                <span class="value emp-id"><%=item.emp_id%></span>
-                <span class="title">DOB: </span>
-                <span class="value dob"><%=item.FormattedDOB%></span>
-                <span class="title">Status: </span>
-                <span class="value status"><%= item.is_employee == 1 ? 'active' : 'inactive'%></span>
-                <span class="title">Allowed WFH: </span>
-                <span class="value allowed-wfh"><%=item.allowed_wfh == 1 ? 'yes' : 'no'%></span>
-                <span class="title">Work Duration: </span>
-                <% duration_data.forEach(function(item) { %>
-                <span class="value work-duration"><%=item.Years%> years, <%=item.Months%> months, <%=item.Days%> days ago</span>
-                <% }) %>
-                <span class="title">Emergency Contact :</span>
-                <span class="value emergency-contact"><%=item.emergency_phone%></span>
+                <% const profile = (item.profile_pic) ? item.profile_pic : '/uploads/image.png';%>
+            <div class="div-img">
+                <img src="/uploads/<%=profile.split('/')[2]%>" alt="Employee Profile"/>
             </div>
-            <div class="div-contact-info">
-                <span class="div-title">Contact Information</span>
-                <span class="icon-title"><i class="fa-solid fa-phone"></i></span>
-                <span class="value phone"><%=item.phone%></span>
-                <span class="icon-title"><i class="fa-solid fa-envelope"></i></span>
-                <span class="value email"><%=item.email%></span>
-                <span class="icon-title"><i class="fa-brands fa-linkedin-in"></i></span>
-                <span class="value linked-in"><%=item.linkedin_username%></span>
-                <span class="icon-title"><i class="fa-brands fa-x-twitter"></i></span>
-                <span class="value x-twitter"><%=item.twitter_username%></span>
-                <span class="icon-title"><i class="fa-brands fa-facebook-f"></i></span>
-                <span class="value facebook"><%=item.facebook_username%></span>
+            <div class="div-basic-contact-info">
+                <div class="div-basic-info">
+                    <span class="div-title">Basic Information</span>
+                    <span class="title">Employee ID: </span>
+                    <span class="value emp-id"><%=item.emp_id%></span>
+                    <span class="title">DOB: </span>
+                    <span class="value dob"><%=item.FormattedDOB%></span>
+                    <span class="title">Status: </span>
+                    <span class="value status"><%= item.is_employee == 1 ? 'active' : 'inactive'%></span>
+                    <span class="title">Allowed WFH: </span>
+                    <span class="value allowed-wfh"><%=item.allowed_wfh == 1 ? 'yes' : 'no'%></span>
+                    <span class="title">Work Duration: </span>
+                    <% duration_data.forEach(function(item) { %>
+                    <span class="value work-duration"><%=item.Years%> years, <%=item.Months%> months, <%=item.Days%> days ago</span>
+                    <% }) %>
+                    <span class="title">Emergency Contact :</span>
+                    <span class="value emergency-contact"><%=item.emergency_phone%></span>
+                </div>
+                <div class="div-contact-info">
+                    <span class="div-title">Contact Information</span>
+                    <span class="icon-title"><i class="fa-solid fa-phone"></i></span>
+                    <span class="value phone"><%=item.phone%></span>
+                    <span class="icon-title"><i class="fa-solid fa-envelope"></i></span>
+                    <span class="value email"><%=item.email%></span>
+                    <span class="icon-title"><i class="fa-brands fa-linkedin-in"></i></span>
+                    <span class="value linked-in"><%=item.linkedin_username%></span>
+                    <span class="icon-title"><i class="fa-brands fa-x-twitter"></i></span>
+                    <span class="value x-twitter"><%=item.twitter_username%></span>
+                    <span class="icon-title"><i class="fa-brands fa-facebook-f"></i></span>
+                    <span class="value facebook"><%=item.facebook_username%></span>
+                </div>
             </div>
-        </div>
-        <div class="emp-info">
-            <div class="div-top">
-                <span class="user-name"><%=item.fname%> <%=item.lname%></span>
-                <span class="user-designation"><%=item.designation%></span>
+            <div class="emp-info">
+                <div class="div-top">
+                    <span class="user-name"><%=item.fname%> <%=item.lname%></span>
+                    <span class="user-designation"><%=item.designation%></span>
+                </div>
+                <div class="div-bottom">
+                    <span class="title-bio">Bio</span>
+                    <!-- <div class="div-bio-txt"> -->
+                        <span class="span-bio-txt">
+                            <%=item.bio%>
+                        </span>
+                    <!-- </div> -->
+                </div>
             </div>
-            <div class="div-bottom">
-                <span class="title-bio">Bio</span>
-                <!-- <div class="div-bio-txt"> -->
-                    <span class="span-bio-txt">
-                        <%=item.bio%>
-                    </span>
-                <!-- </div> -->
-            </div>
-        </div>
 
-        <% }) %>
+            <% }); %>
+        <% } else { %>
+            <h2 class="no-user">No User Found</h2>
+        <% } %>
     </div>
 
     <script src="/js/selfPageJs/vertical-nav.js"></script>

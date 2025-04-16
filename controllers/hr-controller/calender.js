@@ -36,15 +36,15 @@ try {
         let numMonth = getMonth(month);
         let date = `${year}-${numMonth}-${ip_date}`
         console.log(date);
-        let queryapp = `select employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='approved' and employee_leaves.leave_date like '${date}%'`
+        let queryapp = `select employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status, employee_leaves.is_half from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='approved' and employee_leaves.leave_date like '${date}%'`
         let [result1,index1] = await db.query(queryapp);
 
-        let querypending = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='pending' and employee_leaves.leave_date like '${date}%'`
+        let querypending = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status, employee_leaves.is_half from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='pending' and employee_leaves.leave_date like '${date}%'`
         let [result2,index2] = await db.query(querypending);
 
         // console.log(result2);
 
-        let queryreject = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='rejected' and employee_leaves.leave_date like '${date}%'`
+        let queryreject = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status, employee_leaves.is_half from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='rejected' and employee_leaves.leave_date like '${date}%'`
 
         let [result3] = await db.query(queryreject)
         sendResponse(res,200,"leaves data retrieved",{
@@ -73,15 +73,15 @@ const listing_leave_hr = async(req,res)=>{
             // let numMonth = getMonth(month);
             // let date = `${year}-${numMonth}-${ip_date}`
             // console.log(date);
-            let queryapp = `select employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='approved'`
+            let queryapp = `select employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status, employee_leaves.is_half  from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='approved'`
             let [result1,index1] = await db.query(queryapp);
     
-            let querypending = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='pending' `
+            let querypending = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status, employee_leaves.is_half  from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='pending' `
             let [result2,index2] = await db.query(querypending);
     
             // console.log(result2);
     
-            let queryreject = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='rejected'`
+            let queryreject = `select  employee_bd.emp_id, employee_bd.user_id,employee_bd.fname,employee_bd.lname,employee_leaves.id as leave_id,employee_leaves.leave_type,employee_leaves.leave_reason,DATE_FORMAT(employee_leaves.leave_date, '%d/%m/%Y') as date,employee_leaves.status, employee_leaves.is_half  from employee_bd inner join employee_leaves on employee_bd.user_id = employee_leaves.user_id where employee_leaves.status='rejected'`
     
             let [result3] = await db.query(queryreject)
             sendResponse(res,200,"leaves data retrieved",{

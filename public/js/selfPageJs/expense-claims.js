@@ -41,14 +41,22 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 
-    document.getElementById("submit").addEventListener("click", () => {
+    document.getElementById("submit").addEventListener("click",async () => {
         let formdata = new FormData(document.getElementById("expenses-claim-form"));
+        
         console.log(formdata);
 
-        generalFetchPost('/submitExpense', formdata)
-        document.getElementById("expenses-claims").classList.toggle('blured');
-        document.getElementById("expenses-claim-div").style.display = "none";
-        getList();
+       const result =  await generalFetchPost('/submitExpense', formdata)
+       if(result.statusCode ==200){
+           showMsg("expense","Expense Request sent Successfully")
+           document.getElementById("expenses-claim-form").reset();
+           document.getElementById("expenses-claims").classList.toggle('blured');
+           document.getElementById("expenses-claim-div").style.display = "none";
+           getList();
+
+       }else{
+        showMsg("",result.message)
+       }
 
     })
     await getList();
@@ -56,7 +64,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function getList() {
     console.log("exp");
-    let data = await generalFetch("/getExpense")
+    let data = await generalFetchNew("/getExpense")
     console.log(data);
     generateListOfHtml(data)
 }
@@ -64,27 +72,27 @@ async function getList() {
 function generateListOfHtml(data) {
 
     let html = ``;
-    if (data.length == 0) {
+    if (data.message == "No Record Found") {
         html += `<h1>No Expense Claims</h1>`
         document.getElementById("list-applicant").innerHTML = html;
     } else {
-        html += ` <span class="header left-top">
-        Title <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
+        html += ` <span class="header left-top" id="expense_type_sorting" onclick = "sortByExpensetype()">
+        Title <div><i class="fa-solid fa-caret-up" id="up_type"></i><i class="fa-solid fa-caret-down"id="down_type"></i></div>
     </span>
-    <span class="header">
-        Category <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
+    <span class="header" id="category_sorting" onclick = "sortByExpenseCategory()">
+        Category <div><i class="fa-solid fa-caret-up" id="up_category"></i><i class="fa-solid fa-caret-down" id="down_category"></i></div>
     </span>
-    <span class="header">
-        Ammount <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
+    <span class="header" id="amount_sorting" onclick = "sortByExpenseAmount()">
+        Amount <div><i class="fa-solid fa-caret-up" id="up_amount"></i><i class="fa-solid fa-caret-down" id="down_amount"></i></div>
     </span>
-    <span class="header">
-        Bill Date <div><i class="fa-solid fa-caret-up"></i><i class="fa-solid fa-caret-down"></i></div>
+    <span class="header" id = "bill_sorting" onclick = "sortByExpenseBill()">
+        Bill Date <div><i class="fa-solid fa-caret-up" id="up_bill"></i><i class="fa-solid fa-caret-down" id="down_bill"></i></div>
     </span>
     <span class="header right-top">
         Status
     </span>`
 
-        data.forEach(expense => {
+        data.data.forEach(expense => {
             html += `
     <span class="expenses employee-title">${expense.title}</span>
     <span class="expenses employee-category">${expense.category}</span>
@@ -92,7 +100,8 @@ function generateListOfHtml(data) {
     <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
     <span class="expenses employee-action "> `
             if (expense.approve_status == "pending") {
-                html += `<p class="pending"> ${expense.approve_status}</p>`
+                html += `         <div class="pending-div"> <p class="pending"> ${expense.approve_status}</p>  <i id="cancel-${expense.id}" class="fa-solid fa-xmark reject"></i></div>
+`
             }
             if (expense.approve_status == "approved") {
                 html += `<p class="approved"> ${expense.approve_status}</p>`
@@ -107,6 +116,16 @@ function generateListOfHtml(data) {
     }
     
     document.getElementById("list-applicant").innerHTML = html;
+    data.data.forEach((expense) => {
+      if(expense.approve_status == "pending"){
+        document.getElementById(`cancel-${expense.id}`).addEventListener("click",async()=>{
+          if(await is_confirm("Want To Cancel Applied Expense ?")){
+            console.log("hehe");
+            
+          }
+        })
+      }
+  });
 }
 
 /*--------------------------------Filter Expense By Status------------------------------------- */
@@ -119,51 +138,7 @@ document.getElementById('status').addEventListener("change", async () => {
 
     const status = await generalFetchPost('/expense/filter-expense-status', formData);
     console.log(status);
-
-    let html = ``;
-    if (status.message == 'No Record Found') {
-        html += `<h1>No Expense Claims</h1>`
-        document.getElementById("list-applicant").innerHTML = html;
-
-    } else {
-        html += ` <span class="header left-top">
-        Title
-    </span>
-    <span class="header">
-        Category
-    </span>
-    <span class="header">
-        Amount
-    </span>
-    <span class="header">
-        Bill Date
-    </span>
-    <span class="header right-top">
-        Status
-    </span>`
-
-        status.data.forEach(expense => {
-            html += `
-         <span class="expenses employee-title">${expense.title}</span>
-    <span class="expenses employee-category">${expense.category}</span>
-    <span class="expenses employee-amount">${expense.amount}</span>
-    <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
-    <span class="expenses employee-action "> `
-            if (expense.approve_status == "pending") {
-                html += `<p class="pending"> ${expense.approve_status}</p>`
-            }
-            if (expense.approve_status == "approved") {
-                html += `<p class="approved"> ${expense.approve_status}</p>`
-            }
-            if (expense.approve_status == "rejected") {
-                html += `<p class="rejected"> ${expense.approve_status}</p>`
-            }
-
-            html += ` </span>`
-
-        });
-    }
-    document.getElementById("list-applicant").innerHTML = html;
+    generateListOfHtml(status)
 })
 
 /*--------------------------------Expense Search By Title---------------------------------------*/
@@ -179,50 +154,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
     const expense = await generalFetchPost("/expense/filter-expense", formData);
   
     console.log(expense);
-    let html = "";
-    if (expense.message == 'No Record Found') {
-        html += `<h1>No Expense Claims</h1>`
-        document.getElementById("list-applicant").innerHTML = html;
-
-    } else {
-        html += ` <span class="header left-top">
-        Title
-    </span>
-    <span class="header">
-        Category
-    </span>
-    <span class="header">
-        Amount
-    </span>
-    <span class="header">
-        Bill Date
-    </span>
-    <span class="header right-top">
-        Status
-    </span>`
-
-        expense.data.forEach(expense => {
-            html += `
-         <span class="expenses employee-title">${expense.title}</span>
-    <span class="expenses employee-category">${expense.category}</span>
-    <span class="expenses employee-amount">${expense.amount}</span>
-    <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
-    <span class="expenses employee-action "> `
-            if (expense.approve_status == "pending") {
-                html += `<p class="pending"> ${expense.approve_status}</p>`
-            }
-            if (expense.approve_status == "approved") {
-                html += `<p class="approved"> ${expense.approve_status}</p>`
-            }
-            if (expense.approve_status == "rejected") {
-                html += `<p class="rejected"> ${expense.approve_status}</p>`
-            }
-
-            html += ` </span>`
-
-        });
-    }
-    document.getElementById("list-applicant").innerHTML = html;
+   generateListOfHtml(expense)
   });
 
 const txt_custom_date_range = document.getElementById('custom-date-range');
@@ -369,7 +301,7 @@ function updateDate(){
     txt_custom_date_range.value = `${document.getElementById('ip-from-date').value || '    -  -  '} ~ ${ document.getElementById('ip-to-date').value || '    -  -  '}`;
 }   
 
-/*--------------------------------Filter Expense By Duration------------------------------------- */
+/*--------------------------------Filter Expense By Duration------------------------------------------*/
 document.getElementById('duration').addEventListener("change", async () => {
     let expenseDuration = document.getElementById('duration').value;
     console.log("Duration",expenseDuration);
@@ -391,109 +323,192 @@ document.getElementById('duration').addEventListener("change", async () => {
     
                 let custom = await generalFetchPost('/expense/filter-expense-billDate', formData);
     
-                let html = ``;
-                if (custom.message == 'No Record Found') {
-                    html += `<h1>No Expense Claims</h1>`
-                    document.getElementById("list-applicant").innerHTML = html;
-             
-                } else {
-                    html += ` <span class="header left-top">
-                    Title
-                </span>
-                <span class="header">
-                    Category
-                </span>
-                <span class="header">
-                    Amount
-                </span>
-                <span class="header">
-                    Bill Date
-                </span>
-                <span class="header right-top">
-                    Status
-                </span>`
-             
-                custom.data.forEach(expense => {
-                        html += `
-                     <span class="expenses employee-title">${expense.title}</span>
-                <span class="expenses employee-category">${expense.category}</span>
-                <span class="expenses employee-amount">${expense.amount}</span>
-                <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
-                <span class="expenses employee-action "> `
-                        if (expense.approve_status == "pending") {
-                            html += `<p class="pending"> ${expense.approve_status}</p>`
-                        }
-                        if (expense.approve_status == "approved") {
-                            html += `<p class="approved"> ${expense.approve_status}</p>`
-                        }
-                        if (expense.approve_status == "rejected") {
-                            html += `<p class="rejected"> ${expense.approve_status}</p>`
-                        }
-             
-                        html += ` </span>`
-             
-                    });
-                }
-                document.getElementById("list-applicant").innerHTML = html;
+               generateListOfHtml(custom)
             }
-    
             removeDatePopUp();
         });
     }else{
-
-
-        removeDatePopUp();
         const formData = new FormData();
         formData.append('expenseDuration',expenseDuration);
      
         const duration = await generalFetchPost('/expense/filter-expense-billDate', formData);
         console.log(duration);
      
-        let html = ``;
-        if (duration.message == 'No Record Found') {
-            html += `<h1>No Expense Claims</h1>`
-            document.getElementById("list-applicant").innerHTML = html;
-     
-        } else {
-            html += ` <span class="header left-top">
-            Title
-        </span>
-        <span class="header">
-            Category
-        </span>
-        <span class="header">
-            Amount
-        </span>
-        <span class="header">
-            Bill Date
-        </span>
-        <span class="header right-top">
-            Status
-        </span>`
-     
-        duration.data.forEach(expense => {
-                html += `
-             <span class="expenses employee-title">${expense.title}</span>
-        <span class="expenses employee-category">${expense.category}</span>
-        <span class="expenses employee-amount">${expense.amount}</span>
-        <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
-        <span class="expenses employee-action "> `
-                if (expense.approve_status == "pending") {
-                    html += `<p class="pending"> ${expense.approve_status}</p>`
-                }
-                if (expense.approve_status == "approved") {
-                    html += `<p class="approved"> ${expense.approve_status}</p>`
-                }
-                if (expense.approve_status == "rejected") {
-                    html += `<p class="rejected"> ${expense.approve_status}</p>`
-                }
-     
-                html += ` </span>`
-     
-            });
-        }
-        document.getElementById("list-applicant").innerHTML = html;
+        generateListOfHtml(duration)
     }
 })
 
+/*----------------------------------Sorting By Expense Type-------------------------------------------*/
+let count = 0;
+const sortByExpensetype = async () => {
+  count++;
+  if (count % 2 == 0) {
+    console.log(count);
+    document
+      .getElementById("expense_type_sorting")
+      .setAttribute("id", "expense_type_desc");
+    var inputFlag = document
+      .getElementById("expense_type_desc")
+      .getAttribute("id");
+    console.log(inputFlag);
 
+    document.getElementById("up_type").style.color = "var(--l-black)";
+    document.getElementById("down_type").style.color = "white";
+
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
+  } else {
+    console.log(count);
+    var inputFlag = document
+      .getElementById("expense_type_sorting")
+      .getAttribute("id");
+    console.log(inputFlag);
+
+    document.getElementById("down_type").style.color = "var(--l-black)";
+    document.getElementById("up_type").style.color = "white";
+
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
+  }
+  const expenseSortByExpensetype = await generalFetchPost(
+    "/expense/filter-expenseType-sorting",
+    formData
+  );
+  console.log(expenseSortByExpensetype);
+  generateListOfHtml(expenseSortByExpensetype);
+};
+
+/*----------------------------------Sorting By Expense Category---------------------------------------*/
+let countCategory = 0;
+const sortByExpenseCategory = async () => {
+  countCategory++;
+  if (countCategory % 2 == 0) {
+    console.log(countCategory);
+    document
+      .getElementById("category_sorting")
+      .setAttribute("id", "category_desc");
+    var inputFlag = document
+      .getElementById("category_desc")
+      .getAttribute("id");
+    console.log(inputFlag);
+
+    document.getElementById("up_category").style.color = "var(--l-black)";
+    document.getElementById("down_category").style.color = "white";
+
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
+  } else {
+    console.log(countCategory);
+    var inputFlag = document
+      .getElementById("category_sorting")
+      .getAttribute("id");
+    console.log(inputFlag);
+
+    document.getElementById("down_category").style.color = "var(--l-black)";
+    document.getElementById("up_category").style.color = "white";
+
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
+  }
+  const expenseSortByExpenseCategory = await generalFetchPost(
+    "/expense/filter-expenseCategory-sorting",
+    formData
+  );
+  console.log(expenseSortByExpenseCategory);
+  generateListOfHtml(expenseSortByExpenseCategory);
+};
+
+/*----------------------------------Sorting By Expense Amount--------------------------------------- */
+let countAmount = 0;
+const sortByExpenseAmount = async () => {
+  countAmount++;
+  if (countAmount % 2 == 0) {
+    console.log(countAmount);
+    document
+      .getElementById("amount_sorting")
+      .setAttribute("id", "amount_desc");
+    var inputFlag = document
+      .getElementById("amount_desc")
+      .getAttribute("id");
+    console.log(inputFlag);
+
+    document.getElementById("up_amount").style.color = "var(--l-black)";
+    document.getElementById("down_amount").style.color = "white";
+
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
+  } else {
+    console.log(countAmount);
+    var inputFlag = document
+      .getElementById("amount_sorting")
+      .getAttribute("id");
+    console.log(inputFlag);
+
+    document.getElementById("down_amount").style.color = "var(--l-black)";
+    document.getElementById("up_amount").style.color = "white";
+
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
+  }
+  const expenseSortByExpenseAmount = await generalFetchPost(
+    "/expense/filter-expenseAmount-sorting",
+    formData
+  );
+  console.log(expenseSortByExpenseAmount);
+  generateListOfHtml(expenseSortByExpenseAmount);
+};
+
+/*----------------------------------Sorting By Expense Date-------------------------------------------*/
+let countBill = 0;
+const sortByExpenseBill = async () => {
+  countBill++;
+  if (countBill % 2 == 0) {
+    console.log(countBill);
+    document
+      .getElementById("bill_sorting")
+      .setAttribute("id", "bill_desc");
+    var inputFlag = document
+      .getElementById("bill_desc")
+      .getAttribute("id");
+    console.log(inputFlag);
+
+    document.getElementById("up_bill").style.color = "var(--l-black)";
+    document.getElementById("down_bill").style.color = "white";
+
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
+  } else {
+    console.log(countBill);
+    var inputFlag = document
+      .getElementById("bill_sorting")
+      .getAttribute("id");
+    console.log(inputFlag);
+
+    document.getElementById("down_bill").style.color = "var(--l-black)";
+    document.getElementById("up_bill").style.color = "white";
+
+    var formData = new FormData();
+    formData.append("inputFlag", inputFlag);
+  }
+  const expenseSortByExpenseBill = await generalFetchPost(
+    "/expense/filter-expenseBill-sorting",
+    formData
+  );
+  console.log(expenseSortByExpenseBill);
+  generateListOfHtml(expenseSortByExpenseBill);
+};
+
+
+const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+
+const today_date = current_date_time.split(',')[0];
+
+const bill_date = document.getElementById('bill_date');
+
+bill_date.setAttribute('max', yyyyMMdd(today_date));
+
+function yyyyMMdd(date){
+  const temp_arr = date.split('/');
+
+  return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+}

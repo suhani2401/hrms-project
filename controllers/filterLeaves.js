@@ -13,7 +13,7 @@ exports.filterLeavesType = async(req,res)=>{
         let [leaveTypeResult] = await conn.query(sql);
 
         if(leaveTypeResult.length == 0){
-            return sendResponse(res,200,"No Leaves Found")
+            return sendResponse(res,200,"No Record Found")
         }
         return sendResponse(res,200,"Leave Type filtered Scuccessfully",leaveTypeResult)
     } catch (error) {
@@ -36,22 +36,22 @@ exports.filterLeavesDuration = async(req,res)=>{
             sql = `select * from employee_leaves where user_id = ${userId} and month(leave_date) = month(curdate());`
         }
         else if(durationType == 'last30days'){
-            sql = `select * from employee_leaves where user_id = 99 and leave_date >= date(adddate(NOW(), INTERVAL -30 day)) order by leave_date desc;`
+            sql = `select * from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -30 day)) order by leave_date desc;`
         }
         else if(durationType == 'last3month'){
-            sql = `select * from employee_leaves where user_id = 99 and leave_date >= date(adddate(NOW(), INTERVAL -3 MONTH)) order by leave_date desc;`
+            sql = `select * from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -3 MONTH)) order by leave_date desc;`
         }
         else if(durationType == 'last6month'){
-            sql = `select * from employee_leaves where user_id = 99 and leave_date >= date(adddate(NOW(), INTERVAL -6 MONTH)) order by leave_date desc;`
+            sql = `select * from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -6 MONTH)) order by leave_date desc;`
         }
         else{
-            sql = `select * from employee_leaves  where user_id = 99 and leave_date <= date(adddate(NOW(), INTERVAL -1 year)) order by leave_date desc;`
+            sql = `select * from employee_leaves  where user_id =  ${userId} and leave_date <= date(adddate(NOW(), INTERVAL -1 year)) order by leave_date desc;`
         }
 
         console.log(sql);
         let [durationTypeResult] =  await conn.query(sql)
         if(durationTypeResult.length == 0){
-            return sendResponse(res,200,"No Records Found.")
+            return sendResponse(res,200,"No Record Found")
         }
         return sendResponse(res,200,"Duration Type filtered Scuccessfully",durationTypeResult)
     } catch (error) {
@@ -75,7 +75,7 @@ exports.filterLeaveStatus = async(req,res)=>{
         // console.log(sql);
         let [leaveStatusResult] = await conn.query(sql)
         if(leaveStatusResult.length == 0){
-            return sendResponse(res,200,"Record Not Found")
+            return sendResponse(res,200,"No Record Found")
         }
         return sendResponse(res,200,"Status filter successfully",leaveStatusResult)
     } catch (error) {
@@ -85,16 +85,17 @@ exports.filterLeaveStatus = async(req,res)=>{
 
 /*-----------------------------Sorting Section of Filter leaves----------------------------- */
 exports.leaveTypeSorting = async(req,res)=>{
-    const {userId,inputFlag} = req.body;
+    const userId = req.cookies.user_id;
+    const {inputFlag} = req.body;
     console.log(userId,inputFlag);
     try {
         let sql;
         //input flag will come from button id.
-        if(inputFlag == 0){
+        if(inputFlag == 'leave_type_sorting'){
             sql = `select * from employee_leaves where user_id = ${userId} order by leave_type;`
         }
         else{
-            sql = `select * from employee_leaves where user_id = 16 order by leave_type desc;`
+            sql = `select * from employee_leaves where user_id = ${userId} order by leave_type desc;`
         }
         console.log(sql);
         let [leaveTypeSortingResult] = await conn.query(sql)
@@ -108,15 +109,16 @@ exports.leaveTypeSorting = async(req,res)=>{
 }
 
 exports.byDateSorting = async(req,res)=>{
-    const {userId,inputFlag} = req.body;
+    const userId = req.cookies.user_id;
+    const {inputFlag} = req.body;
     console.log(userId,inputFlag);
     try {
         let sql;
-        if(inputFlag == 0){
-            sql = `select * from employee_leaves where user_id = ${userId} order by date;`
+        if(inputFlag == 'date_sorting'){
+            sql = `select * from employee_leaves where user_id = ${userId} order by leave_date;`
         }
         else{
-            sql = `select * from employee_leaves where user_id = ${userId} order by date desc;`
+            sql = `select * from employee_leaves where user_id = ${userId} order by leave_date desc;`
         }
         console.log(sql);
         let [dateSortingResult] = await conn.query(sql)

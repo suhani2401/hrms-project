@@ -57,11 +57,24 @@ const validationForTeam=(req,res,next)=>{
         name:joi.string().required(),
         team_name:joi.string().required(),
         // member_id:joi.string().required(),
-        member_emp_id:joi.string().required(),
-        member_name:joi.string().required(),
-        role:joi.string().required()
+     //   member_id: joi.array().items(joi.string()),
+        member_emp_id:joi.array().items(joi.string()),
+        member_name:joi.array().items(joi.string()),
+        role:joi.array().items(joi.string()),
     })
 
+//   company_name: joi.array().items(joi.string()),
+//   from_date: joi
+//     .array()
+//     .items(joi.number()),
+//   to_date: joi
+//     .array()
+//     .items(joi.number())
+//   ,
+//   percentage: joi
+//     .array()
+//     .items(joi.string())
+//   ,
     let {error}=teamValSchema.validate({
         emp_id:req.body.emp_id,
         name:req.body.name,
