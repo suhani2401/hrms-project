@@ -91,7 +91,7 @@
     top: 20%;
     display: flex;
     justify-content: flex-end;
-    width: calc(100% - 264.266px);
+    width: calc(100% - 200.266px);
     gap: 20px;
     padding: 20px;
 }
@@ -99,6 +99,7 @@
 .filter select{
     border-radius: 10px;
     width: 20vw;
+    background-color: var(--tab-bg);
     border: none;
     padding: 10px;
 }
@@ -114,12 +115,12 @@
     width: 12vw;
     border-radius: 10px;
     border: none;
-    background-color: #ebebeb;
+    background-color: var(--tab-bg);
 }
 
-::placeholder {
+/* ::placeholder {
     color: var(--black);
-}
+} */
 
 .filter span.btn-refresh-emp-activity {
     border-radius: 10px;

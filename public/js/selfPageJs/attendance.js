@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if(din == 5){
         day1 = day-4
     }
-    const date = `${year}-${month}-${day1} - ${year}-${month}-${day+1}`
+    const date = `${year}-${month}-${1} - ${year}-${month}-${day+1}`
     console.log(`Today's date is...................... ${date}`);
     loadAttendanceData(currentPage,date);
 
