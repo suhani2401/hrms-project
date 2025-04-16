@@ -11,9 +11,7 @@ const { send } = require("process");
 
 async function validateUserData(req, res, next) {
   try {
-    if(!req.file){
-      return sendResponse(res,500,"Please upload Your Resume")
-    }
+   
     console.log(req.body);
     const {
       fname,
@@ -60,7 +58,9 @@ async function validateUserData(req, res, next) {
       percentage,
     
     });
-  
+  //  if(!req.file){
+  //     return sendResponse(res,500,"Please upload Your Resume")
+  //   }
     // console.log(path);
     // console.log("44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
     // console.log(response);
@@ -98,6 +98,9 @@ async function validateUserData(req, res, next) {
 async function newRegistration(req, res) {
   console.log("user registration form data: ", req.body);
   // console.log("this is my file: ",req.file);
+  // if(!req.file){
+  //   return sendResponse(res,500,"Please Upload Your CV File")
+  // }
 
   const {
     fname,
@@ -279,6 +282,11 @@ async function validateLogin(req, res) {
     console.log("data for login validation: ", req.body);
     let userPassword = req.body.password;
 
+    // if(req.body.role){
+    //   console.log("inside //////////////////////////////////////////////////////////////////////",req.body.role);
+    //   req.role = req.body.role
+    // }
+
     let email_id = req.body.email;
     console.log("id for login: ", email_id);
 
@@ -287,7 +295,7 @@ async function validateLogin(req, res) {
 
     let [result_, index] = await db.query(sql);
     // console.log("result from login validation: ",index);
-    console.log("user is present in database: ", result_);
+    console.log("user is present in database: ", result_[0].dept);
     console.log("length of the data: ", result_.length);
 
     if (result_.length == 1) {
@@ -309,8 +317,13 @@ async function validateLogin(req, res) {
         let [result2, index2] = await db.query(sql2);
         console.log(result2);
 
+        if(req.body.role){
+        console.log("inside //////////////////////////////////////////////////////////////////////",req.body.role);
+        req.role = req.body.role
+    }
+
         let token = jwt.sign(
-          { user_id: result2[0].user_id, email: email_id },
+          { user_id: result2[0].user_id, email: email_id,role:result_[0].dept },
           process.env.SECRET_KEY,
           { expiresIn: "30days" }
         );
@@ -412,6 +425,24 @@ async function submitLeave(req, res) {
   }
 }
 
+
+async function cancelLeave(req,res) {
+  try {
+      console.log(req.body);
+      let query = `update employee_leaves set is_canceled = 1,status = "canceled" where id = ${req.body.data.leave_id}`;
+      let [result] = await db.query(query);
+      console.log(result);
+      
+      return sendResponse(res, 200, "Leave canceled");
+
+  } catch (error) {
+    console.log(error);
+    return sendResponse(res, 500, "error in cancel leave",error);
+
+    
+  }
+}
+
 // --------------------  EXPENSE  FORM --------------------------------
 async function submitExpense(req, res) {
   console.log("inside the expense form...");
@@ -452,6 +483,23 @@ async function submitExpense(req, res) {
   } catch (error) {
     console.log("Error in expense form: ", error);
     return sendResponse(res, 500, error.message);
+  }
+}
+
+async function cancelExpense(req,res) {
+  try {
+      console.log(req.body);
+      let query = `update employee_expenses set is_canceled = 1,approve_status = "canceled" where id = ${req.body.data.exp_id} `;
+      let [result] = await db.query(query);
+      console.log(result);
+      
+      return sendResponse(res, 200, "Leave canceled");
+
+  } catch (error) {
+    console.log(error);
+    return sendResponse(res, 500, "error in cancel leave",error);
+
+    
   }
 }
 
@@ -673,13 +721,15 @@ async function editProfile(req, res) {
       if(!file){
 
       }else{
-        let fieldname = file.fieldname;
-        let sql = `update employee_documents set ${fieldname} = '${file.cloudinary.secure_url}' where user_id=${user_id}`
-      // console.log(sql);
-      // console.log(object);
-      const [docsupdate] = await db.query(sql);
-      console.log(docsupdate);
-      }
+          let fieldname = file.fieldname;
+          let sql = `update employee_documents set ${fieldname} = '${file.cloudinary.secure_url}' where user_id=${user_id}`
+        // console.log(sql);
+        // console.log(object);
+        const [docsupdate] = await db.query(sql);
+        console.log(docsupdate);
+        }
+      
+      
     })
     let documents_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}`;
     const [documents] = await db.query(documents_sql);
@@ -688,7 +738,7 @@ async function editProfile(req, res) {
   //   console.log("here are the files",files)
   // // console.log("url",url);    
   //   console.log("docs",documents); 
-
+    return sendResponse(res,200,"Profile updated...!!!")
   
   } catch (error) {
     console.log(error, "error in updating profile ");
@@ -1280,6 +1330,8 @@ async function removeProfilePic(req, res) {
 
 module.exports = {
   ForgotPassPage,
+  cancelExpense,
+  cancelLeave,
   newRegistration,
   homePage,
   validateUserData,

@@ -1,7 +1,7 @@
 const express = require("express");
 const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday, uploadnew} = require("../config/multer");
-const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
+const { submitdata ,loginPage,loginuser,setPassword,setPASS, cancelLeave,cancelExpense} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
 const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment } = require("../controllers/hr-controller/hrPage");
 // const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
@@ -53,17 +53,20 @@ routes.use(cookieParser());
 
 
 
-routes.get('/',homePage);
+// routes.get('/',homePage);
 
-routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary,validateUserData,newRegistration)
+// routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary,validateUserData,newRegistration)
 
-routes.post("/resetPassword",upload.none(),resetPassword)
+// routes.post("/resetPassword",upload.none(),resetPassword)
 
-routes.post("/validateLogin",upload.none(),validateLogin)
+// routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
+
 routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submitLeave)
+routes.post("/cancel-expense",validateToken,cancelExpense);
+routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 
@@ -103,7 +106,7 @@ routes.post(
 
 routes.post("/removeprofilepic",validateToken,removeProfilePic);
 
-routes.get("/logOut",logOut)
+//routes.get("/logOut",logOut)
 
 routes.post("/changePassword",upload.none(),changePassword)
 
@@ -116,11 +119,12 @@ routes.get("/getExpense",validateToken,getExpense);
 routes.get("/getAttendance",validateToken,getAttendance);
 
 
-routes.get('/login',loginPage);
-routes.post('/login-handle',loginuser);
-routes.get('/set-password',setPassword);
-routes.post('/setPass',setPASS);
-routes.get('/forgot-Password',ForgotPassPage)
+// routes.get('/login',loginPage);
+// routes.post('/login-handle',loginuser);
+// routes.get('/set-password',setPassword);
+
+// routes.post('/setPass',setPASS);
+// routes.get('/forgot-Password',ForgotPassPage)
 
 routes.get("/logOut",logOut)
 
@@ -220,7 +224,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
 routes.get('/currentAttendanceData', validateToken,upload.none(),currentAttendance)
-routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
+routes.post('/publicHolidays',uploadnew.single("file"),fileValidator,holidayValidation,DocumentCloudinary,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 // routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)

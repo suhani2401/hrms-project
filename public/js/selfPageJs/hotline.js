@@ -35,15 +35,14 @@ const generateHTML = (data) => {
   // console.log(card_data[2].cur_status);
   let i = 0;
   card_data.forEach((ele) => {
-    const profile = ele.profile_pic ? ele.profile_pic : "/uploads/image.png";
+    const profile = ele.profile_pic == '-' ? "/uploads/image.png" : ele.profile_pic ;
 
     card.innerHTML += `<div class="hotline-card" id="hotline-${ele.user_id}">
                                 <span class="status" id="${
                                   ele.cur_status
                                 }${i}"></span>
-                                <img src="/uploads/${
-                                  profile.split("/")[2]
-                                }" alt="">
+                                <img src="${
+                                  profile}" alt="">
                                 <span class="department">${ele.dept}</span>
                                 <h3>${ele.fname} ${ele.lname}</h3>
                                 <span class="designation">${

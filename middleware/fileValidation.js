@@ -22,6 +22,8 @@ const editProfileValidator = async (req, res, next) => {
   let file = req.files;
   // // console.log(file);
   const files = [
+    req?.files?.profile_pic !== undefined &&
+    req?.files?.profile_pic[0],
     req?.files?.driving_license_file !== undefined &&
       req?.files?.driving_license_file[0],
     req?.files?.pan_file !== undefined && req?.files?.pan_file[0],
@@ -236,7 +238,7 @@ const editProfileValidator = async (req, res, next) => {
         //   console.log('inc',count);
 
 
-          if (count === 5) {
+          if (count === 6) {
             console.log('next from vali');
             
             next();
@@ -249,7 +251,7 @@ const editProfileValidator = async (req, res, next) => {
       }else{
         console.log(count);
         
-        if (count === 5) {
+        if (count === 6) {
             console.log('next from valiiiiiii');
             
             
@@ -283,11 +285,11 @@ const fileValidator = async (req, res, next) => {
   // console.log("this is file type",file.mimetype);
   // let fileType=file.mimetype.split("/")[1];
   // console.log("file type:",fileType);
-  if (!req.file) {
-    return sendResponse(res, 500, "error in file validation", {
-      error: "File is required",
-    });
-  } else {
+    if (!req.file) {
+      return sendResponse(res, 500, "Upload Your CV file", {
+        error: "File is required",
+      });
+    } else {
     try {
       await cvSchema.validateAsync(
         {
