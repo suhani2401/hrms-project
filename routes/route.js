@@ -29,7 +29,7 @@ const db = require("../config/db");
 const { validatePassword, validationForTeam, holidayValidation, validatePermission, validateOnboard, interViewScheduleVal } = require("../middleware/hrvalidation");
 const { leaveData, birthdays, listing_leave_hr } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
-const { handleDriverDocumentCloudinary, editCloudinary } = require("../middleware/cloudinaryMidd");
+const { handleDriverDocumentCloudinary, editCloudinary, DocumentCloudinary } = require("../middleware/cloudinaryMidd");
 const { fileValidator, editProfileValidator } = require("../middleware/fileValidation");
 
 
@@ -55,7 +55,7 @@ routes.use(cookieParser());
 
 routes.get('/',homePage);
 
-routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,handleDriverDocumentCloudinary,validateUserData,newRegistration)
+routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary,validateUserData,newRegistration)
 
 routes.post("/resetPassword",upload.none(),resetPassword)
 
@@ -67,7 +67,7 @@ routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submit
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",validateToken,uploadnew.single("bill"),fileValidator,handleDriverDocumentCloudinary,empExpVal,submitExpense)
+routes.post("/submitExpense",uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,submitExpense)
 
 
 
