@@ -473,6 +473,24 @@ async function validateToken(req, res, next) {
   }
 }
 
+
+async function validateToken2(req, res, next) {
+  console.log("inside the validate token: ");
+
+  try {
+    let valid = await jwt.verify(req.cookies.token, process.env.SECRET_KEY);
+    console.log(valid);
+    req.userId = valid.user_id;
+    next();
+  } catch (error) {
+    console.log("Error from token validation: ", error.message);
+
+    // res.json("Access Denied...")
+    // sendResponse(res, 400, error.message);
+    res.redirect('../login');
+  }
+}
+
 //  -------------------------- for uploading file     -------------------
 async function handleFile(req, res) {
   console.log("this is my file.. ", req.file);
@@ -1274,6 +1292,7 @@ module.exports = {
   handleFile,
   getFile,
   validateToken,
+  validateToken2,
   fetchProfileData,
   editProfile,
   removeProfilePic,

@@ -315,8 +315,8 @@ routes.post('/history_search_by_expname', uploadNothing, history_search_by_expna
 
 
 routes.get('/hotline', validateToken,hotline2);
-routes.post('/status', uploadNothing,status);
-routes.post('/search_by_dept', uploadNothing,search_by_dept);
+routes.post('/status', validateToken,uploadNothing,status);
+routes.post('/search_by_dept',validateToken,uploadNothing,search_by_dept);
 // routes.get('/show_profile', show_profile);
 //teams
 

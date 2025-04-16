@@ -11,7 +11,7 @@ const { dashboard,
         change_password
     } = require("../controllers/page-controller");
 
-    const {validateToken} = require("../controllers/controller");    
+    const {validateToken2, validateToken} = require("../controllers/controller");    
 
 const page_routes = express.Router();
     
@@ -22,7 +22,7 @@ page_routes.get('/leaves', leaves);
 page_routes.get('/expense-claims', expense_claims);
 page_routes.get('/manager-panel', manager);
 page_routes.get('/profile', self_profile);
-page_routes.get('/emp-profile', emp_profile);
+page_routes.get('/emp-profile',validateToken2, emp_profile);
 page_routes.get('/edit-profile', edit_profile);
 page_routes.get('/change-password', change_password);
 

@@ -85,6 +85,10 @@ async function loadAttendanceData(page,date) {
             currentPage: page
         });
 
+        if(result.statusCode == 400){
+            window.location.href = '../login'
+        }
+
         const info = result.data.currentData;
         const totalPages = result.data.totalPages;
         const totalEntries = result.data.totalEntries;
