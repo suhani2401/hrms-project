@@ -305,7 +305,7 @@ const fileValidator = async (req, res, next) => {
       if (error) {
         const errors = error.details.map((err) => err.message);
         console.log(errors, "99i9iiipoi");
-        return sendResponse(res, 500, "error in holiday validation", {
+        return sendResponse(res, 500, "error in cv file validation", {
           error: errors,
         });
       }

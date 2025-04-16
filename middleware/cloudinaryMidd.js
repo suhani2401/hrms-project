@@ -110,21 +110,52 @@ const files = [
     
     })
     
-  // } else {
-
-  //   try {
-  //     const result = await CloudinaryUpload(req.file.buffer);
-  //     console.log(result);
-  //     req.file = result;
-  //     next();
-  //   } catch (error) {
-  //     console.log(error);
-  //     errorResponse(res, 500, "Error uploading document");
-  //   }
-  // }
+ 
 };
 
 
 
 
-module.exports ={handleDriverDocumentCloudinary,cloudinaryConnect}
+
+
+
+
+ const DocumentCloudinary = async (req, res, next) => {
+  console.log("new cloudinary");
+
+  console.log(req.files);
+  if (!req.file) {
+    let count=0
+    req.files.forEach(async(file)=>{
+      try {
+        const result = await CloudinaryUpload(file.buffer);
+        console.log(result);
+        file.url = result.url;
+        if(count === 2){
+          next();
+        }
+        count++;
+        
+        
+      } catch (error) {
+        console.log(error);
+        errorResponse(res, 500, "Error uploading document");
+      }
+    })
+    
+  } else {
+    try {
+      const result = await CloudinaryUpload(req.file.buffer);
+      console.log(result);
+      req.file = result;
+      next();
+    } catch (error) {
+      console.log(error);
+      errorResponse(res, 500, "Error uploading document");
+    }
+  }
+};
+
+
+
+module.exports ={handleDriverDocumentCloudinary,cloudinaryConnect,DocumentCloudinary}
