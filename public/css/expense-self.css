@@ -92,6 +92,7 @@ textarea:focus {
   justify-content: center;
   gap: 30px;
   background-color: var(--blue);
+  cursor: pointer;
 }
 
 .fa-caret-up {
