@@ -117,9 +117,9 @@
     background-color: #ebebeb;
 }
 
-::placeholder {
+/* ::placeholder {
     color: var(--black);
-}
+} */
 
 .filter span.btn-refresh-emp-activity {
     border-radius: 10px;
