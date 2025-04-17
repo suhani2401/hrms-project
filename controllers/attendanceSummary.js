@@ -10,6 +10,8 @@ exports.attendanceSummary = async(req, res) => {
         const userId = req.userId;
         const { dateDuration } = req.body.data;
 
+        console.log("the date duration",dateDuration);
+
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
         const [currentDateResult] = await db.query(currentDateQuery);
         
