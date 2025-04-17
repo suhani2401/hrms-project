@@ -72,14 +72,14 @@ function generateListHtml (data)
       //   console.log(data.forgetCheckin);
 
       data.data.forgetCheckin.forEach((checkedout) => {
-        if (checkedout == undefined) {
+        if (checkedout == undefined ) {
         } else
         {
-          const convertedDate = convertTZ(checkedout.checkout_time, timeZone);
+          const convertedDate =(checkedout.checkout_time) ? convertTZ(checkedout.checkout_time, timeZone).toLocaleDateString() : '---';
           html += `
             <span class="employee emp-id forgot">${checkedout.emp_id}</span>
             <span class="employee emp-name forgot">${checkedout.fname} ${checkedout.lname}</span>
-            <span class="employee emp-date forgot">${convertedDate.toLocaleDateString()}</span>
+            <span class="employee emp-date forgot">${convertedDate}</span>
             <span class="employee emp-time forgot">---</span>
             `;
         }
@@ -89,11 +89,11 @@ function generateListHtml (data)
         if (absent == undefined) {
         } else
         {
-          const convertedDate = convertTZ(absent.checkout_time, timeZone);
+          const convertedDate = (absent.checkout_time) ? convertTZ(absent.checkout_time, timeZone).toLocaleDateString() : '---';
           html += `
             <span class="employee emp-id leave">${absent.emp_id}</span>
             <span class="employee emp-name leave">${absent.fname} ${absent.lname}</span>
-            <span class="employee emp-date leave">${convertedDate.toLocaleDateString()}</span>
+            <span class="employee emp-date leave">${convertedDate}</span>
             <span class="employee emp-time leave">---</span>
             `;
         }
@@ -122,11 +122,11 @@ function generateListHtml (data)
         <span class="header right-top">Time</span>`;
       data.data.forEach((checkedout) =>
       {
-        const convertedDate = convertTZ(checkedout.checkout_time, timeZone);
+        const convertedDate = (checkedout.checkout_time) ? convertTZ(checkedout.checkout_time, timeZone).toLocaleDateString() : '---';
         html += `
               <span class="employee emp-id leave">${checkedout.emp_id}</span>
               <span class="employee emp-name leave">${checkedout.fname} ${checkedout.lname}</span>
-              <span class="employee emp-date leave">${convertedDate.toLocaleDateString()}</span>
+              <span class="employee emp-date leave">${convertedDate}</span>
               <span class="employee emp-time leave">---</span>
               `;
       });
@@ -141,11 +141,11 @@ function generateListHtml (data)
         if (absent == undefined) {
         } else {
           // console.log("filter", absent);
-          const convertedDate = convertTZ(absent.checkout_time, timeZone);
+          const convertedDate =  (absent.checkout_time) ? convertTZ(absent.checkout_time, timeZone).toLocaleDateString() : '---';
           html += `
               <span class="employee emp-id forgot">${absent.emp_id}</span>
               <span class="employee emp-name forgot">${absent.fname} ${absent.lname}</span>
-              <span class="employee emp-date forgot">${convertedDate.toLocaleDateString()}</span>
+              <span class="employee emp-date forgot">${convertedDate}</span>
               <span class="employee emp-time forgot">---</span>
               `;
         }

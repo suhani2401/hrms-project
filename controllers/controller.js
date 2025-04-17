@@ -521,6 +521,24 @@ async function validateToken(req, res, next) {
   }
 }
 
+
+async function validateToken2(req, res, next) {
+  console.log("inside the validate token: ");
+
+  try {
+    let valid = await jwt.verify(req.cookies.token, process.env.SECRET_KEY);
+    console.log(valid);
+    req.userId = valid.user_id;
+    next();
+  } catch (error) {
+    console.log("Error from token validation: ", error.message);
+
+    // res.json("Access Denied...")
+    // sendResponse(res, 400, error.message);
+    res.redirect('../login');
+  }
+}
+
 //  -------------------------- for uploading file     -------------------
 async function handleFile(req, res) {
   console.log("this is my file.. ", req.file);
@@ -1206,7 +1224,7 @@ async function getAttendance(req, res) {
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
-  let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now()))`;
+  let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
   let [Rsql21, index21] = await db.query(sql21);
   // console.log("leaveResult--------------------------:  ", Rsql21);
 
@@ -1219,7 +1237,7 @@ async function getAttendance(req, res) {
     let sql22 = `select employee_bd.fname,employee_bd.lname,employee_bd.emp_id,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
                 from employee_checkin
                 inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
-                WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
+                WHERE employee_checkin.user_id='${Rsql21[i].user_id}' order by checkout_date desc limit 1;`;
 
     let [Rsql22, index22] = await db.query(sql22);
     console.log("leaveResult of 22 :  ", Rsql22[0]);
@@ -1326,6 +1344,7 @@ module.exports = {
   handleFile,
   getFile,
   validateToken,
+  validateToken2,
   fetchProfileData,
   editProfile,
   removeProfilePic,
