@@ -181,6 +181,9 @@ h2 {
   color: white;
   border-radius: 17px 17px 0px 0px;
   background-color: var(--blue);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .form-full-row{
@@ -324,13 +327,16 @@ h1{
 .reject {
   background-color: var(--red);
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   padding:5px;
   font-size: 1.3em;
   border: 1px solid var(--red);
   color: white;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .reject:hover {
   background-color: var(--d-red);

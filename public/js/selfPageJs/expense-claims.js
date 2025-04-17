@@ -178,6 +178,9 @@ select_duration.addEventListener('change', function(){
     }
     else{
         txt_custom_date_range.style.display = 'none';
+        if(document.contains(document.getElementById('div-show-date-pop-up'))){
+          removeDatePopUp();
+        }
     }
 });
 
@@ -286,7 +289,7 @@ function showDatePopUp(){
     btn_go.style.height = 'fit-content';
     btn_go.style.borderRadius = '10px';
     btn_go.style.cursor = 'pointer';
-    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
+    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-arrow-right"></i>';
 
     const icon_close = document.createElement('span');
     icon_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
@@ -545,3 +548,28 @@ function yyyyMMdd(date){
 
   return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
 }
+
+document.getElementById('custom-date-range').addEventListener('click', () => {
+  txt_custom_date_range.style.display = 'block';
+  showDatePopUp();
+  document.getElementById('btn_go').addEventListener('click', async function(){
+    if(txt_custom_date_range.value){
+        const custom_date_range_arr = txt_custom_date_range.value.split(' ~ ');
+        const input_from_date = document.getElementById('ip-from-date');
+        console.log(input_from_date);
+        const input_to_date = document.getElementById('ip-to-date');
+
+        input_from_date.value = custom_date_range_arr[0];
+        input_to_date.value = custom_date_range_arr[1];
+
+        const formData = new FormData();
+        formData.append("from_date", input_from_date.value);
+        formData.append("to_date", input_to_date.value);
+
+        let custom = await generalFetchPost('/expense/filter-expense-billDate', formData);
+
+       generateListOfHtml(custom);
+       removeDatePopUp();
+    }
+});
+})
