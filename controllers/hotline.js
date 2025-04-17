@@ -28,7 +28,7 @@ exports.hotline2 = async(req, res) => {
     const [offlineData] = await con.query(query14)
 
 
-    const array4 = [];
+    const array4 = [];  
     offlineData.forEach(item => {
         array4.push(item.user_id);
     })

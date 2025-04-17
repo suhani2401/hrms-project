@@ -53,7 +53,7 @@ exports.filterExpenseByBillDate = async(req,res)=>{
     try {
         let sql ;
         if(expenseDuration == 'all'){
-            sql = `select * from employee_expenses where user_id = ${userId}`
+            sql = `select * from employee_expenses where user_id = ${userId} order by bill_date desc`
         }
         else if(expenseDuration == 'today'){
             sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) = curdate();`
@@ -68,16 +68,16 @@ exports.filterExpenseByBillDate = async(req,res)=>{
             sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) >= date(adddate(now(),interval -30 day)) order by bill_date desc;`
         }
         else if(expenseDuration == 'thismonth'){
-            sql = `select * from employee_expenses where user_id = ${userId} and month(bill_date) = month(now());`
+            sql = `select * from employee_expenses where user_id = ${userId} and month(bill_date) = month(now()) order by bill_date desc;`
         }
         else if(expenseDuration == 'lastmonth'){
             sql = `select * from employee_expenses where user_id = ${userId} and month(bill_date) = month(adddate(now(), interval -1 month)) order by bill_date desc;`
         }
         else {
-            console.log('hi');
+            // console.log('hi');
             sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) between '${from_date}' and '${to_date}' order by bill_date desc;`
         }
-        console.log(sql);
+        // console.log(sql);
         let[expenseBillResult] = await conn.query(sql)
 
         if(expenseBillResult.length == 0){

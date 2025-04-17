@@ -17,13 +17,13 @@
     overflow: scroll;
     max-height:70vh;
     display: grid;
-    font-size: 1.2em;
+    /* font-size: 1.2em; */
     grid-template-columns: repeat(6, auto);
     margin: 15px 0px;
     text-align: center;
     border: 1px solid var(--l-blue);
     background-color: var(--tab-bg);
-    border-radius: 20px;
+    border-radius: 10px;
   }
   
   .header {
@@ -48,7 +48,7 @@
     }
   
     .reject {
-      background-color: var(--red);
+      background-color: var(--d-red);
       border-radius: 50%;
       width: 40px;
       height: 40px;

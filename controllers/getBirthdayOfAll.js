@@ -24,12 +24,10 @@ exports.getBirthdayOfAll = async (req, res) => {
     // console.log(totalBirthday);
 
     // SQL query to get upcoming birthdays within the next 30 days
-    let sql = `
-      select employee_bd.user_id, employee_bd.fname, employee_bd.lname,employee_bd.dept,
-      DATE_FORMAT (employee_bd.dob, '%d %b') AS short_dob, employee_documents.profile_pic from 
-      employee_bd left join employee_documents on employee_bd.user_id = employee_documents.user_id
-
-      WHERE (
+    let sql = `select employee_bd.user_id, employee_bd.fname, employee_bd.lname,employee_bd.dept,
+              DATE_FORMAT (employee_bd.dob, '%d %b') AS short_dob, employee_documents.profile_pic from 
+              employee_bd left join employee_documents on employee_bd.user_id = employee_documents.user_id
+              WHERE (
           -- Finding current month's remaining birthdays
           (MONTH(dob) = MONTH(CURDATE()) AND DAY(dob) >= DAY(CURDATE()))
           
@@ -47,8 +45,8 @@ exports.getBirthdayOfAll = async (req, res) => {
           (MONTH(dob) = 2 AND DAY(dob) = 29 AND NOT (YEAR(CURDATE()) % 4 = 0 
              AND (YEAR(CURDATE()) % 100 != 0 OR YEAR(CURDATE()) % 400 = 0)))
       )
-      ORDER BY dob = CURDATE() DESC, MONTH(dob), DAY(dob)
-      LIMIT 1 OFFSET ?;
+      ORDER BY dob = CURDATE() DESC, MONTH(dob), DAY(dob) ,employee_bd.user_id limit 1 offset ?;
+
     `;
 
     let page = parseInt(req.query.page) ||1;
@@ -70,6 +68,7 @@ exports.getBirthdayOfAll = async (req, res) => {
     }
 
     let resData = {
+      user_id: result[0].user_id,
       fname: result[0].fname,
       lname: result[0].lname,
       dept: result[0].dept,

@@ -91,7 +91,7 @@
     top: 20%;
     display: flex;
     justify-content: flex-end;
-    width: calc(100% - 264.266px);
+    width: calc(100% - 200.266px);
     gap: 20px;
     padding: 20px;
 }
@@ -99,6 +99,7 @@
 .filter select{
     border-radius: 10px;
     width: 20vw;
+    background-color: var(--tab-bg);
     border: none;
     padding: 10px;
 }
@@ -114,7 +115,7 @@
     width: 12vw;
     border-radius: 10px;
     border: none;
-    background-color: #ebebeb;
+    background-color: var(--tab-bg);
 }
 
 /* ::placeholder {
@@ -149,11 +150,18 @@
 
 .hotline-card {
     box-shadow: 0 0px 8px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 25px 50px -12px #002f4b1a;
     background-color: var(--tab-bg);
     text-align: center;
     border-radius: 10px;
     font-size: 1.2em;
     cursor: pointer;
+    transition: all .2s;
+}
+
+.hotline-card:hover{
+    transform: scale(1.1);
+
 }
 
 .hotline-card img {

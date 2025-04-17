@@ -292,7 +292,7 @@ function showTimePopUp(){
     btn_go.style.height = 'fit-content';
     btn_go.style.borderRadius = '10px';
     btn_go.style.cursor = 'pointer';
-    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
+    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-arrow-right"></i>';
 
 /*---------------------------------Employee Actvities Search By Time--------------------------- */
     btn_go.addEventListener('click',   async () => {

@@ -3,6 +3,7 @@ const { sendResponse } = require("../../helper/sendResponse");
 // const { sendMail } = require("../../config/mailer");
 const sendMail = require("../nodemailer");
 const { getISTTime } = require('../../helper/getISTTime')
+const jwt = require("jsonwebtoken")
 
 const listData = async (req, res) => {
   try {
@@ -60,6 +61,16 @@ const permissionEdit = async (req, res) => {
 
     let [result, index] = await db.query(UpdatePermissionQuery);
 
+    if(req.body.Dept != "--Select Department--"){
+      const query1 = `update employee_bd set dept = '${req.body.Dept}' where email = '${req.body.email}'`
+      await db.query(query1)
+    }
+
+    if(req.body.desgn != "--Select Designation--"){
+      const query2 = `update employee_bd set designation = '${req.body.desgn}' where email = '${req.body.email}'`
+      await db.query(query2)
+    }
+
     // console.log(result);
     sendResponse(res, 200, "list data of pending state", result);
   } catch (error) {
@@ -75,13 +86,21 @@ const permissionEdit = async (req, res) => {
 const onReject = async (req, res) => {
   try {
     let user_id = req.body.user_id;
+    let name = req.body.name;
     console.log(req.body);
     let query = `update employee_bd set is_employee=0 where user_id=${user_id}`
+
+    let subject = 'Rejection Mail';
+
+    let html = `
+    <p style="font-weight: 600; text-transform: capitalize; font-size: 1.3em;">Dear ${name},</p>
+    <p style="color: #B92C2C; font-size: 1.3em; text-align: justify;">We're really sorry, but we won't be able to move forward with your proposal. Wishing you all the best in your future endeavors.</p>`;
+
     let [result, index] = await db.query(query);
     sendMail(
       `${req.body.email}`,
-      "rejection mail",
-      `<h1>Hello</h1>`
+      subject,
+      html
     );
     sendResponse(res, 200, "on rejection updated & mail", result);
 
@@ -108,7 +127,7 @@ const updateOnboard = async (req, res) => {
   console.log(user_id);
   try {
 
-    let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}', is_employee=1 where user_id = '${user_id}'`;
+    let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}' where user_id = '${user_id}'`;
     let [result, index] = await db.query(updateQuery);
 
     let insertDocs = `insert into employee_documents(user_id)  values(${req.body.user_id})`;
@@ -133,15 +152,27 @@ const updateOnboard = async (req, res) => {
 
     let updateQuery2 = `update employee_bd set emp_id='${emp_str}' where user_id=${user_id}`;
     let [updateRes, index3] = await db.query(updateQuery2);
+    let token = jwt.sign({
+      email: req.body.email
+    }, process.env.SECRET_KEY, { expiresIn: "1h" });
+
+    let name = req.body.fname + ' ' + req.body.lname;
+    // console.log(req.body.email);
+    // console.log("token of mailllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",token);
+    
 
     console.log(updateRes);
-    let link = "192.168.22.138:3000/set-password";
+    let subject = "Congratulations  for Selection";
+    let link = "localhost:3000/set-password";
     sendMail(
       `${req.body.email}`,
-      "Hello, Congratulations  for selection",
-      `<h1>Welcome to the team click here to set Password<a href='http://${link}/?email=${req.body.email}'>
-        <p>set password here</p>
-      ${link}</a></h1>`
+      subject,
+      `<p style="font-weight: 600; text-transform: capitalize; font-size: 1.5em;">Dear ${name},</p>
+      <p style="font-size: 1.5em; font-weight: bold;">Welcome to the team.</p>
+      <p style="font-size: 1.3em; text-align: justify;">Your account in eSparkBiz HRMS has been created.  Please set password for your account access.</p>
+     
+      <a href='http://${link}/?email=${req.body.email}/?token=${token}' style="text-decoration: underline; text-decoration-thickness: 1px; font-size: 1.3em">Set Password</a>
+      <p style="color:rgb(228, 31, 31); font-size: 1.3em; margin-top: 20px;">Note: Link is only valid for 1 Hour</p>`
     );
     sendResponse(res, 200, "on board update", {
       result1: result2,
@@ -159,6 +190,25 @@ const updateOnboard = async (req, res) => {
   }
 };
 
+async function validateOnBoardDate(req,res,next){
+  console.log("i am inside validateOnBoardDate.............................................");
+  let joining=req.body.joining;
+  let joining_date=new Date(joining);
+  let todayDate= new Date();
+  if(todayDate.getFullYear()==joining_date.getFullYear()&&todayDate.getMonth()==joining_date.getMonth()&&todayDate.getDate()==joining_date.getDate()){
+    console.log("today's date................onBoarding.............");
+    next();
+  }
+  else if(todayDate.getTime()<joining_date.getTime()){
+    console.log("success..................onBoarded");
+    next();
+  }
+  else{
+    return sendResponse(res,500,"Invalid Date")
+  }
+}
+
+
 const resetPage = async (req, res) => {
   // res.render('')
 };
@@ -170,7 +220,7 @@ const updatePassword = async (req, res) => {
     let data = req.body;
     // console.log(data);
     // console.log(user_id);
-    let passwordQuery = `update employee_bd set password='${data.password}' where user_id=${user_id}`;
+    let passwordQuery = `update employee_bd set password='${data.password}', is_employee=1 where user_id=${user_id}`;
     const [passwordRes, index] = await db.query(passwordQuery);
     console.log(passwordRes);
     sendResponse(res, 200, "update password on set", passwordRes);
@@ -291,16 +341,16 @@ const getUserBreakinData = async (req, res) => {
     console.log("Breakin......................................", result);
     let breakinArr = [];
     result.forEach((ele) => {
-      let breakin ;
+      let breakin;
       let breakout;
       if (ele.breakin_time) {
         breakin = convertTimeStamp(getISTTime(ele.breakin_time));
-      }else{
+      } else {
         breakin = null;
       }
       if (ele.breakout_time) {
         breakout = convertTimeStamp(getISTTime(ele.breakout_time));
-      }else{
+      } else {
         breakout = null;
       }
       let obj = {
@@ -349,7 +399,7 @@ const getUserCheckinData = async (req, res) => {
     // console.log(result);
     let checkinArr = [];
     result.forEach((ele) => {
-      let checkin ;
+      let checkin;
       let checkout;
       if (ele.checkin_time != null) {
 
@@ -381,7 +431,7 @@ const getUserCheckinData = async (req, res) => {
 /////////////////////////////////////////Update checkin out & break in break out //////////////////////
 const setData = async (req, res) => {
   try {
-    console.log("setdata body", req.body);
+    // console.log("setdata body", req.body);
     let checkin_id = req.body.checkin_id;
     let user_id = req.body.user_id;
     let breakin = req.body.breakin_time;
@@ -390,33 +440,50 @@ const setData = async (req, res) => {
     let checkin = req.body.chekin_time;
     let checkout = req.body.checkout_time;
     // breakin.forEach(async (ele) => {
-    // console.log(breakin);
+    console.log(breakin, breakout,'.......................................................................................................................................................................................');
     if (breakin != undefined && Array.isArray(breakin)) {
+
+      let i = 0;
+      for (const item of breakin) {
+        if(breakout[i] != '' && item > breakout[i]){
+          console.log("Breakout time is earlier than Breakin time         1");
+          return sendResponse(res, 500, "Breakout time is earlier than Breakin time");
+        }
+        i++;
+      }
+
       for (let i = 0; i < breakin.length; i++) {
+        is_null_breakout = breakout[i] == '' ? null : `'${breakout[i]}'`;
         // const element = array[i];
 
-        let updateBreakout = `update employee_breakin set breakin_time='${breakin[i]}', breakout_time='${breakout[i]}' where id=${break_id[i]}`;
-        console.log(updateBreakout);
+        let updateBreakout = `update employee_breakin set breakin_time='${breakin[i]}', breakout_time=${is_null_breakout} where id=${break_id[i]}`;
+        // console.log(updateBreakout);
         let [updateres1, index1] = await db.query(updateBreakout);
         // sendResponse(res, 200, "breakin data updated", updateres1);
-        console.log(updateres1);
+        // console.log(updateres1);
 
-        let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
-        let [updateComment] = await db.query(commentedit)
+        // let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+        // let [updateComment] = await db.query(commentedit)
 
       }
       //   sendResponse(res, 200, "breakin data updated");
 
     }
     else if (breakin != undefined) {
+
+      if(breakin > breakout){
+        console.log("Breakout time is earlier than Breakin time                 2");
+        return sendResponse(res, 500, "Breakout time is earlier than Breakin time");
+      }
+
       let updateBreakout = `update employee_breakin set breakin_time='${breakin}', breakout_time='${breakout}' where id=${break_id}`;
-      console.log(updateBreakout);
+      // console.log(updateBreakout);
       let [updateres1, index1] = await db.query(updateBreakout);
       // sendResponse(res, 200, "breakin data updated", updateres1);
-      console.log(updateres1);
+      // console.log(updateres1);
 
-      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
-      let [updateComment] = await db.query(commentedit)
+      // let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      // let [updateComment] = await db.query(commentedit)
       //sendResponse(res, 200, "chekin data updated", {updateres1,updateComment});
 
     }
@@ -427,26 +494,40 @@ const setData = async (req, res) => {
     console.log("checkout", checkout);
 
     if (checkout != "") {
+
+      if(checkin > checkout){
+        console.log("Checkout time is earlier than Checkin time              3");
+        return sendResponse(res, 500, "Checkout time is earlier than Checkin time");
+      }
+
       let checkoutQuery = `update employee_checkin set checkin_time='${checkin}',checkout_time='${checkout}' where id=${checkin_id}`;
       let [updateres2, index2] = await db.query(checkoutQuery);
       console.log(updateres2);
-      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
-      let [updateComment] = await db.query(commentedit)
+      // let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      // let [updateComment] = await db.query(commentedit)
       //  sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
     } else {
-      let checkoutQuery = `update employee_checkin set checkin_time='${checkin}' where id=${checkin_id}`;
+
+      // if(checkin > checkout){
+      //   console.log("Checkout time is earlier than Checkin time              4");
+      //   return sendResponse(res, 500, "Checkout time is earlier than Checkin time");
+      // }
+
+      let checkoutQuery = `update employee_checkin set checkin_time='${checkin}', checkout_time = null where id=${checkin_id}`;
       let [updateres2, index2] = await db.query(checkoutQuery);
       console.log(updateres2);
-      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
-      let [updateComment] = await db.query(commentedit)
+      // let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      // let [updateComment] = await db.query(commentedit)
       // sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
     }
-
-    sendResponse(res, 200, "comment solved");
+    
+    let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+    let [updateComment] = await db.query(commentedit)
+    sendResponse(res, 200, "Comment Solved");
 
   } catch (error) {
     console.log("error in updating", error);
-    sendResponse(res, 500, "Comment not Solved", error);
+    sendResponse(res, 500, "Comment Not Solved", error);
   }
 }
 
@@ -507,5 +588,6 @@ module.exports = {
   getAllCheckinData,
   setData,
   getUserCheckinData,
-  listComment
+  listComment,
+  validateOnBoardDate
 };

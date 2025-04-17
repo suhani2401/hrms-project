@@ -14,67 +14,54 @@ nav_dashboard.classList.remove('active-nav-item');
 nav_leaves.classList.remove('active-nav-item'); 
 nav_expense_claims.classList.remove('active-nav-item');
 let currentPage = 1;
+const currentDate = new Date();
+const day = currentDate.getDate();
+const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
+const year = currentDate.getFullYear();
 
 document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById('duration').value = 'Duration'
-    const currentDate = new Date();
-
-    let day = currentDate.getDate();
-    const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-    const year = currentDate.getFullYear();
-    const din = currentDate.getDay();
-    let day1 = ''
-    if(din == 1){
-        day1 = day
-    }
-    if(din == 2){
-        day1 = day-1
-    }
-    if(din == 3){
-        day1 = day-2
-    }
-    if(din == 4){
-        day1 = day-3
-    }
-    if(din == 5){
-        day1 = day-4
-    }
-    const date = `${year}-${month}-${day1} - ${year}-${month}-${day+1}`
-    console.log(`Today's date is...................... ${date}`);
+    currentPage = 1;
+    let date = `${year}-${month}-${1} - ${year}-${month}-${day}`
+    document.getElementById('duration').value = 'Duration';
     loadAttendanceData(currentPage,date);
+});
 
+// Add event listeners to pagination buttons after they're created
+document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (target.classList.contains('button')) {
 
-    // Add event listeners to pagination buttons after they're created
-    document.addEventListener('click', (e) => {
-        const target = e.target;
-        if (target.classList.contains('button')) {
+        const pageNoElement = document.getElementById('page_no');
+        let newPage = parseInt(pageNoElement.innerHTML);
 
-            const pageNoElement = document.getElementById('page_no');
-            let newPage = parseInt(pageNoElement.innerHTML);
+        if (target.id === '<<') {
+            newPage = 1;
+        } else if (target.id === '<') {
+            newPage = Math.max(1, newPage - 1);
+        } else if (target.id === '>') {
+            newPage = newPage + 1; 
+        } else if (target.id === '>>') {
+            newPage = 'last';
 
-            if (target.id === '<<') {
-                newPage = 1;
-            } else if (target.id === '<') {
-                newPage = Math.max(1, newPage - 1);
-            } else if (target.id === '>') {
-                newPage = newPage + 1; 
-            } else if (target.id === '>>') {
-                newPage = 'last';
-
-            }
-
-            if (newPage !== currentPage) {
-                currentPage = newPage;
-                loadAttendanceData(currentPage,date);
-            }
         }
-    });
+
+        let Duration = document.getElementById('duration').value;`${year}-${month}-${1} - ${year}-${month}-${day+1}`
+
+        if(Duration == 'custom'){
+            let date =  txt_custom_date_range.value;
+            currentPage = newPage;
+            loadAttendanceData(currentPage,date)
+        }
+        else{
+            let date = getDate();
+            currentPage = newPage;
+            loadAttendanceData(currentPage,date)
+        }
+    }
 });
 
 async function loadAttendanceData(page,date) {
     try {
-
-        // document.getElementById('duration').value = 'Duration'
 
         if(page == 'last'){
             page = localStorage.getItem('totalPages')
@@ -344,12 +331,8 @@ function showDatePopUp(){
     btn_go.style.height = 'fit-content';
     btn_go.style.borderRadius = '10px';
     btn_go.style.cursor = 'pointer';
-    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
+    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-arrow-right"></i>';
 
-    // btn_go.addEventListener('click', function(){
-    //     removeDatePopUp();
-    //     console.log(txt_custom_date_range.value);
-    // });
 
     const icon_close = document.createElement('span');
     icon_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
@@ -371,14 +354,20 @@ function showDatePopUp(){
     div_date_pop_up.appendChild(btn_go);
     div_date_pop_up.appendChild(icon_close);
 
-    document.body.appendChild(div_date_pop_up);
 
+    if(document.contains(document.getElementById('div-show-date-pop-up'))){
+        removeDatePopUp();
+    }
+
+    document.body.appendChild(div_date_pop_up);
 
     if(txt_custom_date_range.value){
         const custom_date_range_arr = txt_custom_date_range.value.split(' - ');
         input_from_date.value = custom_date_range_arr[0];
         input_to_date.value = custom_date_range_arr[1];
     }
+
+    
 }
 
 function removeDatePopUp(){
@@ -398,177 +387,93 @@ function updateDate(){
 
 }
 
-document.getElementById('filter').addEventListener("change", async () => {
+document.getElementById('custom-date-range').addEventListener('click', () => {
+    txt_custom_date_range.style.display = 'block';
+    showDatePopUp();
+    document.getElementById('btn_go').addEventListener('click', () => {
+        removeDatePopUp();
+        let date =  txt_custom_date_range.value;
+        currentPage = 1;
+        loadAttendanceData(currentPage,date)
+    })
+})
+
+document.getElementById('filter').addEventListener("change",() => {
+
+    console.log("im callled...............");
     let Duration = document.getElementById('duration').value;
-    console.log("Duration",Duration);
 
     if(Duration == 'custom'){
-        console.log("in custom range");
         txt_custom_date_range.style.display = 'block';
         showDatePopUp();
-        // btn_go.addEventListener('click', function(){
-        //     removeDatePopUp();
-        //     console.log(txt_custom_date_range.value);
-        // });
+        document.getElementById('btn_go').addEventListener('click', () => {
+            removeDatePopUp();
+            let date =  txt_custom_date_range.value;
+            currentPage = 1;
+            loadAttendanceData(currentPage,date)
+        })
     }
-    else if(Duration == 'Duration'){
-        txt_custom_date_range.style.display = 'none';
-
-        const currentDate = new Date();
-        const day = currentDate.getDate();
-        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-        const year = currentDate.getFullYear();
-        const din = currentDate.getDay();
-        let day1 = ''
-        if(din == 1){
-            day1 = day
+    else{
+        //removeDatePopUp();
+        let date = getDate();
+        currentPage = 1;
+        loadAttendanceData(currentPage,date);
+        if(document.contains(document.getElementById('div-show-date-pop-up'))){
+            removeDatePopUp();
         }
-        if(din == 2){
-            day1 = day-1
+    }
+
+    
+})
+
+function getDate() {
+        let Duration = document.getElementById('duration').value;
+    
+        if(Duration == 'Duration'){
+            txt_custom_date_range.style.display = 'none';
+            return `${year}-${month}-${1} - ${year}-${month}-${day}`
         }
-        if(din == 3){
-            day1 = day-2
+        else if(Duration == 'today'){
+            txt_custom_date_range.style.display = 'none';
+            const year = currentDate.getFullYear();
+            return `${year}-${month}-${day} - ${year}-${month}-${day+1}`
         }
-        if(din == 4){
-            day1 = day-3
-        }
-        if(din == 5){
-            day1 = day-4
-        }
-        const date = `${year}-${month}-${day1} - ${year}-${month}-${day+1}`
-        // const date = `${year}-${month}-${day-4} - ${year}-${month}-${day+1}`
-        console.log(`Today's date is...................... ${date}`);
-        loadAttendanceData(currentPage,date);
-        removeDatePopUp();
-    }
-    else if(Duration == 'today'){
-        txt_custom_date_range.style.display = 'none';
+        else if(Duration == 'yesterday'){
+            txt_custom_date_range.style.display = 'none';
 
-        const currentDate = new Date();
-        const day = currentDate.getDate();
-        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-        const year = currentDate.getFullYear();
-        const date = `${year}-${month}-${day} - ${year}-${month}-${day+1}`
-        // console.log(`Today's date is...................... ${date}`);
-        loadAttendanceData(currentPage,date);
-        removeDatePopUp();
-    }
-    else if(Duration == 'yesterday'){
-        txt_custom_date_range.style.display = 'none';
-
-        const currentDate = new Date();
-        const day = currentDate.getDate();
-        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-        const year = currentDate.getFullYear();
-
-        let date = `${year}-${month}-${day-1} - ${year}-${month}-${day}`
-        if((day == 1) && (month ==1 || month == 2 || month == 4 || month == 6 || month == 8 || month == 9 || month == 11)){
-             date = `${year}-${month-1}-31 - ${year}-${month}-${day}`
-        }
-
-        if((day == 1) && (month ==3 || month == 5 || month == 7 || month == 10 || month == 12)){
-            date = `${year}-${month-1}-30 - ${year}-${month}-${day}`
-       }
-        // console.log(`Today's date is...................... ${date}`);
-        loadAttendanceData(currentPage,date);
-        removeDatePopUp();
-    }
-    else if(Duration == 'last7days'){
-        txt_custom_date_range.style.display = 'none';
-
-        // const currentDate = new Date();
-        // const day = currentDate.getDate();
-        // const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-        // const year = currentDate.getFullYear();
-        // const date = `${year}-${month}-${day-6} - ${year}-${month}-${day+1}`
-
-        const date = await setdate();
-        console.log(date);
-        // console.log(`Today's date is...................... ${date}`);
-        loadAttendanceData(currentPage,date);
-        removeDatePopUp();
-    }
-    else if(Duration == 'last30days'){
-        txt_custom_date_range.style.display = 'none';
-
-        const currentDate = new Date();
-        const day = currentDate.getDate();
-        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-        const year = currentDate.getFullYear();
-        const date = `${year}-${month-1}-${day} - ${year}-${month}-${day+1}`
-        // console.log(`Today's date is...................... ${date}`);
-        loadAttendanceData(currentPage,date);
-        removeDatePopUp();
-    }
-    else if(Duration == 'thismonth'){
-        txt_custom_date_range.style.display = 'none';
-
-        const currentDate = new Date();
-        const day = currentDate.getDate();
-        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-        const year = currentDate.getFullYear();
-        const date = `${year}-${month}-1 - ${year}-${month}-30`
-        console.log(`Today's date is...................... ${date}`);
-        loadAttendanceData(currentPage,date);
-        removeDatePopUp();
-    }
-    else if(Duration == 'lastmonth'){
-        txt_custom_date_range.style.display = 'none';
-
-        const currentDate = new Date();
-        const day = currentDate.getDate();
-        const month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-        const year = currentDate.getFullYear();
-        const date = `${year}-${month-1}-1 - ${year}-${month-1}-30`
-        console.log(`Today's date is...................... ${date}`);
-        loadAttendanceData(currentPage,date);
-        removeDatePopUp();
-    }
-    
-
-    btn_go.addEventListener('click', function(){
-        removeDatePopUp();
-        fromToDate = txt_custom_date_range.value
-        // loadAttendanceData2(fromToDate)
-        console.log(txt_custom_date_range.value);
-        loadAttendanceData(currentPage,fromToDate);
-
-        // Add event listeners to pagination buttons after they're created
-        document.addEventListener('click', (e) => {
-    
-            const target = e.target;
-            if (target.classList.contains('button')) {
-    
-                const pageNoElement = document.getElementById('page_no');
-                let newPage = parseInt(pageNoElement.innerHTML);
-    
-                if (target.id === '<<') {
-                    newPage = 1;
-                } else if (target.id === '<') {
-                    newPage = Math.max(1, newPage - 1);
-                } else if (target.id === '>') {
-                    newPage = newPage + 1; 
-                } else if (target.id === '>>') {
-                    newPage = 'last';
-    
-                }
-    
-                if (newPage !== currentPage) {
-                    currentPage = newPage;
-                    loadAttendanceData(currentPage,fromToDate);
-                }
+            if((day == 1) && (month ==1 || month == 2 || month == 4 || month == 6 || month == 8 || month == 9 || month == 11)){
+                return `${year}-${month-1}-31 - ${year}-${month}-${day}`
             }
-        });
-    });
+            else if((day == 1) && (month ==3 || month == 5 || month == 7 || month == 10 || month == 12)){
+                return`${year}-${month-1}-30 - ${year}-${month}-${day}`
+            }
+            else{
+                return `${year}-${month}-${day-1} - ${year}-${month}-${day}`
+            }
+        }
+        else if(Duration == 'last7days'){
+            txt_custom_date_range.style.display = 'none';  
+            const date = setdate();
+            return date;
+        }
+        else if(Duration == 'last30days'){
+            txt_custom_date_range.style.display = 'none';
+            return `${year}-${month-1}-${day} - ${year}-${month}-${day+1}`
+        }
+        else if(Duration == 'thismonth'){
+            txt_custom_date_range.style.display = 'none';
+            return `${year}-${month}-1 - ${year}-${month}-30`
+        }
+        else if(Duration == 'lastmonth'){
+            txt_custom_date_range.style.display = 'none';
+            return `${year}-${month-1}-1 - ${year}-${month-1}-30`
+        }
+    
+           
+}
 
-    }
-)
+function setdate(){
 
-async function setdate(){
-    let currentDate = new Date();
-    let day = currentDate.getDate();
-    let month = currentDate.getMonth() + 1; // Add 1 as months are zero-based
-    let year = currentDate.getFullYear();
     let date = `${year}-${month}-${day-6} - ${year}-${month}-${day+1}`
 
     if((day < 7) && (month ==3 || month == 5 || month == 7 || month == 10 || month == 12)){

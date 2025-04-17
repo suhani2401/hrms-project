@@ -26,7 +26,7 @@ input {
   border-radius: 10px;  
   padding: 10px;
   outline: none;
-  border: 1px solid var(--l-blue);
+  border: none;
   background-color: var(--tab-bg);
 }
 
@@ -72,7 +72,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   grid-template-columns: repeat(4, auto);
   border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .leave-list-attendance .header {
@@ -87,7 +87,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .header.left-top {
-  border-radius: 17px 0px 0px 0px;
+  border-radius: 7px 0px 0px 0px;
 }
 
 .fa-caret-up {
@@ -105,7 +105,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .header.right-top {
-  border-radius: 0px 17px 0px 0px;
+  border-radius: 0px 7px 0px 0px;
 }
 
 .leave {
@@ -174,15 +174,16 @@ p {
   margin: 0;
 }
 .add-btn {
-  background-color: var(--l-blue);
+  background-color: var(--blue);
+  height: 40px;
   color: white;
   text-align: center;
   border: none;
   border-radius: 15px;
-  padding: 10px 30px;
+  padding: 3px 15px;
   cursor: pointer;
-  font-size: 1.2em;
-  border: 1px solid var(--l-blue);
+  font-size: 1em;
+  border: none;
   position: absolute;
   right: 15px;
 }
@@ -315,7 +316,8 @@ input ,select{
   margin: 0px 2px;
   outline: none;
   /* text-align: left; */
-  border: 1px solid var(--l-blue);
+  background-color: var(--tab-bg);
+  border: none;
 }
 
 input:focus,textarea:focus {
@@ -328,11 +330,16 @@ textarea {
   padding: 12px 20px;
   margin: 8px 0;
   border: 1px solid var(--blue);
+  background-color: var(--tab-bg);
   border-radius: 5px;
   box-sizing: border-box;
   resize: none;
   grid-column: span 2;
   outline: none;
+}
+
+#leave_type {
+  background-color: var(--tab-bg);
 }
 
 .chekin {
