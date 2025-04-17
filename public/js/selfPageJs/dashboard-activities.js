@@ -33,6 +33,16 @@ function generateHtml(data){
 }
 
 emp_refresh_btn.addEventListener('click',async()=>{
+
+    let filter_with_time=document.getElementById("filter-with-time");
+    // console.log("-----------------:   ",filter_with_time.value);
+
+    let filter_with_name=document.getElementById("filter-with-name");
+    // console.log("-----------------:   ",filter_with_name.value);
+
+    filter_with_time.value="";
+    filter_with_name.value="";
+
     let activitiesData = await generalFetchNew(`/employeeActivities`)
     generateHtml(activitiesData)
 })
