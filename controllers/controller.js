@@ -1237,7 +1237,7 @@ async function getAttendance(req, res) {
     let sql22 = `select employee_bd.fname,employee_bd.lname,employee_bd.emp_id,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS checkout_date,employee_checkin.checkout_time
                 from employee_checkin
                 inner join employee_bd ON employee_bd.user_id=employee_checkin.user_id 
-                WHERE (DATE(employee_checkin.checkin_time) = '${yesterday}' AND employee_checkin.user_id='${Rsql21[i].user_id}' );`;
+                WHERE employee_checkin.user_id='${Rsql21[i].user_id}' order by checkout_date desc limit 1;`;
 
     let [Rsql22, index22] = await db.query(sql22);
     console.log("leaveResult of 22 :  ", Rsql22[0]);
