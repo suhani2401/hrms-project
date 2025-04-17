@@ -26,7 +26,7 @@
   padding: 10px;
   background-color: var(--tab-bg);
   outline: none;
-  border: 1px solid var(--l-blue);
+  border: none;
 }
 
 input:focus {

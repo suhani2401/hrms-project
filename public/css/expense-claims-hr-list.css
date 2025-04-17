@@ -23,12 +23,16 @@
 select {
   width: 15%;
   border-radius: 10px;
-  height: 50px;
-  padding: 10px;
+  height: 40px;
+  padding: 5px;
   text-align: left;
   outline: none;
   background-color: var(--tab-bg);
-  border: 1px solid var(--l-blue);
+  border: none;
+}
+
+.search-and-expense{
+  display: flex;
 }
 
 input:focus,
@@ -41,32 +45,32 @@ input[type="date"]:hover {
 }
 
 ::placeholder {
-  font-size: 1.1em;
+  font-size: 1em;
   /* color: var(--black); */
 }
 
 .list-applicant,
 .list-applicant-history {
   overflow: scroll;
-  max-height: 65vh;
+  max-height: 68vh;
   display: grid;
-  font-size: 1.2em;
+  /* font-size: 1.2em; */
   grid-template-columns: repeat(8, auto);
   margin: 15px 0px;
   text-align: center;
   border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .list-applicant span.left-top,
 .list-applicant-history span.left-top {
-  border-radius: 17px 0 0 0;
+  border-radius: 7px 0 0 0;
 }
 
 .list-applicant span.right-top,
 .list-applicant-history span.right-top {
-  border-radius: 0 17px 0 0;
+  border-radius: 0 7px 0 0;
 }
 
 .dashboard-main .top-bar-expense-hr-right {
@@ -203,8 +207,9 @@ input {
 .link {
   /* text-decoration: underline; */
   cursor: pointer;
-  color: var(--link-color);
+  color: var(--blue);
   font-weight: normal;
+  text-decoration: none;
   /* text-decoration-thickness: 1px; */
 }
 

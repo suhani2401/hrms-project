@@ -60,7 +60,7 @@ input {
 }
 
 .employee-list-hr{
-  max-height: 62vh;
+  max-height: 71vh;
   overflow: auto;
   display: grid;
   /* font-size: 1.2em; */
@@ -119,19 +119,17 @@ input {
 }
 
 .candidate-action .schedule-btn {
-  background-color: var(--l-blue);
+  background-color: var(--blue);
   color: white;
   border: none;
   border-radius: 15px;
-  padding: 3px 14px;
+  padding: 3px 15px;
   cursor: pointer;
-  font-size: 1.2em;
-  border: 1px solid var(--l-blue);
-
+  font-size: 1em;
 }
-.schedule-btn:hover{
+/* .schedule-btn:hover{
   background-color: var(--blue);
-}
+} */
 .candidate {
   padding: 10px 0px;
   display: flex;
