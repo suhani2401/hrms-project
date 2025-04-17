@@ -3,6 +3,7 @@ const { sendResponse } = require("../../helper/sendResponse");
 // const { sendMail } = require("../../config/mailer");
 const sendMail = require("../nodemailer");
 const { getISTTime } = require('../../helper/getISTTime')
+const jwt = require("jsonwebtoken")
 
 const listData = async (req, res) => {
   try {
@@ -133,15 +134,21 @@ const updateOnboard = async (req, res) => {
 
     let updateQuery2 = `update employee_bd set emp_id='${emp_str}' where user_id=${user_id}`;
     let [updateRes, index3] = await db.query(updateQuery2);
+    let token = jwt.sign({
+      email: req.body.email
+    }, process.env.SECRET_KEY, { expiresIn: "1h" });
+    console.log(req.body.email);
+    console.log("token of mailllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",token);
+    
 
     console.log(updateRes);
     let link = "192.168.22.138:3000/set-password";
     sendMail(
       `${req.body.email}`,
       "Hello, Congratulations  for selection",
-      `<h1>Welcome to the team click here to set Password<a href='http://${link}/?email=${req.body.email}'>
+      `<h1>Welcome to the team click here to set Password<a href='http://${link}/?email=${req.body.email}/?token=${token}'>
         <p>set password here</p>
-      ${link}</a></h1>`
+      ${link}</a></h1>  <p>Link is valid for 1hr</p>`
     );
     sendResponse(res, 200, "on board update", {
       result1: result2,
@@ -291,16 +298,16 @@ const getUserBreakinData = async (req, res) => {
     console.log("Breakin......................................", result);
     let breakinArr = [];
     result.forEach((ele) => {
-      let breakin ;
+      let breakin;
       let breakout;
       if (ele.breakin_time) {
         breakin = convertTimeStamp(getISTTime(ele.breakin_time));
-      }else{
+      } else {
         breakin = null;
       }
       if (ele.breakout_time) {
         breakout = convertTimeStamp(getISTTime(ele.breakout_time));
-      }else{
+      } else {
         breakout = null;
       }
       let obj = {
@@ -349,7 +356,7 @@ const getUserCheckinData = async (req, res) => {
     // console.log(result);
     let checkinArr = [];
     result.forEach((ele) => {
-      let checkin ;
+      let checkin;
       let checkout;
       if (ele.checkin_time != null) {
 
