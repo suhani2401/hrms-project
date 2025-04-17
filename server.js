@@ -9,6 +9,8 @@ const conn = require("./config/db");
 const {cloudinaryConnect} = require('./middleware/cloudinaryMidd')
 const page_routes = require('./routes/render-page');
 const manager_page_routes = require('./routes/manager-page');
+const jwt = require('jsonwebtoken');
+const { error } = require('console');
 const app = express();
 
 app.use((error,req,res,next)=>{
@@ -38,6 +40,11 @@ app.get('/hr',(req,res)=>{
 //     res.render('hrpr');
 // })
 
+
+
+
+
+
 app.use('/', routes);
 app.use('/emp/', page_routes);
 app.use('/manager/', manager_page_routes);
@@ -45,3 +52,11 @@ app.use('/manager/', manager_page_routes);
 app.listen(port, () => {
     console.log(`http://localhost:${port}`);
 });
+
+                                                                                            
+
+
+
+
+
+

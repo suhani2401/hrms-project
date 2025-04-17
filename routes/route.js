@@ -132,8 +132,7 @@ routes.get("/logOut",logOut)
 routes.get('/hr/list-data', listData);
 routes.get('/hr/list-employee', listEmployee)
 
-// filter routes
-// routes.get('/onboard:id',)
+
 routes.post('/hr/filter-dashboard-name',uploadNothing,filterName)
 routes.post('/hr/filter-dashboard-date',uploadNothing,filterDate)
 // checkin filter
@@ -186,7 +185,7 @@ routes.post('/hr/update-comment',uploadNothing,setData)
 routes.post('/hr/all-leaves',leaveData);
 // birthdays on hr 
 routes.post('/hr/birthdays',birthdays)
-
+ 
 // const multer = require('multer');
 
 const { currentAttendance } = require("../controllers/currentAttendance");
@@ -252,7 +251,7 @@ routes.post('/expense/filter-expenseBill-sorting',upload.none(),expenseBillSorti
 
 routes.get('/check-in',upload.none(),validateToken,checkInTime)
 routes.post('/check-out',upload.none(),validateToken,checkOutTime)
-
+ 
 routes.get('/break-in',validateToken, breakInTime)
 routes.get('/break-out',upload.none(),validateToken, breakOutTime)
 
