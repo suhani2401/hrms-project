@@ -108,7 +108,7 @@ const updateOnboard = async (req, res) => {
   console.log(user_id);
   try {
 
-    let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}', is_employee=1 where user_id = '${user_id}'`;
+    let updateQuery = `update employee_bd set dept='${data.department}',designation='${data.designation}',given_ctc='${data.given_ctc}',joining_date='${data.joining}' where user_id = '${user_id}'`;
     let [result, index] = await db.query(updateQuery);
 
     let insertDocs = `insert into employee_documents(user_id)  values(${req.body.user_id})`;
@@ -170,7 +170,7 @@ const updatePassword = async (req, res) => {
     let data = req.body;
     // console.log(data);
     // console.log(user_id);
-    let passwordQuery = `update employee_bd set password='${data.password}' where user_id=${user_id}`;
+    let passwordQuery = `update employee_bd set password='${data.password}', is_employee=1 where user_id=${user_id}`;
     const [passwordRes, index] = await db.query(passwordQuery);
     console.log(passwordRes);
     sendResponse(res, 200, "update password on set", passwordRes);

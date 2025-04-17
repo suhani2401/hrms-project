@@ -25,30 +25,36 @@ exports.getBirthdayOfAll = async (req, res) => {
 
     // SQL query to get upcoming birthdays within the next 30 days
     let sql = `
-      select employee_bd.user_id, employee_bd.fname, employee_bd.lname,employee_bd.dept,
-      DATE_FORMAT (employee_bd.dob, '%d %b') AS short_dob, employee_documents.profile_pic from 
-      employee_bd left join employee_documents on employee_bd.user_id = employee_documents.user_id
+                  SELECT 
+                e.user_id, 
+                e.fname, 
+                e.lname,
+                e.dept,
+                DATE_FORMAT(e.dob, '%d %b') AS short_dob,
+                d.profile_pic
+            FROM (
+                SELECT 
+                    user_id,
+                    fname,
+                    lname,
+                    dept,
+                    dob,
+                    -- Calculate next birthday in current or next year
+                    CASE
+                        WHEN DATE_FORMAT(dob, '%m-%d') >= DATE_FORMAT(CURDATE(), '%m-%d')
+                            THEN STR_TO_DATE(CONCAT(YEAR(CURDATE()), '-', DATE_FORMAT(dob, '%m-%d')), '%Y-%m-%d')
+                        ELSE STR_TO_DATE(CONCAT(YEAR(CURDATE()) + 1, '-', DATE_FORMAT(dob, '%m-%d')), '%Y-%m-%d')
+                    END AS next_birthday
+                FROM employee_bd
+            ) e
+            LEFT JOIN employee_documents d ON e.user_id = d.user_id
+            WHERE 
+                -- Handle Feb 29 in non-leap years
+                NOT (MONTH(e.dob) = 2 AND DAY(e.dob) = 29 AND DAY(LAST_DAY(CONCAT(YEAR(CURDATE()), '-02-01'))) < 29)
+            
+            ORDER BY e.next_birthday ASC, e.user_id ASC  -- Ensures unique ordering
+            LIMIT 1 OFFSET ?;
 
-      WHERE (
-          -- Finding current month's remaining birthdays
-          (MONTH(dob) = MONTH(CURDATE()) AND DAY(dob) >= DAY(CURDATE()))
-          
-          -- Finding next month's birthdays within the next 30 days
-          OR 
-          (MONTH(dob) = MONTH(DATE_ADD(CURDATE(), INTERVAL 30 DAY)) 
-          AND DAY(dob) <= DAY(DATE_ADD(CURDATE(), INTERVAL 30 DAY)))
-
-          -- It will handle the result when year got changed from dec to jan.
-          OR 
-          (MONTH(CURDATE()) = 12 AND MONTH(dob) = 1)
-
-          -- Condition for leap year birthday
-          OR 
-          (MONTH(dob) = 2 AND DAY(dob) = 29 AND NOT (YEAR(CURDATE()) % 4 = 0 
-             AND (YEAR(CURDATE()) % 100 != 0 OR YEAR(CURDATE()) % 400 = 0)))
-      )
-      ORDER BY dob = CURDATE() DESC, MONTH(dob), DAY(dob)
-      LIMIT 1 OFFSET ?;
     `;
 
     let page = parseInt(req.query.page) ||1;
