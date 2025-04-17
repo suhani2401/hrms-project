@@ -213,7 +213,7 @@ async function generateBasic(data, photo) {
         console.log(data);
 
         document.getElementById("emp_id").value = data[0].emp_id;
-        document.getElementById("emp_name").value = data[0].fname;
+        document.getElementById("emp_name").value = data[0].fname + ' ' + data[0].lname;
         document.getElementById("contact").value = data[0].phone;
         document.getElementById("email").value = data[0].email;
         // document.getElementById("emp_id").value = data[0].emp_id;

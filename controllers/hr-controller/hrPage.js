@@ -76,13 +76,21 @@ const permissionEdit = async (req, res) => {
 const onReject = async (req, res) => {
   try {
     let user_id = req.body.user_id;
+    let name = req.body.name;
     console.log(req.body);
     let query = `update employee_bd set is_employee=0 where user_id=${user_id}`
+
+    let subject = 'Rejection Mail';
+
+    let html = `
+    <p style="font-weight: 600; text-transform: capitalize; font-size: 1.3em;">Dear ${name},</p>
+    <p style="color: #B92C2C; font-size: 1.3em; text-align: justify;">We're really sorry, but we won't be able to move forward with your proposal. Wishing you all the best in your future endeavors.</p>`;
+
     let [result, index] = await db.query(query);
     sendMail(
       `${req.body.email}`,
-      "rejection mail",
-      `<h1>Hello</h1>`
+      subject,
+      html
     );
     sendResponse(res, 200, "on rejection updated & mail", result);
 
@@ -137,18 +145,24 @@ const updateOnboard = async (req, res) => {
     let token = jwt.sign({
       email: req.body.email
     }, process.env.SECRET_KEY, { expiresIn: "1h" });
-    console.log(req.body.email);
-    console.log("token of mailllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",token);
+
+    let name = req.body.fname + ' ' + req.body.lname;
+    // console.log(req.body.email);
+    // console.log("token of mailllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll",token);
     
 
     console.log(updateRes);
-    let link = "192.168.22.138:3000/set-password";
+    let subject = "Congratulations  for Selection";
+    let link = "localhost:3000/set-password";
     sendMail(
       `${req.body.email}`,
-      "Hello, Congratulations  for selection",
-      `<h1>Welcome to the team click here to set Password<a href='http://${link}/?email=${req.body.email}/?token=${token}'>
-        <p>set password here</p>
-      ${link}</a></h1>  <p>Link is valid for 1hr</p>`
+      subject,
+      `<p style="font-weight: 600; text-transform: capitalize; font-size: 1.5em;">Dear ${name},</p>
+      <p style="font-size: 1.5em; font-weight: bold;">Welcome to the team.</p>
+      <p style="font-size: 1.3em; text-align: justify;">Your account in eSparkBiz HRMS has been created.  Please set password for your account access.</p>
+     
+      <a href='http://${link}/?email=${req.body.email}/?token=${token}' style="text-decoration: underline; text-decoration-thickness: 1px; font-size: 1.3em">Set Password</a>
+      <p style="color:rgb(228, 31, 31); font-size: 1.3em; margin-top: 20px;">Note: Link is only valid for 1 Hour</p>`
     );
     sendResponse(res, 200, "on board update", {
       result1: result2,

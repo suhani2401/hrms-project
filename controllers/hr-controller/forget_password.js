@@ -25,8 +25,9 @@ exports.forget_password = async (req, res) => {
         // }
         if (result.length != 0) {
             let link = "192.168.22.138:3000/set-password";
-            const subject = "reset password"
-            const html = `<h2>below given is the link to reset your password</h2><h4><a href='http://${link}/?email=${email}/?token=${token}'>Reset Your Password</a></h4>`
+            const subject = "Reset Password"
+            const html = `<h2>Link to reset your password</h2>
+            <a href='http://${link}/?email=${email}/?token=${token}' style="font-size: 1.4em; text-decoration: underline; text-decoration-thickness: 1px;">Reset Your Password</a>`
 
 
             sendMail(email, subject, html)

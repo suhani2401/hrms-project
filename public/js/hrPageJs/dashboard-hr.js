@@ -254,7 +254,7 @@ async function generateListOfCandidate(data) {
 
                     let result = await generalFetchPost("/hr/update-onboard", formdata);
                     if (result.statusCode == 200) {
-                        showMsg("Onboard", "Employee onboard Mail sent Successfully...")
+                        showMsg("Onboard", "Employee onboard mail sent successfully...")
                         document.getElementById("employee-details").reset();
                         getListOfCandidate();
 
@@ -282,6 +282,7 @@ async function generateListOfCandidate(data) {
                 let formdata = new FormData();
                 formdata.append("user_id", candidate.user_id);
                 formdata.append("email", candidate.email);
+                formdata.append("name", candidate.fname + ' ' + candidate.lname);
                 console.log(formdata);
                 
 
