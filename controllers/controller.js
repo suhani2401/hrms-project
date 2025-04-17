@@ -257,7 +257,8 @@ async function resetPassword(req, res) {
     // let assume id=1;
 
     // let email_id = 16;
-    // let user_id=req.user_id
+    let user_id=req.user_id;
+
     let email = req.query.email;
 
     let password = req.body.password;
