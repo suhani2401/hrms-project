@@ -40,11 +40,11 @@
 }
 
 .documents .div-inner-block span.value.link{
-    text-decoration: underline;
+    /* text-decoration: underline; */
     cursor: pointer;
     color: var(--link-color);
     font-weight: normal;
-    text-decoration-thickness: 1px;
+    /* text-decoration-thickness: 1px; */
 }
 
 .documents .div-inner-block span.status-active{

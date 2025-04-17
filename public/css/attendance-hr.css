@@ -179,8 +179,16 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   display: none;
   width: 70%;
   left: 60%;
+  max-height: 50%;
+  overflow: auto;
   /* z-index: 100; */
   border: 1px solid var(--blue);
+}
+
+#editForm h2.edit-div{
+  position: sticky;
+  top: 0;
+  z-index: 500;
 }
 
 .blured > *:not(#editForm,#data-for-comment-solve) {
