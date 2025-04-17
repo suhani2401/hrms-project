@@ -126,7 +126,7 @@ const resignDateFilter = async (req, res) => {
 const basicInforesignation = async (req, res) => {
     try {
         let user_id = req.cookies.user_id;
-        let query = `select emp_id,fname,phone,email from employee_bd where user_id = ${user_id}`;
+        let query = `select emp_id,fname,lname,phone,email from employee_bd where user_id = ${user_id}`;
         let [result] = await db.query(query);
       
         sendResponse(res, 200, "basic info fetched for resignaion", result);
