@@ -35,8 +35,8 @@ document.addEventListener("DOMContentLoaded", async () => {
      
      console.log("here");
      
-      if(data.statusCode === 400){
-        showMsg("","Link is expired");
+      if(data.statusCode === 400 || data.statusCode === 500){
+        showMsg("",data.message);
       }else{
         showMsg("","Password set successfully...")
 

@@ -72,6 +72,7 @@ function generateHtmlList(data) {
             id: resignation.id,
             email: resignation.email,
             user_id: resignation.user_id,
+            name: resignation.employee_name,
           });
           await getList();
         });
@@ -82,6 +83,7 @@ function generateHtmlList(data) {
             id: resignation.id,
             email: resignation.email,
             user_id: resignation.user_id,
+            name: resignation.employee_name,
           });
           await getList();
         });

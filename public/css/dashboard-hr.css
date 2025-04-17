@@ -60,7 +60,7 @@ input {
 }
 
 .employee-list-hr{
-  max-height: 62vh;
+  max-height: 71vh;
   overflow: auto;
   display: grid;
   /* font-size: 1.2em; */
@@ -91,6 +91,7 @@ input {
 
 .dashboard-main .top-bar-dashboard-hr-right span.btn {
   border: 1px solid var(--blue);
+  background-color: var(--tab-bg);
   padding: 5px 20px;
   border-radius: 30px;
   cursor: pointer;
@@ -98,6 +99,7 @@ input {
 
 .dashboard-main .top-bar-dashboard-hr-right span.btn.active {
   background-color: var(--blue);
+  border: none;
   color: white;
   /* border: none; */
 }
@@ -119,19 +121,17 @@ input {
 }
 
 .candidate-action .schedule-btn {
-  background-color: var(--l-blue);
+  background-color: var(--blue);
   color: white;
   border: none;
   border-radius: 15px;
-  padding: 3px 14px;
+  padding: 3px 15px;
   cursor: pointer;
-  font-size: 1.2em;
-  border: 1px solid var(--l-blue);
-
+  font-size: 1em;
 }
-.schedule-btn:hover{
+/* .schedule-btn:hover{
   background-color: var(--blue);
-}
+} */
 .candidate {
   padding: 10px 0px;
   display: flex;

@@ -19,7 +19,11 @@
 <body>
     <%- include('../horizontal-nav'); %>
         <%- include('vertical-nav-hr'); %>
-            <%- include('hr-attendance-tab'); %>
+            <!-- <%- include('hr-attendance-tab'); %> -->
+            <div class="dashboard-tab-attendace">
+                <span class="dashboard-tab-item" id="tab-listing">Listing</span>
+                <span class="dashboard-tab-item" id="tab-edit-action">Resolve Comments</span>
+            </div>
                 <%- include('hr-attendance'); %>
                     <script src="/js/hrPageJs/vertical-nav-hr.js"></script>
                     <script src="/js/manager.js"></script>

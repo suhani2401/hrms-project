@@ -155,6 +155,7 @@ async function generateListOfCandidate(data) {
               document.getElementById("schedule-interview")
             );
             formdata.append("email", candidate.email);
+            formdata.append("name", candidate.fname + ' ' + candidate.lname);
             console.log(formdata, formdata.interview_venue);
 
             let result = await generalFetchPost("/hr/schedule_mail", formdata);
@@ -254,7 +255,7 @@ async function generateListOfCandidate(data) {
 
                     let result = await generalFetchPost("/hr/update-onboard", formdata);
                     if (result.statusCode == 200) {
-                        showMsg("Onboard", "Employee onboard Mail sent Successfully...")
+                        showMsg("Onboard", "Employee onboard mail sent successfully...")
                         document.getElementById("employee-details").reset();
                         getListOfCandidate();
 
@@ -282,6 +283,7 @@ async function generateListOfCandidate(data) {
                 let formdata = new FormData();
                 formdata.append("user_id", candidate.user_id);
                 formdata.append("email", candidate.email);
+                formdata.append("name", candidate.fname + ' ' + candidate.lname);
                 console.log(formdata);
                 
 
@@ -330,7 +332,7 @@ async function generateListOfEmployee(data) {
         <span class="candidate  candidate-email">${employee.email}</span>
     
         <span class="candidate  candidate-action">
-            <button id="schedule_${employee.user_id}" class="schedule-btn">Edit</button>
+            <button id="edit_${employee.user_id}" class="schedule-btn">Edit</button>
         </span>
             `;
     });
@@ -339,7 +341,7 @@ async function generateListOfEmployee(data) {
     setTimeout(() => {
       data.data.forEach((employee) => {
         document
-          .getElementById(`schedule_${employee.user_id}`)
+          .getElementById(`edit_${employee.user_id}`)
           .addEventListener("click", async () => {
             document
               .getElementById("dashboard-main")
@@ -362,6 +364,42 @@ async function generateListOfEmployee(data) {
                         <option value="No">No</option>
                         <option value="Yes">Yes</option>
                    </select>
+                   <label for="Dept">Change Department</label>
+                   <select id="Dept" name="Dept">
+                        <option value="--Select Department--">--Select Department--</option>
+                        <option value="development">development</option>
+                        <option value="Hr">Hr</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Web Designing">Web Designing</option>
+                        <option value="Development">Development</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="seo">SEO</option>
+                        <option value="Management">Management</option>
+                        <option value="Graphic Designing">Graphic Designing</option>
+                        <option value="Networking">Networking</option>
+                        <option value="Business Analyst">Business Analyst</option>
+                        <option value="Testing">Testing</option>
+                        <option value="DevOps">DevOps</option>
+                        <option value="Operations Manager">Operations Manager</option>
+                        <option value="Solution Architect">Solution Architect</option>
+                      </select>
+                      <label for="desgn">Change Designation</label>
+                      <select id="desgn" name="desgn">
+                        <option value="--Select Designation--">--Select Designation--</option>
+                        <option value="sde">sde</option>
+                        <option value="Director">Director</option>
+                        <option value="CEO">CEO</option>
+                        <option value="CTO">CTO</option>
+                        <option value="Jr.HR Generalist">Jr. HR Generalist</option>
+                        <option value="Sr.HR Generalist">Sr. HR Generalist</option>
+                        <option value="Jr.Web Designer">Jr. Web Designer</option>
+                        <option value="Sr.Web Designer">Sr. Web Designer</option>
+                        <option value="Team Leader">Team Leader</option>
+                        <option value="SEO Trainee">SEO Trainee</option>
+                        <option value="Jr.SEO Executive">Jr. SEO Executive</option>
+                   </select>
+                      
+                   
                     <div id="formbtns"> <button type="button" class="submit"
                      id="submit_${employee.user_id}"> Submit </button>
                         <button type="button" id="cancel">Cancel</button>

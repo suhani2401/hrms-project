@@ -1,23 +1,26 @@
 <div class="dashboard-main" id="dashboard-main">
-    <div class="search-input" id="expense">
-        <select name="category" id="category_expense" placeholder="Category">
-            <option value="all">All</option>
-            <option value="food">Food</option>
-            <option value="medical">Medical</option>
-            <option value="fun">Fun</option>
-        </select>
-        <select name="category" id="category_history" placeholder="Category">
-            <option value="all">All</option>
-            <option value="food">Food</option>
-            <option value="medical">Medical</option>
-            <option value="fun">Fun</option>
-        </select>
-        <input type="text" name="exp_title" id="exp_title_expense" placeholder="Expense Title">
-        <input type="text" name="exp_title" id="exp_title_history" placeholder="Expense Title">
-    </div>
-    <div class="top-bar-expense-hr-right">
-        <span class="btn-expense-claim btn">Expenses</span>
-        <span class="btn-expense-history btn">History</span>
+    
+    <div class="search-and-expense">
+        <div class="search-input" id="expense">
+            <select name="category" id="category_expense" placeholder="Category">
+                <option value="all">All</option>
+                <option value="food">Food</option>
+                <option value="medical">Medical</option>
+                <option value="fun">Fun</option>
+            </select>
+            <select name="category" id="category_history" placeholder="Category">
+                <option value="all">All</option>
+                <option value="food">Food</option>
+                <option value="medical">Medical</option>
+                <option value="fun">Fun</option>
+            </select>
+            <input type="text" name="exp_title" id="exp_title_expense" placeholder="Expense Title">
+            <input type="text" name="exp_title" id="exp_title_history" placeholder="Expense Title">
+        </div>
+        <div class="top-bar-expense-hr-right">
+            <span class="btn-expense-claim btn">Expenses</span>
+            <span class="btn-expense-history btn">History</span>
+        </div>
     </div>
 
     <div class="list-applicant" id="list-applicant"></div>

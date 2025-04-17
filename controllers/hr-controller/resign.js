@@ -1,6 +1,6 @@
 const db = require("../../config/db");
 const { sendResponse } = require("../../helper/sendResponse");
-const  sendMail  = require("../../config/mailer");
+const  sendMail  = require("../nodemailer");
 // const {dateFormat} = require('./hrFilter')
 
 const resignInsert = async (req, res) => {
@@ -42,14 +42,23 @@ const resignApprove = async (req, res) => {
     try {
         // let action = req.query.action;
         console.log(req.body);
+
+        let subject = "Resignation Approved";
+
+        let name = req.body.data.name;
+        
+        let html = `
+        <p style="font-weight: 600; text-transform: capitalize; font-size: 1.3em;">Dear ${name},</p>
+        
+        <p style="font-size: 1.3em; text-align: justify;">We acknowledge and accept your resignation. Wishing you success and growth in your future endeavors.</p>`;
         
         // let user_id = req.body;
         let sql = `update employee_resign set is_approve=1 where id=${req.body.data.id}`
         let [result] = await db.query(sql)
         sendMail(
             `${req.body.data.email}`,
-            "Resignation approved",
-            `<h1>REsignation has been approved</h1>`
+            subject,
+            html
         );
         let sql2 = `update employee_bd set is_employee=0 where user_id=${req.body.data.user_id}`
         let [result2] = await db.query(sql2);
@@ -66,14 +75,23 @@ const resignReject = async(req,res)=>{
     try {
         // let action = req.query.action;
         console.log(req.body);
+
+        let subject = "Resignation Rejected";
+
+        let name  = req.body.data.name;
+
+        let html = `<p style="font-weight: 600; text-transform: capitalize; font-size: 1.3em;">Dear ${name},</p>
+        
+        <p style="font-size: 1.3em; text-align: justify;">Your resignation has  been reviewed, but we are unable to accept it at this time due to current business requirements.</p>
+        <p style="font-size: 1.3em; text-align: justify;">Please contact your manager to discuss the next steps.</p>`;
         
         // let user_id = req.body;
         let sql = `update employee_resign set is_approve=0, is_applied = 0 where id=${req.body.data.id}`
         let [result] = await db.query(sql)
         sendMail(
             `${req.body.data.email}`,
-            "Resignation Rejected",
-            `<h1>Resignation has been Rejected</h1>`
+            subject,
+            html
         );
         let sql2 = `update employee_bd set is_employee=1 where user_id=${req.body.data.user_id}`
         let [result2] = await db.query(sql2);
