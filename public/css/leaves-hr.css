@@ -11,10 +11,10 @@ span.btn-new-holiday {
   cursor: pointer;
 }
 
-span.btn-new-holiday:hover {
+/* span.btn-new-holiday:hover {
   background-color: var(--green);
   color: white;
-}
+} */
 
 .dashboard-calendar {
   position: fixed;

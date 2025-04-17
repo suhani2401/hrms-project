@@ -552,9 +552,10 @@ routes.post(
 
 //hotline
 
-routes.get("/hotline", validateToken, hotline2);
-routes.post("/status", uploadNothing, status);
-routes.post("/search_by_dept", uploadNothing, search_by_dept);
+
+routes.get('/hotline', validateToken,hotline2);
+routes.post('/status', validateToken,uploadNothing,status);
+routes.post('/search_by_dept',validateToken,uploadNothing,search_by_dept);
 // routes.get('/show_profile', show_profile);
 
 routes.get("/hr/teams", teams);
@@ -567,16 +568,15 @@ routes.post("/hr/editTeam", uploadNothing, EditTeam);
 
 //forget password
 
-routes.post("/forget_password", uploadNothing, forget_password);
-routes.post("/forget_reset_password", uploadNothing, forget_reset_password);
-routes.get("/resignationApplied", resignationApplied);
-routes.get("/getInfoResignation", basicInforesignation);
-routes.post("/resign", uploadNothing, resignationValidation, resignInsert);
-routes.get("/hr/resign-listing", resignListing);
-routes.post("/hr/resign-approve", resignApprove);
-routes.post("/hr/resign-reject", resignReject);
-routes.post("/hr/resign-search-filter", uploadNothing, resignSearchFilter);
-routes.post("/hr/resign-date-filter", uploadNothing, resignDateFilter);
+
+routes.get('/resignationApplied',resignationApplied)
+routes.get('/getInfoResignation',basicInforesignation)
+routes.post('/resign',uploadNothing,resignationValidation,resignInsert)
+routes.get('/hr/resign-listing',resignListing)
+routes.post('/hr/resign-approve',resignApprove)
+routes.post('/hr/resign-reject',resignReject)
+routes.post('/hr/resign-search-filter',uploadNothing,resignSearchFilter)
+routes.post('/hr/resign-date-filter',uploadNothing,resignDateFilter)
 
 /*-------------------------HR Side Dashboard Filter-------------------------------------------- */
 routes.post(

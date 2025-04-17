@@ -32,6 +32,9 @@ body {
     --l-orange : #ffcba1;
     --link-color: #bb1abb;
     --birthday-bg: #8c3dd5;
+    --low-green : rgb(207, 228, 207);
+    --low-orange : rgb(247, 239, 224);
+    --low-red : rgb(248, 218, 218);
 }
 
 ::-webkit-scrollbar {

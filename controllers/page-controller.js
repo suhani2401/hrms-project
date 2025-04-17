@@ -3,10 +3,24 @@ const con = require("../config/db");
 const { sendResponse } = require("../helper/sendResponse");
 
 exports.dashboard = (req,res)=>{
+    res.setHeader('Cache-Control', 'no-store')
+
+        const user = req.cookies.token
+        console.log(".....................................", user);
+        if(!user){
+            res.redirect('../login')
+        }
     res.render("./selfPages/dashboard");
 }
 
 exports.hotline = (req,res)=>{
+    res.setHeader('Cache-Control', 'no-store')
+
+        const user = req.cookies.token
+        console.log(".....................................", user);
+        if(!user){
+            res.redirect('../login')
+        }
     res.render("./selfPages/hotline");
 }
 
