@@ -33,7 +33,7 @@ const generateHTML = (data) => {
   // console.log(card_data[2].cur_status);
   let i = 0;
   card_data.forEach((ele) => {
-    const profile = ele.profile_pic == '-' ? "/uploads/image.png" : ele.profile_pic ;
+    const profile = (ele.profile_pic == '-' || ele.profile_pic == null) ? "/uploads/image.png" : ele.profile_pic ;
 
     card.innerHTML += `<div class="hotline-card" id="hotline-${ele.user_id}">
                                 <span class="status" id="${
