@@ -1,9 +1,9 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic, cancelExpense, cancelLeave } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic, cancelExpense, cancelLeave, validateLeaveDate, validateExpenseDate } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday, uploadnew} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
-const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment } = require("../controllers/hr-controller/hrPage");
+const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment, validateOnBoardDate } = require("../controllers/hr-controller/hrPage");
 // const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
 // const multer = require('multer');
 // const upload = multer();
@@ -64,13 +64,13 @@ routes.use(cookieParser());
 routes.get("/getCookie",getCookie)
 
 
-routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submitLeave)
+routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,validateLeaveDate,submitLeave)
 routes.post("/cancel-expense",validateToken,cancelExpense);
 routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,submitExpense)
+routes.post("/submitExpense",uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,validateExpenseDate,submitExpense)
 
 
 
@@ -113,7 +113,7 @@ routes.post("/changePassword",upload.none(),changePassword)
 // insert query parameter...
 routes.post("/removeFile",validateToken,removeFile);
 
-routes.get("/getLeaves",validateToken,getLeaves);
+routes.get("/getLeaves",getLeaves);
 routes.get("/getExpense",validateToken,getExpense);
 
 routes.get("/getAttendance",validateToken,getAttendance);
@@ -156,7 +156,7 @@ routes.get('/hr/leave-listing',listing_leave_hr)
 
 
 // for onboard update & send mail
-routes.post('/hr/update-onboard',uploadNothing,validateOnboard,updateOnboard);
+routes.post('/hr/update-onboard',uploadNothing,validateOnboard,validateOnBoardDate,updateOnboard);
  
 // on reject update & send mail
 routes.post('/hr/onreject', uploadNothing, onReject);
@@ -237,22 +237,22 @@ routes.post('/deleteHoliday',deleteHolidays)
 
 
 /*------------------------------------User Leaves Filter--------------------------------------------*/
-routes.post('/leave/filter-leave-type',upload.none(),validateToken,filterLeavesType)
-routes.post('/leave/filter-leave-duration',upload.none(),validateToken,filterLeavesDuration)
-routes.post('/leave/filter-leave-status',upload.none(),validateToken,filterLeaveStatus)
-routes.post('/leave/filter-leaveType-sorting',upload.none(),validateToken,leaveTypeSorting)
-routes.post('/leave/filter-date-sorting',upload.none(),validateToken,byDateSorting)
+routes.post('/leave/filter-leave-type',validateToken,upload.none(),filterLeavesType)
+routes.post('/leave/filter-leave-duration',validateToken,upload.none(),filterLeavesDuration)
+routes.post('/leave/filter-leave-status',validateToken,upload.none(),filterLeaveStatus)
+routes.post('/leave/filter-leaveType-sorting',validateToken,upload.none(),leaveTypeSorting)
+routes.post('/leave/filter-date-sorting',validateToken,upload.none(),byDateSorting)
 
 
 
 /*------------------------------------User Expenses Filter--------------------------------------------*/
-routes.post('/expense/filter-expense',upload.none(),validateToken,filterExpensesByType)
-routes.post('/expense/filter-expense-status',upload.none(),validateToken,filterExpenseByStatus)
-routes.post('/expense/filter-expense-billDate',upload.none(),validateToken,filterExpenseByBillDate)
-routes.post('/expense/filter-expenseType-sorting',upload.none(),validateToken,expenseTypeSorting)
-routes.post('/expense/filter-expenseCategory-sorting',upload.none(),validateToken,expenseCategorySorting)
-routes.post('/expense/filter-expenseAmount-sorting',upload.none(),validateToken,expenseAmountSorting)
-routes.post('/expense/filter-expenseBill-sorting',upload.none(),validateToken,expenseBillSorting)
+routes.post('/expense/filter-expense',validateToken,upload.none(),filterExpensesByType)
+routes.post('/expense/filter-expense-status',validateToken,upload.none(),filterExpenseByStatus)
+routes.post('/expense/filter-expense-billDate',validateToken,upload.none(),filterExpenseByBillDate)
+routes.post('/expense/filter-expenseType-sorting',validateToken,upload.none(),expenseTypeSorting)
+routes.post('/expense/filter-expenseCategory-sorting',validateToken,upload.none(),expenseCategorySorting)
+routes.post('/expense/filter-expenseAmount-sorting',validateToken,upload.none(),expenseAmountSorting)
+routes.post('/expense/filter-expenseBill-sorting',validateToken,upload.none(),expenseBillSorting)
 
 
 routes.get('/check-in',upload.none(),validateToken,checkInTime)
@@ -335,8 +335,7 @@ routes.post('/hr/editTeam',uploadNothing,EditTeam)
 
 //forget password
 
-routes.post('/forget_password', uploadNothing,forget_password);
-routes.post('/forget_reset_password',uploadNothing,forget_reset_password);
+
 routes.get('/resignationApplied',resignationApplied)
 routes.get('/getInfoResignation',basicInforesignation)
 routes.post('/resign',uploadNothing,resignationValidation,resignInsert)

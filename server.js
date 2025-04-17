@@ -15,6 +15,8 @@ const { uploadnew, upload } = require('./config/multer');
 const empMiddleware = require('./middleware/empMiddleware');
 const cookieParser=require("cookie-parser");
 const managerMiddleware = require('./middleware/managerMiddleware');
+const { uploadNothing } = require('./middleware/multer');
+const { forget_password, forget_reset_password } = require('./controllers/hr-controller/forget_password');
 // const uploadCv = require("../config/multer");
 const app = express();
 app.use(cookieParser());
@@ -49,10 +51,14 @@ app.post('/login-handle',loginuser
 );
 
 app.get('/set-password',setPassword);
-app.post('/setPass',setPASS);
+app.post("/resetPassword",upload.none(),resetPassword)
+// app.post('/setPass',setPASS);
 
 app.get('/forgot-Password',ForgotPassPage);
-app.post("/resetPassword",upload.none(),resetPassword)
+app.post('/forget_password', uploadNothing,forget_password
+);
+// app.post('/forget_reset_password',uploadNothing,forget_reset_password);
+
 
 // app.get('/hr',(req,res)=>{
 //     res.render('hrpr');

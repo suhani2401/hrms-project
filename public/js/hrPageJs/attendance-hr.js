@@ -42,7 +42,7 @@ function convertTZ (date, tzString)
 
 async function getList() {
   let data = await generalFetchNew("/getAttendance");
-  console.log(data);
+  console.log(data);  
   generateListHtml(data);
 }
 
@@ -332,6 +332,7 @@ function generateCommentListHtml(data) {
                 "/hr/update-comment",
                 formdata
               );
+
               let date = document.getElementById("date");
               date.value = new Date().toJSON().slice(0, 10);
               date = date.value;
