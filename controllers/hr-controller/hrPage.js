@@ -381,7 +381,7 @@ const getUserCheckinData = async (req, res) => {
 /////////////////////////////////////////Update checkin out & break in break out //////////////////////
 const setData = async (req, res) => {
   try {
-    console.log("setdata body", req.body);
+    // console.log("setdata body", req.body);
     let checkin_id = req.body.checkin_id;
     let user_id = req.body.user_id;
     let breakin = req.body.breakin_time;
@@ -390,33 +390,50 @@ const setData = async (req, res) => {
     let checkin = req.body.chekin_time;
     let checkout = req.body.checkout_time;
     // breakin.forEach(async (ele) => {
-    // console.log(breakin);
+    console.log(breakin, breakout,'.......................................................................................................................................................................................');
     if (breakin != undefined && Array.isArray(breakin)) {
+
+      let i = 0;
+      for (const item of breakin) {
+        if(breakout[i] != '' && item > breakout[i]){
+          console.log("Breakout time is earlier than Breakin time         1");
+          return sendResponse(res, 500, "Breakout time is earlier than Breakin time");
+        }
+        i++;
+      }
+
       for (let i = 0; i < breakin.length; i++) {
+        is_null_breakout = breakout[i] == '' ? null : `'${breakout[i]}'`;
         // const element = array[i];
 
-        let updateBreakout = `update employee_breakin set breakin_time='${breakin[i]}', breakout_time='${breakout[i]}' where id=${break_id[i]}`;
-        console.log(updateBreakout);
+        let updateBreakout = `update employee_breakin set breakin_time='${breakin[i]}', breakout_time=${is_null_breakout} where id=${break_id[i]}`;
+        // console.log(updateBreakout);
         let [updateres1, index1] = await db.query(updateBreakout);
         // sendResponse(res, 200, "breakin data updated", updateres1);
-        console.log(updateres1);
+        // console.log(updateres1);
 
-        let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
-        let [updateComment] = await db.query(commentedit)
+        // let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+        // let [updateComment] = await db.query(commentedit)
 
       }
       //   sendResponse(res, 200, "breakin data updated");
 
     }
     else if (breakin != undefined) {
+
+      if(breakin > breakout){
+        console.log("Breakout time is earlier than Breakin time                 2");
+        return sendResponse(res, 500, "Breakout time is earlier than Breakin time");
+      }
+
       let updateBreakout = `update employee_breakin set breakin_time='${breakin}', breakout_time='${breakout}' where id=${break_id}`;
-      console.log(updateBreakout);
+      // console.log(updateBreakout);
       let [updateres1, index1] = await db.query(updateBreakout);
       // sendResponse(res, 200, "breakin data updated", updateres1);
-      console.log(updateres1);
+      // console.log(updateres1);
 
-      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
-      let [updateComment] = await db.query(commentedit)
+      // let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      // let [updateComment] = await db.query(commentedit)
       //sendResponse(res, 200, "chekin data updated", {updateres1,updateComment});
 
     }
@@ -427,26 +444,40 @@ const setData = async (req, res) => {
     console.log("checkout", checkout);
 
     if (checkout != "") {
+
+      if(checkin > checkout){
+        console.log("Checkout time is earlier than Checkin time              3");
+        return sendResponse(res, 500, "Checkout time is earlier than Checkin time");
+      }
+
       let checkoutQuery = `update employee_checkin set checkin_time='${checkin}',checkout_time='${checkout}' where id=${checkin_id}`;
       let [updateres2, index2] = await db.query(checkoutQuery);
       console.log(updateres2);
-      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
-      let [updateComment] = await db.query(commentedit)
+      // let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      // let [updateComment] = await db.query(commentedit)
       //  sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
     } else {
-      let checkoutQuery = `update employee_checkin set checkin_time='${checkin}' where id=${checkin_id}`;
+
+      // if(checkin > checkout){
+      //   console.log("Checkout time is earlier than Checkin time              4");
+      //   return sendResponse(res, 500, "Checkout time is earlier than Checkin time");
+      // }
+
+      let checkoutQuery = `update employee_checkin set checkin_time='${checkin}', checkout_time = null where id=${checkin_id}`;
       let [updateres2, index2] = await db.query(checkoutQuery);
       console.log(updateres2);
-      let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
-      let [updateComment] = await db.query(commentedit)
+      // let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+      // let [updateComment] = await db.query(commentedit)
       // sendResponse(res, 200, "chekin data updated", {updateres2,updateComment});
     }
-
-    sendResponse(res, 200, "comment solved");
+    
+    let commentedit = `update employee_comments set is_comment_edited=1 where id=${req.body.comment_id}`
+    let [updateComment] = await db.query(commentedit)
+    sendResponse(res, 200, "Comment Solved");
 
   } catch (error) {
     console.log("error in updating", error);
-    sendResponse(res, 500, "Comment not Solved", error);
+    sendResponse(res, 500, "Comment Not Solved", error);
   }
 }
 
