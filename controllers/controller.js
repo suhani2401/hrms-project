@@ -1192,6 +1192,7 @@ async function getAttendance(req, res) {
 
   var Ytoday = new Date();
   var yesterday = new Date(Ytoday);
+  console.log('afesjh;sdfjhasd',Ytoday.getDay());
 
   if (Ytoday.getDay() == 1) {
 
