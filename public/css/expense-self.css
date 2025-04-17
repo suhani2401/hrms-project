@@ -120,6 +120,7 @@ textarea:focus {
 }
 
 .pending {
+  margin-left: 38px;
   background-color: var(--orange);
   border-radius: 20px;
   color: white;
