@@ -169,7 +169,7 @@ async function generateBasic(data, photo) {
 
         <div class="div-inner-block">
             <span class="title">Allowed WFH: </span>
-            <span class="value span-allowed-wfh">${data.allowed_wfh}</span>
+            <span class="value span-allowed-wfh">${data.allowed_wfh == 0 ? 'No' : 'Yes'}</span>
         </div>
 
     </div>

@@ -3,13 +3,13 @@
   position: fixed;
   left: 269.266px;
   top: 100px;
-  height: calc(100% - 95px);
+  height: calc(100% - 160px);
   width: calc(100% - 264.266px);
   display: flex;
   flex-direction: column;
   /* grid-template-columns: 49% 49%; */
   /* gap: 20px; */
-  padding: 20px;
+  padding: 10px 20px;
   overflow: auto;
 }
 
@@ -20,13 +20,13 @@
 
 .search-input .filter{
   display: flex;
+  gap: 15px;
 }
 
-.search-input select,
-input {
+.search-input select{
   width: 10vw;
   outline: none;
-  border: 1px solid var(--l-blue);
+  border: none;
   background-color: var(--tab-bg);
 }
 
@@ -47,15 +47,15 @@ textarea:focus {
 }
 
 .add-btn {
-  background-color: var(--l-blue);
+  background-color: var(--blue);
   color: white;
   text-align: center;
   border: none;
   border-radius: 15px;
-  padding: 8px 30px;
+  padding: 10px 20px;
   cursor: pointer;
   font-size: 1.2em;
-  border: 1px solid var(--l-blue);
+  border: none;
   /* position: absolute;
   right: 20px; */
 }
@@ -66,21 +66,21 @@ textarea:focus {
   height: fit-content;
   overflow: scroll;
   display: grid;
-  font-size: 1.2em;
+  /* font-size: 1.2em; */
   grid-template-columns: repeat(5, auto);
   margin: 15px 0px;
   text-align: center;
   border: 1px solid var(--l-blue);
   background-color: var(--tab-bg);
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .list-applicant span.left-top {
-  border-radius: 17px 0 0 0;
+  border-radius: 7px 0 0 0;
 }
 
 .list-applicant span.right-top {
-  border-radius: 0 17px 0 0;
+  border-radius: 0 7px 0 0;
 }
 
 .list-applicant .header {
@@ -181,6 +181,9 @@ h2 {
   color: white;
   border-radius: 17px 17px 0px 0px;
   background-color: var(--blue);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .form-full-row{
@@ -195,7 +198,8 @@ select,textarea {
   border-radius: 10px;
   margin: 10px 5px;
   outline: none;
-  border: 1px solid var(--l-blue);
+  border: none;
+  background-color: var(--tab-bg);
 }
 
 .form-full-row input,textarea{
@@ -241,6 +245,7 @@ select,textarea {
 }
 #bill-label{
   cursor: pointer;
+  color: var(--blue);
   font-size: 1.2em;
 }
 /* input[type="date"]::-webkit-calendar-picker-indicator {
@@ -311,6 +316,7 @@ h1{
   grid-column: 1/ span 5;
 }
 
+
 #filename{
   margin-left: 70px;
 }
@@ -321,13 +327,16 @@ h1{
 .reject {
   background-color: var(--red);
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   padding:5px;
   font-size: 1.3em;
   border: 1px solid var(--red);
   color: white;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .reject:hover {
   background-color: var(--d-red);

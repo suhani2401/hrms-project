@@ -11,10 +11,11 @@ body {
 
 :root{
     --l-green: #8CD092;
+    --l-l-green: #c7ffca;
     --blue: #3F738D;
     --l-blue: #779BAD;
     --green: #419E2D;
-    --l-red: #ffc7c7;
+    --l-red: #ffbbbb;
     --red: #FD8181;
     --d-red: #f84a4a;
     --shadow: #e3e3e3;
@@ -28,9 +29,12 @@ body {
     --tab-font: rgb(56, 56, 56);
     --highlight: #779bad54;
     --orange : #bd6f2f;
-    --l-orange : #db9b67;
+    --l-orange : #ffcba1;
     --link-color: #bb1abb;
     --birthday-bg: #8c3dd5;
+    --low-green : rgb(207, 228, 207);
+    --low-orange : rgb(247, 239, 224);
+    --low-red : rgb(248, 218, 218);
 }
 
 ::-webkit-scrollbar {

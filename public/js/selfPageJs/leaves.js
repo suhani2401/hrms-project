@@ -81,6 +81,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function getList() {
   let data = await generalFetchNew("/getLeaves");
+  if(data == false){
+    window.location.href = '../login'
+  }
   console.log("all", data);
 
   generateListOfHtml(data);
@@ -101,7 +104,7 @@ function generateListOfHtml(data) {
     data.data.forEach((leave) => {
       html += `  
     <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
-    <span class="leave leave-date ">${leave.leave_date.substring(0, 10)}</span>
+    <span class="leave leave-date ">${leave.newLeave_date}</span>
     <span class="leave leave-reason ">${leave.leave_reason}</span>
     <span class="leave leave-action "> `;
 

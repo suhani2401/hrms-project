@@ -12,8 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
             // console.log(data.data[0].emp_id.indexOf('Hr'));
             
             if(data.data.success == true){
-                showMsg("login Sucessfull",data.message)
-                window.location.href = "/emp/dashboard";
+                showMsg("",data.message)
+                setTimeout(()=>{
+
+                    window.location.href = "/emp/dashboard";
+                },2000)
 
             }
             else{

@@ -13,7 +13,7 @@ exports.holidays = async (req, res) => {
   }
 
   try {
-    let sql = `insert into holidays (holiday,date,holiday_image) values ('${holiday_name}','${holiday_date}','${req.file.path}')`;
+    let sql = `insert into holidays (holiday,date,holiday_image) values ('${holiday_name}','${holiday_date}','${req.file.secure_url}')`;
     // console.log(sql);
 
 
@@ -45,8 +45,8 @@ exports.getHolidays = async (req, res) => {
     let offset = page - (1 % totalHoliday);
 
     let [holidayAllResult] = await conn.query(sql, [offset]);
-    // console.log(sql);
-    // console.log(holidayAllResult);
+    console.log(sql);
+    console.log(holidayAllResult);
     if(holidayAllResult.length == 0){
       return sendResponse(res,200,"No Holiday Found")
     }
