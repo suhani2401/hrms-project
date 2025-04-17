@@ -47,7 +47,7 @@ textarea:focus {
 }
 
 .add-btn {
-  background-color: var(--l-blue);
+  background-color: var(--blue);
   color: white;
   text-align: center;
   border: none;
@@ -60,6 +60,9 @@ textarea:focus {
   right: 20px; */
 }
 
+.add-btn:hover{
+  background-color: var(--l-blue);
+}
 
 
 .list-applicant {

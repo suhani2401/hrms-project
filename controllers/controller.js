@@ -234,6 +234,10 @@ async function newRegistration(req, res) {
 
 
 }
+catch(error){
+    console.log("error in new registration: ",error);
+}
+}
 
 
 
@@ -253,7 +257,7 @@ async function resetPassword(req, res) {
     // let assume id=1;
 
     // let email_id = 16;
-    // let user_id=req.cookies.user_id
+    // let user_id=req.user_id
     let email = req.query.email;
 
     let password = req.body.password;
@@ -358,7 +362,7 @@ async function validateLogin(req, res) {
 
         // setting cookie
 
-        res.cookie("user_id", result2[0].user_id);
+        // res.cookie("user_id", result2[0].user_id);
         res.cookie("email_id", req.body.email);
         res.cookie("token", token);
         // res.json("password validated...");
@@ -392,7 +396,7 @@ async function validateLogin(req, res) {
 // --------------------- logout ----------------------------
 async function logOut(req, res) {
   console.log("inside logout...");
-  let user_id = req.cookies.user_id;
+  let user_id = req.user_id;
   console.log("this is user id: ", user_id);
 
   // removing token
@@ -440,7 +444,7 @@ async function submitLeave(req, res) {
     let tokenDecode = jwt.verify(req.cookies.token, process.env.SECRET_KEY);
     console.log("decoded token: ", tokenDecode);
     // let user_id=tokenDecode.id
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     // let user_id="43";
 
     let { leave_type, leave_reason, date, half } = req.body;
@@ -489,7 +493,7 @@ async function submitExpense(req, res) {
     // let user_id=tokenDecode.id
 
     // let user_id="35";
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     //  --------------------- SETTING FORM DATA -----------------------
 
     console.log("Data from expense form: ", req.body, req.file);
@@ -636,7 +640,7 @@ async function editProfile(req, res) {
   try {
     console.log("inside editttttttttttttttttttttttttttttttttttttttttttt  profile..");
     // console.log(req.files);
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     if(req.fileValidationError){
       sendResponse(res,500,req.fileValidationError);
     }
@@ -767,7 +771,7 @@ async function editProfile(req, res) {
 // async function editProfile(req, res) {
 //   try {
 //     console.log("inside edit  profile..");
-//     let user_id = req.cookies.user_id;
+//     let user_id = req.user_id;
 //     // let user_id = ;
 //     const {
 //       fname,
@@ -1021,7 +1025,7 @@ async function changePassword(req, res) {
 // console.log("list set:",req.list);
   try {
 
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     console.log("user: ", user_id);
 
     console.log("change password body: ", req.body);
@@ -1065,7 +1069,7 @@ async function removeFile(req, res) {
   try {
     // /home/hiren/HRMS_3Apr/public/uploads/userundefined_aadhar_file_Fri Apr 04 2025 10:38:29 GMT+0530 (India Standard Time).pdf
 
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     // let user_id = 6;
 
     // console.log(req.body);
@@ -1127,7 +1131,7 @@ async function removeFile(req, res) {
 async function getLeaves(req, res) {
   console.log("get all lives ");
   try {
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     // let user_id=1;
     console.log("user id for leaves: ", user_id);
     let sql = `select * from employee_leaves where user_id='${user_id}' `;
@@ -1146,11 +1150,11 @@ async function getLeaves(req, res) {
 async function getExpense(req, res) {
   console.log("inside the get expense...");
   try {
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     // console.log(user_id);
-    let sql = `select * from employee_expenses where user_id=${user_id} order by id desc`;
+      let sql = `select * ,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id=${user_id} order by id desc`;
     let [result, index] = await db.query(sql);
-    // console.log(" employee expenses:", result);
+    console.log(" employee expenses:", result);
 
     if (result.length == 0) {
       return sendResponse(res, 200, "No Record Found");
@@ -1342,7 +1346,7 @@ function setPASS(req, res) {
 
 async function removeProfilePic(req, res) {
   try {
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     let remove_profile_pic_sql = `UPDATE employee_documents SET profile_pic="" WHERE user_id=${user_id}`;
     await db.query(remove_profile_pic_sql);
     sendResponse(res, 200, "profile pic deleted");

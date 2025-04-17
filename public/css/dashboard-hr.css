@@ -117,7 +117,7 @@ input {
 }
 
 .candidate-action .schedule-btn {
-  background-color: var(--l-blue);
+  background-color: var(--blue);
   color: white;
   border: none;
   border-radius: 15px;
@@ -128,7 +128,7 @@ input {
 
 }
 .schedule-btn:hover{
-  background-color: var(--blue);
+  background-color: var(--l-blue);
 }
 .candidate {
   padding: 10px 0px;

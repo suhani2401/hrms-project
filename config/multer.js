@@ -48,14 +48,14 @@ const multerStorageForExpense=multer.diskStorage({
   filename:(req,file,cb)=>{
     // console.log(req);
     // console.log(req.cookies);
-    // let id=req.cookies.user_id
+    // let id=req.user_id
     console.log("This is my File; ",file);
     console.log("this is file type",file.mimetype);
     let fileType=file.mimetype.split("/")[1];
     console.log("file type:",fileType);
     
     if(fileType=="pdf"){
-      const fileName=`${req.cookies.user_id}_${Date.now()}${path.extname(file.originalname)}`;
+      const fileName=`${req.user_id}_${Date.now()}${path.extname(file.originalname)}`;
       console.log(fileName);
       cb(null,fileName)
     }else{
@@ -99,7 +99,7 @@ const Docsstorage = multer.diskStorage({
     // console.log(new Date());
     cb(
       null,
-      `user${req.cookies.user_id}_${file.fieldname}_${new Date()}${path.extname(
+      `user${req.user_id}_${file.fieldname}_${new Date()}${path.extname(
         file.originalname
       )}`
     );

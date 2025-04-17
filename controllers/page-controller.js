@@ -15,6 +15,8 @@ exports.attendance = (req,res)=>{
 }
 
 exports.leaves = (req,res)=>{
+    console.log("inside the leaves routes");
+    console.log("---------------------------:  ",req.user_id);
     res.render("./selfPages/leaves");
 }
 
