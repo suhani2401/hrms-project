@@ -91,6 +91,7 @@ input {
 
 .dashboard-main .top-bar-dashboard-hr-right span.btn {
   border: 1px solid var(--blue);
+  background-color: var(--tab-bg);
   padding: 5px 20px;
   border-radius: 30px;
   cursor: pointer;
@@ -98,6 +99,7 @@ input {
 
 .dashboard-main .top-bar-dashboard-hr-right span.btn.active {
   background-color: var(--blue);
+  border: none;
   color: white;
   /* border: none; */
 }
