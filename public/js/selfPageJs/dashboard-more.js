@@ -19,7 +19,7 @@ async function getBirthday(page) {
         let birthdayData = await generalFetch(`/getBirthDayOfAll?page=${page}`)
 
         let string = `${birthdayData.profile_pic}`
-        let image = (birthdayData.profile_pic) ? string : '/assets/vk.jpeg'; 
+        let image = (birthdayData.profile_pic) ? string : '/assets/user_icon.png'; 
         // console.log("Birthday ",image);
 
         let dept = (birthdayData.dept) ? birthdayData.dept : '-';

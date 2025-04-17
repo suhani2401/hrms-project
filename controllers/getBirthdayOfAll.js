@@ -76,6 +76,7 @@ exports.getBirthdayOfAll = async (req, res) => {
     }
 
     let resData = {
+      user_id: result[0].user_id,
       fname: result[0].fname,
       lname: result[0].lname,
       dept: result[0].dept,

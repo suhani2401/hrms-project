@@ -331,7 +331,7 @@ function showDatePopUp(){
     btn_go.style.height = 'fit-content';
     btn_go.style.borderRadius = '10px';
     btn_go.style.cursor = 'pointer';
-    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
+    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-arrow-right"></i>';
 
 
     const icon_close = document.createElement('span');
@@ -353,6 +353,11 @@ function showDatePopUp(){
     div_date_pop_up.appendChild(input_to_date);
     div_date_pop_up.appendChild(btn_go);
     div_date_pop_up.appendChild(icon_close);
+
+
+    if(document.contains(document.getElementById('div-show-date-pop-up'))){
+        removeDatePopUp();
+    }
 
     document.body.appendChild(div_date_pop_up);
 
@@ -412,8 +417,10 @@ document.getElementById('filter').addEventListener("change",() => {
         //removeDatePopUp();
         let date = getDate();
         currentPage = 1;
-        loadAttendanceData(currentPage,date)
-        removeDatePopUp();
+        loadAttendanceData(currentPage,date);
+        if(document.contains(document.getElementById('div-show-date-pop-up'))){
+            removeDatePopUp();
+        }
     }
 
     

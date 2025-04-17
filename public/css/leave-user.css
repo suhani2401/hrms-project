@@ -372,6 +372,9 @@ h1{
   border: 1px solid var(--red);
   color: white;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .reject:hover{
   background-color: var(--d-red);
