@@ -65,6 +65,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function getList() {
     console.log("exp");
     let data = await generalFetchNew("/getExpense")
+    if(data == false){
+      window.location.href = '../login'
+    }
     console.log(data);
     generateListOfHtml(data)
 }

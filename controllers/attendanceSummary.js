@@ -19,7 +19,12 @@ exports.attendanceSummary = async(req, res) => {
          console.log(datearray);
 
          const startDate = datearray[0];
-         const endDate = datearray[2];
+         let endDate = datearray[2];
+
+         var nextEndDate = new Date(endDate);
+         nextEndDate.setDate(nextEndDate.getDate() + 1);
+        //  endDate = nextEndDate.substring(0,10)
+        //  console.log("............................",endDate);
 
 
         //check-in time and check-out time difference in time

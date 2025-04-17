@@ -1,5 +1,7 @@
 const page_title = document.getElementById("page-title");
 
+
+
 page_title.innerText = "Hotline";
 
 // i_hotline.classList.add('active-nav-item');
@@ -85,6 +87,7 @@ const generateHTML = (data) => {
 document.addEventListener("DOMContentLoaded", myfun2);
 
 async function myfun2() {
+
   s_name.value = "";
   department.value = "";
   designation.value = "";
@@ -169,6 +172,9 @@ async function curStatus(c_status) {
   // console.log('status is',c_status);
 
   const result = await getData("/status", { c_status: c_status });
+  if(result.statusCode == 400){
+    window.location.href = '../login';
+}
   // console.log('status result', result);
 
   generateHTML(result);
@@ -190,6 +196,9 @@ async function myfun() {
   // console.log(name);
 
   const result = await getData("/search_by_dept", { dept, designation, name });
+  if(result.statusCode == 400){
+    window.location.href = '../login';
+}
 
   // console.log('search result', result);
 

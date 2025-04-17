@@ -20,7 +20,7 @@ exports.user_profile = async(req,res) => {
 
 exports.hotline2 = async(req, res) => {
     try{
-
+        
 
          //Offline
     const query14 = `select distinct(eb.user_id) from employee_bd eb left join employee_checkin ec on eb.user_id = ec.user_id left join employee_leaves el on eb.user_id = el.user_id where (checkout_time is not null and date(checkin_time) = curdate())or (leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate());`
