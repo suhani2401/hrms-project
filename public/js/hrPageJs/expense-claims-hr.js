@@ -124,7 +124,8 @@ async function generateHtmlListHistory (data)
     <span class="expenses employee-category">${expense.category}</span>
     <span class="expenses employee-amount">${expense.amount}</span>
     <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
-     <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" id="exp_${expense.id}">View PDF</a></div></span>
+     <span class="expenses employee-bill-file">    <div id="dl_link1">  <a class="link" id="historyexp_${expense.id}">View PDF</a></div></span>
+
     <span class="expenses employee-action "> `
             if (expense.approve_status == "pending")
             {
@@ -139,54 +140,37 @@ async function generateHtmlListHistory (data)
                 html += `<p class="rejected"> ${expense.approve_status}</p>`
             }
             if (expense.approve_status == "canceled")
-                {
-                    html += `<p class="canceled"> ${expense.approve_status}</p>`
-                }
-
+            {
+                html += `<p class="canceled"> ${expense.approve_status}</p>`
+            }
             html += `</span>`;
         });
         document.getElementById("list-applicant-history").innerHTML = html;
-
-    document.getElementById("list-applicant").innerHTML = html;
-    // if (expense.expenseFile) {
-    //     // document.getElementById("dl-label").style.display = "block";
-    //     document.getElementById("dl_link").style.display = "block";
-    //     // document.getElementById("marksheet").value = "";
-    //     document.getElementById("exp").addEventListener("click", () => {
-    //         window.open(expense.expenseFile);
-    //         return false;
-    //     })
-    // } else {
-    //     // document.getElementById("dl-label").style.display = "none";
-    //     // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-    // }
-    data.data.forEach((expense) => {
-      if (expense.expenseFile) {
-        // document.getElementById("dl-label").style.display = "block";
-        document.getElementById("dl_link").style.display = "block";
-        // document.getElementById("marksheet").value = "";
-        document
-          .getElementById(`exp_${expense.id}`)
-          .addEventListener("click", (e) => {
-            e.preventDefault();
-            // console.log("expenses..........................",expense.expenseFile);
-           window.location.href = `${expense.expenseFile}`
-            return false;
-          });
-      } else {
-        // document.getElementById("dl-label").style.display = "none";
-        // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-      }
-      document
-        .getElementById(`accept_${expense.id}`)
-        .addEventListener("click", async () => {
-          let x = await getData("/hr/approve", {
-            user_id: expense.user_id,
-            id: expense.id,
-          });
-          getList();
+        data.data.forEach((expense) =>
+        {
+            if (expense.expenseFile)
+            {
+                // document.getElementById("dl-label").style.display = "block";
+                document.getElementById("dl_link1").style.display = "block";
+                // document.getElementById("marksheet").value = "";
+                document
+                    .getElementById(`historyexp_${expense.id}`)
+                    .addEventListener("click", (e) =>
+                    {
+                        e.preventDefault();
+                        console.log(expense.expenseFile);
+                        window.open(expense.expenseFile);
+                        // window.location.href = `${expense.expenseFile}`
+                        return false;
+                    });
+            } else
+            {
+                // document.getElementById("dl-label").style.display = "none";
+                // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+            }
         });
-    })
+    }
+}
 
 async function generateHtmlListExpense (data)
 {
@@ -231,7 +215,8 @@ async function generateHtmlListExpense (data)
     <span class="expenses employee-category">${expense.category}</span>
     <span class="expenses employee-Amount">${expense.amount}</span>
     <span class="expenses employee-bill-date"> ${expense.bill_date}</span>
-    <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" id="exp_${expense.id}">View PDF</a></div>
+    <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" target='_blank' href='${expense.expenseFile}' id="exp_${expense.id}"  >View PDF</a></div>
+
 </span>
     <span class="expenses employee-action">
         <div class="action">
@@ -245,25 +230,25 @@ async function generateHtmlListExpense (data)
 
         data.data.forEach((expense) =>
         {
-            if (expense.expenseFile)
-            {
-                // document.getElementById("dl-label").style.display = "block";
-                document.getElementById("dl_link").style.display = "block";
-                // document.getElementById("marksheet").value = "";
-                document
-                    .getElementById(`exp_${expense.id}`)
-                    .addEventListener("click", (e) =>
-                    {
-                        e.preventDefault();
-                        console.log(expense.expenseFile);
-                        window.open("/" + expense.expenseFile);
-                        return false;
-                    });
-            } else
-            {
-                // document.getElementById("dl-label").style.display = "none";
-                // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-            }
+        //     if (expense.expenseFile)
+        //     {
+        //         // document.getElementById("dl-label").style.display = "block";
+        //         document.getElementById("dl_link").style.display = "block";
+        //         // document.getElementById("marksheet").value = "";
+        //         document
+        //             .getElementById(`exp_${expense.id}`)
+        //             .addEventListener("click", (e) =>
+        //             {
+        //                 e.preventDefault();
+        //                 console.log(expense.expenseFile);
+        //                 window.open("/" + expense.expenseFile);
+        //                 return false;
+        //             });
+        //     } else
+        //     {
+        //         // document.getElementById("dl-label").style.display = "none";
+        //         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+        //     }
             document
                 .getElementById(`accept_${expense.id}`)
                 .addEventListener("click", async () =>
@@ -274,9 +259,20 @@ async function generateHtmlListExpense (data)
                     });
                     getList();
                 });
+            document
+                .getElementById(`reject_${expense.id}`)
+                .addEventListener("click", async () =>
+                {
+                    let x = await getData("/hr/reject", {
+                        user_id: expense.user_id,
+                        id: expense.id,
+                    });
+                    getList();
+                });
         });
     }
 }
+
 /*----------------------------------Expense Filter By Category--------------------------------- */
 document.getElementById("category_expense").addEventListener("change", async () =>
 {
@@ -290,6 +286,7 @@ document.getElementById("category_expense").addEventListener("change", async () 
     );
     console.log(expenseFilterByCategory);
     generateHtmlListExpense(expenseFilterByCategory)
+
 });
 
 document.getElementById("category_history").addEventListener("change", async () =>
@@ -323,7 +320,7 @@ document.getElementById("exp_title_expense").addEventListener("input", async (e)
     generateHtmlListExpense(expenseFilterByTitle);
 })
 
-document.getElementById("exp_title_expense").addEventListener("input", async (e) =>
+document.getElementById("exp_title_history").addEventListener("input", async (e) =>
 {
     let str = "";
     str += e.target.value;
@@ -336,21 +333,5 @@ document.getElementById("exp_title_expense").addEventListener("input", async (e)
         formData
     );
     console.log(expenseFilterByTitle);
-    generateHtmlListExpense(expenseFilterByTitle);
+    generateHtmlListHistory(expenseFilterByTitle);
 })
-
-// document.getElementById("exp_title_history").addEventListener("input", async (e) =>
-// {
-//     let str = "";
-//     str += e.target.value;
-//     console.log(str);
-//     let formData = new FormData();
-//     formData.append("expenseTitle", str);
-
-//     const expenseFilterByTitle = await generalFetchPost(
-//         "/history_search_by_expname",
-//         formData
-//     );
-//     console.log(expenseFilterByTitle);
-//     generateHtmlListHistory(expenseFilterByTitle);
-// })

@@ -1,4 +1,5 @@
 const streamifier = require("streamifier");
+const { sendResponse } = require("../helper/sendResponse");
 
 
 const cloudinary = require('cloudinary').v2;
@@ -53,6 +54,8 @@ const handleDriverDocumentCloudinary = async (req, res, next) => {
   console.log("klkl");
 console.log(req.files);
 const files = [
+  req?.files?.profile_pic !== undefined &&
+  req?.files?.profile_pic[0],
   req?.files?.driving_license_file !== undefined &&
     req?.files?.driving_license_file[0],
   req?.files?.pan_file !== undefined && req?.files?.pan_file[0],
@@ -81,7 +84,7 @@ const files = [
           
           console.log('a inc',count);
           
-          if(count === 5){
+          if(count === 6){
             console.log('next from clo');
             req.files=files
             
@@ -94,10 +97,10 @@ const files = [
           
         } catch (error) {
           console.log(error);
-          errorResponse(res, 500, "Error uploading document");
+          sendResponse(res, 500, "Error uploading document");
         }
       }else{
-        if(count === 5  ){
+        if(count === 6){
           console.log('next from clo');
           req.files=files
 
@@ -109,21 +112,52 @@ const files = [
     
     })
     
-  // } else {
-
-  //   try {
-  //     const result = await CloudinaryUpload(req.file.buffer);
-  //     console.log(result);
-  //     req.file = result;
-  //     next();
-  //   } catch (error) {
-  //     console.log(error);
-  //     errorResponse(res, 500, "Error uploading document");
-  //   }
-  // }
+ 
 };
 
 
 
 
-module.exports ={handleDriverDocumentCloudinary,cloudinaryConnect}
+
+
+
+
+ const DocumentCloudinary = async (req, res, next) => {
+  console.log("new cloudinary");
+
+  console.log(req.files);
+  if (!req.file) {
+    let count=0
+    req.files.forEach(async(file)=>{
+      try {
+        const result = await CloudinaryUpload(file.buffer);
+        console.log(result);
+        file.url = result.url;
+        if(count === 2){
+          next();
+        }
+        count++;
+        
+        
+      } catch (error) {
+        console.log(error);
+        errorResponse(res, 500, "Error uploading document");
+      }
+    })
+    
+  } else {
+    try {
+      const result = await CloudinaryUpload(req.file.buffer);
+      console.log(result);
+      req.file = result;
+      next();
+    } catch (error) {
+      console.log(error);
+      errorResponse(res, 500, "Error uploading document");
+    }
+  }
+};
+
+
+
+module.exports ={handleDriverDocumentCloudinary,cloudinaryConnect,DocumentCloudinary}

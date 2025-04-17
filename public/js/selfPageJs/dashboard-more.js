@@ -19,7 +19,7 @@ async function getBirthday(page) {
         let birthdayData = await generalFetch(`/getBirthDayOfAll?page=${page}`)
 
         let string = `${birthdayData.profile_pic}`
-        let image = (birthdayData.profile_pic) ? string.slice(6) : '/assets/vk.jpeg'; 
+        let image = (birthdayData.profile_pic) ? string : '/assets/user_icon.png'; 
         // console.log("Birthday ",image);
 
         let dept = (birthdayData.dept) ? birthdayData.dept : '-';
@@ -66,7 +66,7 @@ async function getHoliday(holidaypage) {
             document.getElementById("holiday_date").innerHTML = holidayData.formattedDate
 
             let string = `${holidayData.holidayAllResult[0].holiday_image}`
-            let image = string.slice(6)
+            let image = string
             // console.log("Image is: ",image);
             document.getElementById("holiday_img").style.backgroundImage = `url(${image})`;
             document.getElementById("holiday_img").style.backgroundSize = `100% 100%`;

@@ -1,5 +1,7 @@
 const page_title = document.getElementById("page-title");
 
+
+
 page_title.innerText = "Hotline";
 
 // i_hotline.classList.add('active-nav-item');
@@ -33,15 +35,14 @@ const generateHTML = (data) => {
   // console.log(card_data[2].cur_status);
   let i = 0;
   card_data.forEach((ele) => {
-    const profile = ele.profile_pic ? ele.profile_pic : "/uploads/image.png";
+    const profile = (ele.profile_pic == '-' || ele.profile_pic == null) ? "/uploads/image.png" : ele.profile_pic ;
 
     card.innerHTML += `<div class="hotline-card" id="hotline-${ele.user_id}">
                                 <span class="status" id="${
                                   ele.cur_status
                                 }${i}"></span>
-                                <img src="/uploads/${
-                                  profile.split("/")[2]
-                                }" alt="">
+                                <img src="${
+                                  profile}" alt="">
                                 <span class="department">${ele.dept}</span>
                                 <h3>${ele.fname} ${ele.lname}</h3>
                                 <span class="designation">${
@@ -86,6 +87,7 @@ const generateHTML = (data) => {
 document.addEventListener("DOMContentLoaded", myfun2);
 
 async function myfun2() {
+
   s_name.value = "";
   department.value = "";
   designation.value = "";
@@ -170,6 +172,9 @@ async function curStatus(c_status) {
   // console.log('status is',c_status);
 
   const result = await getData("/status", { c_status: c_status });
+  if(result.statusCode == 400){
+    window.location.href = '../login';
+}
   // console.log('status result', result);
 
   generateHTML(result);
@@ -191,6 +196,9 @@ async function myfun() {
   // console.log(name);
 
   const result = await getData("/search_by_dept", { dept, designation, name });
+  if(result.statusCode == 400){
+    window.location.href = '../login';
+}
 
   // console.log('search result', result);
 

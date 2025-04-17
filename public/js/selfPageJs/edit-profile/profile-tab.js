@@ -96,7 +96,7 @@ async function getProfileData() {
     console.log("this is edit dob",data.basic_info[0].editDob)
 
     if (data.document[0].profile_pic != '-' && data.document[0].profile_pic != null) {
-        document.getElementById('show-img').src = data.document[0].profile_pic.substring(6)
+        document.getElementById('show-img').src = data.document[0].profile_pic
     }
     else {
         show_img.src = "../../../assets/user_icon.png";
@@ -281,19 +281,19 @@ async function getProfileData() {
 }
 
 async function removeFile(doc_name) {
-    let result = await is_confirm("Are You Sure You want to delete this?")
-    if (result === true) {
+    // let result = 
+    // if (await is_confirm("Are You Sure You want to delete this?")) {
 
         const result = await getData('/removeFile', {
             doc_name
         });
+        await getProfileData();
 
-         await getProfileData();
-    } else {
-         await getProfileData();
+    // } else {
+    //      await getProfileData();
 
-    }
-    await getProfileData();
+    // }
+    // await getProfileData();
 
 }
 
@@ -397,15 +397,17 @@ document.getElementById("submit").addEventListener("click", async (e) => {
 
     let result = await generalFetchPost("/edit-profile", formdata)
 
-
+    console.log(result);
+    
     if (result.statusCode == 500) {
         showMsg("",result.message)
     } else {
+        console.log("herjhlfsh dk tfyasxedf");
+        
         showMsg("","Updated Profile");
-        setTimeout(() => {
-
+        // setTimeout(() => {
             location.href = "/emp/profile"
-        }, 1000)
+        // }, 1000)
     }
 
 

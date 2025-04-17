@@ -29,7 +29,7 @@ const db = require("../config/db");
 const { validatePassword, validationForTeam, holidayValidation, validatePermission, validateOnboard, interViewScheduleVal } = require("../middleware/hrvalidation");
 const { leaveData, birthdays, listing_leave_hr } = require("../controllers/hr-controller/calender");
 const { filterName, filterDate, checkin, checkout, breakout, onDate, onCommentName } = require("../controllers/hr-controller/hrFilter");
-const { handleDriverDocumentCloudinary, editCloudinary } = require("../middleware/cloudinaryMidd");
+const { handleDriverDocumentCloudinary, editCloudinary, DocumentCloudinary } = require("../middleware/cloudinaryMidd");
 const { fileValidator, editProfileValidator } = require("../middleware/fileValidation");
 
 
@@ -53,13 +53,13 @@ routes.use(cookieParser());
 
 
 
-routes.get('/',homePage);
+// routes.get('/',homePage);
 
-routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,handleDriverDocumentCloudinary,validateUserData,newRegistration)
+// routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary,validateUserData,newRegistration)
 
-routes.post("/resetPassword",upload.none(),resetPassword)
+// routes.post("/resetPassword",upload.none(),resetPassword)
 
-routes.post("/validateLogin",upload.none(),validateLogin)
+// routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
@@ -70,7 +70,7 @@ routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",validateToken,uploadnew.single("bill"),fileValidator,handleDriverDocumentCloudinary,empExpVal,submitExpense)
+routes.post("/submitExpense",uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,submitExpense)
 
 
 
@@ -106,7 +106,7 @@ routes.post(
 
 routes.post("/removeprofilepic",validateToken,removeProfilePic);
 
-routes.get("/logOut",logOut)
+//routes.get("/logOut",logOut)
 
 routes.post("/changePassword",upload.none(),changePassword)
 
@@ -119,11 +119,12 @@ routes.get("/getExpense",validateToken,getExpense);
 routes.get("/getAttendance",validateToken,getAttendance);
 
 
-routes.get('/login',loginPage);
-routes.post('/login-handle',loginuser);
-routes.get('/set-password',setPassword);
-routes.post('/setPass',setPASS);
-routes.get('/forgot-Password',ForgotPassPage)
+// routes.get('/login',loginPage);
+// routes.post('/login-handle',loginuser);
+// routes.get('/set-password',setPassword);
+
+// routes.post('/setPass',setPASS);
+// routes.get('/forgot-Password',ForgotPassPage)
 
 routes.get("/logOut",logOut)
 
@@ -223,7 +224,7 @@ const { filterExpensesByType, filterExpenseByStatus, filterExpenseByBillDate, ex
 routes.get('/getBirthDayOfAll',getBirthdayOfAll)
 routes.get('/employeeActivities',employeeActivities)
 routes.get('/currentAttendanceData', validateToken,upload.none(),currentAttendance)
-routes.post('/publicHolidays',uploadHoliday.single("file"),holidayValidation,holidays)
+routes.post('/publicHolidays',uploadnew.single("file"),fileValidator,holidayValidation,DocumentCloudinary,holidays)
 routes.get('/holidaysAll',getHolidays)
 routes.post('/searchEmployeeeActivitiesByName',upload.none(),searchEmployeeeActivities)
 // routes.get('/searchemployeeActivitiesByTime',upload.none(),searchEmployeeActivitiesByTime)
@@ -318,8 +319,8 @@ routes.post('/history_search_by_expname', uploadNothing, history_search_by_expna
 
 
 routes.get('/hotline', validateToken,hotline2);
-routes.post('/status', uploadNothing,status);
-routes.post('/search_by_dept', uploadNothing,search_by_dept);
+routes.post('/status', validateToken,uploadNothing,status);
+routes.post('/search_by_dept',validateToken,uploadNothing,search_by_dept);
 // routes.get('/show_profile', show_profile);
 //teams
 
@@ -334,8 +335,7 @@ routes.post('/hr/editTeam',uploadNothing,EditTeam)
 
 //forget password
 
-routes.post('/forget_password', uploadNothing,forget_password);
-routes.post('/forget_reset_password',uploadNothing,forget_reset_password);
+
 routes.get('/resignationApplied',resignationApplied)
 routes.get('/getInfoResignation',basicInforesignation)
 routes.post('/resign',uploadNothing,resignationValidation,resignInsert)

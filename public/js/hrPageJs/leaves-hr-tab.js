@@ -15,7 +15,7 @@ function activateTab(tab) {
 
         tab_listing.classList.add('active');
         calender.classList.remove('active');
-
+        document.getElementById("add_btn").style.display = "none"
     }
     else if (tab == calender) {
         calendar_dashboard.style.display = "flex"
@@ -23,6 +23,8 @@ function activateTab(tab) {
 
         tab_listing.classList.remove('active');
         calender.classList.add('active');
+        document.getElementById("add_btn").style.display = "block"
+
     }
 
 }
