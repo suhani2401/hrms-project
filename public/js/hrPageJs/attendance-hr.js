@@ -42,7 +42,7 @@ function convertTZ (date, tzString)
 
 async function getList() {
   let data = await generalFetchNew("/getAttendance");
-  console.log(data);
+  console.log(data);  
   generateListHtml(data);
 }
 
