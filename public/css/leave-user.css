@@ -41,7 +41,7 @@ input[type="date"]:hover {
 ::placeholder {
   font-size: 1em;
   text-align: left;
-  /* color: var(--black); */
+  color: var(--black);
 }
 
 input {
@@ -307,6 +307,7 @@ input:focus,textarea:focus {
 }
 
 textarea {
+  background-color: var(--tab-bg);
   width: 100%;
   padding: 12px 20px;
   margin: 8px 0;
@@ -316,10 +317,6 @@ textarea {
   resize: none;
   grid-column: span 2;
   outline: none;
-}
-
-#leave_type {
-  background-color: white;
 }
 
 .chekin {
