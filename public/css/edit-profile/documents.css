@@ -49,11 +49,11 @@
 }
 
 .documents .div-inner-block input.value.link{
-    text-decoration: underline;
+    /* text-decoration: underline; */
     cursor: pointer;
     color: var(--link-color);
     font-weight: normal;
-    text-decoration-thickness: 1px;
+    /* text-decoration-thickness: 1px; */
 }
 .link{
     text-decoration: underline;
