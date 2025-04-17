@@ -32,13 +32,14 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
   const { activityStatus } = req.body;
   const {yesterday, today} = yesterdayCheckout();
 
-  try {
+  try
+  {
     let sql;
     // ----------------------------ACTIVITY STATUS : ALL-----------------------------------------
     if (activityStatus == "all") {
       // ------------ for checkin  -------------
 
-      let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname,employee_bd.lname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
+      let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname,employee_bd.lname, DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS checkin_date,employee_checkin.checkin_time 
     FROM employee_bd
     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
     WHERE DATE(employee_checkin.checkin_time) = Date(now());`;
@@ -207,7 +208,7 @@ exports.hrAttendanceSearchByName = async (req, res) => {
     let sql1 = `SELECT employee_bd.user_id,employee_bd.emp_id, employee_bd.fname, employee_bd.lname,DATE_FORMAT(employee_checkin.checkin_time, '%Y-%m-%d') AS            checkin_date,employee_checkin.checkin_time 
 FROM employee_bd
 INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
-WHERE DATE(employee_checkin.checkin_time) = Date(now()) and (employee_bd.fname like "%${empName}%" or employee_bd.lname like "%${empName}%");`;
+WHERE DATE(employee_checkin.checkin_time) = Date(now()) and (employee_bd.fname like "${empName}%" or employee_bd.lname like "${empName}%");`;
 
     let [checkInResult, index1] = await db.query(sql1);
     // console.log("checkin:  ", checkInResult);

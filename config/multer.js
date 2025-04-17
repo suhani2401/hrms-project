@@ -3,6 +3,11 @@ const path=require("path")
 
 const upload = multer({ dest: './public/photo' })
 
+const storage = multer.memoryStorage();
+
+const uploadnew = multer({ storage: storage, });
+
+
 const multerStorageForCv=multer.diskStorage({
   destination:(req,file,cb)=>{
     cb(null,"./public/cvFile")
@@ -130,5 +135,5 @@ const multerStorageForHolidays = multer.diskStorage({
 
 
 
-module.exports={upload,uploadCv,uploadExpense,uploadDocs,uploadHoliday};
+module.exports={upload,uploadCv,uploadExpense,uploadDocs,uploadHoliday,uploadnew};
                       

@@ -19,9 +19,9 @@
 
             <% profile_data.forEach(function(item) { %>
 
-                <% const profile = (item.profile_pic) ? item.profile_pic : '/uploads/image.png';%>
+                <% const profile = (item.profile_pic == '-') ? '/uploads/image.png' : item.profile_pic%>
             <div class="div-img">
-                <img src="/uploads/<%=profile.split('/')[2]%>" alt="Employee Profile"/>
+                <img src="<%=profile%>" alt="Employee Profile"/>
             </div>
             <div class="div-basic-contact-info">
                 <div class="div-basic-info">

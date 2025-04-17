@@ -10,6 +10,9 @@ const { dashboard,
         emp_profile,
         change_password
     } = require("../controllers/page-controller");
+
+    const {validateToken} = require("../controllers/controller");    
+
 const page_routes = express.Router();
     
 page_routes.get('/dashboard', dashboard);
