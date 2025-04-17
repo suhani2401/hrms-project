@@ -399,6 +399,8 @@ async function submitLeave(req, res) {
     // let user_id="43";
 
     let { leave_type, leave_reason, date, half } = req.body;
+    let selectedDate = new Date(date);
+    console.log(selectedDate.getDate(),"i am from leave form.........................");
 
     let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,leave_date,is_half) values 
     ("${user_id}","${leave_type}","${leave_reason}","${date}","${half}")`;
