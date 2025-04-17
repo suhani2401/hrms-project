@@ -1,5 +1,5 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic, cancelExpense, cancelLeave } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday, uploadnew} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
@@ -53,17 +53,20 @@ routes.use(cookieParser());
 
 
 
-routes.get('/',homePage);
+// routes.get('/',homePage);
 
-routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary,validateUserData,newRegistration)
+// routes.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary,validateUserData,newRegistration)
 
-routes.post("/resetPassword",upload.none(),resetPassword)
+// routes.post("/resetPassword",upload.none(),resetPassword)
 
-routes.post("/validateLogin",upload.none(),validateLogin)
+// routes.post("/validateLogin",upload.none(),validateLogin)
 
 routes.get("/getCookie",getCookie)
 
+
 routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submitLeave)
+routes.post("/cancel-expense",validateToken,cancelExpense);
+routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 
@@ -103,7 +106,7 @@ routes.post(
 
 routes.post("/removeprofilepic",validateToken,removeProfilePic);
 
-routes.get("/logOut",logOut)
+//routes.get("/logOut",logOut)
 
 routes.post("/changePassword",upload.none(),changePassword)
 
@@ -116,11 +119,12 @@ routes.get("/getExpense",validateToken,getExpense);
 routes.get("/getAttendance",validateToken,getAttendance);
 
 
-routes.get('/login',loginPage);
-routes.post('/login-handle',loginuser);
-routes.get('/set-password',setPassword);
-routes.post('/setPass',setPASS);
-routes.get('/forgot-Password',ForgotPassPage)
+// routes.get('/login',loginPage);
+// routes.post('/login-handle',loginuser);
+// routes.get('/set-password',setPassword);
+
+// routes.post('/setPass',setPASS);
+// routes.get('/forgot-Password',ForgotPassPage)
 
 routes.get("/logOut",logOut)
 
@@ -315,8 +319,8 @@ routes.post('/history_search_by_expname', uploadNothing, history_search_by_expna
 
 
 routes.get('/hotline', validateToken,hotline2);
-routes.post('/status', uploadNothing,status);
-routes.post('/search_by_dept', uploadNothing,search_by_dept);
+routes.post('/status', validateToken,uploadNothing,status);
+routes.post('/search_by_dept',validateToken,uploadNothing,search_by_dept);
 // routes.get('/show_profile', show_profile);
 //teams
 

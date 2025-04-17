@@ -65,11 +65,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function getList() {
     console.log("exp");
     let data = await generalFetchNew("/getExpense")
+    if(data == false){
+      window.location.href = '../login'
+    }
     console.log(data);
     generateListOfHtml(data)
 }
 
 function generateListOfHtml(data) {
+  
 
     let html = ``;
     if (data.message == "No Record Found") {
@@ -97,10 +101,10 @@ function generateListOfHtml(data) {
     <span class="expenses employee-title">${expense.title}</span>
     <span class="expenses employee-category">${expense.category}</span>
     <span class="expenses employee-amount">${expense.amount}</span>
-    <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
+    <span class="expenses employee-bill-date">${expense.newExpense_date}</span>
     <span class="expenses employee-action "> `
             if (expense.approve_status == "pending") {
-                html += `         <div class="pending-div"> <p class="pending"> ${expense.approve_status}</p>  <i id="cancel-${expense.id}" class="fa-solid fa-xmark reject"></i></div>
+                html += `<div class="pending-div"> <p class="pending"> ${expense.approve_status}</p>  <i id="cancel-${expense.id}" class="fa-solid fa-xmark reject"></i></div>
 `
             }
             if (expense.approve_status == "approved") {
@@ -109,19 +113,28 @@ function generateListOfHtml(data) {
             if (expense.approve_status == "rejected") {
                 html += `<p class="rejected"> ${expense.approve_status}</p>`
             }
-
+            if (expense.approve_status == "canceled") {
+              html += `<p class="canceled"> ${expense.approve_status}</p>`
+          }
             html += `</span>`
-
         });
+
+       
     }
     
     document.getElementById("list-applicant").innerHTML = html;
     data.data.forEach((expense) => {
       if(expense.approve_status == "pending"){
         document.getElementById(`cancel-${expense.id}`).addEventListener("click",async()=>{
+            console.log("expjkhzdhb fjd");
           if(await is_confirm("Want To Cancel Applied Expense ?")){
-            console.log("hehe");
-            
+          const result = await getData("/cancel-expense",{exp_id:expense.id}) 
+          if(result.statusCode === 500){
+            showMsg("",result.message)
+          }  else{
+            showMsg("","Expense canceled");
+          }
+          await getList();         
           }
         })
       }
@@ -167,8 +180,25 @@ select_duration.addEventListener('change', function(){
     }
     else{
         txt_custom_date_range.style.display = 'none';
+        if(document.contains(document.getElementById('div-show-date-pop-up'))){
+          removeDatePopUp();
+        }
     }
 });
+
+// txt_custom_date_range.addEventListener('focus', function(){
+//     showDatePopUp();
+// });
+
+// txt_custom_date_range.addEventListener('blur', function(){
+//   removeDatePopUp();
+// });
+
+function yyyyMMdd(date){
+  const temp_arr = date.split('/');
+
+  return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+}
 
 function showDatePopUp(){
     const div_date_pop_up = document.createElement('div');
@@ -200,6 +230,10 @@ function showDatePopUp(){
     span_to_date.style.fontWeight = 'bold;'
     span_to_date.style.fontSize = '1em';
 
+    const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+  
+    const today_date = current_date_time.split(',')[0];
+
     const input_from_date = document.createElement('input');
     input_from_date.setAttribute('type', 'date');
     // input_from_date.setAttribute('placeholder', 'From Date');
@@ -210,6 +244,8 @@ function showDatePopUp(){
     input_from_date.style.width = '100%';
     input_from_date.style.textAlign = 'center';
     input_from_date.style.fontSize = '1em';
+  
+    input_from_date.setAttribute('max', yyyyMMdd(today_date));
 
     input_from_date.addEventListener('change', updateDate);
 
@@ -232,6 +268,8 @@ function showDatePopUp(){
     input_to_date.style.width = '100%';
     input_to_date.style.textAlign = 'center';
     input_to_date.style.fontSize = '1em';
+  
+    input_to_date.setAttribute('max', yyyyMMdd(today_date));
 
     input_to_date.addEventListener('change', updateDate);
 
@@ -253,7 +291,7 @@ function showDatePopUp(){
     btn_go.style.height = 'fit-content';
     btn_go.style.borderRadius = '10px';
     btn_go.style.cursor = 'pointer';
-    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-forward"></i>';
+    btn_go.innerHTML = 'Go&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-arrow-right"></i>';
 
     const icon_close = document.createElement('span');
     icon_close.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
@@ -323,9 +361,9 @@ document.getElementById('duration').addEventListener("change", async () => {
     
                 let custom = await generalFetchPost('/expense/filter-expense-billDate', formData);
     
-               generateListOfHtml(custom)
+               generateListOfHtml(custom);
+               removeDatePopUp();
             }
-            removeDatePopUp();
         });
     }else{
         const formData = new FormData();
@@ -512,3 +550,28 @@ function yyyyMMdd(date){
 
   return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
 }
+
+document.getElementById('custom-date-range').addEventListener('click', () => {
+  txt_custom_date_range.style.display = 'block';
+  showDatePopUp();
+  document.getElementById('btn_go').addEventListener('click', async function(){
+    if(txt_custom_date_range.value){
+        const custom_date_range_arr = txt_custom_date_range.value.split(' ~ ');
+        const input_from_date = document.getElementById('ip-from-date');
+        console.log(input_from_date);
+        const input_to_date = document.getElementById('ip-to-date');
+
+        input_from_date.value = custom_date_range_arr[0];
+        input_to_date.value = custom_date_range_arr[1];
+
+        const formData = new FormData();
+        formData.append("from_date", input_from_date.value);
+        formData.append("to_date", input_to_date.value);
+
+        let custom = await generalFetchPost('/expense/filter-expense-billDate', formData);
+
+       generateListOfHtml(custom);
+       removeDatePopUp();
+    }
+});
+})

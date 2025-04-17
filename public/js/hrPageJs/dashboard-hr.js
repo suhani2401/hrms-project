@@ -55,18 +55,17 @@ nav_expense_claims.classList.remove("active-nav-item");
 nav_resignation.classList.remove("active-nav-item");
 
 nav_teams.classList.remove("active-nav-item");
-
 document.addEventListener("DOMContentLoaded", async () => {
+  getListOfCandidate();
   let list_of_employee = await generalFetchNew("/hr/list-employee");
   console.log(list_of_employee);
   generateListOfEmployee(list_of_employee);
   async function getListOfCandidate() {
-    
+    let list_of_candidate = await generalFetchNew("/hr/list-data");
+    console.log(list_of_candidate);
+    generateListOfCandidate(list_of_candidate);
   }
-  let list_of_candidate = await generalFetchNew("/hr/list-data");
-  console.log(list_of_candidate);
-  generateListOfCandidate(list_of_candidate);
-});
+
 
 async function generateListOfCandidate(data) {
   let rowHtml = ``;
@@ -151,18 +150,26 @@ async function generateListOfCandidate(data) {
 
         document
           .getElementById(`submit_${candidate.user_id}`)
-          .addEventListener("click", () => {
+          .addEventListener("click",async () => {
             let formdata = new FormData(
               document.getElementById("schedule-interview")
             );
             formdata.append("email", candidate.email);
             console.log(formdata, formdata.interview_venue);
 
-            generalFetchPost("/hr/schedule_mail", formdata);
-            document
-              .getElementById("dashboard-main")
-              .classList.toggle("blured");
-            document.getElementById("scheduleForm").style.display = "none";
+            let result = await generalFetchPost("/hr/schedule_mail", formdata);
+            if(result.statusCode == 500){
+              showMsg(result.message)
+            }else{
+           await   getListOfCandidate();
+           showMsg("","Interview Scheduled")
+              document
+                .getElementById("dashboard-main")
+                .classList.toggle("blured");
+              document.getElementById("scheduleForm").style.display = "none";
+              document.getElementById("schedule-interview").reset();
+
+            }
           });
 
         document.getElementById(`cancel`).addEventListener("click", () => {
@@ -188,7 +195,19 @@ async function generateListOfCandidate(data) {
             <select name="department" id="department">
                 <option value="Hr">Hr</option>
                 <option value="development">Development</option>
-                <option value="design">Design</option>
+                <option value="design">Design</option>                
+                <option value="Admin">Admin</option>
+                <option value="Web Designing">Web Designing</option>
+                <option value="Marketing">Marketing</option>
+                <option value="seo">SEO</option>
+                <option value="Management">Management</option>
+                <option value="Graphic Designing">Graphic Designing</option>
+                <option value="Networking">Networking</option>
+                <option value="Business Analyst">Business Analyst</option>
+                <option value="Testing">Testing</option>
+                <option value="DevOps">DevOps</option>
+                <option value="Operations Manager">Operations Manager</option>
+                <option value="Solution Architect">Solution Architect</option>
             </select>
 
             <input type="text" name="designation" id="designation" placeholder="Designation">
@@ -207,6 +226,20 @@ async function generateListOfCandidate(data) {
             // div.innerHTML = html;
             document.getElementById("approve-form").innerHTML = html;
 
+          const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+
+          const today_date = current_date_time.split(',')[0];
+
+          const joining_date = document.getElementById('joining');
+
+          joining_date.setAttribute('min', yyyyMMdd(today_date));
+
+          function yyyyMMdd(date){
+            const temp_arr = date.split('/');
+
+            return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+          }
+
             document
                 .getElementById(`send_${candidate.user_id}`)
                 .addEventListener("click", async () => {
@@ -221,8 +254,9 @@ async function generateListOfCandidate(data) {
 
                     let result = await generalFetchPost("/hr/update-onboard", formdata);
                     if (result.statusCode == 200) {
-                        showMsg("Onboard", "Employee onboard Mail set Successfully...")
+                        showMsg("Onboard", "Employee onboard Mail sent Successfully...")
                         document.getElementById("employee-details").reset();
+                        getListOfCandidate();
 
                     } else {
                         showMsg("",result.data.error)
@@ -249,11 +283,13 @@ async function generateListOfCandidate(data) {
                 formdata.append("user_id", candidate.user_id);
                 formdata.append("email", candidate.email);
                 console.log(formdata);
+                
 
              let result =    await generalFetchPost("/hr/onreject", formdata);
                 if (result.statusCode == 200) {
-                    showMsg("Rejection", "Candidate Rejection Mail set Successfully...");
-                    
+                    showMsg("Rejection", "Candidate Rejection Mail sent Successfully...");
+                    getListOfCandidate();
+
                     
                 } else {
                     showMsg(result.data.error)
@@ -405,3 +441,5 @@ document
 
     generateListOfCandidate(candidateName);
   });
+
+});

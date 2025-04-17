@@ -42,7 +42,7 @@ input[type="date"]:hover {
 
 ::placeholder {
   font-size: 1.1em;
-  color: var(--black);
+  /* color: var(--black); */
 }
 
 .list-applicant,
@@ -131,7 +131,11 @@ input[type="date"]:hover {
   color: white;
   cursor: pointer;
 }
-
+.canceled{
+  background-color: var(--red);
+  border-radius: 20px;
+  color: white;
+}
 .pending {
   background-color: var(--orange);
   border-radius: 20px;
@@ -197,11 +201,11 @@ input {
 }
 
 .link {
-  text-decoration: underline;
+  /* text-decoration: underline; */
   cursor: pointer;
   color: var(--link-color);
   font-weight: normal;
-  text-decoration-thickness: 1px;
+  /* text-decoration-thickness: 1px; */
 }
 
 h2 {

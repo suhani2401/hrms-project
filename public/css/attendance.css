@@ -93,7 +93,8 @@
 
 .filter select,
 .filter input#custom-date-range {
-    border: 1px solid var(--l-blue);
+    background-color: var(--tab-bg);
+    border: none;
     border-radius: 10px;
     width: 12vw;
     padding: 10px;
@@ -125,7 +126,7 @@
 }
 
 table {
-    border-radius: 10px;
+    border-radius: 11px;
     border-spacing: 0;
     border: 1px solid var(--l-blue);
 }

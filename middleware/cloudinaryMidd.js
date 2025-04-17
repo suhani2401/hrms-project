@@ -1,4 +1,5 @@
 const streamifier = require("streamifier");
+const { sendResponse } = require("../helper/sendResponse");
 
 
 const cloudinary = require('cloudinary').v2;
@@ -96,7 +97,7 @@ const files = [
           
         } catch (error) {
           console.log(error);
-          errorResponse(res, 500, "Error uploading document");
+          sendResponse(res, 500, "Error uploading document");
         }
       }else{
         if(count === 6){

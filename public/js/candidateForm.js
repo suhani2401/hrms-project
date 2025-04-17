@@ -1,5 +1,20 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+  
+    const today_date = current_date_time.split(',')[0];
+  
+    const dob_date = document.getElementById('dob');
+  
+    dob_date.setAttribute('max', yyyyMMdd(today_date));
+  
+    function yyyyMMdd(date){
+      const temp_arr = date.split('/');
+  
+      return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+    }
+
     document.getElementById("basicdetail").click();
     let fileInput = document.getElementById("resume-file");
 // console.log(fileInput);
@@ -16,35 +31,54 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("filename").innerHTML = `${file.name} uploaded`;
         };
       });
+
+      document.getElementById("loginbtn").addEventListener("click",()=>{
+          window.location.href = "/login";
+      })
 })
-document.addEventListener("DOMContentLoaded",()=>{
-    document.getElementById("loginbtn").addEventListener("click",()=>{
-        window.location.href = "/login";
-    })
-})
+// document.addEventListener("DOMContentLoaded",()=>{
+// })
 
 async function sendData() {
 
-    const data = new FormData(document.getElementById("candidateDetails"));
-    console.log(data);
+    const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+      
+    const today_date = current_date_time.split(',')[0];
 
-    const response = await fetch("/sendData", {
-        method: "post",
-        body: data,
+    let birth_year_err;
+    
+    document.querySelectorAll('.passing-year').forEach(elem=>{
+        if(elem.value > today_date.split('/')[2]){
+            birth_year_err = "Invalid Passing Year";
+        }
     });
 
-    const result = await response.json();
-    console.log(result);
-
-    document.getElementById("basicdetail").click();
-   if(result.statusCode == 500){
-    console.log("here");
+    if(!birth_year_err){
+        const data = new FormData(document.getElementById("candidateDetails"));
+        console.log(data);
     
-    showMsg("",result.message)                                                                                                                                                                                                                                 
-   }else{
-       showMsg("Registered","Thank you for Registration We will get back to you")
-       document.getElementById("candidateDetails").reset();
-   }
+        const response = await fetch("/sendData", {
+            method: "post",
+            body: data,
+        });
+    
+        const result = await response.json();
+        console.log(result);
+    
+        document.getElementById("basicdetail").click();
+       if(result.statusCode == 500){
+        console.log("here");
+        
+        showMsg("",result.message)                                                                                                                                                                                                                                 
+       }else{
+           showMsg("Registered","Thank you for Registration We will get back to you")
+           document.getElementById("candidateDetails").reset();
+       }
+    }
+    else{
+        showMsg('', birth_year_err);
+    }
+
 
 
 }

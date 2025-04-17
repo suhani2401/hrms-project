@@ -33,7 +33,7 @@ select {
   padding: 10px;
   outline: none;
   background-color: var(--tab-bg);
-  border: 1px solid var(--l-blue);
+  border: none;
 }
 
 input:focus,
@@ -48,7 +48,7 @@ input[type="date"]:hover {
 ::placeholder {
   text-align: left;
   font-size: 1.1em;
-  color: var(--black);
+  /* color: var(--black); */
 }
 
 input {
@@ -104,15 +104,15 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 .emp-list-attendance .checkin {
-  background-color: var(--l-green);
+  background-color: var(--low-green)
 }
 
 .emp-list-attendance .forgot {
-  background-color: var(--l-orange);
+  background-color: var(--low-orange)
 }
 
 .emp-list-attendance .leave {
-  background-color: var(--red);
+  background-color: var(--low-red)
 }
 
 .emp-list-attendance-edit {
@@ -166,9 +166,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .edit-btn:hover {
   background-color: var(--green);
 }
-.leave{
-  background-color:var(--red);
-}
+
 #editForm {
   top: 50%;
   position: fixed;
@@ -178,8 +176,16 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   display: none;
   width: 70%;
   left: 60%;
+  max-height: 50%;
+  overflow: auto;
   /* z-index: 100; */
   border: 1px solid var(--blue);
+}
+
+#editForm h2.edit-div{
+  position: sticky;
+  top: 0;
+  z-index: 500;
 }
 
 .blured > *:not(#editForm,#data-for-comment-solve) {
@@ -193,9 +199,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   margin: 20px;
   row-gap: 25px;
 }
+
 label{
   align-items: center;
 }
+
 input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   background: transparent;
   bottom: 0;
@@ -218,15 +226,13 @@ input {
   border: 1px solid var(--l-blue);
   background-color: white;
 }
+
 input:focus {
   border: 3px solid var(--blue);
 }
 /* select {
   background-color: white;
 } */
-.chekin {
-  grid-column: 1 / span 2;
-}
 
 .lable-input {
   display: flex;
@@ -316,6 +322,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   top: 0;
   width: auto;
 }
+
 input {
   position: relative;
 }

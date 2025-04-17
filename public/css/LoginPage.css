@@ -149,20 +149,20 @@ a {
   font-size: 14px;
 }
 
-::placeholder {
+/* ::placeholder {
   color: var(--l-black);
-}
+} */
 
 #show {
   cursor: pointer;
 }
 
 .link{
-  text-decoration: underline;
+  /* text-decoration: underline; */
   cursor: pointer;
   color: var(--link-color);
   font-weight: normal;
-  text-decoration-thickness: 1px;
+  /* text-decoration-thickness: 1px; */
 }
 
 .link:hover{
