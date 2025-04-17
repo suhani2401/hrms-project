@@ -166,6 +166,25 @@ const updateOnboard = async (req, res) => {
   }
 };
 
+async function validateOnBoardDate(req,res,next){
+  console.log("i am inside validateOnBoardDate.............................................");
+  let joining=req.body.joining;
+  let joining_date=new Date(joining);
+  let todayDate= new Date();
+  if(todayDate.getFullYear()==joining_date.getFullYear()&&todayDate.getMonth()==joining_date.getMonth()&&todayDate.getDate()==joining_date.getDate()){
+    console.log("today's date................onBoarding.............");
+    next();
+  }
+  else if(todayDate.getTime()<joining_date.getTime()){
+    console.log("success..................onBoarded");
+    next();
+  }
+  else{
+    return sendResponse(res,500,"Invalid Date")
+  }
+}
+
+
 const resetPage = async (req, res) => {
   // res.render('')
 };
@@ -545,5 +564,6 @@ module.exports = {
   getAllCheckinData,
   setData,
   getUserCheckinData,
-  listComment
+  listComment,
+  validateOnBoardDate
 };
