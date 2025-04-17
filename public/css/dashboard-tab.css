@@ -26,7 +26,7 @@
 }
 
 .dashboard-tab-attendace span.dashboard-tab-item{
-    background-color: white;
+    background-color: var(--tab-bg);
     padding: 5px 30px;
     border-radius: 100px;
     border: 1px solid var(--blue);
@@ -37,14 +37,14 @@
 .dashboard-tab-attendace span.dashboard-tab-item:hover,
 .dashboard-tab-attendace span.dashboard-tab-item.active{
     background-color: var(--blue);
-
+    border: none;
     color: white;
     cursor: pointer;
 }
 .dashboard-tab span.dashboard-tab-item,
 .dashboard-tab-cal span.dashboard-tab-item{
 
-    background-color: white;
+    background-color: var(--tab-bg);
     padding: 5px 30px;
     border-radius: 100px;
     border: 1px solid var(--blue);
@@ -57,7 +57,7 @@
 .dashboard-tab-cal span.dashboard-tab-item.active,
 .dashboard-tab-cal span.dashboard-tab-item:hover{
     background-color: var(--blue);
-
+    border: none;
     color: white;
     cursor: pointer;
 }
