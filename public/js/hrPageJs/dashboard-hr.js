@@ -188,7 +188,19 @@ async function generateListOfCandidate(data) {
             <select name="department" id="department">
                 <option value="Hr">Hr</option>
                 <option value="development">Development</option>
-                <option value="design">Design</option>
+                <option value="design">Design</option>                
+                <option value="Admin">Admin</option>
+                <option value="Web Designing">Web Designing</option>
+                <option value="Marketing">Marketing</option>
+                <option value="seo">SEO</option>
+                <option value="Management">Management</option>
+                <option value="Graphic Designing">Graphic Designing</option>
+                <option value="Networking">Networking</option>
+                <option value="Business Analyst">Business Analyst</option>
+                <option value="Testing">Testing</option>
+                <option value="DevOps">DevOps</option>
+                <option value="Operations Manager">Operations Manager</option>
+                <option value="Solution Architect">Solution Architect</option>
             </select>
 
             <input type="text" name="designation" id="designation" placeholder="Designation">
