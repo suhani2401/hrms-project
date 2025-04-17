@@ -1,9 +1,9 @@
 const express = require("express");
-const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic, cancelExpense, cancelLeave } = require("../controllers/controller");
+const { newRegistration, homePage, validateUserData, resetPassword, resetPassValidation, validateLogin, getCookie, submitLeave, submitExpense, handleFile, getFile, validateToken, fetchProfileData, editProfile, logOut, changePassword, removeFile, getLeaves,getExpense, getAttendance, ForgotPassPage, removeProfilePic, cancelExpense, cancelLeave, validateLeaveDate, validateExpenseDate } = require("../controllers/controller");
 const {uploadCv,uploadExpense, uploadDocs, upload,uploadHoliday, uploadnew} = require("../config/multer");
 const { submitdata ,loginPage,loginuser,setPassword,setPASS} = require("../controllers/controller");
 const { uploadResume, uploadNothing } = require("../middleware/multer");
-const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment } = require("../controllers/hr-controller/hrPage");
+const { listData, listEmployee, permissionEdit, onboardForm, updateOnboard, resetPage, updatePassword, allLeaves, approveLeave, getAllCheckinData, setData, getUserBreakinData, getUserCheckinData, onReject, listComment, validateOnBoardDate } = require("../controllers/hr-controller/hrPage");
 // const { resignListing, resignApprove, resignSearchFilter, resignDateFilter, resignInsert,basicInforesignation ,resignReject} = require("../controllers/hr-controller/resign");
 // const multer = require('multer');
 // const upload = multer();
@@ -64,13 +64,13 @@ routes.use(cookieParser());
 routes.get("/getCookie",getCookie)
 
 
-routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,submitLeave)
+routes.post("/submitLeave",validateToken,upload.none(),empLeaveValidation,validateLeaveDate,submitLeave)
 routes.post("/cancel-expense",validateToken,cancelExpense);
 routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,submitExpense)
+routes.post("/submitExpense",uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,validateExpenseDate,submitExpense)
 
 
 
@@ -113,7 +113,7 @@ routes.post("/changePassword",upload.none(),changePassword)
 // insert query parameter...
 routes.post("/removeFile",validateToken,removeFile);
 
-routes.get("/getLeaves",validateToken,getLeaves);
+routes.get("/getLeaves",getLeaves);
 routes.get("/getExpense",validateToken,getExpense);
 
 routes.get("/getAttendance",validateToken,getAttendance);
@@ -156,7 +156,7 @@ routes.get('/hr/leave-listing',listing_leave_hr)
 
 
 // for onboard update & send mail
-routes.post('/hr/update-onboard',uploadNothing,validateOnboard,updateOnboard);
+routes.post('/hr/update-onboard',uploadNothing,validateOnboard,validateOnBoardDate,updateOnboard);
  
 // on reject update & send mail
 routes.post('/hr/onreject', uploadNothing, onReject);
