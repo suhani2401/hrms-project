@@ -61,6 +61,16 @@ const permissionEdit = async (req, res) => {
 
     let [result, index] = await db.query(UpdatePermissionQuery);
 
+    if(req.body.Dept != "--Select Department--"){
+      const query1 = `update employee_bd set dept = '${req.body.Dept}' where email = '${req.body.email}'`
+      await db.query(query1)
+    }
+
+    if(req.body.desgn != "--Select Designation--"){
+      const query2 = `update employee_bd set designation = '${req.body.desgn}' where email = '${req.body.email}'`
+      await db.query(query2)
+    }
+
     // console.log(result);
     sendResponse(res, 200, "list data of pending state", result);
   } catch (error) {
