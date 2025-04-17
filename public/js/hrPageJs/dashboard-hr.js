@@ -155,6 +155,7 @@ async function generateListOfCandidate(data) {
               document.getElementById("schedule-interview")
             );
             formdata.append("email", candidate.email);
+            formdata.append("name", candidate.fname + ' ' + candidate.lname);
             console.log(formdata, formdata.interview_venue);
 
             let result = await generalFetchPost("/hr/schedule_mail", formdata);
@@ -331,7 +332,7 @@ async function generateListOfEmployee(data) {
         <span class="candidate  candidate-email">${employee.email}</span>
     
         <span class="candidate  candidate-action">
-            <button id="schedule_${employee.user_id}" class="schedule-btn">Edit</button>
+            <button id="edit_${employee.user_id}" class="schedule-btn">Edit</button>
         </span>
             `;
     });
@@ -340,7 +341,7 @@ async function generateListOfEmployee(data) {
     setTimeout(() => {
       data.data.forEach((employee) => {
         document
-          .getElementById(`schedule_${employee.user_id}`)
+          .getElementById(`edit_${employee.user_id}`)
           .addEventListener("click", async () => {
             document
               .getElementById("dashboard-main")

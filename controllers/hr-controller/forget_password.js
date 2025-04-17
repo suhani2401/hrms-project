@@ -24,9 +24,13 @@ exports.forget_password = async (req, res) => {
         //     sendResponse(res, 404, "Your Email id is wrong...")
         // }
         if (result.length != 0) {
-            let link = "192.168.22.138:3000/set-password";
-            const subject = "Reset Password"
-            const html = `<h2>Link to reset your password</h2>
+            let link = "localhost:3000/set-password";
+            const subject = "Reset Password";
+            let name = 'User';
+            const html = `
+            <p style="font-weight: 600; text-transform: capitalize; font-size: 1.5em;">Dear ${name},</p>
+
+            <h2>Link to reset your password</h2>
             <a href='http://${link}/?email=${email}/?token=${token}' style="font-size: 1.4em; text-decoration: underline; text-decoration-thickness: 1px;">Reset Your Password</a>`
 
 
