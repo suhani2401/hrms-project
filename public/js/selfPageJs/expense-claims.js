@@ -98,7 +98,7 @@ function generateListOfHtml(data) {
     <span class="expenses employee-title">${expense.title}</span>
     <span class="expenses employee-category">${expense.category}</span>
     <span class="expenses employee-amount">${expense.amount}</span>
-    <span class="expenses employee-bill-date">${expense.bill_date.substring(0, 10)}</span>
+    <span class="expenses employee-bill-date">${expense.newExpense_date}</span>
     <span class="expenses employee-action "> `
             if (expense.approve_status == "pending") {
                 html += `<div class="pending-div"> <p class="pending"> ${expense.approve_status}</p>  <i id="cancel-${expense.id}" class="fa-solid fa-xmark reject"></i></div>
@@ -115,25 +115,27 @@ function generateListOfHtml(data) {
           }
             html += `</span>`
         });
-        data.data.forEach((expense) => {
-          if(expense.approve_status == "pending"){
-            document?.getElementById(`cancel-${expense.id}`)?.addEventListener("click",async()=>{
-              let confirm = await is_confirm("Want To Cancel Applied Expense ?")
-              if(confirm){
-              const result = await getData("/cancel-expense",{exp_id:expense.id}) 
-              if(result.statusCode === 500){
-                showMsg("",result.message)
-              }  else{
-                showMsg("","Expense canceled")
-              }
-              await getList();         
-              }
-            })
-          }
-      });
+
+       
     }
     
     document.getElementById("list-applicant").innerHTML = html;
+    data.data.forEach((expense) => {
+      if(expense.approve_status == "pending"){
+        document.getElementById(`cancel-${expense.id}`).addEventListener("click",async()=>{
+            console.log("expjkhzdhb fjd");
+          if(await is_confirm("Want To Cancel Applied Expense ?")){
+          const result = await getData("/cancel-expense",{exp_id:expense.id}) 
+          if(result.statusCode === 500){
+            showMsg("",result.message)
+          }  else{
+            showMsg("","Expense canceled");
+          }
+          await getList();         
+          }
+        })
+      }
+  });
 }
 
 /*--------------------------------Filter Expense By Status------------------------------------- */

@@ -55,18 +55,17 @@ nav_expense_claims.classList.remove("active-nav-item");
 nav_resignation.classList.remove("active-nav-item");
 
 nav_teams.classList.remove("active-nav-item");
-
 document.addEventListener("DOMContentLoaded", async () => {
+  getListOfCandidate();
   let list_of_employee = await generalFetchNew("/hr/list-employee");
   console.log(list_of_employee);
   generateListOfEmployee(list_of_employee);
   async function getListOfCandidate() {
-    
+    let list_of_candidate = await generalFetchNew("/hr/list-data");
+    console.log(list_of_candidate);
+    generateListOfCandidate(list_of_candidate);
   }
-  let list_of_candidate = await generalFetchNew("/hr/list-data");
-  console.log(list_of_candidate);
-  generateListOfCandidate(list_of_candidate);
-});
+
 
 async function generateListOfCandidate(data) {
   let rowHtml = ``;
@@ -151,18 +150,26 @@ async function generateListOfCandidate(data) {
 
         document
           .getElementById(`submit_${candidate.user_id}`)
-          .addEventListener("click", () => {
+          .addEventListener("click",async () => {
             let formdata = new FormData(
               document.getElementById("schedule-interview")
             );
             formdata.append("email", candidate.email);
             console.log(formdata, formdata.interview_venue);
 
-            generalFetchPost("/hr/schedule_mail", formdata);
-            document
-              .getElementById("dashboard-main")
-              .classList.toggle("blured");
-            document.getElementById("scheduleForm").style.display = "none";
+            let result = await generalFetchPost("/hr/schedule_mail", formdata);
+            if(result.statusCode == 500){
+              showMsg(result.message)
+            }else{
+           await   getListOfCandidate();
+           showMsg("","Interview Scheduled")
+              document
+                .getElementById("dashboard-main")
+                .classList.toggle("blured");
+              document.getElementById("scheduleForm").style.display = "none";
+              document.getElementById("schedule-interview").reset();
+
+            }
           });
 
         document.getElementById(`cancel`).addEventListener("click", () => {
@@ -221,8 +228,9 @@ async function generateListOfCandidate(data) {
 
                     let result = await generalFetchPost("/hr/update-onboard", formdata);
                     if (result.statusCode == 200) {
-                        showMsg("Onboard", "Employee onboard Mail set Successfully...")
+                        showMsg("Onboard", "Employee onboard Mail sent Successfully...")
                         document.getElementById("employee-details").reset();
+                        getListOfCandidate();
 
                     } else {
                         showMsg("",result.data.error)
@@ -249,11 +257,13 @@ async function generateListOfCandidate(data) {
                 formdata.append("user_id", candidate.user_id);
                 formdata.append("email", candidate.email);
                 console.log(formdata);
+                
 
              let result =    await generalFetchPost("/hr/onreject", formdata);
                 if (result.statusCode == 200) {
-                    showMsg("Rejection", "Candidate Rejection Mail set Successfully...");
-                    
+                    showMsg("Rejection", "Candidate Rejection Mail sent Successfully...");
+                    getListOfCandidate();
+
                     
                 } else {
                     showMsg(result.data.error)
@@ -405,3 +415,5 @@ document
 
     generateListOfCandidate(candidateName);
   });
+
+});

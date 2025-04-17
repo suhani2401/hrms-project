@@ -335,8 +335,7 @@ routes.post('/hr/editTeam',uploadNothing,EditTeam)
 
 //forget password
 
-routes.post('/forget_password', uploadNothing,forget_password);
-routes.post('/forget_reset_password',uploadNothing,forget_reset_password);
+
 routes.get('/resignationApplied',resignationApplied)
 routes.get('/getInfoResignation',basicInforesignation)
 routes.post('/resign',uploadNothing,resignationValidation,resignInsert)
