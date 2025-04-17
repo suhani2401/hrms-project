@@ -263,7 +263,7 @@ async function resetPassword(req, res) {
     let password = req.body.password;
     // let user_id=req.cookies.user_id
     let data = req.query.email;
-    let email = data.split('/')[0];
+     email = data.split('/')[0];
     let token  = data.split('/')[1].substring(7);
     // console.log(email.split('/'));
     
