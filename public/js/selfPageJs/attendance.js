@@ -385,6 +385,7 @@ document.getElementById('filter').addEventListener("change",() => {
         })
     }
     else{
+        removeDatePopUp();
         let date = getDate();
         currentPage = 1;
         loadAttendanceData(currentPage,date)
