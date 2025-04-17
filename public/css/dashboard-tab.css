@@ -14,12 +14,40 @@
     padding: 20px;
 }
 
+.dashboard-tab-attendace{
+    position: fixed;
+    z-index: 10;
+    left: 69vw;
+    top: 99px;
+    display: flex;
+    width: 30%;
+    gap: 20px;
+    padding: 20px;
+}
+
+.dashboard-tab-attendace span.dashboard-tab-item{
+    background-color: white;
+    padding: 5px 30px;
+    border-radius: 100px;
+    border: 1px solid var(--blue);
+    /* width: 128.578px; */
+    text-align: center;
+}
+
+.dashboard-tab-attendace span.dashboard-tab-item:hover,
+.dashboard-tab-attendace span.dashboard-tab-item.active{
+    background-color: var(--blue);
+
+    color: white;
+    cursor: pointer;
+}
 .dashboard-tab span.dashboard-tab-item,
 .dashboard-tab-cal span.dashboard-tab-item{
 
-    background-color: var(--tab-bg);
-    padding: 10px 30px;
+    background-color: white;
+    padding: 5px 30px;
     border-radius: 100px;
+    border: 1px solid var(--blue);
     /* width: 128.578px; */
     text-align: center;
 }
@@ -28,9 +56,9 @@
 .dashboard-tab span.dashboard-tab-item:hover,
 .dashboard-tab-cal span.dashboard-tab-item.active,
 .dashboard-tab-cal span.dashboard-tab-item:hover{
-    background-color: var(--l-green);
-    color: var(--green-font);
-    /* color: white; */
+    background-color: var(--blue);
+
+    color: white;
     cursor: pointer;
 }
 .dashboard-tab-cal{
@@ -38,6 +66,7 @@
     left: 269.266px;
     top: 105px;
     display: flex;
+    align-items: center;
     width: calc(100% - 264.266px);
     gap: 20px;
     padding: 20px;
