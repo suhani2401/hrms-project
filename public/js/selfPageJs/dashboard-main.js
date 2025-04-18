@@ -38,14 +38,14 @@ document.addEventListener('DOMContentLoaded',async() => {
    // const todayLessThanNineHours = attendanceResult?.todayLessThanNineHours
     empBirthday = attendanceResult?.empBirthday;
 
-        if(isLessThanNineHoursWorking == true){
-            const span = document.createElement('span');
-            span.textContent = 'Your previous staffing was less than 09:00 hours';
-            span.className = 'less-than-nine-hour-working'
-            let timingButtonBox = document.querySelector('.today-action');
-            timingButtonBox.style.gap = '20px'
-            timingButtonBox.appendChild(span);
-        }
+    if(isLessThanNineHoursWorking == true){
+        const span = document.createElement('span');
+        span.textContent = 'Your previous staffing was less than 09:00 hours';
+        span.className = 'less-than-nine-hour-working'
+        let timingButtonBox = document.querySelector('.today-action');
+        timingButtonBox.style.gap = '20px'
+        timingButtonBox.appendChild(span);
+    }
 
     if(isEmpJustCheckIn == 1){
         document.querySelector('.btn-check-in').style.background = 'var(--l-green)'

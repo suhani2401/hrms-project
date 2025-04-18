@@ -190,7 +190,13 @@ async function loadAttendanceData(page,date) {
             showEntryDiv.className = 'show-entries';
             document.querySelector('.pagination-parent').appendChild(showEntryDiv)
         }
-        showEntryDiv.innerHTML = `<span>Showing ${(currentPage*5)-4} to ${((currentPage-1)*5)+Object.keys(info).length} of ${totalEntries} entries</span>`
+
+        let startPageNumber = (currentPage*5)-4;
+
+        if(totalEntries == 0){
+            startPageNumber = 0;
+        }
+        showEntryDiv.innerHTML = `<span>Showing ${startPageNumber} to ${((currentPage-1)*5)+Object.keys(info).length} of ${totalEntries} entries</span>`
 
         //update pagination
         let paginationDiv = document.querySelector('.pagination');
