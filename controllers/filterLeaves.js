@@ -7,7 +7,7 @@ exports.filterLeavesType = async(req,res)=>{
     const {leave_type} = req.body;
     console.log(userId,leave_type);
     try {
-        let sql = `select * from employee_leaves where user_id = ${userId} and leave_type like '%${leave_type}%' order by leave_date desc;`
+        let sql = `select *, DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id = ${userId} and leave_type like '%${leave_type}%' order by leave_date desc;`
         // console.log(sql);
         let [leaveTypeResult] = await conn.query(sql);
 
@@ -16,7 +16,7 @@ exports.filterLeavesType = async(req,res)=>{
         }
         return sendResponse(res,200,"Leave Type filtered Scuccessfully",leaveTypeResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }
 
@@ -27,22 +27,22 @@ exports.filterLeavesDuration = async(req,res)=>{
     try {
         let sql ;
         if(durationType == 'duration'){
-            sql = `select * from employee_leaves where user_id = ${userId} order by leave_date desc ;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id = ${userId} order by leave_date desc ;`
         }
         else if(durationType == 'thismonth'){
-            sql = `select * from employee_leaves where user_id = ${userId} and month(leave_date) = month(curdate()) order by leave_date desc;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id = ${userId} and month(leave_date) = month(curdate()) order by leave_date desc;`
         }
         else if(durationType == 'last30days'){
-            sql = `select * from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -30 day)) order by leave_date desc;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -30 day)) order by leave_date desc;`
         }
         else if(durationType == 'last3month'){
-            sql = `select * from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -3 MONTH)) order by leave_date desc;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -3 MONTH)) order by leave_date desc;`
         }
         else if(durationType == 'last6month'){
-            sql = `select * from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -6 MONTH)) order by leave_date desc;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id =  ${userId} and leave_date >= date(adddate(NOW(), INTERVAL -6 MONTH)) order by leave_date desc;`
         }
         else{
-            sql = `select * from employee_leaves  where user_id =  ${userId} and leave_date <= date(adddate(NOW(), INTERVAL -1 year)) order by leave_date desc;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves  where user_id =  ${userId} and leave_date <= date(adddate(NOW(), INTERVAL -1 year)) order by leave_date desc;`
         }
 
         // console.log(sql);
@@ -52,7 +52,7 @@ exports.filterLeavesDuration = async(req,res)=>{
         }
         return sendResponse(res,200,"Duration Type filtered Scuccessfully",durationTypeResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }
 
@@ -63,9 +63,9 @@ exports.filterLeaveStatus = async(req,res)=>{
     try {
         let sql;
         if(leaveStatus == "all"){
-            sql = `select * from employee_leaves where user_id = ${userId} order by leave_date desc ;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id = ${userId} order by leave_date desc ;`
         }else{
-            sql = `select * from employee_leaves where user_id = ${userId} and status = '${leaveStatus}' order by leave_date desc;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id = ${userId} and status = '${leaveStatus}' order by leave_date desc;`
         }
         // console.log(sql);
         let [leaveStatusResult] = await conn.query(sql)
@@ -74,7 +74,7 @@ exports.filterLeaveStatus = async(req,res)=>{
         }
         return sendResponse(res,200,"Status filter successfully",leaveStatusResult)
     } catch (error) {
-        return sendResponse(res,500, "Internal Server Error")    
+        return sendResponse(res,500, "Internal Server Error",error)    
     }
 }
 
@@ -87,10 +87,10 @@ exports.leaveTypeSorting = async(req,res)=>{
         let sql;
         //input flag will come from button id.
         if(inputFlag == 'leave_type_sorting'){
-            sql = `select * from employee_leaves where user_id = ${userId} order by leave_type,leave_date ;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id = ${userId} order by leave_type,leave_date ;`
         }
         else{
-            sql = `select * from employee_leaves where user_id = ${userId} order by leave_type desc,leave_date desc;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id = ${userId} order by leave_type desc,leave_date desc;`
         }
         // console.log(sql);
         let [leaveTypeSortingResult] = await conn.query(sql)
@@ -99,7 +99,7 @@ exports.leaveTypeSorting = async(req,res)=>{
         }
         return sendResponse(res,200,"Leave Type Sorting Successfully",leaveTypeSortingResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }
 
@@ -110,10 +110,10 @@ exports.byDateSorting = async(req,res)=>{
     try {
         let sql;
         if(inputFlag == 'date_sorting'){
-            sql = `select * from employee_leaves where user_id = ${userId} order by leave_date;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id = ${userId} order by leave_date;`
         }
         else{
-            sql = `select * from employee_leaves where user_id = ${userId} order by leave_date desc;`
+            sql = `select *,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id = ${userId} order by leave_date desc;`
         }
         // console.log(sql);
         let [dateSortingResult] = await conn.query(sql)
@@ -122,6 +122,6 @@ exports.byDateSorting = async(req,res)=>{
         }
         return sendResponse(res,200,"Sorting by date Successfully",dateSortingResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }

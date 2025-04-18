@@ -102,7 +102,7 @@ function generateListOfHtml(data) {
     <span class="expenses employee-title">${expense.title}</span>
     <span class="expenses employee-category">${expense.category}</span>
     <span class="expenses employee-amount">${expense.amount}</span>
-    <span class="expenses employee-bill-date">${bill_date}</span>
+    <span class="expenses employee-bill-date">${expense.newExpense_date}</span>
     <span class="expenses employee-action "> `
             if (expense.approve_status == "pending") {
                 html += `<div class="pending-div"> <p class="pending"> ${expense.approve_status}</p>  <i id="cancel-${expense.id}" class="fa-solid fa-xmark reject"></i></div>
@@ -167,7 +167,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   
     const expense = await generalFetchPost("/expense/filter-expense", formData);
   
-    console.log(expense);
+    console.log("Filter wala ............",expense);
    generateListOfHtml(expense)
   });
 
