@@ -72,3 +72,63 @@ body {
   color: var(--l-black);
   text-transform: capitalize;
 }
+
+/* ---------------Loader--------------- */
+svg {
+  font-family: "Moul", sans-serif;
+  width: 100%;
+  height: 100%;
+}
+
+svg text {
+  animation: stroke 5s infinite alternate;
+  stroke-width: 2;
+  stroke: #365FA0;
+  font-size: 100px;
+}
+
+@keyframes stroke {
+  0% {
+    fill: white;
+    stroke: var(--l-l-green);
+    stroke-dashoffset: 25%;
+    stroke-dasharray: 0 50%;
+    stroke-width: 4;
+  }
+
+  20% {
+    fill: white;
+    stroke: var(--l-green);
+    stroke-width: 4;
+  }
+
+  40% {
+    fill: rgba(72, 138, 204, 0);
+    stroke: var(--green);
+    stroke-width: 3;
+  }
+
+  60% {
+    fill: white;
+    stroke: var(--blue);
+    stroke-width: 3;
+  }
+
+  80% {
+    fill: white;
+    stroke: var(--l-blue);
+    stroke-width: 2;
+  }
+
+  100% {
+    fill: white;
+    stroke: var(--l-blue);
+    stroke-dashoffset: -25%;
+    stroke-dasharray: 50% 0;
+    stroke-width: 0;
+  }
+}
+
+.wrapper {
+  background-color: #FFFFFF
+}
