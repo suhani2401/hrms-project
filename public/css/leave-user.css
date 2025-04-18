@@ -41,7 +41,7 @@ input[type="date"]:hover {
 ::placeholder {
   font-size: 1em;
   text-align: left;
-  /* color: var(--black); */
+  color: var(--black);
 }
 
 input {
@@ -116,13 +116,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-top: 1px solid var(--blue);
 }
 
-.leave-list-attendance .abs {
-  background-color: #eecdcd;
-}
-.leave-list-attendance .pre {
-  background-color: #b3e7b7;
-}
 .pending {
+  margin-left: 38px;
   background-color: var(--orange);
   border-radius: 20px;
   color: white;
@@ -140,10 +135,31 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: white;
 }
 
-.cancel {
+.canceled {
   background-color: var(--red);
   border-radius: 20px;
   color: white;
+}
+
+.pending-div {
+  display: flex;
+  gap: 10px;
+}
+
+.cancel_leave {
+  background-color: var(--red);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  font-size: 1.3em;
+  border: 1px solid var(--red);
+  color: white;
+  cursor: pointer;
+}
+
+.cancel_leave:hover {
+  background-color: var(--d-red);
 }
 
 .wfh {
@@ -309,6 +325,7 @@ input:focus,textarea:focus {
 }
 
 textarea {
+  background-color: var(--tab-bg);
   width: 100%;
   padding: 12px 20px;
   margin: 8px 0;
@@ -357,32 +374,4 @@ h1{
   text-align: center;
   width: 100%;
   grid-column: 1/ span 4;
-}
-
-.pending-div{
-  display: flex;
-  gap: 10px;
-}
-.reject {
-  background-color: var(--red);
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  padding: 5px;
-  font-size: 1.3em;
-  border: 1px solid var(--red);
-  color: white;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.reject:hover{
-  background-color: var(--d-red);
-
-}
-.canceled{
-  background-color: var(--red);
-  border-radius: 20px;
-  color: white;
 }

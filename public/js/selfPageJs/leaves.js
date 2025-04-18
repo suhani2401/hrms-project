@@ -109,7 +109,7 @@ function generateListOfHtml(data) {
     <span class="leave leave-action "> `;
 
       if (leave.status == "pending") {
-        html += `           <div class="pending-div"> <p class="pending"> ${leave.status}</p>  <i id="cancel-${leave.id}" class="fa-solid fa-xmark reject"></i></div>
+        html += `           <div class="pending-div"> <p class="pending"> ${leave.status}</p>  <i id="cancel-${leave.id}" class="fa-solid fa-xmark cancel_leave"></i></div>
 `;
       }
       if (leave.status == "approved") {
