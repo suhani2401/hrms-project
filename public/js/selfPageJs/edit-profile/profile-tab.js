@@ -14,8 +14,10 @@ const btn_documents = document.querySelector('.btn-next-documents');
 
 activateTab(tab_basic_info);
 
-function activateTab(tab) {
-    if (tab == tab_basic_info) {
+function activateTab (tab)
+{
+    if (tab == tab_basic_info)
+    {
         basic_info.style.display = 'flex';
         contact_info.style.display = 'none';
         documents.style.display = 'none';
@@ -26,7 +28,8 @@ function activateTab(tab) {
         tab_documents.classList.remove('active');
         tab_social_network.classList.remove('active');
     }
-    else if (tab == tab_contact_info) {
+    else if (tab == tab_contact_info)
+    {
         contact_info.style.display = 'flex';
         documents.style.display = 'none';
         basic_info.style.display = 'none';
@@ -37,7 +40,8 @@ function activateTab(tab) {
         tab_documents.classList.remove('active');
         tab_social_network.classList.remove('active');
     }
-    else if (tab == tab_documents) {
+    else if (tab == tab_documents)
+    {
         documents.style.display = 'flex';
         basic_info.style.display = 'none';
         contact_info.style.display = 'none';
@@ -48,7 +52,8 @@ function activateTab(tab) {
         tab_basic_info.classList.remove('active');
         tab_social_network.classList.remove('active');
     }
-    else {
+    else
+    {
         social_network.style.display = 'flex';
         contact_info.style.display = 'none';
         basic_info.style.display = 'none';
@@ -61,44 +66,54 @@ function activateTab(tab) {
     }
 }
 
-tab_basic_info.addEventListener('click', function () {
+tab_basic_info.addEventListener('click', function ()
+{
     activateTab(tab_basic_info);
 });
 
-btn_next_basic_info.addEventListener('click', function () {
+btn_next_basic_info.addEventListener('click', function ()
+{
     activateTab(tab_contact_info);
 });
 
-tab_contact_info.addEventListener('click', function () {
+tab_contact_info.addEventListener('click', function ()
+{
     activateTab(tab_contact_info);
 });
 
-btn_contact_basic_info.addEventListener('click', function () {
+btn_contact_basic_info.addEventListener('click', function ()
+{
     activateTab(tab_documents);
 });
 
-tab_documents.addEventListener('click', function () {
+tab_documents.addEventListener('click', function ()
+{
     activateTab(tab_documents);
 });
 
-btn_documents.addEventListener('click', function () {
+btn_documents.addEventListener('click', function ()
+{
     activateTab(tab_social_network);
 });
 
-tab_social_network.addEventListener('click', function () {
+tab_social_network.addEventListener('click', function ()
+{
     activateTab(tab_social_network);
 });
 
 getProfileData();
-async function getProfileData() {
+async function getProfileData ()
+{
     const data = await generalFetch("/fetchProfileData");
     console.log(data.document[0].profile_pic);
-    console.log("this is edit dob",data.basic_info[0].editDob)
+    console.log("this is edit dob", data.basic_info[0].editDob)
 
-    if (data.document[0].profile_pic != '-' && data.document[0].profile_pic != null) {
+    if (data.document[0].profile_pic != '-' && data.document[0].profile_pic != null)
+    {
         document.getElementById('show-img').src = data.document[0].profile_pic
     }
-    else {
+    else
+    {
         show_img.src = "../../../assets/user_icon.png";
     }
 
@@ -108,10 +123,12 @@ async function getProfileData() {
     document.getElementById(`${data.basic_info[0].gender}`).checked = true;
     document.getElementById('dob').value = data.basic_info[0].editDob;
     document.getElementById('marital_status').value = data.basic_info[0].marital_status;
-    if (data.basic_info[0].bio) {
+    if (data.basic_info[0].bio)
+    {
 
         document.getElementById('bio').value = data.basic_info[0].bio
-    } else {
+    } else
+    {
         document.getElementById('bio').value = "";
     }
 
@@ -119,15 +136,19 @@ async function getProfileData() {
 
     document.getElementById("phone").value = data.contact_info[0].phone;
     document.getElementById("Emergency_phone").value = data.contact_info[0].emergency_phone;
-    if (data.contact_info[0].emergency_contact_person) {
+    if (data.contact_info[0].emergency_contact_person)
+    {
         document.getElementById("emergency_contact_person").value = data.contact_info[0].emergency_contact_person;
-    } else {
+    } else
+    {
         document.getElementById("emergency_contact_person").value = "";
     }
     document.getElementById("cur-addr").value = data.contact_info[0].address;
-    if (data.contact_info[0].permanent_address) {
+    if (data.contact_info[0].permanent_address)
+    {
         document.getElementById("perm-addr").value = data.contact_info[0].permanent_address;
-    } else {
+    } else
+    {
         document.getElementById("perm-addr").value = "";
     }
 
@@ -145,41 +166,50 @@ async function getProfileData() {
     const btn_remove_school_lc = document.querySelector('.btn-remove-school-lc');
     const btn_remove_marksheet = document.querySelector('.btn-remove-marksheet');
 
-    btn_remove_driving_license.addEventListener('click', function () {
+    btn_remove_driving_license.addEventListener('click', function ()
+    {
         removeFile('driving_license_file');
     });
 
-    btn_remove_pan.addEventListener('click', function () {
+    btn_remove_pan.addEventListener('click', function ()
+    {
         removeFile('pan_file');
     });
 
-    btn_remove_aadhar.addEventListener('click', function () {
+    btn_remove_aadhar.addEventListener('click', function ()
+    {
         removeFile('aadhar_file');
     });
 
-    btn_remove_voter_id.addEventListener('click', function () {
+    btn_remove_voter_id.addEventListener('click', function ()
+    {
         removeFile('voter_id_file');
     });
 
-    btn_remove_school_lc.addEventListener('click', function () {
+    btn_remove_school_lc.addEventListener('click', function ()
+    {
         removeFile('school_leaving_file');
     });
 
-    btn_remove_marksheet.addEventListener('click', function () {
+    btn_remove_marksheet.addEventListener('click', function ()
+    {
         removeFile('marksheet_file');
     });
 
 
-    if (data.document[0].marksheet_file === "-" || !data.document[0].marksheet_file) {
+    if (data.document[0].marksheet_file === "-" || !data.document[0].marksheet_file)
+    {
         document.getElementById("marksheet-label").style.display = "block";
         document.getElementById("marksheet_link").style.display = "none";
         btn_remove_marksheet.style.display = "none";
         // document.getElementById("marksheet").value = "";
-    } else {
+    } else
+    {
         document.getElementById("marksheet-label").style.display = "none";
         btn_remove_marksheet.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-        document.getElementById("marksheet_pdf").addEventListener("click", () => {
+        document.getElementById("marksheet_pdf").addEventListener("click", () =>
+        {
             window.open(data.document[0].marksheet_file.substring(6));
             return false;
         })
@@ -187,16 +217,19 @@ async function getProfileData() {
 
 
 
-    if (data.document[0].driving_license_file === "-" || !data.document[0].driving_license_file) {
+    if (data.document[0].driving_license_file === "-" || !data.document[0].driving_license_file)
+    {
         document.getElementById("dl-label").style.display = "block";
         document.getElementById("dl_link").style.display = "none";
         btn_remove_driving_license.style.display = "none";
         // document.getElementById("marksheet").value = "";
-    } else {
+    } else
+    {
         document.getElementById("dl-label").style.display = "none";
         btn_remove_driving_license.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-        document.getElementById("dl_pdf").addEventListener("click", () => {
+        document.getElementById("dl_pdf").addEventListener("click", () =>
+        {
             // window.open(data.document[0].driving_license_file.substring(6));
             window.location.href = data.document[0].driving_license_file
 
@@ -205,32 +238,38 @@ async function getProfileData() {
     }
 
 
-    if (data.document[0].pan_file === "-" || !data.document[0].pan_file) {
+    if (data.document[0].pan_file === "-" || !data.document[0].pan_file)
+    {
         document.getElementById("pan-label").style.display = "block";
         document.getElementById("pan_link").style.display = "none";
         btn_remove_pan.style.display = "none";
         // document.getElementById("marksheet").value = "";
-    } else {
+    } else
+    {
         document.getElementById("pan-label").style.display = "none";
         btn_remove_pan.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-        document.getElementById("pan_pdf").addEventListener("click", () => {
+        document.getElementById("pan_pdf").addEventListener("click", () =>
+        {
             // window.open(data.document[0].pan_file.substring(6));
             window.location.href = data.document[0].pan_file
             return false;
         })
     }
 
-    if (data.document[0].aadhar_file === "-" || !data.document[0].aadhar_file) {
+    if (data.document[0].aadhar_file === "-" || !data.document[0].aadhar_file)
+    {
         document.getElementById("aadhar-label").style.display = "block";
         document.getElementById("aadhar_link").style.display = "none";
         btn_remove_aadhar.style.display = "none";
         // document.getElementById("marksheet").value = "";
-    } else {
+    } else
+    {
         document.getElementById("aadhar-label").style.display = "none";
         btn_remove_aadhar.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-        document.getElementById("aadhar_pdf").addEventListener("click", () => {
+        document.getElementById("aadhar_pdf").addEventListener("click", () =>
+        {
             // window.open(data.document[0].pan_file.substring(6))
             window.location.href = data.document[0].aadhar_file
             return false;
@@ -239,16 +278,19 @@ async function getProfileData() {
 
 
 
-    if (data.document[0].voter_id_file === "-" || !data.document[0].voter_id_file) {
+    if (data.document[0].voter_id_file === "-" || !data.document[0].voter_id_file)
+    {
         document.getElementById("voter-label").style.display = "block";
         document.getElementById("voter_link").style.display = "none";
         btn_remove_voter_id.style.display = "none";
         // document.getElementById("marksheet").value = "";
-    } else {
+    } else
+    {
         document.getElementById("voter-label").style.display = "none";
         btn_remove_voter_id.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-        document.getElementById("voter_pdf").addEventListener("click", () => {
+        document.getElementById("voter_pdf").addEventListener("click", () =>
+        {
             // window.open(data.document[0].voter_id_file.substring(6));
             window.location.href = data.document[0].voter_id_file
 
@@ -256,16 +298,19 @@ async function getProfileData() {
         })
     }
 
-    if (data.document[0].school_leaving_file === "-" || !data.document[0].school_leaving_file) {
+    if (data.document[0].school_leaving_file === "-" || !data.document[0].school_leaving_file)
+    {
         document.getElementById("leaving-label").style.display = "block";
         document.getElementById("leaving_link").style.display = "none";
         btn_remove_school_lc.style.display = "none";
         // document.getElementById("marksheet").value = "";
-    } else {
+    } else
+    {
         document.getElementById("leaving-label").style.display = "none";
         btn_remove_school_lc.style.display = "block";
         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-        document.getElementById("leaving_pdf").addEventListener("click", () => {
+        document.getElementById("leaving_pdf").addEventListener("click", () =>
+        {
             // window.open(data.document[0].school_leaving_file.substring(6));
             window.location.href = data.document[0].school_leaving_file
 
@@ -280,14 +325,15 @@ async function getProfileData() {
     document.getElementById("linkedin_username").value = data.social_network[0].linkedin_username;
 }
 
-async function removeFile(doc_name) {
+async function removeFile (doc_name)
+{
     // let result = 
     // if (await is_confirm("Are You Sure You want to delete this?")) {
 
-        const result = await getData('/removeFile', {
-            doc_name
-        });
-        await getProfileData();
+    const result = await getData('/removeFile', {
+        doc_name
+    });
+    await getProfileData();
 
     // } else {
     //      await getProfileData();
@@ -298,28 +344,32 @@ async function removeFile(doc_name) {
 }
 
 let dl = document.getElementById("dl");
-dl.addEventListener("change", () => {
+dl.addEventListener("change", () =>
+{
     const file = dl.files[0];
     console.log(file);
 
     const reader = new FileReader();
 
     reader.readAsDataURL(file);
-    reader.onload = function (e) {
+    reader.onload = function (e)
+    {
         document.getElementById("dl-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
         document.getElementById("dl-label").style.color = "var(--green)"
     };
 });
 
 let pan = document.getElementById("pan");
-pan.addEventListener("change", () => {
+pan.addEventListener("change", () =>
+{
     const file = pan.files[0];
     console.log(file);
 
     const reader = new FileReader();
 
     reader.readAsDataURL(file);
-    reader.onload = function (e) {
+    reader.onload = function (e)
+    {
         document.getElementById("pan-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
         document.getElementById("pan-label").style.color = "var(--green)"
     };
@@ -327,14 +377,16 @@ pan.addEventListener("change", () => {
 
 
 let addhar = document.getElementById("aadhar");
-addhar.addEventListener("change", () => {
+addhar.addEventListener("change", () =>
+{
     const file = addhar.files[0];
     console.log(file);
 
     const reader = new FileReader();
 
     reader.readAsDataURL(file);
-    reader.onload = function (e) {
+    reader.onload = function (e)
+    {
         document.getElementById("aadhar-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
         document.getElementById("aadhar-label").style.color = "var(--green)"
     };
@@ -342,14 +394,16 @@ addhar.addEventListener("change", () => {
 
 
 let voterid = document.getElementById("voterid");
-voterid.addEventListener("change", () => {
+voterid.addEventListener("change", () =>
+{
     const file = voterid.files[0];
     console.log(file);
 
     const reader = new FileReader();
 
     reader.readAsDataURL(file);
-    reader.onload = function (e) {
+    reader.onload = function (e)
+    {
         document.getElementById("voter-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
         document.getElementById("voter-label").style.color = "var(--green)"
     };
@@ -357,14 +411,16 @@ voterid.addEventListener("change", () => {
 
 
 let leaving = document.getElementById("leaving");
-leaving.addEventListener("change", () => {
+leaving.addEventListener("change", () =>
+{
     const file = leaving.files[0];
     console.log(file);
 
     const reader = new FileReader();
 
     reader.readAsDataURL(file);
-    reader.onload = function (e) {
+    reader.onload = function (e)
+    {
         document.getElementById("leaving-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
         document.getElementById("leaving-label").style.color = "var(--green)"
     };
@@ -372,50 +428,71 @@ leaving.addEventListener("change", () => {
 
 
 let marksheet = document.getElementById("marksheet");
-marksheet.addEventListener("change", () => {
+marksheet.addEventListener("change", () =>
+{
     const file = marksheet.files[0];
     console.log(file);
 
     const reader = new FileReader();
 
     reader.readAsDataURL(file);
-    reader.onload = function (e) {
+    reader.onload = function (e)
+    {
         document.getElementById("marksheet-label").innerHTML = `<i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;${file.name} uploaded`;
         document.getElementById("marksheet-label").style.color = "var(--green)"
     };
 });
 
-
-
-
-
-
-document.getElementById("submit").addEventListener("click", async (e) => {
+document.getElementById("submit").addEventListener("click", async (e) =>
+{
     e.preventDefault();
     let formdata = new FormData(document.getElementById("edit-profile"));
     console.log(formdata);
 
-    let result = await generalFetchPost("/edit-profile", formdata)
+    document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
+    {
+        elem.style.filter = 'blur(3px)';
+        elem.style.pointerEvents = 'none';
+        elem.style.userSelect = 'none';
+    });
+    loader();
+    setTimeout(async () =>
+    {
+        let result = await generalFetchPost("/edit-profile", formdata)
 
-    console.log(result);
-    
-    if (result.statusCode == 500) {
-        showMsg("",result.message)
-    } else {
-        console.log("herjhlfsh dk tfyasxedf");
-        
-        showMsg("","Updated Profile");
-        // setTimeout(() => {
-            location.href = "/emp/profile"
-        // }, 1000)
-    }
+        console.log(result);
+
+        if (result.statusCode == 500)
+        {
+            showMsg("", result.message)
+        } else
+        {
+            // document.getElementById("loader").style.display = "none";
+            console.log("herjhlfsh dk tfyasxedf");
+
+            showMsg("", "Updated Profile");
+            setTimeout(() =>
+            {
+                location.href = "/emp/profile"
+            }, 1000)
+            document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
+            {
+                elem.style.filter = 'blur(0)';
+                elem.style.pointerEvents = 'initial';
+                elem.style.userSelect = 'initial';
+            });
+
+        }
+    }, 5000);
+
 
 
 });
 
 
 const btn_go_back = document.querySelector('.btn-go-back');
-btn_go_back.addEventListener('click', function () {
+btn_go_back.addEventListener('click', function ()
+{
     // div_view_all_holidays.style.display = 'none';
     // dashboard_more_1.style.display = 'flex';
 

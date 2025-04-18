@@ -103,7 +103,12 @@ function createHTMLofTeams(teamdata) {
                 let formdata = new FormData();
                 formdata.append("team_id", team.team_id)
                 if(await is_confirm("Are you sure You want to delete team ?")){
-                    await generalFetchPost('/hr/endTeam', formdata);
+                    let data = await generalFetchPost('/hr/endTeam', formdata);
+                    if(data.statusCode !== 500){
+                        showMsg("","Team Deleted successfully...")
+                    }else{
+                        showMsg("","Error in team edit...")
+                    }
                     await getTeams();
                 }else{
                     await getTeams();
@@ -173,6 +178,11 @@ function createHTMLofTeams(teamdata) {
                     // formdata.append("team_id",data.data.lead_details[0].team_id)
                    // console.log(formdata,data.data.lead_details[0].team_id);
                     let data = await generalFetchPost('/hr/editTeam',formdata)
+                    if(data.statusCode !== 500){
+                        showMsg("","Team edited successfully...")
+                    }else{
+                        showMsg("","Error in team edit...")
+                    }
                     document.getElementById("teams-main").classList.toggle("blured")
                     document.getElementById("edit-team-div").style.display = "none";
                     await getTeams(); 

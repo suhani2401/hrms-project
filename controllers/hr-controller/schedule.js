@@ -19,12 +19,19 @@ exports.schedule_mail = async (req, res) => {
         const query2 = `insert into employee_interview(user_id, interview_date, interview_venue, interview_time, interviewer) values(?,?,?,?,?)`
         const values = [user_id, body.interview_date, body.interview_venue, body.interview_time, body.interviewer]
         await con.query(query2, values)
-        console.log(query2);
-        const subject = "interview schedule"
-        const html = `<h2>below given is your interview schedule please be prepared</h2><h4>Interview date: ${body.interview_date}</h4><h4>Interview time: ${body.interview_time}</h4><h4>Interview venue: ${body.interview_venue}</h4><h4>Interviewer: ${body.interviewer}</h4>`
+        // console.log(query2);
+
+        let name = req.body.name;
+        const subject = "Interview Scheduled";
+        
+        let html = `
+        <p style="font-weight: 600; text-transform: capitalize; font-size: 1.3em;">Dear ${name},</p>
+        <p>Your interview has been scheduled for ${body.interview_date} at ${body.interview_time}.</p>
+        <p>Please be prepared for the interview and be available accordingly. All the Best!</p>
+        <p>Interview venue: ${body.interview_venue}</p>`;
         // console.log(text);
 
-        sendMail(body.email, subject, html)
+        sendMail(body.email, subject, html);
         console.log(subject);
 
 

@@ -35,7 +35,7 @@
                         <input type="text" name="phone" id="phone" placeholder="Phone number">
                         <input type="text" name="emergency_phone" id="emergencyphone"
                             placeholder="Emergency Phone Number">
-                        <input type="text" name="expt_ctc" id="exctc" placeholder="Expected CTC (In Figures)">
+                        <input type="text" name="expt_ctc" id="exctc" placeholder="Expected CTC (e.g. 5)">
                         <div>
                         <label for="dob">Dob:</label>
                         <input type="date" name="dob" id="dob" placeholder="Date of Birth">
@@ -61,7 +61,7 @@
                         <div>
                             <label for="state">State: </label>
                             <select name="state">
-                                <option value="Gujarat">Gujarat</option>
+                                <option value="Gujarat">Gujarat</option>                                
                             </select>
                         </div>
 
@@ -69,6 +69,13 @@
                             <label for="City">City: </label>
                             <select name="city">
                                 <option value="Ahmedabad">Ahmedabad</option>
+                                <option value="Rajkot">Rajkot</option>
+                                <option value="Surat">Surat</option>
+                                <option value="Vadodara">Vadodara</option>
+                                <option value="Jamnagar">Jamnagar</option>
+                                <option value="Junagadh">Junagadh</option>
+                                <option value="Bhavnagar">Bhavnagar</option>
+
                             </select>
                         </div>
 
@@ -105,8 +112,8 @@
                     <div id="workdiv">
                         <div class="dynamic-field">
                             <input type="text" name="company_name[]" placeholder="Company Name" id="companyname" />
-                            <input type="text" name="from_date[]" placeholder="From" id="from" />
-                            <input type="text" name="to_date[]" placeholder="To" id="to" />
+                            <input type="date" name="from_date[]" placeholder="From" id="from" />
+                            <input type="date" name="to_date[]" placeholder="To" id="to" />
                             <input type="text" name="designation[]" placeholder="Designation" id="designation" />
                             <button class="add-button" type="button" onclick="addWorkExperience()">
                                 <i class="fa-solid fa-plus" style="color: black;"></i>

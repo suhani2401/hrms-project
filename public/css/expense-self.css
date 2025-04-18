@@ -38,7 +38,7 @@ textarea:focus {
 
 ::placeholder {
   font-size: 1em;
-  /* color: var(--black); */
+  color: var(--black);
 }
 
 .btn-container{
@@ -48,13 +48,14 @@ textarea:focus {
 
 .add-btn {
   background-color: var(--blue);
+  height: 40px;
   color: white;
   text-align: center;
   border: none;
   border-radius: 15px;
-  padding: 10px 20px;
+  padding: 3px 15px;
   cursor: pointer;
-  font-size: 1.2em;
+  font-size: 1em;
   border: none;
   /* position: absolute;
   right: 20px; */
@@ -119,6 +120,7 @@ textarea:focus {
 }
 
 .pending {
+  margin-left: 38px;
   background-color: var(--orange);
   border-radius: 20px;
   color: white;

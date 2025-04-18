@@ -215,9 +215,7 @@ async function generateHtmlListExpense (data)
     <span class="expenses employee-category">${expense.category}</span>
     <span class="expenses employee-Amount">${expense.amount}</span>
     <span class="expenses employee-bill-date"> ${expense.bill_date}</span>
-    <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" target='_blank' href='${expense.expenseFile}' id="exp_${expense.id}"  >View PDF</a></div>
-
-</span>
+    <span class="expenses employee-bill-file">    <div id="dl_link">  <a class="link" target='_blank' href='${expense.expenseFile}' id="exp_${expense.id}"  >View PDF</a></div></span>
     <span class="expenses employee-action">
         <div class="action">
             <i id="accept_${expense.id}" class="fa-solid fa-check accept"></i>
@@ -230,25 +228,25 @@ async function generateHtmlListExpense (data)
 
         data.data.forEach((expense) =>
         {
-        //     if (expense.expenseFile)
-        //     {
-        //         // document.getElementById("dl-label").style.display = "block";
-        //         document.getElementById("dl_link").style.display = "block";
-        //         // document.getElementById("marksheet").value = "";
-        //         document
-        //             .getElementById(`exp_${expense.id}`)
-        //             .addEventListener("click", (e) =>
-        //             {
-        //                 e.preventDefault();
-        //                 console.log(expense.expenseFile);
-        //                 window.open("/" + expense.expenseFile);
-        //                 return false;
-        //             });
-        //     } else
-        //     {
-        //         // document.getElementById("dl-label").style.display = "none";
-        //         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
-        //     }
+            //     if (expense.expenseFile)
+            //     {
+            //         // document.getElementById("dl-label").style.display = "block";
+            //         document.getElementById("dl_link").style.display = "block";
+            //         // document.getElementById("marksheet").value = "";
+            //         document
+            //             .getElementById(`exp_${expense.id}`)
+            //             .addEventListener("click", (e) =>
+            //             {
+            //                 e.preventDefault();
+            //                 console.log(expense.expenseFile);
+            //                 window.open("/" + expense.expenseFile);
+            //                 return false;
+            //             });
+            //     } else
+            //     {
+            //         // document.getElementById("dl-label").style.display = "none";
+            //         // document.getElementById("marksheet").value = data.document[0].marksheet_file;
+            //     }
             document
                 .getElementById(`accept_${expense.id}`)
                 .addEventListener("click", async () =>
@@ -258,16 +256,31 @@ async function generateHtmlListExpense (data)
                         id: expense.id,
                     });
                     getList();
+                    if(x.statusCode != 500){
+                        showMsg("","Expense request approved")
+                    }else{
+                        showMsg("","Error in approval")
+
+                    }
                 });
             document
                 .getElementById(`reject_${expense.id}`)
                 .addEventListener("click", async () =>
                 {
-                    let x = await getData("/hr/reject", {
-                        user_id: expense.user_id,
-                        id: expense.id,
-                    });
-                    getList();
+                    if(await  is_confirm("Want to Reject Propsal")){
+
+                        let x = await getData("/hr/reject", {
+                            user_id: expense.user_id,
+                            id: expense.id,
+                        });
+                        if(x.statusCode != 500){
+                            showMsg("","Expense request Rejected")
+                        }else{
+                            showMsg("","Error in Rejection")
+    
+                        }
+                        getList();
+                    }
                 });
         });
     }

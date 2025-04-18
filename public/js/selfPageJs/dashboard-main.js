@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded',async() => {
     const isEmpJustCheckIn = attendanceResult?.isEmpJustCheckIn;
     const isEmpOnBreak = attendanceResult?.isEmpOnBreak
     const isLessThanNineHoursWorking = attendanceResult?.isLessThanNineHours;
+   // const todayLessThanNineHours = attendanceResult?.todayLessThanNineHours
     empBirthday = attendanceResult?.empBirthday;
 
     if(isLessThanNineHoursWorking == true){

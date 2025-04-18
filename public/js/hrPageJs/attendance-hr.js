@@ -42,7 +42,7 @@ function convertTZ (date, tzString)
 
 async function getList() {
   let data = await generalFetchNew("/getAttendance");
-  console.log(data);
+  console.log(data);  
   generateListHtml(data);
 }
 
@@ -408,3 +408,16 @@ document
 
 // const tbl_resolve_comments = document.getElementById('emp-list-attendance-edit');
 
+const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+  
+const today_date = current_date_time.split(',')[0];
+
+const filter_date = document.getElementById('searchBydate');
+
+filter_date.setAttribute('max', yyyyMMdd(today_date));
+
+function yyyyMMdd(date){
+  const temp_arr = date.split('/');
+
+  return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+}
