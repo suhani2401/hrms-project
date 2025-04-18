@@ -258,16 +258,31 @@ async function generateHtmlListExpense (data)
                         id: expense.id,
                     });
                     getList();
+                    if(x.statusCode != 500){
+                        showMsg("","Expense request approved")
+                    }else{
+                        showMsg("","Error in approval")
+
+                    }
                 });
             document
                 .getElementById(`reject_${expense.id}`)
                 .addEventListener("click", async () =>
                 {
-                    let x = await getData("/hr/reject", {
-                        user_id: expense.user_id,
-                        id: expense.id,
-                    });
-                    getList();
+                    if(await  is_confirm("Want to Reject Propsal")){
+
+                        let x = await getData("/hr/reject", {
+                            user_id: expense.user_id,
+                            id: expense.id,
+                        });
+                        if(x.statusCode != 500){
+                            showMsg("","Expense request Rejected")
+                        }else{
+                            showMsg("","Error in Rejection")
+    
+                        }
+                        getList();
+                    }
                 });
         });
     }

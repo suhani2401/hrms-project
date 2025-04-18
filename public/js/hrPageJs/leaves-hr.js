@@ -181,7 +181,7 @@ function makeCalendar(mon) {
     }
 }
 
-btn_prev_month.addEventListener('click', function(){
+btn_prev_month.addEventListener('click', function () {
     let prev_month = getPrevMonth(cur_month);
 
     if (prev_month != 'none') {
@@ -197,7 +197,7 @@ btn_prev_month.addEventListener('click', function(){
 
 });
 
-btn_next_month.addEventListener('click', function(){
+btn_next_month.addEventListener('click', function () {
     // let cur_month = month;
     let next_month = getNextMonth(cur_month);
 
@@ -511,7 +511,7 @@ function generateHTML(data) {
     let html = ``;
     if (data.pending.length == 0) {
         html += `<h2>No requests for leaves</h2>`
-        document.getElementById("dashboard-lists").innerHTML = html; 
+        document.getElementById("dashboard-lists").innerHTML = html;
     }
     else {
         console.log('helooooooooooo.....');
@@ -556,12 +556,26 @@ function generateHTML(data) {
         data.pending.forEach(leave => {
             document.getElementById(`accept_${leave.leave_id}`).addEventListener("click", async () => {
                 let x = await getData("/hr/approve-leave", { status: "approved", id: leave.leave_id });
-                await getList();
+                if (x.statusCode !== 500) {
+
+                    showMsg("", "Leave approved")
+                    await getList();
+                } else {
+                    showMsg("", "Error in approval of reject")
+                }
             })
 
             document.getElementById(`reject_${leave.leave_id}`).addEventListener("click", async () => {
-                let x = await getData("/hr/approve-leave", { status: "rejected", id: leave.leave_id });
-                await getList()
+                if(await is_confirm("Want to reject leave?")){
+                    let x = await getData("/hr/approve-leave", { status: "rejected", id: leave.leave_id });
+                    if (x.statusCode !== 500) {
+    
+                        showMsg("", "Leave Rejected")
+                        await getList();
+                    } else {
+                        showMsg("", "Error in approval of reject")
+                    }
+                }
             })
         })
     }

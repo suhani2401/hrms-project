@@ -66,8 +66,8 @@ async function sendData() {
         console.log(result);
     
         document.getElementById("basicdetail").click();
-       if(result.statusCode == 500){
-        console.log("here");
+       if(result.statusCode != 200){
+        //console.log("here");
         
         showMsg("",result.message)                                                                                                                                                                                                                                 
        }else{

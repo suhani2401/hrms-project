@@ -423,7 +423,12 @@ async function generateListOfEmployee(data) {
                 document.getElementById("permission-form").style.display =
                   "none";
 
-                generalFetchPost("/hr/permission", formdata);
+              let result =   generalFetchPost("/hr/permission", formdata);
+              if(result.statusCode != 500){
+                showMsg("","Permission added");
+              }else{
+                showMsg("","Error in setting permission")
+              }
               });
             document.getElementById(`cancel`).addEventListener("click", () => {
               document
