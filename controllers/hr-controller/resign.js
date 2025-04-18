@@ -83,7 +83,7 @@ const resignReject = async(req,res)=>{
         let html = `<p style="font-weight: 600; text-transform: capitalize; font-size: 1.3em;">Dear ${name},</p>
         
         <p style="font-size: 1.3em; text-align: justify;">Your resignation has  been reviewed, but we are unable to accept it at this time due to current business requirements.</p>
-        <p style="font-size: 1.3em; text-align: justify;">Please contact your manager to discuss the next steps.</p>`;
+        <p style="font-size: 1.3em; text-align: justify;">Please contact your manager to discuss the further steps.</p>`;
         
         // let user_id = req.body;
         let sql = `update employee_resign set is_approve=0, is_applied = 0 where id=${req.body.data.id}`
