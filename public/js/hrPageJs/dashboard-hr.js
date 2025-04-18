@@ -354,21 +354,20 @@ async function generateListOfEmployee(data) {
                 <form id="permission">
                     <label for="batch_time">Batch Allocation</label>
                     <select id="batch_time" name="batch_time">
-                        <option value="--Select Batch--">--Select Batch--</option>
+                        <option value="--Select Batch--" disabled>--Select Batch--</option>
                         <option value="9:30am to 7:30pm">9:30am to 7:30pm</option>
-                        <option value="10:30pm to 8:30am">10:30pm to 8:30am</option>
                    </select>
-                    <label for="WFH_allow">Permission for WFH</label>
+                  <label for="WFH_allow">Permission for WFH</label>
                    <select id="WFH_allow" name="WFH_allow">
-                        <option value="--Select Permission--">--Select Permission--</option>
+                        <option value="--Select Permission--" disabled>--Select Permission--</option>
                         <option value="No">No</option>
                         <option value="Yes">Yes</option>
                    </select>
                    <label for="Dept">Change Department</label>
                    <select id="Dept" name="Dept">
-                        <option value="--Select Department--">--Select Department--</option>
-                        <option value="development">development</option>
-                        <option value="Hr">Hr</option>
+                        <option value="--Select Department--" disabled>--Select Department--</option>
+                        <option value="development">Development</option>
+                        <option value="Hr">HR</option>
                         <option value="Admin">Admin</option>
                         <option value="Web Designing">Web Designing</option>
                         <option value="Development">Development</option>
@@ -385,8 +384,8 @@ async function generateListOfEmployee(data) {
                       </select>
                       <label for="desgn">Change Designation</label>
                       <select id="desgn" name="desgn">
-                        <option value="--Select Designation--">--Select Designation--</option>
-                        <option value="sde">sde</option>
+                        <option value="--Select Designation--" disabled>--Select Designation--</option>
+                        <option value="sde">SDE</option>
                         <option value="Director">Director</option>
                         <option value="CEO">CEO</option>
                         <option value="CTO">CTO</option>
@@ -410,7 +409,7 @@ async function generateListOfEmployee(data) {
 
             document
               .getElementById(`submit_${employee.user_id}`)
-              .addEventListener("click", () => {
+              .addEventListener("click", async () => {
                 let formdata = new FormData(
                   document.getElementById("permission")
                 );

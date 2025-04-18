@@ -8,7 +8,7 @@ exports.filterExpensesByType = async(req,res)=>{
     const {expense} = req.body;
     // console.log(userId,expense);
     try {
-        let sql = `select * from employee_expenses where user_id = ${userId} and title like '%${expense}%' order by bill_date desc;`
+        let sql = `select *,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} and title like '%${expense}%' order by id desc;`
         // console.log(sql);
         let [expenseTypeResult] = await conn.query(sql)
 
@@ -17,7 +17,7 @@ exports.filterExpensesByType = async(req,res)=>{
         }
         return sendResponse(res,200,"Expense Type filtered Scuccessfully",expenseTypeResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }
 
@@ -29,10 +29,10 @@ exports.filterExpenseByStatus = async(req,res)=>{
     try {
         let sql;
         if(expenseStatus == 'all'){
-            sql = `select * from employee_expenses where user_id = ${userId} order by bill_date desc;`
+            sql = `select *,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by id desc;`
         }
         else{
-            sql = `select * from employee_expenses where user_id = ${userId} and approve_status = '${expenseStatus}' order by bill_date desc;`
+            sql = `select *,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} and approve_status = '${expenseStatus}' order by id desc;`
         }
         // console.log(sql);
         let [expenseStatusResult] = await conn.query(sql)
@@ -42,7 +42,7 @@ exports.filterExpenseByStatus = async(req,res)=>{
         }
         return sendResponse(res,200,"Expense By Status filtered Scuccessfully",expenseStatusResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }
 
@@ -53,29 +53,29 @@ exports.filterExpenseByBillDate = async(req,res)=>{
     try {
         let sql ;
         if(expenseDuration == 'all'){
-            sql = `select * from employee_expenses where user_id = ${userId} order by bill_date desc`
+            sql = `select *,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by id desc`
         }
         else if(expenseDuration == 'today'){
-            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) = curdate();`
+            sql = `select *,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} and date(bill_date) = curdate();`
         }
         else if(expenseDuration == 'yesterday'){
-            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) = date(adddate(now(),interval -1 day)) order by bill_date desc;`
+            sql = `select * , DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} and date(bill_date) = date(adddate(now(),interval -1 day)) order by id desc;`
         }
         else if(expenseDuration == 'last7days')[
-            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) >= date(adddate(now(),interval -7 day)) order by bill_date desc;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} and date(bill_date) >= date(adddate(now(),interval -7 day)) order by id desc;`
         ]
         else if(expenseDuration == 'last30days'){
-            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) >= date(adddate(now(),interval -30 day)) order by bill_date desc;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} and date(bill_date) >= date(adddate(now(),interval -30 day)) order by id desc;`
         }
         else if(expenseDuration == 'thismonth'){
-            sql = `select * from employee_expenses where user_id = ${userId} and month(bill_date) = month(now()) order by bill_date desc;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} and month(bill_date) = month(now()) order by id desc;`
         }
         else if(expenseDuration == 'lastmonth'){
-            sql = `select * from employee_expenses where user_id = ${userId} and month(bill_date) = month(adddate(now(), interval -1 month)) order by bill_date desc;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} and month(bill_date) = month(adddate(now(), interval -1 month)) order by id desc;`
         }
         else {
             // console.log('hi');
-            sql = `select * from employee_expenses where user_id = ${userId} and date(bill_date) between '${from_date}' and '${to_date}' order by bill_date desc;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} and date(bill_date) between '${from_date}' and '${to_date}' order by id desc;`
         }
         // console.log(sql);
         let[expenseBillResult] = await conn.query(sql)
@@ -85,7 +85,7 @@ exports.filterExpenseByBillDate = async(req,res)=>{
         }
         return sendResponse(res,200,"Expense By Bill Date filtered Scuccessfully",expenseBillResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }
 
@@ -98,10 +98,10 @@ exports.expenseTypeSorting = async(req,res)=>{
         let sql;
         //input flag will come from button id.
         if(inputFlag == "expense_type_sorting"){
-            sql = `select * from employee_expenses where user_id = ${userId} order by title;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by title;`
         }
         else{
-            sql = `select * from employee_expenses where user_id = ${userId} order by title desc;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by title desc;`
         }
         // console.log(sql);
         let [expenseTypeSortingResult] = await conn.query(sql)
@@ -111,7 +111,7 @@ exports.expenseTypeSorting = async(req,res)=>{
         }
         return sendResponse(res,200,"Expense Sorting By Type Successfully",expenseTypeSortingResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }
 
@@ -123,10 +123,10 @@ exports.expenseCategorySorting = async(req,res)=>{
         let sql;
         //input flag will come from button id.
         if(inputFlag == "category_sorting"){
-            sql = `select * from employee_expenses where user_id = ${userId} order by category;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by category;`
         }
         else{
-            sql = `select * from employee_expenses where user_id = ${userId} order by category desc;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by category desc;`
         }
         console.log(sql);
         let [expenseCatSortingResult] = await conn.query(sql)
@@ -136,7 +136,7 @@ exports.expenseCategorySorting = async(req,res)=>{
         }
         return sendResponse(res,200,"Expense Sorting By Category Successfully",expenseCatSortingResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }
 
@@ -148,10 +148,10 @@ exports.expenseAmountSorting = async(req,res)=>{
         let sql;
         //input flag will come from button id.
         if(inputFlag == "amount_sorting"){
-            sql = `select * from employee_expenses where user_id = ${userId} order by amount + 0 ;`
+            sql = `select *,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by amount + 0 ;`
         }
         else{
-            sql = `select * from employee_expenses where user_id = ${userId} order by amount + 0 desc;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by amount + 0 desc;`
         }
         // console.log(sql);
         let [expenseAmountSortingResult] = await conn.query(sql)
@@ -161,7 +161,7 @@ exports.expenseAmountSorting = async(req,res)=>{
         }
         return sendResponse(res,200,"Expense Sorting By Amount Successfully",expenseAmountSortingResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }
 
@@ -173,10 +173,10 @@ exports.expenseBillSorting = async(req,res)=>{
         let sql;
         //input flag will come from button id.
         if(inputFlag == "bill_sorting"){
-            sql = `select * from employee_expenses where user_id = ${userId} order by bill_date;`
+            sql = `select *,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by bill_date;`
         }
         else{
-            sql = `select * from employee_expenses where user_id = ${userId} order by bill_date desc;`
+            sql = `select *, DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id = ${userId} order by bill_date desc;`
         }
         // console.log(sql);
         let [expenseBillSortingResult] = await conn.query(sql)
@@ -186,6 +186,6 @@ exports.expenseBillSorting = async(req,res)=>{
         }
         return sendResponse(res,200,"Expense Sorting By Bill Date Successfully",expenseBillSortingResult)
     } catch (error) {
-        return sendResponse(res,500,"Internal Server Error")
+        return sendResponse(res,500,"Internal Server Error",error)
     }
 }

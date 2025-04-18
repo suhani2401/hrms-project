@@ -16,11 +16,11 @@ const listData = async (req, res) => {
       return sendResponse(res, 200, "No Record Found")
     }
     // console.log(result);
-    return sendResponse(res, 200, "list data of pending state", result);
+    return sendResponse(res, 200, "list data retrieved", result);
   } catch (error) {
     // console.log(error);
 
-    return sendResponse(res, 500, "list data not retreived", error);
+    return sendResponse(res, 500, "list data not retrieved", error);
   }
 };
 
@@ -36,7 +36,7 @@ const listEmployee = async (req, res) => {
       return sendResponse(res, 200, "No Record Found")
     }
     // console.log(result);
-    return sendResponse(res, 200, "list data of pending state", result);
+    return sendResponse(res, 200, "list data retrieved", result);
   } catch (error) {
     // console.log(error);
 
@@ -72,11 +72,11 @@ const permissionEdit = async (req, res) => {
     }
 
     // console.log(result);
-    sendResponse(res, 200, "list data of pending state", result);
+    sendResponse(res, 200, "Permissions updated", result);
   } catch (error) {
     // console.log(error);
 
-    sendResponse(res, 500, "list data not retreived", error);
+    sendResponse(res, 500, "Permissions not updates", error);
   }
 }
 
