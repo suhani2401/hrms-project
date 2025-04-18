@@ -163,7 +163,7 @@ const updateOnboard = async (req, res) => {
     result2.forEach((ele) => {
       if (ele.dept == data.department) {
         let cnt = ele.cnt;
-        //   cnt++;
+        cnt++;
         // emp_str = `${curr_date.getFullYear()}${short_dept[data.department]}${cnt}`;
         let year = curr_date.getFullYear();
         
