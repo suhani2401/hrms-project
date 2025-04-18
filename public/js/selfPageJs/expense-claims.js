@@ -44,20 +44,43 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("submit").addEventListener("click",async () => {
         let formdata = new FormData(document.getElementById("expenses-claim-form"));
         
-        console.log(formdata);
-
+      console.log(formdata);
+      
+      document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
+      {
+        elem.style.filter = 'blur(3px)';
+        elem.style.pointerEvents = 'none';
+        elem.style.userSelect = 'none';
+      });
+      loader();
+      setTimeout(async () =>
+      {
        const result =  await generalFetchPost('/submitExpense', formdata)
-       if(result.statusCode ==200){
-           showMsg("expense","Expense Request sent Successfully")
-           document.getElementById("expenses-claim-form").reset();
-           document.getElementById("expenses-claims").classList.toggle('blured');
-           document.getElementById("expenses-claim-div").style.display = "none";
-           getList();
-
+        if (result.statusCode == 200)
+        {
+          showMsg("expense","Expense Request sent Successfully")
+          setTimeout(() =>
+          {
+          //  document.getElementById("expenses-claim-form").reset();
+          //  document.getElementById("expenses-claims").classList.toggle('blured');
+          //   document.getElementById("expenses-claim-div").style.display = "none";
+          //   getList();
+            location.href = '/emp/expense-claims'
+          }, 1000)
+          document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
+          {
+            elem.style.filter = 'blur(0)';
+            elem.style.pointerEvents = 'initial';
+            elem.style.userSelect = 'initial';
+          });
        }else{
-        showMsg("",result.message)
+          showMsg("", result.message)
+          setTimeout(() =>
+          {
+            location.href = '/emp/expense-claims'
+          }, 1000)
        }
-
+      }, 1000);
     })
     await getList();
 })
@@ -95,8 +118,9 @@ function generateListOfHtml(data) {
     <span class="header right-top">
         Status
     </span>`
-
         data.data.forEach(expense => {
+      const bill_date = new Date(expense.bill_date).toLocaleDateString();
+
             html += `
     <span class="expenses employee-title">${expense.title}</span>
     <span class="expenses employee-category">${expense.category}</span>
@@ -166,7 +190,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   
     const expense = await generalFetchPost("/expense/filter-expense", formData);
   
-    console.log(expense);
+    console.log("Filter wala ............",expense);
    generateListOfHtml(expense)
   });
 

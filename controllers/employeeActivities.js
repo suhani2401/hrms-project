@@ -57,22 +57,22 @@ exports.searchEmployeeeActivities = async(req,res)=>{
       let sql = `SELECT e.fname, e.lname,c.checkin_time AS activity_time, 'Check-in' AS activity_type
                   FROM employee_bd AS e
                   LEFT JOIN employee_checkin AS c ON e.user_id = c.user_id
-                  WHERE DATE(c.checkin_time) = CURDATE() AND (fname like '%${name}%' OR lname like '%${name}%')
+                  WHERE DATE(c.checkin_time) = CURDATE() AND ((fname like '%${name}%' or lname like '%${name}%') OR (CONCAT(fname, ' ', lname) LIKE '%${name}%') OR (CONCAT(lname, ' ', fname) LIKE '%${name}%'))
                   UNION ALL
                   SELECT e.fname, e.lname,c.checkout_time AS activity_time, 'Check-out' AS activity_type
                   FROM employee_bd AS e
                   LEFT JOIN employee_checkin AS c ON e.user_id = c.user_id
-                  WHERE DATE(c.checkout_time) = CURDATE() AND c.checkout_time IS NOT NULL AND (fname like '%${name}%' OR lname like '%${name}%')
+                  WHERE DATE(c.checkout_time) = CURDATE() AND c.checkout_time IS NOT NULL AND ((fname like '%${name}%' or lname like '%${name}%') OR (CONCAT(fname, ' ', lname) LIKE '%${name}%') OR (CONCAT(lname, ' ', fname) LIKE '%${name}%'))
                   UNION ALL
                   SELECT e.fname, e.lname,b.breakin_time AS activity_time, 'Break-in' AS activity_type
                   FROM employee_bd AS e
                   LEFT JOIN employee_breakin AS b ON e.user_id = b.user_id
-                  WHERE DATE(b.breakin_time) = CURDATE() AND (fname like '%${name}%' OR lname like '%${name}%')
+                  WHERE DATE(b.breakin_time) = CURDATE() AND ((fname like '%${name}%' or lname like '%${name}%') OR (CONCAT(fname, ' ', lname) LIKE '%${name}%') OR (CONCAT(lname, ' ', fname) LIKE '%${name}%'))
                   UNION ALL
                   SELECT e.fname, e.lname,b.breakout_time AS activity_time, 'Break-out' AS activity_type
                   FROM employee_bd AS e
                   LEFT JOIN employee_breakin AS b ON e.user_id = b.user_id
-                  WHERE DATE(b.breakout_time) = CURDATE() AND b.breakout_time IS NOT NULL AND (fname like '%${name}%' OR lname like '%${name}%')
+                  WHERE DATE(b.breakout_time) = CURDATE() AND b.breakout_time IS NOT NULL AND ((fname like '%${name}%' or lname like '%${name}%') OR (CONCAT(fname, ' ', lname) LIKE '%${name}%') OR (CONCAT(lname, ' ', fname) LIKE '%${name}%'))
                   ORDER BY activity_time DESC;`
       
       let [searchEmployeeResult] = await conn.query(sql);

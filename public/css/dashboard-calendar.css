@@ -13,7 +13,7 @@
     overflow: auto;
     background-color: var(--tab-bg);
     margin: 20px;
-    border-radius: 20px;
+    border-radius: 10px;
 }
 
 .dashboard-calendar .top-bar-calendar{
@@ -107,17 +107,17 @@
 }
 
 .dashboard-calendar .calendar-view span.left-top{
-    border-radius: 20px 0 0 0;
+    border-radius: 10px 0 0 0;
 }
 
 .dashboard-calendar .calendar-view span.right-top{
-    border-radius: 0 20px 0 0;
+    border-radius: 0 10px 0 0;
 }
 
 .dashboard-calendar .calendar-view span.left-bottom{
-    border-radius: 0 0 0 20px;
+    border-radius: 0 0 0 10px;
 }
 
 .dashboard-calendar .calendar-view span.right-bottom{
-    border-radius: 0 0 20px 0;
+    border-radius: 0 0 10px 0;
 }

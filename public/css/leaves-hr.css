@@ -6,7 +6,7 @@ span.btn-new-holiday {
 
   background-color: var(--blue);
   color: white;
-  padding: 10px 20px;
+  padding: 5px 15px;
   border-radius: 30px;
   cursor: pointer;
 }
@@ -29,7 +29,7 @@ span.btn-new-holiday {
   overflow: auto;
   background-color: var(--tab-bg);
   margin: 20px;
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .dashboard-calendar .top-bar-calendar {
@@ -97,7 +97,7 @@ span.btn-new-holiday {
   /* padding: 1px; */
   /* background-color: var(--blue); */
   /* border: 0.25px solid var(--icon-color); */
-  border-radius: 20px;
+  border-radius: 10px;
   align-items: center;
   justify-content: center;
 }

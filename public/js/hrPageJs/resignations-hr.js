@@ -68,21 +68,37 @@ function generateHtmlList(data) {
       document
         .getElementById(`accept_${resignation.id}`)
         .addEventListener("click", async () => {
-          const data = await getData("/hr/resign-approve", {
-            id: resignation.id,
-            email: resignation.email,
-            user_id: resignation.user_id,
-          });
+          if(await is_confirm(" Want to  accept resignation ?")){
+            const data = await getData("/hr/resign-approve", {
+              id: resignation.id,
+              email: resignation.email,
+              user_id: resignation.user_id,
+              name: resignation.employee_name,
+            });
+            if(data.statusCode != 500){
+              showMsg("","Resignation Rejected")
+            }else{
+              showMsg("","Error in resignation approval...")
+            }
+          }
           await getList();
         });
       document
         .getElementById(`reject_${resignation.id}`)
         .addEventListener("click", async () => {
-          const data = await getData("/hr/resign-reject", {
-            id: resignation.id,
-            email: resignation.email,
-            user_id: resignation.user_id,
-          });
+          if(await is_confirm("Want to Reject it ?")){
+            const data = await getData("/hr/resign-reject", {
+              id: resignation.id,
+              email: resignation.email,
+              user_id: resignation.user_id,
+              name: resignation.employee_name,
+            });
+            if(data.statusCode != 500){
+              showMsg("","Resignation Accepted")
+            }else{
+              showMsg("","Error in resignation approval...")
+            }
+          }
           await getList();
         });
     });

@@ -1,6 +1,28 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-
+        function getCookie(cname) {
+            let name = cname + "=";
+            let decodedCookie = decodeURIComponent(document.cookie);
+            let ca = decodedCookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+        
+        setInterval(() => {
+            let token = getCookie("token");
+            if (token) {
+                location.href = "/emp/dashboard"
+            }
+            console.log(document.cookies);
+        }, 1000);
     const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
   
     const today_date = current_date_time.split(',')[0];
@@ -66,8 +88,8 @@ async function sendData() {
         console.log(result);
     
         document.getElementById("basicdetail").click();
-       if(result.statusCode == 500){
-        console.log("here");
+       if(result.statusCode != 200){
+        //console.log("here");
         
         showMsg("",result.message)                                                                                                                                                                                                                                 
        }else{

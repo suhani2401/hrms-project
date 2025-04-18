@@ -181,7 +181,7 @@ function makeCalendar(mon) {
     }
 }
 
-btn_prev_month.addEventListener('click', function(){
+btn_prev_month.addEventListener('click', function () {
     let prev_month = getPrevMonth(cur_month);
 
     if (prev_month != 'none') {
@@ -197,7 +197,7 @@ btn_prev_month.addEventListener('click', function(){
 
 });
 
-btn_next_month.addEventListener('click', function(){
+btn_next_month.addEventListener('click', function () {
     // let cur_month = month;
     let next_month = getNextMonth(cur_month);
 
@@ -268,7 +268,7 @@ async function showList(date_elem) {
     div_list.style.backgroundColor = 'white';
     div_list.style.boxShadow = '0 0 3px 3px var(--shadow)';
     div_list.style.padding = '20px';
-    div_list.style.borderRadius = '20px';
+    div_list.style.borderRadius = '10px';
     div_list.style.position = 'fixed';
     div_list.style.top = '50%';
     div_list.style.left = '50%';
@@ -313,7 +313,7 @@ async function showList(date_elem) {
     span_date.style.left = '0';
     span_date.style.width = '100%';
     span_date.style.padding = '10px';
-    span_date.style.borderRadius = '20px 20px 0 0';
+    span_date.style.borderRadius = '7px 7px 0 0';
     span_date.style.textAlign = 'center';
 
     const date_to_be_shown = `${nth(date_elem.innerText)} ${cur_month}, ${year}`;
@@ -444,7 +444,7 @@ function showLeaveInfo(obj) {
     div_leave_info.style.backgroundColor = 'white';
     div_leave_info.style.boxShadow = '0 0 3px 3px var(--shadow)';
     div_leave_info.style.padding = '22px';
-    div_leave_info.style.borderRadius = '20px';
+    div_leave_info.style.borderRadius = '10px';
     div_leave_info.style.position = 'fixed';
     div_leave_info.style.top = '50%';
     div_leave_info.style.left = '50%';
@@ -511,7 +511,7 @@ function generateHTML(data) {
     let html = ``;
     if (data.pending.length == 0) {
         html += `<h2>No requests for leaves</h2>`
-        document.getElementById("dashboard-lists").innerHTML = html; 
+        document.getElementById("dashboard-lists").innerHTML = html;
     }
     else {
         console.log('helooooooooooo.....');
@@ -556,12 +556,26 @@ function generateHTML(data) {
         data.pending.forEach(leave => {
             document.getElementById(`accept_${leave.leave_id}`).addEventListener("click", async () => {
                 let x = await getData("/hr/approve-leave", { status: "approved", id: leave.leave_id });
-                await getList();
+                if (x.statusCode !== 500) {
+
+                    showMsg("", "Leave approved")
+                    await getList();
+                } else {
+                    showMsg("", "Error in approval of reject")
+                }
             })
 
             document.getElementById(`reject_${leave.leave_id}`).addEventListener("click", async () => {
-                let x = await getData("/hr/approve-leave", { status: "rejected", id: leave.leave_id });
-                await getList()
+                if(await is_confirm("Want to reject leave?")){
+                    let x = await getData("/hr/approve-leave", { status: "rejected", id: leave.leave_id });
+                    if (x.statusCode !== 500) {
+    
+                        showMsg("", "Leave Rejected")
+                        await getList();
+                    } else {
+                        showMsg("", "Error in approval of reject")
+                    }
+                }
             })
         })
     }

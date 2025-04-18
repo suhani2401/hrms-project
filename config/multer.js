@@ -87,6 +87,7 @@ const Docsstorage = multer.diskStorage({
         cb(null, "./public/uploads");
       } else {
         cb(new Error("Only PDF files are allowed!"), false);
+        
       }
     }
   },
