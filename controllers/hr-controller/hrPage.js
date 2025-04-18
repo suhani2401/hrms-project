@@ -164,7 +164,11 @@ const updateOnboard = async (req, res) => {
       if (ele.dept == data.department) {
         let cnt = ele.cnt;
         //   cnt++;
-        emp_str = `${curr_date.getFullYear()}${short_dept[data.department]}${cnt}`;
+        // emp_str = `${curr_date.getFullYear()}${short_dept[data.department]}${cnt}`;
+        let year = curr_date.getFullYear();
+        
+        let new_year=year.toString().slice(2,4);
+        emp_str = `${new_year}${short_dept[data.department]}${cnt}`;
         console.log(emp_str);
       }
     });
