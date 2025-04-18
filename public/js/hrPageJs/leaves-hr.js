@@ -268,7 +268,7 @@ async function showList(date_elem) {
     div_list.style.backgroundColor = 'white';
     div_list.style.boxShadow = '0 0 3px 3px var(--shadow)';
     div_list.style.padding = '20px';
-    div_list.style.borderRadius = '20px';
+    div_list.style.borderRadius = '10px';
     div_list.style.position = 'fixed';
     div_list.style.top = '50%';
     div_list.style.left = '50%';
@@ -313,7 +313,7 @@ async function showList(date_elem) {
     span_date.style.left = '0';
     span_date.style.width = '100%';
     span_date.style.padding = '10px';
-    span_date.style.borderRadius = '20px 20px 0 0';
+    span_date.style.borderRadius = '7px 7px 0 0';
     span_date.style.textAlign = 'center';
 
     const date_to_be_shown = `${nth(date_elem.innerText)} ${cur_month}, ${year}`;
@@ -444,7 +444,7 @@ function showLeaveInfo(obj) {
     div_leave_info.style.backgroundColor = 'white';
     div_leave_info.style.boxShadow = '0 0 3px 3px var(--shadow)';
     div_leave_info.style.padding = '22px';
-    div_leave_info.style.borderRadius = '20px';
+    div_leave_info.style.borderRadius = '10px';
     div_leave_info.style.position = 'fixed';
     div_leave_info.style.top = '50%';
     div_leave_info.style.left = '50%';

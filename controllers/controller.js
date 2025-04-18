@@ -6,7 +6,7 @@ const { registrationSchema } = require("../middleware/registrationSchema");
 const { func } = require("joi");
 const fs = require("fs");
 const { send } = require("process");
-
+const joi=require("joi")
 // -------------------  VALIDATING USER -------------------
 
 async function validateUserData(req, res, next) {
@@ -222,6 +222,18 @@ async function resetPassword(req, res) {
     console.log("password data: ", req.query);
     // console.log("cookie data: ",req.cookies);
 
+
+    let passSchema=joi.object({
+      password:joi.string().min(6)
+    })
+
+
+    
+
+   
+
+
+    
     //  ----------------------------------------------------------------------------
     //  we will use cookies for storing the data
     // we need user id from here
@@ -254,9 +266,14 @@ async function resetPassword(req, res) {
     console.log(Decodedemail);
     
     if (email == Decodedemail) {
+
+      let password = req.body.password;
+      let validatePass= await passSchema.validateAsync({password});
+      console.log("validatePass-------------------:",validatePass);
+
+
       console.log("here");
       
-      let password = req.body.password;
 
       let query = `update employee_bd set is_employee = 1`;
 
@@ -273,9 +290,11 @@ async function resetPassword(req, res) {
       console.log(result1);
       return sendResponse(res, 200, "password reset successfully");
     }
+
+  
   } catch (error) {
     console.log("Error from reset password: ", error);
-    return sendResponse(res, 500, "something went wrong");
+    return sendResponse(res, 500, error.details[0].message);
   }
 }
 
@@ -1076,6 +1095,16 @@ async function changePassword(req, res) {
 
     let { oldPassword, newPassword, confirmPassword } = req.body;
 
+
+    let passSchema=joi.object({
+      newPassword:joi.string().min(6),
+      confirmPassword:joi.string().min(6)
+      
+    })
+ 
+    let validatePassword= await passSchema.validateAsync({newPassword,confirmPassword});
+    console.log("validatePass-------------------:  ",validatePassword);
+
     let sql = `select password from employee_bd where user_id=${user_id}`;
     let [result, index] = await db.query(sql);
     console.log("result :", result);
@@ -1106,6 +1135,7 @@ async function changePassword(req, res) {
     }
   } catch (error) {
     console.log("error from change password: ", error);
+    sendResponse(res, 400, error.details[0].message);
   }
 }
 
@@ -1235,6 +1265,7 @@ async function getAttendance(req, res) {
 
   var Ytoday = new Date();
   var yesterday = new Date(Ytoday);
+  console.log('afesjh;sdfjhasd',Ytoday.getDay());
 
   if (Ytoday.getDay() == 1) {
 

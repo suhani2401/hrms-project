@@ -95,8 +95,9 @@ function generateListOfHtml(data) {
     <span class="header right-top">
         Status
     </span>`
-
         data.data.forEach(expense => {
+      const bill_date = new Date(expense.bill_date).toLocaleDateString();
+
             html += `
     <span class="expenses employee-title">${expense.title}</span>
     <span class="expenses employee-category">${expense.category}</span>
@@ -166,7 +167,7 @@ document.getElementById("searchbox").addEventListener("input", async (e) => {
   
     const expense = await generalFetchPost("/expense/filter-expense", formData);
   
-    console.log(expense);
+    console.log("Filter wala ............",expense);
    generateListOfHtml(expense)
   });
 
