@@ -57,12 +57,16 @@ nav_resignation.classList.remove("active-nav-item");
 nav_teams.classList.remove("active-nav-item");
 document.addEventListener("DOMContentLoaded", async () => {
   getListOfCandidate();
-  let list_of_employee = await generalFetchNew("/hr/list-employee");
-  console.log(list_of_employee);
-  generateListOfEmployee(list_of_employee);
+  getListOfEmployee();
+  async function getListOfEmployee() {
+    let list_of_employee = await generalFetchNew("/hr/list-employee");
+    console.log(list_of_employee);
+    generateListOfEmployee(list_of_employee);
+  }
+ 
   async function getListOfCandidate() {
     let list_of_candidate = await generalFetchNew("/hr/list-data");
-    console.log('mmmmmmmmmmmmmmmmmmmm',list_of_candidate);
+    console.log(list_of_candidate);
     generateListOfCandidate(list_of_candidate);
   }
 
@@ -562,20 +566,26 @@ async function generateListOfEmployee(data) {
 
             document
               .getElementById(`submit_${employee.user_id}`)
-              .addEventListener("click", () => {
+              .addEventListener("click", async() => {
                 let formdata = new FormData(
                   document.getElementById("permission")
                 );
                 formdata.append("email", employee.email);
                 console.log(formdata);
 
-                document
-                  .getElementById("dashboard-main")
-                  .classList.toggle("blured");
-                document.getElementById("permission-form").style.display =
-                  "none";
+                const result = await generalFetchPost("/hr/permission", formdata);
+                if(result.statusCode == 500){
+                  showMsg(result.message)
+                }else{
+               await   getListOfEmployee();
+               showMsg("","Permission Updated")
+               document
+               .getElementById("dashboard-main")
+               .classList.toggle("blured");
+             document.getElementById("permission-form").style.display =
+               "none";
+                }
 
-                generalFetchPost("/hr/permission", formdata);
               });
             document.getElementById(`cancel`).addEventListener("click", () => {
               document
