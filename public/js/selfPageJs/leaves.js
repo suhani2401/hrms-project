@@ -1,3 +1,4 @@
+
 const page_title = document.getElementById("page-title");
 
 page_title.innerText = "Leaves";
@@ -14,16 +15,15 @@ nav_hotline.classList.remove("active-nav-item");
 nav_dashboard.classList.remove("active-nav-item");
 nav_expense_claims.classList.remove("active-nav-item");
 
-
-const picker = document.getElementById('date1');
-picker.addEventListener('input', function(e){
+const picker = document.getElementById("date1");
+picker.addEventListener("input", function (e) {
   console.log("here");
-  
+
   var day = new Date(this.value).getUTCDay();
-  if([6,0].includes(day)){
+  if ([6, 0].includes(day)) {
     e.preventDefault();
-    this.value = '';
-    showMsg("","Not allowed to apply leave on weekends...!!!");
+    this.value = "";
+    showMsg("", "Not allowed to apply leave on weekends...!!!");
   }
 });
 
@@ -32,65 +32,83 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "block";
 
-    const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
-  
-    const today_date = current_date_time.split(',')[0];
-  
-    const leave_date = document.getElementById('date1');
-  
-    leave_date.setAttribute('min', yyyyMMdd(today_date));
-  
-    function yyyyMMdd(date){
-      const temp_arr = date.split('/');
-  
-      return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+    const current_date_time = new Date(Date.now()).toLocaleString("en-IN", {
+      timeZone: "Asia/Calcutta",
+    });
+
+    const today_date = current_date_time.split(",")[0];
+
+    const leave_date = document.getElementById("date1");
+
+    leave_date.setAttribute("min", yyyyMMdd(today_date));
+
+    function yyyyMMdd(date) {
+      const temp_arr = date.split("/");
+
+      return `${temp_arr[2]}-${temp_arr[1]
+        .toString()
+        .padStart(2, "0")}-${temp_arr[0].toString().padStart(2, "0")}`;
     }
   });
-
-
 
   document.getElementById("cancel").addEventListener("click", () => {
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "none";
   });
 
-  document.getElementById("submit").addEventListener("click", async() => {
+  document.getElementById("submit").addEventListener("click", async () => {
     const isHalfChecked = document
       .getElementById("form-leave")
       .querySelector('input[name="is_half"]').checked;
     let formdata = new FormData(document.getElementById("form-leave"));
-   
+
     formdata.append("half", isHalfChecked ? "1" : "0");
     console.log(formdata);
 
-
-  let result = await  generalFetchPost("/submitLeave", formdata);
-  if(result.statusCode == 200){
-    document.getElementById("form-leave").reset();
-    showMsg("Leave","Leave Requsest sent sucessfully")
-    document.getElementById("leave-main-div").classList.toggle("blured");
-    document.getElementById("leave-form").style.display = "none";
-    await getList();
-  }else{
-    showMsg("",result.message)
-  }
+    let result = await generalFetchPost("/submitLeave", formdata);
+    if (result.statusCode == 200) {
+      document.getElementById("form-leave").reset();
+      showMsg("Leave", "Leave Requsest sent sucessfully");
+      document.getElementById("leave-main-div").classList.toggle("blured");
+      document.getElementById("leave-form").style.display = "none";
+      await getList();
+    } else {
+      showMsg("", result.message);
+    }
   });
-   getList();
-  
+  getList();
 });
 
 async function getList() {
   let data = await generalFetchNew("/getLeaves");
-  if(data == false){
-    window.location.href = '../login'
+  if (data == false) {
+    window.location.href = "../login";
   }
   console.log("all", data);
 
   generateListOfHtml(data);
 }
 
+
+async function Leavecancel (id) {
+  if (await is_confirm("Want To Cancel Leave ?")) {
+    const leave_id = id.split('-')[1];
+    const result = await getData("/cancel-leave", {
+      leave_id: leave_id,
+    });
+    console.log(result);
+    if (result.statusCode === 500) {
+      showMsg("", result.message);
+    } else {
+      showMsg("", "Leave canceled");
+    }
+    await getList();
+  }
+};
+
+
 function generateListOfHtml(data) {
-  // console.log("inside fun", data.message); 
+  // console.log("inside fun", data.message);
 
   let html = ``;
   if (data.message == "No Record Found") {
@@ -103,53 +121,33 @@ function generateListOfHtml(data) {
 
     data.data.forEach((leave) => {
       html += `  
-    <span class="leave leave-type ">${leave.leave_type} ${leave.is_half ? '- Half Day' : '- Full Day'}</span>
+    <span class="leave leave-type ">${leave.leave_type} ${
+        leave.is_half ? "- Half Day" : "- Full Day"
+      }</span>
     <span class="leave leave-date ">${leave.newLeave_date}</span>
     <span class="leave leave-reason ">${leave.leave_reason}</span>
     <span class="leave leave-action "> `;
 
       if (leave.status == "pending") {
-        html += `           <div class="pending-div"> <p class="pending"> ${leave.status}</p>  <i id="cancel-${leave.id}" class="fa-solid fa-xmark cancel_leave"></i></div>
-`;
+        html += `<div class="pending-div"> <p class="pending"> ${leave.status}</p>  <i id="cancel-${leave.id}" onclick="Leavecancel(this.id)" class="fa-solid fa-xmark cancel_leave"></i></div>`;
       }
       if (leave.status == "approved") {
-        html += `            <p class="approved"> ${leave.status}</p>
-`;
+        html += `<p class="approved"> ${leave.status}</p>`;
       }
       if (leave.status == "rejected") {
-        html += `            <p class="rejected"> ${leave.status}</p>
-`;
+        html += `<p class="rejected"> ${leave.status}</p>`;
       }
       if (leave.status == "wfh") {
-        html += `            <p class="wfh"> ${leave.status}</p>
-`;
+        html += `<p class="wfh"> ${leave.status}</p>`;
       }
       if (leave.status == "canceled") {
-        html += `            <p class="canceled"> ${leave.status}</p>
-`;
+        html += `<p class="canceled"> ${leave.status}</p>`;
       }
 
       html += ` </span>`;
     });
   }
   document.getElementById("leave-list-attendance").innerHTML = html;
-  
-  data.data.forEach((leave) => {
-    if(leave.status == "pending"){
-      document.getElementById(`cancel-${leave.id}`).addEventListener("click",async()=>{
-        if(await is_confirm("Want To Cancel Leave ?")){
-         const result = await getData("/cancel-leave",{leave_id:leave.id})
-          console.log(result);
-          if(result.statusCode === 500){
-            showMsg("",result.message)
-          }  else{
-            showMsg("","Leave canceled")
-          }
-          await getList();  
-        }
-      })
-    }
-});
 }
 
 /*----------------------------------Search By Leave Type--------------------------------------- */
@@ -247,12 +245,8 @@ const sortByLeaveDate = async () => {
   countDate++;
   if (countDate % 2 == 0) {
     console.log(countDate);
-    document
-      .getElementById("date_sorting")
-      .setAttribute("id", "date_desc");
-    var inputFlag = document
-      .getElementById("date_desc")
-      .getAttribute("id");
+    document.getElementById("date_sorting").setAttribute("id", "date_desc");
+    var inputFlag = document.getElementById("date_desc").getAttribute("id");
     console.log(inputFlag);
 
     document.getElementById("up_date").style.color = "var(--l-black)";
@@ -262,9 +256,7 @@ const sortByLeaveDate = async () => {
     formData.append("inputFlag", inputFlag);
   } else {
     console.log(countDate);
-    var inputFlag = document
-      .getElementById("date_sorting")
-      .getAttribute("id");
+    var inputFlag = document.getElementById("date_sorting").getAttribute("id");
     console.log(inputFlag);
 
     document.getElementById("down_date").style.color = "var(--l-black)";
