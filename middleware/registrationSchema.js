@@ -37,7 +37,7 @@ const registrationSchema = joi.object({
     .required(),
   percentage: joi
     .array()
-    .items(joi.string().regex(/^[0-9]{1,3}$/).message("Unexpected Percentage").required())
+    .items(joi.string().regex(/^[1-9][0-9]{1,3}$/).message("Unexpected Percentage").required())
     .required(),
 
   //cvFile: joi.string().required(),

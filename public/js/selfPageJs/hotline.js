@@ -43,6 +43,7 @@ const generateHTML = (data) => {
                                 }${i}"></span>
                                 <img src="${
                                   profile}" alt="">
+                                  <div>
                                 <span class="department">${ele.dept}</span>
                                 <h3>${ele.fname} ${ele.lname}</h3>
                                 <span class="designation">${
