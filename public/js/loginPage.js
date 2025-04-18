@@ -1,4 +1,28 @@
 document.addEventListener("DOMContentLoaded", () => {
+    function getCookie(cname) {
+        let name = cname + "=";
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) == ' ') {
+                c = c.substring(1);
+            }
+            if (c.indexOf(name) == 0) {
+                return c.substring(name.length, c.length);
+            }
+        }
+        return "";
+    }
+    
+    setInterval(() => {
+        let token = getCookie("token");
+        if (token) {
+            location.href = "/emp/dashboard"
+        }
+        console.log(document.cookies);
+    }, 1000);
+
     document
         .getElementById("submit")
         .addEventListener("click", async (event) => {
@@ -10,22 +34,22 @@ document.addEventListener("DOMContentLoaded", () => {
             let data = await generalFetchPost(`/validateLogin`, formdata)
             // console.log(data.data[0].emp_id);
             // console.log(data.data[0].emp_id.indexOf('Hr'));
-            
-            if(data.data.success == true){
-                showMsg("",data.message)
-                setTimeout(()=>{
+
+            if (data.data.success == true) {
+                showMsg("", data.message)
+                setTimeout(() => {
 
                     window.location.href = "/emp/dashboard";
-                },2000)
+                }, 2000)
 
             }
-            else{
-                showMsg(null,data.message)
+            else {
+                showMsg(null, data.message)
             }
 
-            if(data.data[0].emp_id.indexOf('Hr') != -1 || data.data[0].emp_id.indexOf('Hr') != -1){
+            if (data.data[0].emp_id.indexOf('Hr') != -1 || data.data[0].emp_id.indexOf('Hr') != -1) {
                 window.location.href = "/manager/dashboard"
-            }else{
+            } else {
                 window.location.href = "/emp/dashboard"
             }
 
