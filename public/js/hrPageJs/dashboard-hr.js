@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   generateListOfEmployee(list_of_employee);
   async function getListOfCandidate() {
     let list_of_candidate = await generalFetchNew("/hr/list-data");
-    console.log(list_of_candidate);
+    console.log('mmmmmmmmmmmmmmmmmmmm',list_of_candidate);
     generateListOfCandidate(list_of_candidate);
   }
 
