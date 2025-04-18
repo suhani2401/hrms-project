@@ -45,12 +45,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         let formdata = new FormData(document.getElementById("expenses-claim-form"));
         
         console.log(formdata);
-
+        // document.getElementById("expenses-claims").classList.toggle('blured');
+        // document.getElementById("expenses-claim-div").style.display = "none";
        const result =  await generalFetchPost('/submitExpense', formdata)
        if(result.statusCode ==200){
            showMsg("expense","Expense Request sent Successfully")
            document.getElementById("expenses-claim-form").reset();
-           document.getElementById("expenses-claims").classList.toggle('blured');
+           document.getElementById("expenses-claims").classList.toggle('blured'); 
            document.getElementById("expenses-claim-div").style.display = "none";
            getList();
 
