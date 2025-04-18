@@ -378,7 +378,7 @@ async function validateLogin(req, res) {
 
         // setting cookie
 
-        res.cookie("user_id", result2[0].user_id);
+        // res.cookie("user_id", result2[0].user_id);
         res.cookie("email_id", req.body.email);
         res.cookie("token", token);
         // res.json("password validated...");
@@ -404,7 +404,8 @@ async function validateLogin(req, res) {
 // --------------------- logout ----------------------------
 async function logOut(req, res) {
   console.log("inside logout...");
-  let user_id = req.cookies.user_id;
+  // let user_id = req.cookies.user_id;
+  let user_id = req.userId
   console.log("this is user id: ", user_id);
 
   // removing token
@@ -412,7 +413,7 @@ async function logOut(req, res) {
   console.log("before: ", req.cookies);
   res.clearCookie("token");
   res.clearCookie("email_id");
-  res.clearCookie("user_id");
+  // res.clearCookie("user_id");
   sendResponse(res, 200, "logout successfull", true);
   res.end();
   // console.log("this is cookie: ",req.cookies);
@@ -452,7 +453,8 @@ async function submitLeave(req, res) {
     let tokenDecode = jwt.verify(req.cookies.token, process.env.SECRET_KEY);
     console.log("decoded token: ", tokenDecode);
     // let user_id=tokenDecode.id
-    let user_id = req.cookies.user_id;
+    // let user_id = req.cookies.user_id;
+    let user_id = req.userId;
     // let user_id="43";
 
     let { leave_type, leave_reason, date, half } = req.body;
@@ -528,7 +530,8 @@ async function submitExpense(req, res) {
     // let user_id=tokenDecode.id
 
     // let user_id="35";
-    let user_id = req.cookies.user_id;
+    // let user_id = req.cookies.user_id;
+    let user_id = req.userId
     //  --------------------- SETTING FORM DATA -----------------------
 
     console.log("Data from expense form: ", req.body, req.file);
@@ -711,7 +714,8 @@ async function editProfile(req, res) {
   try {
     console.log("inside editttttttttttttttttttttttttttttttttttttttttttt  profile..");
     // console.log(req.files);
-    let user_id = req.cookies.user_id;
+    // let user_id = req.cookies.user_id;
+    let user_id = req.userId
     if (req.fileValidationError) {
       sendResponse(res, 500, req.fileValidationError);
     }
@@ -1088,7 +1092,8 @@ async function changePassword(req, res) {
   console.log("inside change password..");
 
   try {
-    let user_id = req.cookies.user_id;
+    // let user_id = req.cookies.user_id;
+    let user_id = req.userId
     console.log("user: ", user_id);
 
     console.log("change password body: ", req.body);
@@ -1143,7 +1148,8 @@ async function removeFile(req, res) {
   try {
     // /home/hiren/HRMS_3Apr/public/uploads/userundefined_aadhar_file_Fri Apr 04 2025 10:38:29 GMT+0530 (India Standard Time).pdf
 
-    let user_id = req.cookies.user_id;
+    // let user_id = req.cookies.user_id;
+    let user_id = req.userId;
     // let user_id = 6;
 
     // console.log(req.body);
@@ -1205,7 +1211,8 @@ async function removeFile(req, res) {
 async function getLeaves(req, res) {
   console.log("get all lives ");
   try {
-    let user_id = req.cookies.user_id;
+    // let user_id = req.cookies.user_id;
+    let user_id = req.userId
     // let user_id=1;
     console.log("user id for leaves: ", user_id);
    // let sql = `select * from employee_leaves where user_id='${user_id}' `;
@@ -1228,7 +1235,8 @@ async function getLeaves(req, res) {
 async function getExpense(req, res) {
   console.log("inside the get expense...");
   try {
-    let user_id = req.cookies.user_id;
+    // let user_id = req.cookies.user_id;
+    let user_id = req.userId;
     // console.log(user_id);
     //let sql = `select * from employee_expenses where user_id=${user_id} order by id desc`;
     let sql = `select * ,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id=${user_id} order by id desc`;
@@ -1330,7 +1338,7 @@ async function getAttendance(req, res) {
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
-  let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
+  let sql21 = `select distinct(user_id) from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
   let [Rsql21, index21] = await db.query(sql21);
   // console.log("leaveResult--------------------------:  ", Rsql21);
 
@@ -1425,7 +1433,8 @@ function setPASS(req, res) {
 
 async function removeProfilePic(req, res) {
   try {
-    let user_id = req.cookies.user_id;
+    // let user_id = req.cookies.user_id;
+    let user_id = req.userId;
     let remove_profile_pic_sql = `UPDATE employee_documents SET profile_pic="" WHERE user_id=${user_id}`;
     await db.query(remove_profile_pic_sql);
     sendResponse(res, 200, "profile pic deleted");

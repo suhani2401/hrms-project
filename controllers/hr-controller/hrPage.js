@@ -9,7 +9,7 @@ const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd where is_employee is null order by user_id desc`;
+    let getDataQuery = `select * from employee_bd where dept is null order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
     if (result.length == 0) {
@@ -57,19 +57,19 @@ const permissionEdit = async (req, res) => {
     else { allowed_wfh = null }
     console.log(allowed_wfh);
 
-    let UpdatePermissionQuery = `update employee_bd set batch = '${batch_time}', allowed_wfh = ${allowed_wfh} where email = '${req.body.email}'`;
+    let UpdatePermissionQuery = `update employee_bd set batch = '${batch_time}', allowed_wfh = ${allowed_wfh}, dept = '${req.body.Dept}', designation = '${req.body.desgn}' where email = '${req.body.email}'`;
 
     let [result, index] = await db.query(UpdatePermissionQuery);
 
-    if(req.body.Dept != "--Select Department--"){
-      const query1 = `update employee_bd set dept = '${req.body.Dept}' where email = '${req.body.email}'`
-      await db.query(query1)
-    }
+    // if(req.body.Dept != "--Select Department--"){
+    //   const query1 = `update employee_bd set dept = '${req.body.Dept}' where email = '${req.body.email}'`
+    //   await db.query(query1)
+    // }
 
-    if(req.body.desgn != "--Select Designation--"){
-      const query2 = `update employee_bd set designation = '${req.body.desgn}' where email = '${req.body.email}'`
-      await db.query(query2)
-    }
+    // if(req.body.desgn != "--Select Designation--"){
+    //   const query2 = `update employee_bd set designation = '${req.body.desgn}' where email = '${req.body.email}'`
+    //   await db.query(query2)
+    // }
 
     // console.log(result);
     sendResponse(res, 200, "Permissions updated", result);
