@@ -1,8 +1,8 @@
 const joi = require("joi");
 
 const registrationSchema = joi.object({
-  fname: joi.string().required(),
-  lname: joi.string().required(),
+  fname: joi.string().required().pattern(new RegExp(/^[A-Z]+$/i)).message("Name should only contain alphabets"),
+  lname: joi.string().required().pattern(new RegExp(/^[A-Z]+$/i)).message("Last name should only contain alphabets"),
   email: joi.string().email().required(),
   gender: joi.string().required(),
   address: joi.string().required(),
