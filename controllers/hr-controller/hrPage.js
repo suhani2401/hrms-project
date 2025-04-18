@@ -186,7 +186,7 @@ const updateOnboard = async (req, res) => {
 
     console.log(updateRes);
     let subject = "Congratulations  for Selection";
-    let link = "localhost:3000/set-password";
+    let link = "192.168.22.129:3000/set-password";
     sendMail(
       `${req.body.email}`,
       subject,

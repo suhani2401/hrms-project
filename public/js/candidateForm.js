@@ -83,6 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function sendData() {
 
+    loader();
     const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
       
     const today_date = current_date_time.split(',')[0];
@@ -120,6 +121,11 @@ async function sendData() {
     else{
         showMsg('', birth_year_err);
     }
+    setTimeout(async ()=>{
+        if(document.contains(document.getElementById('loader'))){
+            document.body.removeChild(document.getElementById('loader'));
+        }
+    }, 2000);
 
 
 
@@ -185,8 +191,8 @@ function addWorkExperience() {
     const newWork = `
     <div class="dynamic-field">
         <input type="text" name="company_name[]" id="companyname" placeholder="Company Name" required>
-        <input type="text" name="from_date[]" placeholder="From" id="from">
-        <input type="text" name="to_date[]" placeholder="To" id="c">
+        <input type="date" name="from_date[]" placeholder="From" id="from">
+        <input type="date" name="to_date[]" placeholder="To" id="c">
         <input type="text" name="designation[]" placeholder="Designation" id="designation">
         <button type="button" class="remove-button" onclick="removeField(this)"><i class="fa-solid fa-minus" style="color: black;"></i></button>
     </div>`;
