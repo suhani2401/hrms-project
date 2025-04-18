@@ -17,12 +17,13 @@
 .dashboard-tab-attendace{
     position: fixed;
     z-index: 10;
-    left: 69vw;
+    /* left: 69vw; */
+    right: 35px;
     top: 99px;
     display: flex;
-    width: 30%;
+    /* width: 30%; */
     gap: 20px;
-    padding: 20px;
+    padding: 20px 0;
 }
 
 .dashboard-tab-attendace span.dashboard-tab-item{

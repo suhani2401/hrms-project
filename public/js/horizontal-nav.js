@@ -40,7 +40,7 @@ user_box.addEventListener('click', function (event) {
     div_profile_open.style.flexDirection = 'column';
     div_profile_open.style.position = 'fixed';
     div_profile_open.style.top = '104px';
-    div_profile_open.style.zIndex = '2';
+    div_profile_open.style.zIndex = '200';
     div_profile_open.style.right = '3.5vw';
     div_profile_open.style.justifyContent = 'center';
     div_profile_open.style.borderRadius = '10px';
@@ -125,7 +125,7 @@ document.addEventListener("DOMContentLoaded", async() => {
         <span class="user-email user-info" id="user-email">
             ${data.basic_info[0].email}
         </span>`
-        if(data.document[0].profile_pic != '-'){
+        if(data.document[0].profile_pic != '-' || data.document[0].profile_pic == null){
             document.getElementById('profile-img').innerHTML = `<img src="${data.document[0].profile_pic}"/>`;
         }
         // else{

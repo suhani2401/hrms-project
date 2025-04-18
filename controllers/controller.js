@@ -6,12 +6,12 @@ const { registrationSchema } = require("../middleware/registrationSchema");
 const { func } = require("joi");
 const fs = require("fs");
 const { send } = require("process");
-
+const joi=require("joi")
 // -------------------  VALIDATING USER -------------------
 
 async function validateUserData(req, res, next) {
   try {
-   
+
     console.log(req.body);
     const {
       fname,
@@ -56,11 +56,11 @@ async function validateUserData(req, res, next) {
       board,
       passing_year,
       percentage,
-    
+
     });
-  //  if(!req.file){
-  //     return sendResponse(res,500,"Please upload Your Resume")
-  //   }
+    //  if(!req.file){
+    //     return sendResponse(res,500,"Please upload Your Resume")
+    //   }
     // console.log(path);
     // console.log("44444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444444");
     // console.log(response);
@@ -129,7 +129,7 @@ async function newRegistration(req, res) {
   // console.log(fname);
   // console.log(dob);
 
-  
+
   try {
     // -----------   data insertion for bd -------------
     let file = req.file;
@@ -222,6 +222,18 @@ async function resetPassword(req, res) {
     console.log("password data: ", req.query);
     // console.log("cookie data: ",req.cookies);
 
+
+    let passSchema=joi.object({
+      password:joi.string().min(6)
+    })
+
+
+    
+
+   
+
+
+    
     //  ----------------------------------------------------------------------------
     //  we will use cookies for storing the data
     // we need user id from here
@@ -230,27 +242,59 @@ async function resetPassword(req, res) {
 
     // let email_id = 16;
     // let user_id=req.cookies.user_id
-    let email = req.query.email;
+    let data = req.query.email;
+    let email = data.split('/')[0];
+    let token  = data.split('/')[1].substring(7);
+    // console.log(email.split('/'));
+    
+    let Decodedemail;
+    // console.log(Decodedemail);
 
-    let password = req.body.password;
+    console.log("email",email);
+    
+    console.log("tokhannnnnn",token);
 
-    let query = `update employee_bd set is_employee = 1`;
+    jwt.verify(token, process.env.SECRET_KEY, (err, decoded) => {
+      if (err) {
+        console.log("here");
+        
+        return sendResponse(res, 400, "Link is expired");
+      }
+      Decodedemail = decoded.email;
 
-    //generating the bcrypt password
-    const saltRounds = 10;
-    const hashPassword = bcrypt.hashSync(password, saltRounds);
+    })
+    console.log(Decodedemail);
+    
+    if (email == Decodedemail) {
 
-    console.log("hash password: ", hashPassword);
+      let password = req.body.password;
+      let validatePass= await passSchema.validateAsync({password});
+      console.log("validatePass-------------------:",validatePass);
 
-    let sql1 = `update  employee_bd set password="${hashPassword}" where email="${email}"`;
-    await db.query(query);
-    let [result1, index1] = await db.query(sql1);
 
-    console.log(result1);
-    return sendResponse(res, 200, "password reset successfully");
+      console.log("here");
+      
+
+      let query = `update employee_bd set is_employee = 1`;
+
+      //generating the bcrypt password
+      const saltRounds = 10;
+      const hashPassword = bcrypt.hashSync(password, saltRounds);
+
+      console.log("hash password: ", hashPassword);
+
+      let sql1 = `update  employee_bd set password="${hashPassword}" where email="${email}"`;
+      await db.query(query);
+      let [result1, index1] = await db.query(sql1);
+
+      console.log(result1);
+      return sendResponse(res, 200, "password reset successfully");
+    }
+
+  
   } catch (error) {
     console.log("Error from reset password: ", error);
-    return sendResponse(res, 500, "something went wrong");
+    return sendResponse(res, 500, error.details[0].message);
   }
 }
 
@@ -317,13 +361,13 @@ async function validateLogin(req, res) {
         let [result2, index2] = await db.query(sql2);
         console.log(result2);
 
-        if(req.body.role){
-        console.log("inside //////////////////////////////////////////////////////////////////////",req.body.role);
-        req.role = req.body.role
-    }
+        if (req.body.role) {
+          console.log("inside //////////////////////////////////////////////////////////////////////", req.body.role);
+          req.role = req.body.role
+        }
 
         let token = jwt.sign(
-          { user_id: result2[0].user_id, email: email_id,role:result_[0].dept },
+          { user_id: result2[0].user_id, email: email_id, role: result_[0].dept },
           process.env.SECRET_KEY,
           { expiresIn: "30days" }
         );
@@ -346,7 +390,7 @@ async function validateLogin(req, res) {
         });
       }
     }
-    else{
+    else {
       return sendResponse(res, 400, "invalid credentials", {
         success: false,
       });
@@ -412,6 +456,8 @@ async function submitLeave(req, res) {
     // let user_id="43";
 
     let { leave_type, leave_reason, date, half } = req.body;
+    console.log("i am req.body from submit leavess...........................",req.body);
+    
 
     let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,leave_date,is_half) values 
     ("${user_id}","${leave_type}","${leave_reason}","${date}","${half}")`;
@@ -424,22 +470,44 @@ async function submitLeave(req, res) {
     return sendResponse(res, 500, "something went wrong");
   }
 }
+async function validateLeaveDate(req,res,next){
+  console.log("i am inside validateLeaveDate");
+  let { leave_type, leave_reason, date, half } = req.body;
+    console.log("i am req.body from validateLeaveDate...........................",req.body);
+    let todayDate = new Date();
+    
+    let selectedDate = new Date(date);
+
+    if(todayDate.getFullYear()==selectedDate.getFullYear()&&todayDate.getMonth()==selectedDate.getMonth()&&todayDate.getDate()==selectedDate.getDate()){
+      console.log("successs,         today's date");
+      next()
+    }
+  
+    else if(todayDate.getTime()<selectedDate.getTime()){
+      console.log("successs");
+      next()
+    }else{
+      console.log("Invalid Date");
+      return sendResponse(res,500,"Invalid Date")
+    }
+    console.log(selectedDate.getTime(),"i am from leave form.........................");
+}
 
 
-async function cancelLeave(req,res) {
+async function cancelLeave(req, res) {
   try {
-      console.log(req.body);
-      let query = `update employee_leaves set is_canceled = 1,status = "canceled" where id = ${req.body.data.leave_id}`;
-      let [result] = await db.query(query);
-      console.log(result);
-      
-      return sendResponse(res, 200, "Leave canceled");
+    console.log(req.body);
+    let query = `update employee_leaves set is_canceled = 1,status = "canceled" where id = ${req.body.data.leave_id}`;
+    let [result] = await db.query(query);
+    console.log(result);
+
+    return sendResponse(res, 200, "Leave canceled");
 
   } catch (error) {
     console.log(error);
-    return sendResponse(res, 500, "error in cancel leave",error);
+    return sendResponse(res, 500, "error in cancel leave", error);
 
-    
+
   }
 }
 
@@ -449,6 +517,9 @@ async function submitExpense(req, res) {
   console.log("this is expense file: ", req.file);
 
   try {
+    if(!req.file){
+      return sendResponse(res,500,"Please upload bill file")
+    }
     // ----------- FETCHING USER ID -------------
     let user_email = req.cookies.email_id;
     console.log("cookie: ", req.cookies);
@@ -486,20 +557,38 @@ async function submitExpense(req, res) {
   }
 }
 
-async function cancelExpense(req,res) {
+async function validateExpenseDate(req,res,next){
+  console.log("i am inside validateExpenseDate......................................");
+  let date=req.body.bill_date;
+  let bill_date=new Date(date);
+  let todayDate=new Date();
+  if(todayDate.getFullYear()==bill_date.getFullYear()&&todayDate.getMonth()==bill_date.getMonth()&&todayDate.getDate()==bill_date.getDate()){
+    console.log("today's date");
+    console.log("success");
+    next();
+  }
+  else if(bill_date.getTime()<todayDate.getTime()){
+    next();
+  }
+  else{
+    return sendResponse(res,500,"Invalid Date");
+  }
+}
+
+async function cancelExpense(req, res) {
   try {
-      console.log(req.body);
-      let query = `update employee_expenses set is_canceled = 1,approve_status = "canceled" where id = ${req.body.data.exp_id} `;
-      let [result] = await db.query(query);
-      console.log(result);
-      
-      return sendResponse(res, 200, "Leave canceled");
+    console.log(req.body);
+    let query = `update employee_expenses set is_canceled = 1,approve_status = "canceled" where id = ${req.body.data.exp_id} `;
+    let [result] = await db.query(query);
+    console.log(result);
+
+    return sendResponse(res, 200, "Leave canceled");
 
   } catch (error) {
     console.log(error);
-    return sendResponse(res, 500, "error in cancel leave",error);
+    return sendResponse(res, 500, "error in cancel leave", error);
 
-    
+
   }
 }
 
@@ -623,8 +712,8 @@ async function editProfile(req, res) {
     console.log("inside editttttttttttttttttttttttttttttttttttttttttttt  profile..");
     // console.log(req.files);
     let user_id = req.cookies.user_id;
-    if(req.fileValidationError){
-      sendResponse(res,500,req.fileValidationError);
+    if (req.fileValidationError) {
+      sendResponse(res, 500, req.fileValidationError);
     }
     // let user_id = ;
     const {
@@ -715,31 +804,31 @@ async function editProfile(req, res) {
     pan_number='${req.body.pan_number}',
     voterid_number='${req.body.voterid_number}' where user_id=${user_id}`
     let [updatedocxnum] = await db.query(docxquery)
-    console.log("filesssssssss",req.files);
+    console.log("filesssssssss", req.files);
     let filesarr = req.files;
-    filesarr.forEach(async(file)=>{
-      if(!file){
+    filesarr.forEach(async (file) => {
+      if (!file) {
 
-      }else{
-          let fieldname = file.fieldname;
-          let sql = `update employee_documents set ${fieldname} = '${file.cloudinary.secure_url}' where user_id=${user_id}`
+      } else {
+        let fieldname = file.fieldname;
+        let sql = `update employee_documents set ${fieldname} = '${file.cloudinary.secure_url}' where user_id=${user_id}`
         // console.log(sql);
         // console.log(object);
         const [docsupdate] = await db.query(sql);
         console.log(docsupdate);
-        }
-      
-      
+      }
+
+
     })
     let documents_sql = `SELECT * FROM employee_documents WHERE user_id=${user_id}`;
     const [documents] = await db.query(documents_sql);
-  //   let files = req.files;
-  //   // let url = req.files.url
-  //   console.log("here are the files",files)
-  // // console.log("url",url);    
-  //   console.log("docs",documents); 
-    return sendResponse(res,200,"Profile updated...!!!")
-  
+    //   let files = req.files;
+    //   // let url = req.files.url
+    //   console.log("here are the files",files)
+    // // console.log("url",url);    
+    //   console.log("docs",documents); 
+    return sendResponse(res, 200, "Profile updated...!!!")
+
   } catch (error) {
     console.log(error, "error in updating profile ");
     return sendResponse(res, 500, "something went wrong")
@@ -1006,6 +1095,16 @@ async function changePassword(req, res) {
 
     let { oldPassword, newPassword, confirmPassword } = req.body;
 
+
+    let passSchema=joi.object({
+      newPassword:joi.string().min(6),
+      confirmPassword:joi.string().min(6)
+      
+    })
+ 
+    let validatePassword= await passSchema.validateAsync({newPassword,confirmPassword});
+    console.log("validatePass-------------------:  ",validatePassword);
+
     let sql = `select password from employee_bd where user_id=${user_id}`;
     let [result, index] = await db.query(sql);
     console.log("result :", result);
@@ -1036,6 +1135,7 @@ async function changePassword(req, res) {
     }
   } catch (error) {
     console.log("error from change password: ", error);
+    sendResponse(res, 400, error.details[0].message);
   }
 }
 
@@ -1108,9 +1208,13 @@ async function getLeaves(req, res) {
     let user_id = req.cookies.user_id;
     // let user_id=1;
     console.log("user id for leaves: ", user_id);
-    let sql = `select * from employee_leaves where user_id='${user_id}' `;
+   // let sql = `select * from employee_leaves where user_id='${user_id}' `;
+    let sql = `select * ,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id='${user_id}'`;
+
+
     let [result, index] = await db.query(sql);
-    console.log(" employee leaves:", result);
+    let x = new Date(result[result.length-1].newLeave_date).getDate()
+    // console.log(" employee leaves:", result,x);
 
     if (result.length == 0) {
       return sendResponse(res, 200, "No Record Found");
@@ -1126,7 +1230,8 @@ async function getExpense(req, res) {
   try {
     let user_id = req.cookies.user_id;
     // console.log(user_id);
-    let sql = `select * from employee_expenses where user_id=${user_id} order by id desc`;
+    //let sql = `select * from employee_expenses where user_id=${user_id} order by id desc`;
+    let sql = `select * ,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id=${user_id} order by id desc`;
     let [result, index] = await db.query(sql);
     // console.log(" employee expenses:", result);
 
@@ -1160,12 +1265,13 @@ async function getAttendance(req, res) {
 
   var Ytoday = new Date();
   var yesterday = new Date(Ytoday);
+  console.log('afesjh;sdfjhasd',Ytoday.getDay());
 
-  if(Ytoday.getDay() == 1){
+  if (Ytoday.getDay() == 1) {
 
-  yesterday.setDate(Ytoday.getDate() - 3);
+    yesterday.setDate(Ytoday.getDate() - 3);
   }
-  else{
+  else {
     yesterday.setDate(Ytoday.getDate() - 1);
   }
   // console.log("Original Date : ",yesterday);
@@ -1173,44 +1279,44 @@ async function getAttendance(req, res) {
   var month = String(Ytoday.getMonth() + 1).padStart(2, "0");;
 
   yesterday = yesterday.getFullYear() + "-" + month + "-" + yesterday.getDate();
-  
+
 
   let sql0 = `select Date_Format(date, '%Y-%m-%d') as date from holidays`
   let [holidays] = await db.query(sql0);
   console.log(holidays);
-  
+
   // let prev_working_date;
-  
+
   holidays.forEach(item => {
     // console.log(item.date);
-    if (yesterday == item.date){
+    if (yesterday == item.date) {
       const prev_working_day = parseInt(yesterday.slice(-2)) - 1;
 
-      yesterday = `${yesterday.substr(0,7)}-${prev_working_day}`;
+      yesterday = `${yesterday.substr(0, 7)}-${prev_working_day}`;
 
     }
   })
-  
-  yesterday = yesterday
-  
-  const yesterday1 = new Date(yesterday)
-  console.log("heloooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",yesterday1.getDay());
 
-  if(yesterday1.getDay() == 0){
+  yesterday = yesterday
+
+  const yesterday1 = new Date(yesterday)
+  console.log("heloooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo", yesterday1.getDay());
+
+  if (yesterday1.getDay() == 0) {
     yesterday1.setDate(yesterday1.getDate() - 2);
     const month = String(yesterday1.getMonth() + 1).padStart(2, "0");;
 
     yesterday = yesterday1.getFullYear() + "-" + month + "-" + yesterday1.getDate();
   }
-  else if(yesterday1.getDay() == 6){
+  else if (yesterday1.getDay() == 6) {
     yesterday1.setDate(yesterday1.getDate() - 1);
     const month = String(yesterday1.getMonth() + 1).padStart(2, "0");;
 
     yesterday = yesterday1.getFullYear() + "-" + month + "-" + yesterday1.getDate();
   }
-  
 
-  console.log("Modify Date : ",yesterday);
+
+  console.log("Modify Date : ", yesterday);
 
   // ------------------------   for checkin  -------------------------------------------------
 
@@ -1268,7 +1374,7 @@ async function getAttendance(req, res) {
                     INNER JOIN employee_checkin ON employee_bd.user_id=employee_checkin.user_id 
                     WHERE employee_bd.user_id = '${bdResult[i].user_id}' order by checkout_date desc limit 1`;
 
-     
+
       // yesterday
 
       let [rsql33, index33] = await db.query(sql33);
@@ -1297,6 +1403,7 @@ function loginPage(req, res) {
 
 function setPassword(req, res) {
   res.render("SetPassword");
+
 }
 function ForgotPassPage(req, res) {
   res.render("ForgotPasswword");
@@ -1361,4 +1468,6 @@ module.exports = {
   loginuser,
   setPassword,
   submitdata,
+  validateLeaveDate,
+  validateExpenseDate
 };

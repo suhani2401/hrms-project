@@ -1,9 +1,9 @@
 const jwt = require("jsonwebtoken");
 const { sendResponse } = require("../helper/sendResponse");
 function empMiddleware(req,res,next){
-    console.log("this is my role: ",req.role);
-    console.log(req.body);
-    console.log("inside the empMiddleware...");
+    // console.log("this is my role: ",req.role);
+    // console.log(req.body);
+    // console.log("inside the empMiddleware...");
 
     console.log(req.cookies);
     let token=req.cookies.token;

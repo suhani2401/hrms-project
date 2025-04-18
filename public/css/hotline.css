@@ -150,11 +150,18 @@
 
 .hotline-card {
     box-shadow: 0 0px 8px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 25px 50px -12px #002f4b1a;
     background-color: var(--tab-bg);
     text-align: center;
     border-radius: 10px;
     font-size: 1.2em;
     cursor: pointer;
+    transition: all .2s;
+}
+
+.hotline-card:hover{
+    transform: scale(1.1);
+
 }
 
 .hotline-card img {

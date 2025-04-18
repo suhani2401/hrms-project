@@ -27,6 +27,7 @@ function showMsg(title, msg=null){
     span_title.style.textDecorationColor = 'var(--l-blue)';
     span_title.style.textDecorationThickness = '3px';
     span_title.style.fontSize = '1em';
+    span_title.style.textTransform = 'capitalize';
 
     const span_msg = document.createElement('span');
     span_msg.innerText = msg;
@@ -34,6 +35,7 @@ function showMsg(title, msg=null){
     span_msg.style.marginBottom = '10px';
     span_msg.style.fontSize = '1em';
     span_msg.style.textAlign = 'center';
+    // span_msg.style.textTransform = 'capitalize';
 
     const div_line = document.createElement('div');
     div_line.style.width = '100%';

@@ -14,37 +14,58 @@ function check() {
 };
 const token = localStorage.getItem("token");
 // console.log(token);
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  // let result = await generalFetch('/set-password');
+  // if (result == false) {
+  //   showMsg("Link is expired...")
+  // } else {
 
-  const user_email = document.querySelector('.user-email');
+    const user_email = document.querySelector('.user-email');
+  console.log(window.location.search);
+  
+    user_email.innerText = window.location.search.split("/")[0].slice(7);
 
-  user_email.innerText = window.location.search.split('=')[1];
+    document.getElementById("submit").addEventListener("click", addPass);
+    async function addPass(e) {
+      e.preventDefault();
+      let formdata = new FormData(document.getElementById("setpass"));
+      console.log(window.location.search)
+     let data = await generalFetchPost(`/resetPassword/${window.location.search}`, formdata);
+     console.log(data);
+     
+     console.log("here");
+     
+      if(data.statusCode === 400 || data.statusCode === 500){
+        showMsg("",data.message);
+      }else{
+        showMsg("","Password set successfully...")
 
-  document.getElementById("submit").addEventListener("click", addPass);
-  async function addPass(e) {
-    e.preventDefault();
-  let formdata = new FormData(document.getElementById("setpass"));
-    console.log(window.location.search)
-    await generalFetchPost(`/resetPassword/${window.location.search}`,formdata)
+        setTimeout(()=>{
+          window.location.href = "/login"
+        },1000)
+      }
+    }
 
-    window.location.href = "/login"
-    
-  //   e.preventDefault();
-  //   let password = document.getElementById("password").value;
 
-  //   const id = localStorage.getItem("tempId");
-  //   const response = await fetch("/setPass", {
-  //     method: "POST",
-  //     headers: {
-  //       "Content-Type": "application/json",
-  //       Authorization: `Bearer ${token}`,
-  //     },
-  //     body: JSON.stringify({ password: password }),
-  //   });
-  //   const result = await response.json();
-  //   console.log(result);
 
-  }
+
+
+    //   e.preventDefault();
+    //   let password = document.getElementById("password").value;
+
+    //   const id = localStorage.getItem("tempId");
+    //   const response = await fetch("/setPass", {
+    //     method: "POST",
+    //     headers: {
+    //       "Content-Type": "application/json",
+    //       Authorization: `Bearer ${token}`,
+    //     },
+    //     body: JSON.stringify({ password: password }),
+    //   });
+    //   const result = await response.json();
+    //   console.log(result);
+
+//  }
 })
 
 function showPassword() {
