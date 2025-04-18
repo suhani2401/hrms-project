@@ -204,6 +204,8 @@ exports.EditTeam = async(req,res)=>{
         // console.log(query1);
             
         const members = parseInt(data.member_name.length)
+        console.log(members);
+        
         console.log(typeof(data.member_name));
     
         

@@ -202,8 +202,8 @@ async function generateListOfCandidate(data) {
                          <h2>Employee Details</h2>
           <form id="employee-details">
               <select name="department" id="department">
-                  <option value="Hr">Hr</option>
                   <option value="development">Development</option>
+                  <option value="Hr">Hr</option>
                   <option value="design">Design</option>                
                   <option value="Admin">Admin</option>
                   <option value="Web Designing">Web Designing</option>
