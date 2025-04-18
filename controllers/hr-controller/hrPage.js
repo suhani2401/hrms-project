@@ -9,7 +9,7 @@ const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd where dept is null order by user_id desc`;
+    let getDataQuery = `select * from employee_bd where is_employee is null and password is null order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
     if (result.length == 0) {

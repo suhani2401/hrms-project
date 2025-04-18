@@ -187,6 +187,11 @@ async function generateListOfCandidate(data) {
           // let div = document.createElement("div")
   
           // document.getElementById("scheduleForm").style.opacity = 1;
+
+
+          // <input type="text" name="designation" id="designation" placeholder="Designation">
+
+
           let html = ``;
           html += `
                   
@@ -209,8 +214,74 @@ async function generateListOfCandidate(data) {
                   <option value="Operations Manager">Operations Manager</option>
                   <option value="Solution Architect">Solution Architect</option>
               </select>
-  
-              <input type="text" name="designation" id="designation" placeholder="Designation">
+
+              <select id="designation" name="designation">
+                        <option value="null" disabled>-- Select Designation --</option>
+                        <option value="sde">SDE</option>
+                        <option value="Director">Director</option>
+                        <option value="CEO">CEO</option>
+                        <option value="CTO">CTO</option>
+                        <option value="Jr.HR Generalist">Jr. HR Generalist</option>
+                        <option value="Sr.HR Generalist">Sr. HR Generalist</option>
+                        <option value="Jr.Web Designer">Jr. Web Designer</option>
+                        <option value="Sr.Web Designer">Sr. Web Designer</option>
+                        <option value="Team Leader">Team Leader</option>
+                        <option value="SEO Trainee">SEO Trainee</option>
+                        <option value="Jr.SEO Executive">Jr. SEO Executive</option>
+                        <option value="Jr. Network Admin">Jr. Network Admin</option>
+                        <option value="Sr. Network Admin">Sr. Network Admin</option>
+                        <option value="Sr. Business Analyst">Sr. Business Analyst</option>
+                        <option value="Jr. Business Analyst">Jr. Business Analyst</option>
+                        <option value="Business Analyst - Trainee">Business Analyst - Trainee</option>
+                        <option value="Sr. Mobile Developer">Sr. Mobile Developer</option>
+                        <option value="Jr. Business Development Executive">Jr. Business Development Executive</option>
+                        <option value="Sr. Business Development Executive">Sr. Business Development Executive</option>
+                        <option value="Operations Manager">Operations Manager</option>
+                        <option value="Team Leader - SEO">Team Leader - SEO</option>
+                        <option value="Jr. QA Engineer">Jr. QA Engineer</option>
+                        <option value="QA Engineer">QA Engineer</option>
+                        <option value="Business Analyst">Business Analyst</option>
+                        <option value="Jr. Software Developer">Jr. Software Developer</option>
+                        <option value="Sr. Software Developer">Sr. Software Developer</option>
+                        <option value="Software Developer">Software Developer</option>
+                        <option value="Technical Lead">Technical Lead</option>
+                        <option value="Web Designer Trainee">Web Designer Trainee</option>
+                        <option value="Web Designer">Web Designer</option>
+                        <option value="SEO Executive">SEO Executive</option>
+                        <option value="Sr. SEO Executive">Sr. SEO Executive</option>
+                        <option value="Team Lead - Web Designer">Team Lead - Web Designer</option>
+                        <option value="Sr. Operations Manager">Sr. Operations Manager</option>
+                        <option value="Sr. Network Admin">Sr. Network Admin</option>
+                        <option value="Business Development Trainee">Business Development Trainee</option>
+                        <option value="Business Development Executive">Business Development Executive</option>
+                        <option value="Sr. Proofreader">Sr. Proofreader</option>
+                        <option value="Solution Architect">Solution Architect</option>
+                        <option value="UI/UX Trainee">UI/UX Trainee</option>
+                        <option value="Jr. UI/UX Designer">Jr. UI/UX Designer</option>
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                        <option value="Sr. UI/UX Designer">Sr. UI/UX Designer</option>
+                        <option value="Video Editor">Video Editor</option>
+                        <option value="HR Generalist">HR Generalist</option>
+                        <option value="Jr. Mobile Developer">Jr. Mobile Developer</option>
+                        <option value="Mobile Developer">Mobile Developer</option>
+                        <option value="DevOps Engineer">DevOps Engineer</option>
+                        <option value="Sr. DevOps Engineer">Sr. DevOps Engineer</option>
+                        <option value="Jr. DevOps Engineer">Jr. DevOps Engineer</option>
+                        <option value="SDL-1">SDL-1</option>
+                        <option value="Jr. HR Recruiter">Jr. HR Recruiter</option>
+                        <option value="Sr. Scrum Master">Sr. Scrum Master</option>
+                        <option value="Project Coordinator">Project Coordinator</option>
+                        <option value="Jr. HR Executive">Jr. HR Executive</option>
+                        <option value="HR Manager">HR Manager</option>
+                        <option value="SDE-2023">SDE-2023</option>
+                        <option value="SED-2024">SED-2024</option>
+                        <option value="SDE-2024">SDE-2024</option>
+                        <option value="SDE-2025">SDE-2025</option>
+                        <option value="HR Executive">HR Executive</option>
+                        <option value="Front Desk Executive">Front Desk Executive</option>
+                        <option value="Email Marketing Executive">Email Marketing Executive</option>
+                   </select>
+
               <input type="text" name="given_ctc" id="given_ctc" placeholder="Given ctc">
   
               <input type="date" name="joining" id="joining" placeholder="Joining Date">
@@ -384,72 +455,72 @@ async function generateListOfEmployee(data) {
                         <option value="Solution Architect">Solution Architect</option>
                       </select>
                       <label for="desgn">Change Designation</label>
-                      <select id="desgn" name="desgn">
-                        <option value="${employee.designation}">${employee.designation}</option>
-                        <option value="sde">sde</option>
-                        <option value="Director">Director</option>
-                        <option value="CEO">CEO</option>
-                        <option value="CTO">CTO</option>
-                        <option value="Jr.HR Generalist">Jr. HR Generalist</option>
-                        <option value="Sr.HR Generalist">Sr. HR Generalist</option>
-                        <option value="Jr.Web Designer">Jr. Web Designer</option>
-                        <option value="Sr.Web Designer">Sr. Web Designer</option>
-                        <option value="Team Leader">Team Leader</option>
-                        <option value="SEO Trainee">SEO Trainee</option>
-                        <option value="Jr.SEO Executive">Jr. SEO Executive</option>
-                        <option value="Jr. Network Admin">Jr. Network Admin</option>
-                        <option value="Sr. Network Admin">Sr. Network Admin</option>
-                        <option value="Sr. Business Analyst">Sr. Business Analyst</option>
-                        <option value="Jr. Business Analyst">Jr. Business Analyst</option>
-                        <option value="Business Analyst - Trainee">Business Analyst - Trainee</option>
-                        <option value="Sr. Mobile Developer">Sr. Mobile Developer</option>
-                        <option value="Jr. Business Development Executive">Jr. Business Development Executive</option>
-                        <option value="Sr. Business Development Executive">Sr. Business Development Executive</option>
-                        <option value="Operations Manager">Operations Manager</option>
-                        <option value="Team Leader - SEO">Team Leader - SEO</option>
-                        <option value="Jr. QA Engineer">Jr. QA Engineer</option>
-                        <option value="QA Engineer">QA Engineer</option>
-                        <option value="Business Analyst">Business Analyst</option>
-                        <option value="Jr. Software Developer">Jr. Software Developer</option>
-                        <option value="Sr. Software Developer">Sr. Software Developer</option>
-                        <option value="Software Developer">Software Developer</option>
-                        <option value="Technical Lead">Technical Lead</option>
-                        <option value="Web Designer Trainee">Web Designer Trainee</option>
-                        <option value="Web Designer">Web Designer</option>
-                        <option value="SEO Executive">SEO Executive</option>
-                        <option value="Sr. SEO Executive">Sr. SEO Executive</option>
-                        <option value="Team Lead - Web Designer">Team Lead - Web Designer</option>
-                        <option value="Sr. Operations Manager">Sr. Operations Manager</option>
-                        <option value="Sr. Network Admin">Sr. Network Admin</option>
-                        <option value="Business Development Trainee">Business Development Trainee</option>
-                        <option value="Business Development Executive">Business Development Executive</option>
-                        <option value="Sr. Proofreader">Sr. Proofreader</option>
-                        <option value="Solution Architect">Solution Architect</option>
-                        <option value="UI/UX Trainee">UI/UX Trainee</option>
-                        <option value="Jr. UI/UX Designer">Jr. UI/UX Designer</option>
-                        <option value="UI/UX Designer">UI/UX Designer</option>
-                        <option value="Sr. UI/UX Designer">Sr. UI/UX Designer</option>
-                        <option value="Video Editor">Video Editor</option>
-                        <option value="HR Generalist">HR Generalist</option>
-                        <option value="Jr. Mobile Developer">Jr. Mobile Developer</option>
-                        <option value="Mobile Developer">Mobile Developer</option>
-                        <option value="DevOps Engineer">DevOps Engineer</option>
-                        <option value="Sr. DevOps Engineer">Sr. DevOps Engineer</option>
-                        <option value="Jr. DevOps Engineer">Jr. DevOps Engineer</option>
-                        <option value="SDL-1">SDL-1</option>
-                        <option value="Jr. HR Recruiter">Jr. HR Recruiter</option>
-                        <option value="Sr. Scrum Master">Sr. Scrum Master</option>
-                        <option value="Project Coordinator">Project Coordinator</option>
-                        <option value="Jr. HR Executive">Jr. HR Executive</option>
-                        <option value="HR Manager">HR Manager</option>
-                        <option value="SDE-2023">SDE-2023</option>
-                        <option value="SED-2024">SED-2024</option>
-                        <option value="SDE-2024">SDE-2024</option>
-                        <option value="SDE-2025">SDE-2025</option>
-                        <option value="HR Executive">HR Executive</option>
-                        <option value="Front Desk Executive">Front Desk Executive</option>
-                        <option value="Email Marketing Executive">Email Marketing Executive</option>
-                   </select>
+                        <select id="desgn" name="desgn">
+                          <option value="${employee.designation}">${employee.designation}</option>
+                          <option value="sde">sde</option>
+                          <option value="Director">Director</option>
+                          <option value="CEO">CEO</option>
+                          <option value="CTO">CTO</option>
+                          <option value="Jr.HR Generalist">Jr. HR Generalist</option>
+                          <option value="Sr.HR Generalist">Sr. HR Generalist</option>
+                          <option value="Jr.Web Designer">Jr. Web Designer</option>
+                          <option value="Sr.Web Designer">Sr. Web Designer</option>
+                          <option value="Team Leader">Team Leader</option>
+                          <option value="SEO Trainee">SEO Trainee</option>
+                          <option value="Jr.SEO Executive">Jr. SEO Executive</option>
+                          <option value="Jr. Network Admin">Jr. Network Admin</option>
+                          <option value="Sr. Network Admin">Sr. Network Admin</option>
+                          <option value="Sr. Business Analyst">Sr. Business Analyst</option>
+                          <option value="Jr. Business Analyst">Jr. Business Analyst</option>
+                          <option value="Business Analyst - Trainee">Business Analyst - Trainee</option>
+                          <option value="Sr. Mobile Developer">Sr. Mobile Developer</option>
+                          <option value="Jr. Business Development Executive">Jr. Business Development Executive</option>
+                          <option value="Sr. Business Development Executive">Sr. Business Development Executive</option>
+                          <option value="Operations Manager">Operations Manager</option>
+                          <option value="Team Leader - SEO">Team Leader - SEO</option>
+                          <option value="Jr. QA Engineer">Jr. QA Engineer</option>
+                          <option value="QA Engineer">QA Engineer</option>
+                          <option value="Business Analyst">Business Analyst</option>
+                          <option value="Jr. Software Developer">Jr. Software Developer</option>
+                          <option value="Sr. Software Developer">Sr. Software Developer</option>
+                          <option value="Software Developer">Software Developer</option>
+                          <option value="Technical Lead">Technical Lead</option>
+                          <option value="Web Designer Trainee">Web Designer Trainee</option>
+                          <option value="Web Designer">Web Designer</option>
+                          <option value="SEO Executive">SEO Executive</option>
+                          <option value="Sr. SEO Executive">Sr. SEO Executive</option>
+                          <option value="Team Lead - Web Designer">Team Lead - Web Designer</option>
+                          <option value="Sr. Operations Manager">Sr. Operations Manager</option>
+                          <option value="Sr. Network Admin">Sr. Network Admin</option>
+                          <option value="Business Development Trainee">Business Development Trainee</option>
+                          <option value="Business Development Executive">Business Development Executive</option>
+                          <option value="Sr. Proofreader">Sr. Proofreader</option>
+                          <option value="Solution Architect">Solution Architect</option>
+                          <option value="UI/UX Trainee">UI/UX Trainee</option>
+                          <option value="Jr. UI/UX Designer">Jr. UI/UX Designer</option>
+                          <option value="UI/UX Designer">UI/UX Designer</option>
+                          <option value="Sr. UI/UX Designer">Sr. UI/UX Designer</option>
+                          <option value="Video Editor">Video Editor</option>
+                          <option value="HR Generalist">HR Generalist</option>
+                          <option value="Jr. Mobile Developer">Jr. Mobile Developer</option>
+                          <option value="Mobile Developer">Mobile Developer</option>
+                          <option value="DevOps Engineer">DevOps Engineer</option>
+                          <option value="Sr. DevOps Engineer">Sr. DevOps Engineer</option>
+                          <option value="Jr. DevOps Engineer">Jr. DevOps Engineer</option>
+                          <option value="SDL-1">SDL-1</option>
+                          <option value="Jr. HR Recruiter">Jr. HR Recruiter</option>
+                          <option value="Sr. Scrum Master">Sr. Scrum Master</option>
+                          <option value="Project Coordinator">Project Coordinator</option>
+                          <option value="Jr. HR Executive">Jr. HR Executive</option>
+                          <option value="HR Manager">HR Manager</option>
+                          <option value="SDE-2023">SDE-2023</option>
+                          <option value="SED-2024">SED-2024</option>
+                          <option value="SDE-2024">SDE-2024</option>
+                          <option value="SDE-2025">SDE-2025</option>
+                          <option value="HR Executive">HR Executive</option>
+                          <option value="Front Desk Executive">Front Desk Executive</option>
+                          <option value="Email Marketing Executive">Email Marketing Executive</option>
+                    </select>
                       
                    
                     <div id="formbtns"> <button type="button" class="submit"
