@@ -426,12 +426,12 @@ async function generateListOfEmployee(data) {
                 <form id="permission">
                     <label for="batch_time">Batch Allocation</label>
                     <select id="batch_time" name="batch_time">
-                        <option value="--Select Batch--">--Select Batch--</option>
+                        <option value="--Select Batch--" disabled>--Select Batch--</option>
                         <option value="9:30am to 7:30pm">9:30am to 7:30pm</option>
                    </select>
                     <label for="WFH_allow">Permission for WFH</label>
                    <select id="WFH_allow" name="WFH_allow">
-                        <option value="--Select Permission--">--Select Permission--</option>
+                        <option value="--Select Permission--" disabled>--Select Permission--</option>
                         <option value="No">No</option>
                         <option value="Yes">Yes</option>
                    </select>
@@ -536,9 +536,14 @@ async function generateListOfEmployee(data) {
                 // console.log(select_dept);
 
                 for(let i=1; i<select_dept.options.length; i++){
-                  console.log("..............................................................", employee.dept);
-                  if(select_dept.options[i] == employee.dept || select_dept.options[i] == null){
-                    console.log("department", select_dept.options[i]);
+                  // console.log("..............................................................", employee.dept);
+
+
+
+                  // console.log('shbsh', select_dept.options);
+
+                  if(select_dept.options[i].value == employee.dept || select_dept.options[i].value == null){
+                    console.log("department", select_dept.options[i].value);
                     select_dept.remove(i);
                     break;
                   }
@@ -547,8 +552,8 @@ async function generateListOfEmployee(data) {
                 const select_desgn = document.getElementById('desgn')
 
                 for(let j=1; j<select_desgn.options.length; j++){
-                  if(select_desgn.options[j] == employee.designation){
-                    console.log("designation", select_desgn.options[j]);
+                  if(select_desgn.options[j].value == employee.designation){
+                    console.log("designation", select_desgn.options[j].value);
                     select_desgn.remove(j);
                     break;
                   }
