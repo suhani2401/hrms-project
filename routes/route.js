@@ -337,7 +337,7 @@ module.exports = routes;
 // const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 // const express = require("express");
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
-
+const {wfh} = require('../controllers/wfh');
 const { schedule_mail } = require("../controllers/hr-controller/schedule");
 const {
   show_expenses,
