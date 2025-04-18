@@ -108,198 +108,197 @@ async function generateListOfCandidate(data) {
     </span>`;
     });
     div.innerHTML = rowHtml;
-  }
-  data.data.forEach((candidate) => {
-    document
-      .getElementById(`schedule_${candidate.user_id}`)
-      .addEventListener("click", async () => {
-        document.getElementById("dashboard-main").classList.toggle("blured");
-        document.getElementById("scheduleForm").style.display = "block";
-        // const res = await fetch(`/onboard/${candidate.user_id}`
-
-        let html = ``;
-
-        html += `<h2>Schedule interview</h2>
-                <form id="schedule-interview">
-                    <input type="text" name="interview_venue" id="interview_venue" placeholder="Interview Venue">
-                    <input type="date" name="interview_date" id="interview_date" placeholder="Interview Date">
-                   <input type="time" name="interview_time" id="interview_time" placeholder="Interview Time"> 
-                    <input type="text" name="interviewer" id="interviewer" placeholder="Interviewer name">
-                    <div id="formbtns"> <button type="button" class="submit"
-                     id="submit_${candidate.user_id}"> Submit </button>
-                        <button type="button" id="cancel">Cancel</button>
-                    </div>
-                </form>`;
-
-        document.getElementById("scheduleForm").innerHTML = html;
-
-        const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
-
-        const today_date = current_date_time.split(',')[0];
-
-        const interview_date = document.getElementById('interview_date');
-
-
-        interview_date.setAttribute('min', yyyyMMdd(today_date));
-
-        function yyyyMMdd(date){
-          const temp_arr = date.split('/');
-
-          return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
-        }
-
-        document
-          .getElementById(`submit_${candidate.user_id}`)
-          .addEventListener("click",async () => {
-            let formdata = new FormData(
-              document.getElementById("schedule-interview")
-            );
-            formdata.append("email", candidate.email);
-            formdata.append("name", candidate.fname + ' ' + candidate.lname);
-            console.log(formdata, formdata.interview_venue);
-
-            let result = await generalFetchPost("/hr/schedule_mail", formdata);
-            if(result.statusCode == 500){
-              showMsg(result.message)
-            }else{
-           await   getListOfCandidate();
-           showMsg("","Interview Scheduled")
-              document
-                .getElementById("dashboard-main")
-                .classList.toggle("blured");
-              document.getElementById("scheduleForm").style.display = "none";
-              document.getElementById("schedule-interview").reset();
-
-            }
-          });
-
-        document.getElementById(`cancel`).addEventListener("click", () => {
+    data.data.forEach((candidate) => {
+      document
+        .getElementById(`schedule_${candidate.user_id}`)
+        .addEventListener("click", async () => {
           document.getElementById("dashboard-main").classList.toggle("blured");
-          document.getElementById("scheduleForm").style.display = "none";
-        });
-      });
-
-    document
-      .getElementById(`onboard_${candidate.user_id}`)
-      .addEventListener("click", () => {
-        document.getElementById("dashboard-main").classList.toggle("blured");
-        document.getElementById("approve-form").style.display = "block";
-        // document.getElementById("scheduleForm").style.opacity = 1;
-        // let div = document.createElement("div")
-
-        // document.getElementById("scheduleForm").style.opacity = 1;
-        let html = ``;
-        html += `
-                
-                       <h2>Employee Details</h2>
-        <form id="employee-details">
-            <select name="department" id="department">
-                <option value="--Select Department--" disabled>--Select Department--</option>
-                <option value="Hr">HR</option>
-                <option value="development">Development</option>
-                <option value="design">Design</option>                
-                <option value="Admin">Admin</option>
-                <option value="Web Designing">Web Designing</option>
-                <option value="Marketing">Marketing</option>
-                <option value="seo">SEO</option>
-                <option value="Management">Management</option>
-                <option value="Graphic Designing">Graphic Designing</option>
-                <option value="Networking">Networking</option>
-                <option value="Business Analyst">Business Analyst</option>
-                <option value="Testing">Testing</option>
-                <option value="DevOps">DevOps</option>
-                <option value="Operations Manager">Operations Manager</option>
-                <option value="Solution Architect">Solution Architect</option>
-            </select>
-
-            <input type="text" name="designation" id="designation" placeholder="Designation">
-            <input type="text" name="given_ctc" id="given_ctc" placeholder="Given ctc">
-
-            <input type="date" name="joining" id="joining" placeholder="Joining Date">
-            <!-- <input type="text" name="interview_time" id="interview_time" placeholder="Interview Time"> -->
-
-
-            <div id="formbtns">
-                <button type="button" id="send_${candidate.user_id}" class="send"> Send </button>
-                <button type="button" id="cancel_details">Cancel</button>
-            </div>
-        </form>
-                `;
-            // div.innerHTML = html;
-            document.getElementById("approve-form").innerHTML = html;
-
+          document.getElementById("scheduleForm").style.display = "block";
+          // const res = await fetch(`/onboard/${candidate.user_id}`
+  
+          let html = ``;
+  
+          html += `<h2>Schedule interview</h2>
+                  <form id="schedule-interview">
+                      <input type="text" name="interview_venue" id="interview_venue" placeholder="Interview Venue">
+                      <input type="date" name="interview_date" id="interview_date" placeholder="Interview Date">
+                     <input type="time" name="interview_time" id="interview_time" placeholder="Interview Time"> 
+                      <input type="text" name="interviewer" id="interviewer" placeholder="Interviewer name">
+                      <div id="formbtns"> <button type="button" class="submit"
+                       id="submit_${candidate.user_id}"> Submit </button>
+                          <button type="button" id="cancel">Cancel</button>
+                      </div>
+                  </form>`;
+  
+          document.getElementById("scheduleForm").innerHTML = html;
+  
           const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
-
+  
           const today_date = current_date_time.split(',')[0];
-
-          const joining_date = document.getElementById('joining');
-
-          joining_date.setAttribute('min', yyyyMMdd(today_date));
-
+  
+          const interview_date = document.getElementById('interview_date');
+  
+  
+          interview_date.setAttribute('min', yyyyMMdd(today_date));
+  
           function yyyyMMdd(date){
             const temp_arr = date.split('/');
-
+  
             return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
           }
-
-            document
-                .getElementById(`send_${candidate.user_id}`)
-                .addEventListener("click", async () => {
-                    let formdata = new FormData(
-                        document.getElementById("employee-details")
-                    );
-                    formdata.append("user_id", candidate.user_id);
-                    formdata.append("email", candidate.email);
-                    formdata.append("fname", candidate.fname);
-                    formdata.append("lname", candidate.lname);
-                    console.log(formdata);
-
-                    let result = await generalFetchPost("/hr/update-onboard", formdata);
-                    if (result.statusCode == 200) {
-                        showMsg("Onboard", "Employee onboard mail sent successfully...")
-                        document.getElementById("employee-details").reset();
-                        getListOfCandidate();
-
-                    } else {
-                        showMsg("",result.data.error)
-                    }
-                    document.getElementById("approve-form").style.display = "none";
-                    document
-                        .getElementById("dashboard-main")
-                        .classList.toggle("blured");
-                });
-            document
-                .getElementById("cancel_details")
-                .addEventListener("click", () => {
-                    document.getElementById("approve-form").style.display = "none";
-                    document
-                        .getElementById("dashboard-main")
-                        .classList.toggle("blured");
-                });
-        });
-
-        document
-            .getElementById(`reject_${candidate.user_id}`)
-            .addEventListener("click", async () => {
-                let formdata = new FormData();
-                formdata.append("user_id", candidate.user_id);
-                formdata.append("email", candidate.email);
-                formdata.append("name", candidate.fname + ' ' + candidate.lname);
-                console.log(formdata);
-                
-              if(await is_confirm("Want to reject candidate??")){        
-                let result =    await generalFetchPost("/hr/onreject", formdata);
-                   if (result.statusCode == 200) {
-                       showMsg("Rejection", "Candidate Rejection Mail sent Successfully...");
-                       getListOfCandidate();
-   
-                       
-                   } else {
-                       showMsg(result.data.error)
-                   }
+  
+          document
+            .getElementById(`submit_${candidate.user_id}`)
+            .addEventListener("click",async () => {
+              let formdata = new FormData(
+                document.getElementById("schedule-interview")
+              );
+              formdata.append("email", candidate.email);
+              formdata.append("name", candidate.fname + ' ' + candidate.lname);
+              console.log(formdata, formdata.interview_venue);
+  
+              let result = await generalFetchPost("/hr/schedule_mail", formdata);
+              if(result.statusCode == 500){
+                showMsg(result.message)
+              }else{
+             await   getListOfCandidate();
+             showMsg("","Interview Scheduled")
+                document
+                  .getElementById("dashboard-main")
+                  .classList.toggle("blured");
+                document.getElementById("scheduleForm").style.display = "none";
+                document.getElementById("schedule-interview").reset();
+  
               }
             });
-    });
+  
+          document.getElementById(`cancel`).addEventListener("click", () => {
+            document.getElementById("dashboard-main").classList.toggle("blured");
+            document.getElementById("scheduleForm").style.display = "none";
+          });
+        });
+  
+      document
+        .getElementById(`onboard_${candidate.user_id}`)
+        .addEventListener("click", () => {
+          document.getElementById("dashboard-main").classList.toggle("blured");
+          document.getElementById("approve-form").style.display = "block";
+          // document.getElementById("scheduleForm").style.opacity = 1;
+          // let div = document.createElement("div")
+  
+          // document.getElementById("scheduleForm").style.opacity = 1;
+          let html = ``;
+          html += `
+                  
+                         <h2>Employee Details</h2>
+          <form id="employee-details">
+              <select name="department" id="department">
+                  <option value="Hr">Hr</option>
+                  <option value="development">Development</option>
+                  <option value="design">Design</option>                
+                  <option value="Admin">Admin</option>
+                  <option value="Web Designing">Web Designing</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="seo">SEO</option>
+                  <option value="Management">Management</option>
+                  <option value="Graphic Designing">Graphic Designing</option>
+                  <option value="Networking">Networking</option>
+                  <option value="Business Analyst">Business Analyst</option>
+                  <option value="Testing">Testing</option>
+                  <option value="DevOps">DevOps</option>
+                  <option value="Operations Manager">Operations Manager</option>
+                  <option value="Solution Architect">Solution Architect</option>
+              </select>
+  
+              <input type="text" name="designation" id="designation" placeholder="Designation">
+              <input type="text" name="given_ctc" id="given_ctc" placeholder="Given ctc">
+  
+              <input type="date" name="joining" id="joining" placeholder="Joining Date">
+              <!-- <input type="text" name="interview_time" id="interview_time" placeholder="Interview Time"> -->
+  
+  
+              <div id="formbtns">
+                  <button type="button" id="send_${candidate.user_id}" class="send"> Send </button>
+                  <button type="button" id="cancel_details">Cancel</button>
+              </div>
+          </form>
+                  `;
+              // div.innerHTML = html;
+              document.getElementById("approve-form").innerHTML = html;
+  
+            const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+  
+            const today_date = current_date_time.split(',')[0];
+  
+            const joining_date = document.getElementById('joining');
+  
+            joining_date.setAttribute('min', yyyyMMdd(today_date));
+  
+            function yyyyMMdd(date){
+              const temp_arr = date.split('/');
+  
+              return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+            }
+  
+              document
+                  .getElementById(`send_${candidate.user_id}`)
+                  .addEventListener("click", async () => {
+                      let formdata = new FormData(
+                          document.getElementById("employee-details")
+                      );
+                      formdata.append("user_id", candidate.user_id);
+                      formdata.append("email", candidate.email);
+                      formdata.append("fname", candidate.fname);
+                      formdata.append("lname", candidate.lname);
+                      console.log(formdata);
+  
+                      let result = await generalFetchPost("/hr/update-onboard", formdata);
+                      if (result.statusCode == 200) {
+                          showMsg("Onboard", "Employee onboard mail sent successfully...")
+                          document.getElementById("employee-details").reset();
+                          getListOfCandidate();
+  
+                      } else {
+                          showMsg("",result.data.error)
+                      }
+                      document.getElementById("approve-form").style.display = "none";
+                      document
+                          .getElementById("dashboard-main")
+                          .classList.toggle("blured");
+                  });
+              document
+                  .getElementById("cancel_details")
+                  .addEventListener("click", () => {
+                      document.getElementById("approve-form").style.display = "none";
+                      document
+                          .getElementById("dashboard-main")
+                          .classList.toggle("blured");
+                  });
+          });
+  
+          document
+              .getElementById(`reject_${candidate.user_id}`)
+              .addEventListener("click", async () => {
+                  let formdata = new FormData();
+                  formdata.append("user_id", candidate.user_id);
+                  formdata.append("email", candidate.email);
+                  formdata.append("name", candidate.fname + ' ' + candidate.lname);
+                  console.log(formdata);
+                  
+  
+               let result =    await generalFetchPost("/hr/onreject", formdata);
+                  if (result.statusCode == 200) {
+                      showMsg("Rejection", "Candidate Rejection Mail sent Successfully...");
+                      getListOfCandidate();
+  
+                      
+                  } else {
+                      showMsg(result.data.error)
+                  }
+              });
+      });
+  }
+  
 }
 
 async function generateListOfEmployee(data) {
@@ -356,23 +355,23 @@ async function generateListOfEmployee(data) {
                 <form id="permission">
                     <label for="batch_time">Batch Allocation</label>
                     <select id="batch_time" name="batch_time">
-                        <option value="--Select Batch--" disabled>--Select Batch--</option>
+                        <option value="--Select Batch--">--Select Batch--</option>
                         <option value="9:30am to 7:30pm">9:30am to 7:30pm</option>
                    </select>
-                  <label for="WFH_allow">Permission for WFH</label>
+                    <label for="WFH_allow">Permission for WFH</label>
                    <select id="WFH_allow" name="WFH_allow">
-                        <option value="--Select Permission--" disabled>--Select Permission--</option>
+                        <option value="--Select Permission--">--Select Permission--</option>
                         <option value="No">No</option>
                         <option value="Yes">Yes</option>
                    </select>
                    <label for="Dept">Change Department</label>
                    <select id="Dept" name="Dept">
                         <option value = '${employee.dept}' >${employee.dept}</option>
-                        <option value="development">Development</option>
-                        <option value="Hr">HR</option>
-                        <option value="design">Design</option>                
+                        <option value="development">development</option>
+                        <option value="Hr">Hr</option>
                         <option value="Admin">Admin</option>
                         <option value="Web Designing">Web Designing</option>
+                        <option value="Development">Development</option>
                         <option value="Marketing">Marketing</option>
                         <option value="seo">SEO</option>
                         <option value="Management">Management</option>
@@ -487,7 +486,7 @@ async function generateListOfEmployee(data) {
 
             document
               .getElementById(`submit_${employee.user_id}`)
-              .addEventListener("click", async () => {
+              .addEventListener("click", () => {
                 let formdata = new FormData(
                   document.getElementById("permission")
                 );
@@ -500,12 +499,7 @@ async function generateListOfEmployee(data) {
                 document.getElementById("permission-form").style.display =
                   "none";
 
-              let result =   generalFetchPost("/hr/permission", formdata);
-              if(result.statusCode != 500){
-                showMsg("","Permission added");
-              }else{
-                showMsg("","Error in setting permission")
-              }
+                generalFetchPost("/hr/permission", formdata);
               });
             document.getElementById(`cancel`).addEventListener("click", () => {
               document
@@ -536,7 +530,7 @@ document
       formData
     );
 
-    console.log(employeeName);
+    console.log('emloyeeeeeeee',employeeName);
     generateListOfEmployee(employeeName);
   });
 
