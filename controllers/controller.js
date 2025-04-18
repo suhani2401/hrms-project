@@ -1261,8 +1261,8 @@ async function getLeaves(req, res) {
 
 
     let [result, index] = await db.query(sql);
-    let x = new Date(result[result.length-1].newLeave_date).getDate()
-    // console.log(" employee leaves:", result,x);
+    // let x = new Date(result[result.length-1].newLeave_date).getDate()
+    console.log(" employee leaves:", result);
 
     if (result.length == 0) {
       return sendResponse(res, 200, "No Record Found");

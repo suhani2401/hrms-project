@@ -111,9 +111,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function getList() {
   let data = await generalFetchNew("/getLeaves");
-  if (data == false) {
-    window.location.href = "../login";
-  }
   console.log("all", data);
 
   generateListOfHtml(data);
