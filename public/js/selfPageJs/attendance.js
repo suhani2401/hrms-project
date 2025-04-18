@@ -21,7 +21,7 @@ const year = currentDate.getFullYear();
 
 document.addEventListener("DOMContentLoaded", () => {
     currentPage = 1;
-    let date = `${year}-${month}-${1} - ${year}-${month}-${day}`
+    let date = `${year}-${month}-${1} - ${year}-${month}-${day+1}`
     document.getElementById('duration').value = 'Duration';
     loadAttendanceData(currentPage,date);
 });
@@ -424,7 +424,7 @@ function getDate() {
     
         if(Duration == 'Duration'){
             txt_custom_date_range.style.display = 'none';
-            return `${year}-${month}-${1} - ${year}-${month}-${day}`
+            return `${year}-${month}-${1} - ${year}-${month}-${day+1}`
         }
         else if(Duration == 'today'){
             txt_custom_date_range.style.display = 'none';
