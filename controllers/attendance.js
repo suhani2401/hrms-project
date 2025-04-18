@@ -35,7 +35,7 @@ exports.attendance = async(req, res) => {
         const [breakInOutDiffResult] = await db.query(breakInOutDIffQuery);
 
         const leaveCountQuery = `SELECT COUNT(*) AS leaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND DAY(leave_date) < DAY(CURDATE()) AND MONTH(leave_date) = MONTH(CURDATE()) AND YEAR(leave_date) = YEAR(CURDATE()) AND status = 'approved'`
+                                WHERE user_id = ${userId} AND DAY(leave_date) < DAY(CURDATE()) AND MONTH(leave_date) = MONTH(CURDATE()) AND YEAR(leave_date) = YEAR(CURDATE()) AND status = 'approved' AND is_half = 0`
 
         const [leaveCountResult] = await db.query(leaveCountQuery);
         const leaveCount = leaveCountResult[0].leaveCount;
