@@ -231,7 +231,7 @@ exports.attendance = async(req, res) => {
         }
         
         let isLessThanNineHours = false;
-        console.log("previous day worked minutes",previousDayWorkedMinutes);
+        //console.log("previous day worked minutes",previousDayWorkedMinutes);
         if(Math.trunc(previousDayWorkedMinutes/60) >= 9){
             isLessThanNineHours = false;  
         }
@@ -275,7 +275,7 @@ exports.attendance = async(req, res) => {
             empBirthday : empBirthday
         }
 
-        console.log("the data",data);
+        //console.log("the data",data);
         sendResponse(res,200,"attendance data fetched",data);
 
     }

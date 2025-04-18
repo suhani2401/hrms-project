@@ -40,7 +40,7 @@ exports.breakOutTime = async (req, res) => {
     try{
         //const userId = parseInt(req.cookies.user_id);
         const userId = req.userId;
-        console.log("user id",userId);
+        //console.log("user id",userId);
         
         const empValidQuery = `SELECT checkin_time AS checkedIn,checkout_time AS checkedOut FROM employee_checkin
                                 WHERE user_id = ${userId} AND DATE(checkin_time) = curdate();`
