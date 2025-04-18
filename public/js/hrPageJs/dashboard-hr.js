@@ -194,7 +194,8 @@ async function generateListOfCandidate(data) {
                        <h2>Employee Details</h2>
         <form id="employee-details">
             <select name="department" id="department">
-                <option value="Hr">Hr</option>
+                <option value="--Select Department--" disabled>--Select Department--</option>
+                <option value="Hr">HR</option>
                 <option value="development">Development</option>
                 <option value="design">Design</option>                
                 <option value="Admin">Admin</option>
@@ -286,16 +287,17 @@ async function generateListOfCandidate(data) {
                 formdata.append("name", candidate.fname + ' ' + candidate.lname);
                 console.log(formdata);
                 
-
-             let result =    await generalFetchPost("/hr/onreject", formdata);
-                if (result.statusCode == 200) {
-                    showMsg("Rejection", "Candidate Rejection Mail sent Successfully...");
-                    getListOfCandidate();
-
-                    
-                } else {
-                    showMsg(result.data.error)
-                }
+              if(await is_confirm("Want to reject candidate??")){        
+                let result =    await generalFetchPost("/hr/onreject", formdata);
+                   if (result.statusCode == 200) {
+                       showMsg("Rejection", "Candidate Rejection Mail sent Successfully...");
+                       getListOfCandidate();
+   
+                       
+                   } else {
+                       showMsg(result.data.error)
+                   }
+              }
             });
     });
 }
@@ -366,11 +368,11 @@ async function generateListOfEmployee(data) {
                    <label for="Dept">Change Department</label>
                    <select id="Dept" name="Dept">
                         <option value = '${employee.dept}' >${employee.dept}</option>
-                        <option value="development">development</option>
-                        <option value="Hr">Hr</option>
+                        <option value="development">Development</option>
+                        <option value="Hr">HR</option>
+                        <option value="design">Design</option>                
                         <option value="Admin">Admin</option>
                         <option value="Web Designing">Web Designing</option>
-                        <option value="Development">Development</option>
                         <option value="Marketing">Marketing</option>
                         <option value="seo">SEO</option>
                         <option value="Management">Management</option>

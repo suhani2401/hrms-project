@@ -140,15 +140,35 @@ const updateOnboard = async (req, res) => {
     let count = `select count(*) as cnt,dept from employee_bd group by dept`;
     let [result2, index2] = await db.query(count);
     //   console.log(result2);
+
+    let short_dept = {
+      'Hr': 'HR',
+      'development': 'DEV',
+      'design': 'DESIGN',
+      'Admin': 'ADMIN',
+      'Web Designing': 'WEBDESIGN',
+      'Marketing': 'MKT',
+      'seo': 'SEO',
+      'Management': 'MNG',
+      'Graphic Designing': 'GRADESIGN',
+      'Networking': 'NET',
+      'Business Analyst"': 'BA',
+      'Testing': 'TEST',
+      'DevOps': 'DEVOPS',
+      'Operations Manager': 'OPSMNG',
+      'Solution Architect': 'SA'
+    }
+
     let emp_str = "";
     result2.forEach((ele) => {
       if (ele.dept == data.department) {
         let cnt = ele.cnt;
-        //   cnt++;
+        cnt++;
+        // emp_str = `${curr_date.getFullYear()}${short_dept[data.department]}${cnt}`;
         let year = curr_date.getFullYear();
         
         let new_year=year.toString().slice(2,4);
-        emp_str = `${new_year}${data.department.toUpperCase()}${cnt}`;
+        emp_str = `${new_year}${short_dept[data.department]}${cnt}`;
         console.log(emp_str);
       }
     });
