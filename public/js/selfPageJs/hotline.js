@@ -42,13 +42,13 @@ const generateHTML = (data) => {
                                   ele.cur_status
                                 }${i}"></span>
                                 <img src="${
-                                  profile}" alt="">
-                                  <div>
+      profile}" alt="">
+                                <div class="personal-info">
                                 <span class="department">${ele.dept}</span>
-                                <h3>${ele.fname} ${ele.lname}</h3>
+                                <span class="name">${ele.fname} ${ele.lname}</span>
                                 <span class="designation">${
                                   ele.designation
-                                }</span>
+                                }</span></div>
                             </div>`;
     const id = document
       .getElementById(`${ele.cur_status}${i}`)
@@ -92,21 +92,32 @@ async function myfun2() {
   s_name.value = "";
   department.value = "";
   designation.value = "";
-
-  // Function to fetch and display data
-
-  const result = await generalFetch("/hotline");
-  console.log(".......................................",result);
-  if(result == false){
-    window.location.href = '../login';
-}
-
-  // if(result == false){
-  //   window.location.href = '../login';
-  // }
-
-  const tab = document.getElementById("hotline-emp-status-tab");
-  tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
+  document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
+  {
+    elem.style.filter = 'blur(3px)';
+    elem.style.pointerEvents = 'none';
+    elem.style.userSelect = 'none';
+  });
+  loader();
+  setTimeout(async() => {
+    const result = await generalFetch("/hotline");
+    console.log(".......................................", result);
+    if (result == false)
+    {
+      window.location.href = '../login';
+    }
+    if (result)
+    {
+      document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
+      {
+        elem.style.filter = 'blur(0)';
+        elem.style.pointerEvents = 'initial';
+        elem.style.userSelect = 'initial';
+      });
+      document.getElementById('hotline-emp-status-tab').style.display = 'flex'
+      document.getElementById('loader').style.display = 'none'
+      const tab = document.getElementById("hotline-emp-status-tab");
+      tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
                         <div class="status-img">
                             <i class="fa-solid fa-users"></i>
                         </div>
@@ -151,14 +162,24 @@ async function myfun2() {
                             <span class="status-count">${result.onLeave_length}</span>
                         </div>
                     </div>`;
-                    document.getElementById("Online").classList.add("selected_card");
-                    
-                    document.getElementById('Online').classList.add("statusCard")
-                    document.getElementById('onLeave').classList.add("statusCard")
-                    document.getElementById('offline').classList.add("statusCard")
-                    document.getElementById('OnWFH').classList.add("statusCard")
-                    document.getElementById('onBreak').classList.add("statusCard")
-  generateHTML(result);
+      document.getElementById("Online").classList.add("selected_card");
+
+      document.getElementById('Online').classList.add("statusCard")
+      document.getElementById('onLeave').classList.add("statusCard")
+      document.getElementById('offline').classList.add("statusCard")
+      document.getElementById('OnWFH').classList.add("statusCard")
+      document.getElementById('onBreak').classList.add("statusCard")
+      generateHTML(result);
+    }
+
+  }, 2500);
+
+  // Function to fetch and display data
+
+  
+  // if(result == false){
+  //   window.location.href = '../login';
+  // }
 }
 
 async function curStatus(c_status) {

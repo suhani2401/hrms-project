@@ -9,7 +9,7 @@ const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd where is_employee is null order by user_id desc`;
+    let getDataQuery = `select * from employee_bd where dept is null order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
     if (result.length == 0) {
@@ -57,19 +57,19 @@ const permissionEdit = async (req, res) => {
     else { allowed_wfh = null }
     console.log(allowed_wfh);
 
-    let UpdatePermissionQuery = `update employee_bd set batch = '${batch_time}', allowed_wfh = ${allowed_wfh} where email = '${req.body.email}'`;
+    let UpdatePermissionQuery = `update employee_bd set batch = '${batch_time}', allowed_wfh = ${allowed_wfh}, dept = '${req.body.Dept}', designation = '${req.body.desgn}' where email = '${req.body.email}'`;
 
     let [result, index] = await db.query(UpdatePermissionQuery);
 
-    if(req.body.Dept != "--Select Department--"){
-      const query1 = `update employee_bd set dept = '${req.body.Dept}' where email = '${req.body.email}'`
-      await db.query(query1)
-    }
+    // if(req.body.Dept != "--Select Department--"){
+    //   const query1 = `update employee_bd set dept = '${req.body.Dept}' where email = '${req.body.email}'`
+    //   await db.query(query1)
+    // }
 
-    if(req.body.desgn != "--Select Designation--"){
-      const query2 = `update employee_bd set designation = '${req.body.desgn}' where email = '${req.body.email}'`
-      await db.query(query2)
-    }
+    // if(req.body.desgn != "--Select Designation--"){
+    //   const query2 = `update employee_bd set designation = '${req.body.desgn}' where email = '${req.body.email}'`
+    //   await db.query(query2)
+    // }
 
     // console.log(result);
     sendResponse(res, 200, "Permissions updated", result);
@@ -140,12 +140,35 @@ const updateOnboard = async (req, res) => {
     let count = `select count(*) as cnt,dept from employee_bd group by dept`;
     let [result2, index2] = await db.query(count);
     //   console.log(result2);
+
+    let short_dept = {
+      'Hr': 'HR',
+      'development': 'DEV',
+      'design': 'DESIGN',
+      'Admin': 'ADMIN',
+      'Web Designing': 'WEBDESIGN',
+      'Marketing': 'MKT',
+      'seo': 'SEO',
+      'Management': 'MNG',
+      'Graphic Designing': 'GRADESIGN',
+      'Networking': 'NET',
+      'Business Analyst"': 'BA',
+      'Testing': 'TEST',
+      'DevOps': 'DEVOPS',
+      'Operations Manager': 'OPSMNG',
+      'Solution Architect': 'SA'
+    }
+
     let emp_str = "";
     result2.forEach((ele) => {
       if (ele.dept == data.department) {
         let cnt = ele.cnt;
-        //   cnt++;
-        emp_str = `${curr_date.getFullYear()}${data.department}${cnt}`;
+        cnt++;
+        // emp_str = `${curr_date.getFullYear()}${short_dept[data.department]}${cnt}`;
+        let year = curr_date.getFullYear();
+        
+        let new_year=year.toString().slice(2,4);
+        emp_str = `${new_year}${short_dept[data.department]}${cnt}`;
         console.log(emp_str);
       }
     });

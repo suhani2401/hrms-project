@@ -82,7 +82,7 @@ svg {
 }
 
 svg text {
-  animation: stroke 5s infinite alternate;
+  animation: stroke 2.5s infinite alternate;
   stroke-width: 2;
   font-weight: 1000;
   stroke: #365FA0;

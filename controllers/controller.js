@@ -452,7 +452,7 @@ async function logOut(req, res) {
   console.log("before: ", req.cookies);
   res.clearCookie("token");
   res.clearCookie("email_id");
-  res.clearCookie("user_id");
+  // res.clearCookie("user_id");
   sendResponse(res, 200, "logout successfull", true);
   res.end();
   // console.log("this is cookie: ",req.cookies);
@@ -1377,7 +1377,7 @@ async function getAttendance(req, res) {
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
-  let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
+  let sql21 = `select distinct(user_id) from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
   let [Rsql21, index21] = await db.query(sql21);
   // console.log("leaveResult--------------------------:  ", Rsql21);
 

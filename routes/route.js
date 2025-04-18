@@ -87,7 +87,7 @@ routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,validateExpenseDate,submitExpense)
+routes.post("/submitExpense",validateToken,uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,validateExpenseDate,submitExpense)
 
 
 
@@ -108,6 +108,7 @@ routes.get("/fetchProfileData", upload.none(), validateToken, fetchProfileData);
 
 routes.post(
   "/edit-profile",
+  validateToken,
   uploadnew.fields([
     { name: "profile_pic", maxCount: 1 },
     { name: "driving_license_file", maxCount: 1 },
@@ -126,13 +127,14 @@ routes.post("/removeprofilepic", validateToken, removeProfilePic);
 
 //routes.get("/logOut",logOut)
 
+// routes.post("/changePassword",validateToken,upload.none(),changePassword)
 // routes.post("/changePassword",upload.none(),setDataFromMidl,changePassword)
 routes.post("/changePassword", upload.none(), changePassword);
 
 // insert query parameter...
 routes.post("/removeFile", validateToken, removeFile);
 
-routes.get("/getLeaves",getLeaves);
+routes.get("/getLeaves",validateToken,getLeaves);
 routes.get("/getExpense",validateToken,getExpense);
 
 routes.get("/getAttendance", validateToken, getAttendance);
@@ -144,6 +146,7 @@ routes.get("/getAttendance", validateToken, getAttendance);
 // routes.post('/setPass',setPASS);
 // routes.get('/forgot-Password',ForgotPassPage)
 
+// routes.get("/logOut",validateToken,logOut)
 routes.get("/logOut", logOut);
 
 // routes.post("/changePassword",upload.none(),changePassword)
@@ -334,7 +337,7 @@ module.exports = routes;
 // const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 // const express = require("express");
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
-
+const {wfh} = require('../controllers/wfh');
 const { schedule_mail } = require("../controllers/hr-controller/schedule");
 const {
   show_expenses,
@@ -404,6 +407,10 @@ routes.post(
   schedule_mail
 );
 
+//wfh
+
+routes.get('/wfh',validateToken,wfh)
+
 //employee expenses
 
 routes.get("/hr/show_expenses", show_expenses);
@@ -442,9 +449,9 @@ routes.post("/hr/editTeam", uploadNothing, EditTeam);
 //forget password
 
 
-routes.get('/resignationApplied',resignationApplied)
-routes.get('/getInfoResignation',basicInforesignation)
-routes.post('/resign',uploadNothing,resignationValidation,resignInsert)
+routes.get('/resignationApplied',validateToken,resignationApplied)
+routes.get('/getInfoResignation',validateToken,basicInforesignation)
+routes.post('/resign',validateToken,uploadNothing,resignationValidation,resignInsert)
 routes.get('/hr/resign-listing',resignListing)
 routes.post('/hr/resign-approve',resignApprove)
 routes.post('/hr/resign-reject',resignReject)
