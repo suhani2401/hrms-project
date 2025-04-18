@@ -28,9 +28,30 @@ picker.addEventListener('input', function(e){
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-  document.getElementById("add_btn").addEventListener("click", () => {
+  document.getElementById("add_btn").addEventListener("click", async () => {
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "block";
+
+    let data = await generalFetchNew("/wfh");
+    
+    if(data.data[0].allowed_wfh == 1){
+      console.log("................................",data.data[0].allowed_wfh);
+      
+      const select = document.getElementById('leave_type')
+
+      for(let i=0; i<select.options.length; i++){
+        if(select.options[i].value == 'wfh'){
+          select.remove(i);
+          break;
+        }
+      }
+
+      const option = document.createElement('option')
+      option.value = 'wfh'
+      option.text = 'wfh'
+
+      select.appendChild(option);
+    }
 
     const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
   

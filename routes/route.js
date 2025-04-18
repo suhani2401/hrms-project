@@ -70,7 +70,7 @@ routes.post("/cancel-leave",validateToken,cancelLeave);
 
 // ---------------  expense form ---------------------
 
-routes.post("/submitExpense",uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,validateExpenseDate,submitExpense)
+routes.post("/submitExpense",validateToken,uploadnew.single("bill"),fileValidator,DocumentCloudinary,empExpVal,validateExpenseDate,submitExpense)
 
 
 
@@ -92,6 +92,7 @@ routes.get("/fetchProfileData", upload.none(), validateToken,fetchProfileData);
 
 routes.post(
   "/edit-profile",
+  validateToken,
   uploadnew.fields([
     { name: "profile_pic", maxCount: 1 },
     { name: "driving_license_file", maxCount: 1 },
@@ -108,12 +109,12 @@ routes.post("/removeprofilepic",validateToken,removeProfilePic);
 
 //routes.get("/logOut",logOut)
 
-routes.post("/changePassword",upload.none(),changePassword)
+routes.post("/changePassword",validateToken,upload.none(),changePassword)
 
 // insert query parameter...
 routes.post("/removeFile",validateToken,removeFile);
 
-routes.get("/getLeaves",getLeaves);
+routes.get("/getLeaves",validateToken,getLeaves);
 routes.get("/getExpense",validateToken,getExpense);
 
 routes.get("/getAttendance",validateToken,getAttendance);
@@ -126,7 +127,7 @@ routes.get("/getAttendance",validateToken,getAttendance);
 // routes.post('/setPass',setPASS);
 // routes.get('/forgot-Password',ForgotPassPage)
 
-routes.get("/logOut",logOut)
+routes.get("/logOut",validateToken,logOut)
 
 // routes.post("/changePassword",upload.none(),changePassword)
 
@@ -274,6 +275,7 @@ module.exports = routes;
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 
 const {schedule_mail} = require("../controllers/hr-controller/schedule")
+const {wfh} = require("../controllers/wfh")
 const {show_expenses, approve, expenseReject, search_by_category, search_by_expname, expenseHistory, history_search_by_category, history_search_by_expname} = require("../controllers/hr-controller/expense");
 const {hotline2, status, search_by_dept} = require("../controllers/hotline");
 const {teams, newTeam, endTeam, fetch_team_member, search_by_teamName, getTeamData, EditTeam} = require("../controllers/hr-controller/team")
@@ -303,6 +305,10 @@ routes.use((err,req,res,next)=>{
 
 routes.post('/hr/schedule_mail', uploadNothing,interViewScheduleVal,schedule_mail);
 
+//wfh
+
+routes.get('/wfh',validateToken,wfh)
+
 //employee expenses
 
 
@@ -322,6 +328,7 @@ routes.get('/hotline', validateToken,hotline2);
 routes.post('/status', validateToken,uploadNothing,status);
 routes.post('/search_by_dept',validateToken,uploadNothing,search_by_dept);
 // routes.get('/show_profile', show_profile);
+
 //teams
 
 
@@ -336,9 +343,9 @@ routes.post('/hr/editTeam',uploadNothing,EditTeam)
 //forget password
 
 
-routes.get('/resignationApplied',resignationApplied)
-routes.get('/getInfoResignation',basicInforesignation)
-routes.post('/resign',uploadNothing,resignationValidation,resignInsert)
+routes.get('/resignationApplied',validateToken,resignationApplied)
+routes.get('/getInfoResignation',validateToken,basicInforesignation)
+routes.post('/resign',validateToken,uploadNothing,resignationValidation,resignInsert)
 routes.get('/hr/resign-listing',resignListing)
 routes.post('/hr/resign-approve',resignApprove)
 routes.post('/hr/resign-reject',resignReject)
