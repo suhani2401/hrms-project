@@ -83,12 +83,20 @@ exports.attendance = async(req, res) => {
                                          limit 1;`
 
         const [isEmployeeCheckedOutResult] = await db.query(isEmployeeNotCheckedOutQuery)
-        let isEmpCheckOut;
+        let isEmpCheckOut = 0;
         if(isEmployeeCheckedOutResult[0]?.isEmployeeCheckedOut == null){
             isEmpCheckOut = 0
         }
         else{
-            isEmpCheckOut = 1
+            isEmpCheckOut = 1;
+            // const timeDiff = (currentTimestamp - isEmployeeCheckedOutResult[0]?.isEmployeeCheckedOut)/(1000*60*60)
+            // console.log("the time diff ",timeDiff);
+            // if(timeDiff > 8){
+            //     isEmpCheckOut = 0
+            // }
+            // else{
+            //     isEmpCheckOut = 1;
+            // }
         }
 
         //get birthday of user
@@ -161,6 +169,7 @@ exports.attendance = async(req, res) => {
         let workedMinutes = 0;
         let todayWorkedMinutes = 0;
         let previousDayWorkedMinutes = 0;
+        let todayTotalWorkedMinutes = 0;
         let checkInOutDiffLength = Object.keys(checkInOutDiff).length;
         for(let i=0; i<checkInOutDiffLength; i++ ){
 
@@ -219,21 +228,29 @@ exports.attendance = async(req, res) => {
                     previousDayWorkedMinutes = minuteDiff;
                 }
             }
-            else{
-                if(i == 0){
-                    previousDayWorkedMinutes = minuteDiff;
-                }
-            }
         }
         
-        let isLessThanNineHours;
+        let isLessThanNineHours = false;
+        console.log("previous day worked minutes",previousDayWorkedMinutes);
         if(Math.trunc(previousDayWorkedMinutes/60) >= 9){
             isLessThanNineHours = false;  
         }
         else{
             isLessThanNineHours = true;
         }
+
+        // let todayLessThanNineHours = false;
+        // if(Math.trunc(todayTotalWorkedMinutes/60) >= 9){
+        //     todayLessThanNineHours = false;  
+        // }
+        // else{
+        //     todayLessThanNineHours = true;
+        // }
         
+        // if(todayLessThanNineHours == false){
+            
+        // }
+
         const workedHours = (workedMinutes+todayWorkedMinutes)/60;
         const minutes =Math.round((workedHours - Math.trunc(workedHours))*60);
         const workingTime = `${Math.trunc(workedHours)} hr ${minutes} mins`

@@ -133,6 +133,28 @@ exports.checkOutTime = async (req,res) => {
                     }
                 }
 
+                //check employee forgot to break out also
+                const isEmployeeOnBreakQuery = `SELECT id,breakin_time AS breakInTime,IFNULL(breakout_time,true) AS onBreak FROM employee_breakin 
+                                                where user_id = ${userId}
+                                                order by breakin_time DESC
+                                                limit 1;`
+
+                const [isEmployeeOnBreakresult] = await db.query(isEmployeeOnBreakQuery);
+                let isEmployeeOnBreak = isEmployeeOnBreakresult[0]?.onBreak;
+                let breakId = isEmployeeOnBreakresult[0]?.id;
+
+                if(isEmployeeOnBreak == 1){
+                    
+                    const breakOutQuery = `UPDATE employee_breakin 
+                                           SET breakout_time = '${checkOutTimeStamp}'
+                                           WHERE id=${breakId} AND user_id=${userId}`
+
+
+                    const breakOutResult = await db.query(breakOutQuery);
+
+                }
+                
+
                 checkOutQuery = `UPDATE employee_checkin 
                                     SET checkout_time = '${checkOutTimeStamp}'
                                     WHERE user_id = ${userId} AND id = ${checkOutId}`
