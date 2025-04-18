@@ -125,7 +125,7 @@ document.addEventListener("DOMContentLoaded", async() => {
         <span class="user-email user-info" id="user-email">
             ${data.basic_info[0].email}
         </span>`
-        if(data.document[0].profile_pic != '-' || data.document[0].profile_pic == null){
+        if(data.document[0].profile_pic != '-' && data.document[0].profile_pic != null){
             document.getElementById('profile-img').innerHTML = `<img src="${data.document[0].profile_pic}"/>`;
         }
         // else{
