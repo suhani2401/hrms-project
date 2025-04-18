@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Moul&display=swap");
 
 body {
   margin: 0;
@@ -10,32 +11,32 @@ body {
   text-decoration-thickness: 1px;
 }
 
-:root{
-    --l-green: #8CD092;
-    --l-l-green: #c7ffca;
-    --blue: #3F738D;
-    --l-blue: #779BAD;
-    --green: #419E2D;
-    --l-red: #ffbbbb;
-    --red: #FD8181;
-    --d-red: #f84a4a;
-    --shadow: #e3e3e3;
-    --l-black: #7a7a7a;
-    --icon-color: #2e2e2e;
-    --green-shadow: #e0f5e0;
-    --blue-shadow: #d6d6f0;
-    --dark-green: #1d8207;
-    --green-font: #0d4401;
-    --tab-bg: #e4e8ea;
-    --tab-font: rgb(56, 56, 56);
-    --highlight: #779bad54;
-    --orange : #bd6f2f;
-    --l-orange : #ffcba1;
-    --link-color: #bb1abb;
-    --birthday-bg: #8c3dd5;
-    --low-green : rgb(207, 228, 207);
-    --low-orange : rgb(247, 239, 224);
-    --low-red : rgb(248, 218, 218);
+:root {
+  --l-green: #8CD092;
+  --l-l-green: #c7ffca;
+  --blue: #3F738D;
+  --l-blue: #779BAD;
+  --green: #419E2D;
+  --l-red: #ffbbbb;
+  --red: #FD8181;
+  --d-red: #f84a4a;
+  --shadow: #e3e3e3;
+  --l-black: #7a7a7a;
+  --icon-color: #2e2e2e;
+  --green-shadow: #e0f5e0;
+  --blue-shadow: #d6d6f0;
+  --dark-green: #1d8207;
+  --green-font: #0d4401;
+  --tab-bg: #e4e8ea;
+  --tab-font: rgb(56, 56, 56);
+  --highlight: #779bad54;
+  --orange: #bd6f2f;
+  --l-orange: #ffcba1;
+  --link-color: #bb1abb;
+  --birthday-bg: #8c3dd5;
+  --low-green: rgb(207, 228, 207);
+  --low-orange: rgb(247, 239, 224);
+  --low-red: rgb(248, 218, 218);
 }
 
 ::-webkit-scrollbar {
@@ -63,19 +64,19 @@ body {
     -webkit-appearance: none;
 } */
 
-::selection{
-    background-color: var(--l-blue);
-    color: white;
+::selection {
+  background-color: var(--l-blue);
+  color: white;
 }
 
-::placeholder{
+::placeholder {
   color: var(--l-black);
   text-transform: capitalize;
 }
 
 /* ---------------Loader--------------- */
 svg {
-  font-family: "Moul", sans-serif;
+  font-family: "Moul", sans-serif !important;
   width: 100%;
   height: 100%;
 }
@@ -83,13 +84,14 @@ svg {
 svg text {
   animation: stroke 5s infinite alternate;
   stroke-width: 2;
+  font-weight: 1000;
   stroke: #365FA0;
-  font-size: 100px;
+  font-size: 150px;
 }
 
 @keyframes stroke {
   0% {
-    fill: white;
+    fill: transparent;
     stroke: var(--l-l-green);
     stroke-dashoffset: 25%;
     stroke-dasharray: 0 50%;
@@ -97,31 +99,31 @@ svg text {
   }
 
   20% {
-    fill: white;
+    fill: transparent;
     stroke: var(--l-green);
     stroke-width: 4;
   }
 
   40% {
-    fill: rgba(72, 138, 204, 0);
+    fill: transparent;
     stroke: var(--green);
     stroke-width: 3;
   }
 
   60% {
-    fill: white;
+    fill: transparent;
     stroke: var(--blue);
     stroke-width: 3;
   }
 
   80% {
-    fill: white;
+    fill: transparent;
     stroke: var(--l-blue);
     stroke-width: 2;
   }
 
   100% {
-    fill: white;
+    fill: var(--l-blue);
     stroke: var(--l-blue);
     stroke-dashoffset: -25%;
     stroke-dasharray: 50% 0;
@@ -130,5 +132,16 @@ svg text {
 }
 
 .wrapper {
-  background-color: #FFFFFF
+  font-family: "Moul", sans-serif !important;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: linear-gradient(to right, var(--green-shadow) 25%, var(--blue-shadow));
+  ;
+}
+
+.wrapper svg {
+  margin: auto;
 }
