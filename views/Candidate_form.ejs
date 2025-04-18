@@ -37,7 +37,7 @@
                             placeholder="Emergency Phone Number">
                         <input type="text" name="expt_ctc" id="exctc" placeholder="Expected CTC (e.g. 5)">
                         <div>
-                        <label for="dob">Dob:</label>
+                        <label for="dob">DOB:</label>
                         <input type="date" name="dob" id="dob" placeholder="Date of Birth">
                     </div>
                         <div>
@@ -53,7 +53,7 @@
                         <div>
                             <label for="relationshipstatus">Marital status: </label>
                             <select name="marital_status" id="rstatus">
-                                <option value="Single">Single</option>
+                                <option value="Unmarried">Unmarried</option>
                                 <option value="Married">Married</option>
                             </select>
                         </div>
@@ -106,7 +106,7 @@
 
                 <div id="workContainer" class="tabcontent">
                     <label for="resume-file" id="label-resume"><i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;Upload Resume</label>
-                    <input type="file" name="cvFile" id="resume-file">
+                    <input type="file" name="cvFile" id="resume-file" accept=".pdf">
                     <span id="filename"></span>
                     
                     <div id="workdiv">
@@ -128,5 +128,6 @@
     </div>
 </body>
 <script src="/js/showMsg.js"></script>
+<script src="/js/loader.js"></script>
 
 </html>

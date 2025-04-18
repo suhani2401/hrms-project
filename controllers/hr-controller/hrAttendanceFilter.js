@@ -118,7 +118,7 @@ exports.hrAttendanceFilterByActivityStatus = async (req, res) => {
     // -----------------------------ACTIVITY STATUS : LEAVE--------------------------------------
     else if (activityStatus == "leave") {
       try {
-        let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
+        let sql21 = `select distinct(user_id) from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
         let [Rsql21, index21] = await db.query(sql21);
         // console.log("leaveResult--------------------------:  ", Rsql21);
 
@@ -222,7 +222,7 @@ exports.hrAttendanceSearchByName = async (req, res) => {
 
         // ------------   for leave      --------------
 
-        let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
+        let sql21 = `select distinct(user_id) from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
         let [Rsql21, index21] = await db.query(sql21);
         // console.log("leaveResult--------------------------:  ", Rsql21);
 
@@ -298,7 +298,7 @@ exports.hrAttendanceFilterByDate = async (req, res) => {
 
     // ------------   for leave      --------------
 
-    let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) =  '${date}') and status = 'approved'`;
+    let sql21 = `select distinct(user_id) from employee_leaves WHERE (DATE(leave_date) =  '${date}') and status = 'approved'`;
     let [Rsql21, index21] = await db.query(sql21);
     // console.log("leaveResult--------------------------:  ", Rsql21);
 

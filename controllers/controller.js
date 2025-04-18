@@ -1,3 +1,4 @@
+
 const db = require("../config/db");
 const { sendResponse } = require("../helper/sendResponse");
 const bcrypt = require("bcrypt");
@@ -83,7 +84,7 @@ async function validateUserData(req, res, next) {
       sendResponse(
         res,
         500,
-        "education fields and workex are not in same length"
+        "education fields and work experience are not in same length"
       );
     }
   } catch (error) {
@@ -129,8 +130,22 @@ async function newRegistration(req, res) {
   // console.log(fname);
   // console.log(dob);
 
-
+  
   try {
+  console.log(email);
+
+  let sql= `select * from employee_bd where email="${email}"`;
+  let [result,index]= await db.query(sql);
+  console.log(result[0]);
+  console.log(result.length);
+
+  if(result.length>=1){
+    console.log("user already exist");
+    return sendResponse(res,500,"Enter diffrerent email address")
+  }
+  
+  else{
+        try {
     // -----------   data insertion for bd -------------
     let file = req.file;
     let url = file.secure_url;
@@ -213,7 +228,19 @@ async function newRegistration(req, res) {
     console.log(error);
     return sendResponse(res, 500, "something went wrong");
   }
+  }
+
+
+
 }
+catch(error){
+    console.log("error in new registration: ",error);
+}
+}
+
+
+
+
 
 // --------------       RESET PASSWORD      ------------
 async function resetPassword(req, res) {
@@ -241,9 +268,14 @@ async function resetPassword(req, res) {
     // let assume id=1;
 
     // let email_id = 16;
+    let user_id=req.user_id;
+
+    let email = req.query.email;
+
+    let password = req.body.password;
     // let user_id=req.cookies.user_id
     let data = req.query.email;
-    let email = data.split('/')[0];
+     email = data.split('/')[0];
     let token  = data.split('/')[1].substring(7);
     // console.log(email.split('/'));
     
@@ -338,9 +370,9 @@ async function validateLogin(req, res) {
     // console.log();
 
     let [result_, index] = await db.query(sql);
-    // console.log("result from login validation: ",index);
-    console.log("user is present in database: ", result_[0].dept);
-    console.log("length of the data: ", result_.length);
+    console.log("result from login validation: ",result_);
+    // console.log("user is present in database: ", result_[0].dept);
+    // console.log("length of the data: ", result_.length);
 
     if (result_.length == 1) {
       let sql1 = `select password from employee_bd where email="${email_id}"`;
@@ -378,23 +410,31 @@ async function validateLogin(req, res) {
 
         // setting cookie
 
-        res.cookie("user_id", result2[0].user_id);
+        // res.cookie("user_id", result2[0].user_id);
         res.cookie("email_id", req.body.email);
         res.cookie("token", token);
         // res.json("password validated...");
+
+        console.log("sending response...");
         return sendResponse(res, 200, "login successful", { success: true });
-      } else {
+      }
+       else {
         console.log("password invalid");
         return sendResponse(res, 400, "invalid credentials", {
           success: false,
         });
       }
     }
-    else {
+
+    else{
+      console.log("user is not present in database...");
+
       return sendResponse(res, 400, "invalid credentials", {
         success: false,
       });
+
     }
+
   } catch (error) {
     console.log("Error: ", error);
     return sendResponse(res, 500, "something went wrong");
@@ -404,7 +444,7 @@ async function validateLogin(req, res) {
 // --------------------- logout ----------------------------
 async function logOut(req, res) {
   console.log("inside logout...");
-  let user_id = req.cookies.user_id;
+  let user_id = req.user_id;
   console.log("this is user id: ", user_id);
 
   // removing token
@@ -412,7 +452,7 @@ async function logOut(req, res) {
   console.log("before: ", req.cookies);
   res.clearCookie("token");
   res.clearCookie("email_id");
-  res.clearCookie("user_id");
+  // res.clearCookie("user_id");
   sendResponse(res, 200, "logout successfull", true);
   res.end();
   // console.log("this is cookie: ",req.cookies);
@@ -452,7 +492,7 @@ async function submitLeave(req, res) {
     let tokenDecode = jwt.verify(req.cookies.token, process.env.SECRET_KEY);
     console.log("decoded token: ", tokenDecode);
     // let user_id=tokenDecode.id
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     // let user_id="43";
 
     let { leave_type, leave_reason, date, half } = req.body;
@@ -528,7 +568,7 @@ async function submitExpense(req, res) {
     // let user_id=tokenDecode.id
 
     // let user_id="35";
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     //  --------------------- SETTING FORM DATA -----------------------
 
     console.log("Data from expense form: ", req.body, req.file);
@@ -711,9 +751,9 @@ async function editProfile(req, res) {
   try {
     console.log("inside editttttttttttttttttttttttttttttttttttttttttttt  profile..");
     // console.log(req.files);
-    let user_id = req.cookies.user_id;
-    if (req.fileValidationError) {
-      sendResponse(res, 500, req.fileValidationError);
+    let user_id = req.user_id;
+    if(req.fileValidationError){
+      sendResponse(res,500,req.fileValidationError);
     }
     // let user_id = ;
     const {
@@ -842,7 +882,7 @@ async function editProfile(req, res) {
 // async function editProfile(req, res) {
 //   try {
 //     console.log("inside edit  profile..");
-//     let user_id = req.cookies.user_id;
+//     let user_id = req.user_id;
 //     // let user_id = ;
 //     const {
 //       fname,
@@ -1084,11 +1124,19 @@ async function editProfile(req, res) {
 //   }
 // }
 
+function setDataFromMidl(req,res,next){
+  console.log("setDataFromMidl");
+  arr=["1","2"];
+  req.list=arr
+  next();
+}
+
 async function changePassword(req, res) {
   console.log("inside change password..");
-
+// console.log("list set:",req.list);
   try {
-    let user_id = req.cookies.user_id;
+
+    let user_id = req.user_id;
     console.log("user: ", user_id);
 
     console.log("change password body: ", req.body);
@@ -1126,8 +1174,8 @@ async function changePassword(req, res) {
         console.log("password changed successfully");
         sendResponse(res, 200, "password changed successfully");
       } else {
-        console.log("un success");
-        sendResponse(res, 400, "password doesn't match");
+        console.log(" new password and confirm password doesn't match");
+        sendResponse(res, 400, "new password and confirm password doesn't match");
       }
     } else {
       console.log("password mismatched");
@@ -1143,7 +1191,7 @@ async function removeFile(req, res) {
   try {
     // /home/hiren/HRMS_3Apr/public/uploads/userundefined_aadhar_file_Fri Apr 04 2025 10:38:29 GMT+0530 (India Standard Time).pdf
 
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     // let user_id = 6;
 
     // console.log(req.body);
@@ -1205,7 +1253,7 @@ async function removeFile(req, res) {
 async function getLeaves(req, res) {
   console.log("get all lives ");
   try {
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     // let user_id=1;
     console.log("user id for leaves: ", user_id);
    // let sql = `select * from employee_leaves where user_id='${user_id}' `;
@@ -1213,7 +1261,7 @@ async function getLeaves(req, res) {
 
 
     let [result, index] = await db.query(sql);
-    let x = new Date(result[result.length-1].newLeave_date).getDate()
+    // let x = new Date(result[result.length-1].newLeave_date).getDate()
     // console.log(" employee leaves:", result,x);
 
     if (result.length == 0) {
@@ -1228,12 +1276,11 @@ async function getLeaves(req, res) {
 async function getExpense(req, res) {
   console.log("inside the get expense...");
   try {
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     // console.log(user_id);
-    //let sql = `select * from employee_expenses where user_id=${user_id} order by id desc`;
-    let sql = `select * ,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id=${user_id} order by id desc`;
+      let sql = `select * ,DATE_FORMAT(bill_date, '%Y-%m-%d') AS newExpense_date from employee_expenses where user_id=${user_id} order by id desc`;
     let [result, index] = await db.query(sql);
-    // console.log(" employee expenses:", result);
+    console.log(" employee expenses:", result);
 
     if (result.length == 0) {
       return sendResponse(res, 200, "No Record Found");
@@ -1330,7 +1377,7 @@ async function getAttendance(req, res) {
 
   // ----------------------------------------------------------   for leave      -----------------------------------
 
-  let sql21 = `select * from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
+  let sql21 = `select distinct(user_id) from employee_leaves WHERE (DATE(leave_date) = Date(now())) and status = 'approved'`;
   let [Rsql21, index21] = await db.query(sql21);
   // console.log("leaveResult--------------------------:  ", Rsql21);
 
@@ -1366,7 +1413,7 @@ async function getAttendance(req, res) {
     let sql32 = `select * from employee_checkin where user_id="${bdResult[i].user_id}" and date(checkin_time)='${today}'`;
     // current date
     let [rsql32, index32] = await db.query(sql32);
-
+                                                                       
     if (rsql31.length == 0 && rsql32.length == 0) {
       console.log("inside...");
       let sql33 = `SELECT employee_bd.emp_id, employee_bd.fname,employee_bd.lname,DATE_FORMAT(employee_checkin.checkout_time, '%Y-%m-%d') AS   checkout_date ,employee_checkin.checkout_time
@@ -1418,6 +1465,8 @@ function loginuser(req, res) {
   res.json("halooooooo");
 }
 
+
+
 function setPASS(req, res) {
   console.log(req.body);
   res.json("helllloooo");
@@ -1425,7 +1474,7 @@ function setPASS(req, res) {
 
 async function removeProfilePic(req, res) {
   try {
-    let user_id = req.cookies.user_id;
+    let user_id = req.user_id;
     let remove_profile_pic_sql = `UPDATE employee_documents SET profile_pic="" WHERE user_id=${user_id}`;
     await db.query(remove_profile_pic_sql);
     sendResponse(res, 200, "profile pic deleted");
@@ -1455,6 +1504,7 @@ module.exports = {
   fetchProfileData,
   editProfile,
   removeProfilePic,
+  setDataFromMidl,
 
   logOut,
   changePassword,

@@ -14,7 +14,7 @@ exports.checkInTime = async (req, res) => {
 
         const [empAlreadyCheckedInResult] = await db.query(empAlreadyCheckedInQuery);
         
-        console.log("result",empAlreadyCheckedInResult[0]);
+        //console.log("result",empAlreadyCheckedInResult[0]);
 
         if(empAlreadyCheckedInResult[0] == undefined){
             
@@ -29,10 +29,10 @@ exports.checkInTime = async (req, res) => {
         
             
             if(id.length != 0){
-                console.log(id[0].id);
+                //console.log(id[0].id);
                 const query23 = `update employee_leaves set status = "rejected" where user_id = ${userId} and date(leave_date) = curdate()`
                 await db.query(query23) 
-                console.log("id is",id);
+               // console.log("id is",id);
             }
 
             sendResponse(res,200,"Check in time inserted!",checkInResult)
@@ -54,7 +54,7 @@ exports.checkOutTime = async (req,res) => {
 
     try{
 
-        //const userId = parseInt(req.cookies.user_id);
+        //const userId = parseInt(req.user_id);
         const userId = req.userId;
         //if user forgot to checkout
         const checkOutTime = req.body.data;

@@ -29,6 +29,8 @@ exports.attendance = (req,res)=>{
 }
 
 exports.leaves = (req,res)=>{
+    console.log("inside the leaves routes");
+    console.log("---------------------------:  ",req.user_id);
     res.render("./selfPages/leaves");
 }
 
@@ -50,6 +52,8 @@ exports.change_password = (req,res)=>{
 
 exports.emp_profile = async(req,res)=>{
     try{
+
+        console.log("user id in request: ",req.user_id);
         // console.log(req.params);
         var user_id = req.query.user_id
         // var final_user_id = user_id[0]

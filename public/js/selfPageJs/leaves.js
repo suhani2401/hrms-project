@@ -28,28 +28,58 @@ picker.addEventListener("input", function (e) {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-  document.getElementById("add_btn").addEventListener("click", () => {
+  document.getElementById("add_btn").addEventListener("click", async () => {
     document.getElementById("leave-main-div").classList.toggle("blured");
     document.getElementById("leave-form").style.display = "block";
 
-    const current_date_time = new Date(Date.now()).toLocaleString("en-IN", {
-      timeZone: "Asia/Calcutta",
-    });
+    let data = await generalFetchNew("/wfh");
+    
+    if(data.data[0].allowed_wfh == 1){
+      console.log("................................",data.data[0].allowed_wfh);
+      
+      const select = document.getElementById('leave_type');
 
-    const today_date = current_date_time.split(",")[0];
+      for(let i=0; i<select.options.length; i++){
+        if(select.options[i].value == 'wfh'){
+          select.remove(i);
+          break;
+        }
+      }
 
-    const leave_date = document.getElementById("date1");
+      const option = document.createElement('option')
+      option.value = 'wfh'
+      option.text = 'wfh'
 
-    leave_date.setAttribute("min", yyyyMMdd(today_date));
+      select.appendChild(option);
+    }
 
-    function yyyyMMdd(date) {
-      const temp_arr = date.split("/");
-
-      return `${temp_arr[2]}-${temp_arr[1]
-        .toString()
-        .padStart(2, "0")}-${temp_arr[0].toString().padStart(2, "0")}`;
+    const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+  
+    const today_date = current_date_time.split(',')[0];
+  
+    const leave_date = document.getElementById('date1');
+  
+    leave_date.setAttribute('min', yyyyMMdd(today_date));
+  
+    function yyyyMMdd(date){
+      const temp_arr = date.split('/');
+  
+      return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
     }
   });
+
+  //   const leave_date = document.getElementById("date1");
+
+  //   leave_date.setAttribute("min", yyyyMMdd(today_date));
+
+  //   function yyyyMMdd(date) {
+  //     const temp_arr = date.split("/");
+
+  //     return `${temp_arr[2]}-${temp_arr[1]
+  //       .toString()
+  //       .padStart(2, "0")}-${temp_arr[0].toString().padStart(2, "0")}`;
+  //   }
+  // });
 
   document.getElementById("cancel").addEventListener("click", () => {
     document.getElementById("leave-main-div").classList.toggle("blured");
@@ -81,9 +111,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 async function getList() {
   let data = await generalFetchNew("/getLeaves");
-  if (data == false) {
-    window.location.href = "../login";
-  }
   console.log("all", data);
 
   generateListOfHtml(data);

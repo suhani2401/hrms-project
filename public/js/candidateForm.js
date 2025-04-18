@@ -25,11 +25,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 1000);
     const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
   
-    const today_date = current_date_time.split(',')[0];
+    let today_date = current_date_time.split(',')[0];
+
+    const year_validation_date = today_date.replace(today_date.slice(-4), parseInt(today_date.slice(-4) - 18).toString());
   
     const dob_date = document.getElementById('dob');
   
-    dob_date.setAttribute('max', yyyyMMdd(today_date));
+    dob_date.setAttribute('max', yyyyMMdd(year_validation_date));
   
     function yyyyMMdd(date){
       const temp_arr = date.split('/');
@@ -57,12 +59,31 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("loginbtn").addEventListener("click",()=>{
           window.location.href = "/login";
       })
+
+    //   const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
+  
+    // const today_date = current_date_time.split(',')[0];
+  
+    const work_ex_from_date = document.getElementById('from');
+  
+    work_ex_from_date.setAttribute('max', yyyyMMdd(today_date));
+  
+    const work_ex_to_date = document.getElementById('to');
+  
+    work_ex_to_date.setAttribute('max', yyyyMMdd(today_date));
+  
+    function yyyyMMdd(date){
+      const temp_arr = date.split('/');
+  
+      return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
+    }
 })
 // document.addEventListener("DOMContentLoaded",()=>{
 // })
 
 async function sendData() {
 
+    loader();
     const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
       
     const today_date = current_date_time.split(',')[0];
@@ -100,6 +121,11 @@ async function sendData() {
     else{
         showMsg('', birth_year_err);
     }
+    setTimeout(async ()=>{
+        if(document.contains(document.getElementById('loader'))){
+            document.body.removeChild(document.getElementById('loader'));
+        }
+    }, 2000);
 
 
 
@@ -165,8 +191,8 @@ function addWorkExperience() {
     const newWork = `
     <div class="dynamic-field">
         <input type="text" name="company_name[]" id="companyname" placeholder="Company Name" required>
-        <input type="text" name="from_date[]" placeholder="From" id="from">
-        <input type="text" name="to_date[]" placeholder="To" id="c">
+        <input type="date" name="from_date[]" placeholder="From" id="from">
+        <input type="date" name="to_date[]" placeholder="To" id="c">
         <input type="text" name="designation[]" placeholder="Designation" id="designation">
         <button type="button" class="remove-button" onclick="removeField(this)"><i class="fa-solid fa-minus" style="color: black;"></i></button>
     </div>`;
@@ -183,4 +209,3 @@ function addWorkExperience() {
 //         document.getElementById("designation").setAttribute("required","");
 //     }
 // })
-
