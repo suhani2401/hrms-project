@@ -94,9 +94,9 @@
                 <label for="date1">Leave Date:&nbsp;</label>
                 <input type="date" name="date" id="date1">
 
-                <label for="is_half">Half Day:&nbsp;</label>
+                <label for="is_half" id="half_full">Half Day:&nbsp;</label>
                 <label class="switch">
-                    <input type="checkbox" name="is_half" id="is_half"> 
+                    <input type="checkbox" name="is_half" id="is_half" > 
                     <span class="slider round"></span>
                 </label>
             </div>
@@ -114,6 +114,32 @@
     <script src="/js/generalfetch.js"></script>
     <script src="/js/showMsg.js"></script>
 </div>
-<script  src="/js/is_confirm.js">
-    
+<script  src="/js/is_confirm.js"></script>
+
+<script>
+    // console.log("inside the leaves called....");
+
+    // let input=document.getElementById("is_half");
+
+    //  count=0;
+    // input.addEventListener("change",(event)=>{
+    //     count+=1
+
+    //     if(count%2==0){
+    //         // console.log("full day...");
+    //         let fullDay= document.getElementById("half_full");
+    //         fullDay.innerHTML="Full Day:&nbsp;"
+    //     }
+    //     else{
+    //         // console.log("half day...");
+
+    //         let halfDay= document.getElementById("half_full");
+    //         halfDay.innerHTML="Half Day:&nbsp;"
+    //     }
+    //     // console.log("------------------------: ",event.target.value);
+    // })
+
+    // let date=new Date();
+    // console.log("date -----------------: ",date.toDateString());
+
 </script>

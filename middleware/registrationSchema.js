@@ -15,7 +15,7 @@ const registrationSchema = joi.object({
     expt_ctc: joi
       .string()
       .required()
-      .regex(/^[0-9]{1,3}$/).message("Expected CTC must be number"),
+      .regex(/^\d*\.?\d*$/).message("Expected CTC must be number"),
       dob: joi.string().required(),
   gender: joi.string().required(),
   marital_status: joi.string().required(),
@@ -26,18 +26,18 @@ const registrationSchema = joi.object({
     .required()
     .regex(/^[0-9]{6}$/).message("ZipCode must be 6 digit"),
   address: joi.string().required(),
-  qualification: joi.array().items(joi.string().required()).required(),
+  qualification: joi.array().items(joi.string().pattern(new RegExp(/^[A-Z]+$/i)).message("Invalid Qualification").required()).required(),
   board: joi
     .array()
     .items(joi.string().pattern(new RegExp(/^[A-Z]+$/i)).message("Invalid Board").required())
     .required(),
   passing_year: joi
     .array()
-    .items(joi.number().pattern(new RegExp(/^[0-9]{4}$/)).message("Invalid Passing Year").required())
+    .items(joi.string().pattern(new RegExp(/^[0-9]{4}$/)).message("Invalid Passing Year").required())
     .required(),
   percentage: joi
     .array()
-    .items(joi.number().regex(/^[0-9]{1,3}$/).message("Unexpected Percentage").required())
+    .items(joi.string().regex(/^[0-9]{1,3}$/).message("Unexpected Percentage").required())
     .required(),
 
   //cvFile: joi.string().required(),

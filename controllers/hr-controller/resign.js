@@ -6,8 +6,7 @@ const  sendMail  = require("../nodemailer");
 const resignInsert = async (req, res) => {
     try {
         let data = req.body;
-        // let user_id = req.cookies.user_id;
-        let user_id = req.userId
+        let user_id = req.user_id;
         console.log(data);
 
         let sql = `insert into employee_resign(user_id,employee_id,employee_name,contact,email,reason,is_applied)values(?,?,?,?,?,?,?)`
@@ -159,8 +158,7 @@ const basicInforesignation = async (req, res) => {
 
 const resignationApplied = async (req,res)=>{
     try {
-        // let use_id = req.cookies.user_id;
-        let use_id = req.userId;
+        let use_id = req.user_id;
         let query = `select * from employee_resign where user_id = ${use_id} and is_applied = 1`;
         const [result] = await db.query(query);
         console.log(result);

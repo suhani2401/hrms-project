@@ -54,7 +54,7 @@ exports.checkOutTime = async (req,res) => {
 
     try{
 
-        //const userId = parseInt(req.cookies.user_id);
+        //const userId = parseInt(req.user_id);
         const userId = req.userId;
         //if user forgot to checkout
         const checkOutTime = req.body.data;

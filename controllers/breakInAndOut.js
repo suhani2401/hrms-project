@@ -38,7 +38,7 @@ exports.breakInTime = async (req, res) => {
 
 exports.breakOutTime = async (req, res) => {
     try{
-        //const userId = parseInt(req.cookies.user_id);
+        //const userId = parseInt(req.user_id);
         const userId = req.userId;
         console.log("user id",userId);
         

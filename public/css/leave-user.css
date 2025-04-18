@@ -188,6 +188,10 @@ p {
   right: 15px;
 }
 
+.add-btn:hover{
+  background-color:var(--l-blue) ;
+}
+
 .leave-form {
   display: none;
   top: 50%;
