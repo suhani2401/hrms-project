@@ -115,13 +115,6 @@ const files = [
  
 };
 
-
-
-
-
-
-
-
  const DocumentCloudinary = async (req, res, next) => {
   console.log("new cloudinary");
 

@@ -31,6 +31,7 @@ function generateHtml(data){
         }
     }
 }
+const filter_with_time = document.getElementById('filter-with-time');
 
 emp_refresh_btn.addEventListener('click',async()=>{
 
@@ -45,6 +46,8 @@ emp_refresh_btn.addEventListener('click',async()=>{
 
     let activitiesData = await generalFetchNew(`/employeeActivities`)
     generateHtml(activitiesData)
+    filter_with_time.value = ''
+   
 })
 /*---------------------------------Fetch All Employee Actvities Data--------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
@@ -72,7 +75,6 @@ document.getElementById("filter-with-name").addEventListener("input",async(e)=>{
 })
 
 
-const filter_with_time = document.getElementById('filter-with-time');
 // const dashboard_activities = document.querySelector('.dashboard-activities');
 
 // filter_with_time.style.color = 'var(--blue)';
