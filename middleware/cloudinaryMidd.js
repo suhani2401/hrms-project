@@ -141,7 +141,7 @@ const files = [
         
       } catch (error) {
         console.log(error);
-        errorResponse(res, 500, "Error uploading document");
+        sendResponse(res, 500, "Error uploading document");
       }
     })
     
@@ -153,7 +153,7 @@ const files = [
       next();
     } catch (error) {
       console.log(error);
-      errorResponse(res, 500, "Error uploading document");
+      sendResponse(res, 500, "Error uploading document");
     }
   }
 };

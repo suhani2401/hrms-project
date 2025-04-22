@@ -156,8 +156,8 @@ routes.get("/logOut", logOut);
 routes.get("/hr/list-data", listData);
 routes.get("/hr/list-employee", listEmployee);
 
-routes.post("/hr/filter-dashboard-name", uploadNothing, filterName);
-routes.post("/hr/filter-dashboard-date", uploadNothing, filterDate);
+// routes.post("/hr/filter-dashboard-name", uploadNothing, filterName);
+// routes.post("/hr/filter-dashboard-date", uploadNothing, filterDate);
 // checkin filter
 routes.get("/hr/filter-checkin", checkin);
 routes.get("/hr/filter-checkout", checkout);
@@ -188,12 +188,12 @@ routes.post(
 // routes.get('/hr/reset-password-page',resetPage);
 
 // for update password
-routes.post(
-  "/hr/reset-password-update",
-  uploadNothing,
-  validatePassword,
-  updatePassword
-);
+// routes.post(
+//   "/hr/reset-password-update",
+//   uploadNothing,
+//   validatePassword,
+//   updatePassword
+// );
 
 // leaves
 // routes.get('/hr/get-all-leaves',allLeaves);
@@ -448,6 +448,8 @@ routes.post("/hr/editTeam", uploadNothing, EditTeam);
 
 //forget password
 
+
+// Hr and user Side resign-------------------------------------
 
 routes.get('/resignationApplied',validateToken,resignationApplied)
 routes.get('/getInfoResignation',validateToken,basicInforesignation)
