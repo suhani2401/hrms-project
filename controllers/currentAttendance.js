@@ -9,26 +9,22 @@ exports.currentAttendance = async(req,res)=>{
       const userId = parseInt(req.userId);
 
       // SQL query for user attendance
-      let sql = ` SELECT e.user_id, e.fname, e.lname,c.checkin_time AS activity_time, 'Checked-in' 
+      let sql = ` SELECT c.checkin_time AS activity_time, 'Checked-in' 
                   AS activity_type
-                  FROM employee_bd AS e
-                  LEFT JOIN employee_checkin AS c ON e.user_id = c.user_id
-                  WHERE DATE(c.checkin_time) = CURDATE() AND e.user_id = ${userId}
+                  FROM employee_checkin AS c
+                  WHERE DATE(c.checkin_time) = CURDATE() AND c.user_id = ${userId}
                   UNION ALL
-                  SELECT e.user_id, e.fname, e.lname,c.checkout_time AS activity_time, 'Checked-out' AS activity_type
-                  FROM employee_bd AS e
-                  LEFT JOIN employee_checkin AS c ON e.user_id = c.user_id
-                  WHERE (DATE(c.checkout_time) = CURDATE() AND e.user_id = ${userId}) AND c.checkout_time IS NOT NULL 
+                  SELECT c.checkout_time AS activity_time, 'Checked-out' AS activity_type
+                  FROM employee_checkin AS c 
+                  WHERE (DATE(c.checkout_time) = CURDATE() AND c.user_id = ${userId}) AND c.checkout_time IS NOT NULL 
                   UNION ALL
-                  SELECT e.user_id, e.fname, e.lname,b.breakin_time AS activity_time, 'Breaked-in' AS activity_type
-                  FROM employee_bd AS e
-                  LEFT JOIN employee_breakin AS b ON e.user_id = b.user_id
-                  WHERE DATE(b.breakin_time) = CURDATE() AND e.user_id = ${userId}
+                  SELECT b.breakin_time AS activity_time, 'Breaked-in' AS activity_type
+                  FROM employee_breakin AS b 
+                  WHERE DATE(b.breakin_time) = CURDATE() AND b.user_id = ${userId}
                   UNION ALL
-                  SELECT e.user_id, e.fname, e.lname,b.breakout_time AS activity_time, 'Breaked-out' AS activity_type
-                  FROM employee_bd AS e
-                  LEFT JOIN employee_breakin AS b ON e.user_id = b.user_id
-                  WHERE (DATE(b.breakout_time) = CURDATE() AND e.user_id = ${userId}) AND b.breakout_time IS NOT NULL
+                  SELECT b.breakout_time AS activity_time, 'Breaked-out' AS activity_type
+                  FROM employee_breakin AS b 
+                  WHERE (DATE(b.breakout_time) = CURDATE() AND b.user_id = ${userId}) AND b.breakout_time IS NOT NULL
                   ORDER BY activity_time DESC;`
   
       let [attendanceResult] = await conn.query(sql);
