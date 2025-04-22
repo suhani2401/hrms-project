@@ -28,7 +28,7 @@ exports.currentAttendance = async(req,res)=>{
                   ORDER BY activity_time DESC;`
   
       let [attendanceResult] = await conn.query(sql);
-      console.log(attendanceResult);
+      // console.log(attendanceResult);
   
       if(attendanceResult.length == 0){
         return sendResponse(res,200,"User not found")
