@@ -28,16 +28,15 @@ exports.currentAttendance = async(req,res)=>{
                   ORDER BY activity_time DESC;`
   
       let [attendanceResult] = await conn.query(sql);
-      // console.log(attendanceResult);
+      console.log(attendanceResult);
   
       if(attendanceResult.length == 0){
         return sendResponse(res,200,"User not found")
       }
   
       let formattedResult = attendanceResult.map(row=>({
-        name : `${row.fname} ${row.lname}`,
         activity : row.activity_type,
-        time : row.activity_time? row.activity_time.toLocaleTimeString("en-US",{hour : '2-digit',minute : '2-digit'}) : null
+        time : row.activity_time? row.activity_time.toLocaleTimeString("en-IN",{hour : '2-digit',minute : '2-digit'}) : null
       }))
     
       return sendResponse(res,200,"User Attendance Got Fetched Scuccessfully",formattedResult)
