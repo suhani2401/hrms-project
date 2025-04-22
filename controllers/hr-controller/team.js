@@ -27,7 +27,7 @@ exports.newTeam = async (req, res) => {
         console.log(data);
         console.log(data.member_name.length);
 
-        const count = (typeof (data.member_name) == 'string') ? 1 : parseInt(data.member_name.length);
+        const count = (typeof (data.member_name) == 'string') ? 1 : parseInt(data.member_name.length) + 1;
 
         const query1 = `insert into team_lead(emp_id, name, team_name, no_of_members) values(?,?,?,?)`
         const values = [data.emp_id, data.name, data.team_name, count]
@@ -192,7 +192,7 @@ exports.EditTeam = async (req, res) => {
         // console.log(data);
         // console.log(data.member_name.length);
 
-        const count = (typeof (data.member_name) == 'string') ? 1 : parseInt(data.member_name.length);
+        const count = (typeof (data.member_name) == 'string') ? 1 : parseInt(data.member_name.length) + 1;
 
         const query1 = `insert into team_lead(emp_id, name, team_name, no_of_members) values(?,?,?,?) `
         const values = [data.emp_id, data.name, data.team_name, count]
