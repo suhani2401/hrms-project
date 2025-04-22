@@ -47,16 +47,14 @@ app.post('/sendData',uploadnew.single("cvFile"),fileValidator,DocumentCloudinary
 app.post("/validateLogin",upload.none(),validateLogin)
 
 app.get('/login',loginPage);
-app.post('/login-handle',loginuser
-);
+app.post('/login-handle',loginuser);
 
 app.get('/set-password',setPassword);
 app.post("/resetPassword",upload.none(),resetPassword)
 // app.post('/setPass',setPASS);
 
 app.get('/forgot-Password',ForgotPassPage);
-app.post('/forget_password', uploadNothing,forget_password
-);
+app.post('/forget_password', uploadNothing,forget_password);
 // app.post('/forget_reset_password',uploadNothing,forget_reset_password);
 
 

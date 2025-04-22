@@ -113,61 +113,6 @@ async function generateListOfCandidate(data) {
         .getElementById(`schedule_${candidate.user_id}`)
         .addEventListener("click", async () => {
           document.getElementById("dashboard-main").classList.toggle("blured");
-<<<<<<< HEAD
-          document.getElementById("scheduleForm").style.display = "none";
-        });
-      });
-
-    document
-      .getElementById(`onboard_${candidate.user_id}`)
-      .addEventListener("click", () => {
-        document.getElementById("dashboard-main").classList.toggle("blured");
-        document.getElementById("approve-form").style.display = "block";
-        // document.getElementById("scheduleForm").style.opacity = 1;
-        // let div = document.createElement("div")
-
-        // document.getElementById("scheduleForm").style.opacity = 1;
-        let html = ``;
-        html += `
-                
-                       <h2>Employee Details</h2>
-        <form id="employee-details">
-            <select name="department" id="department">
-                <option value="--Select Department--" disabled>--Select Department--</option>
-                <option value="Hr">HR</option>
-                <option value="development">Development</option>
-                <option value="design">Design</option>                
-                <option value="Admin">Admin</option>
-                <option value="Web Designing">Web Designing</option>
-                <option value="Marketing">Marketing</option>
-                <option value="seo">SEO</option>
-                <option value="Management">Management</option>
-                <option value="Graphic Designing">Graphic Designing</option>
-                <option value="Networking">Networking</option>
-                <option value="Business Analyst">Business Analyst</option>
-                <option value="Testing">Testing</option>
-                <option value="DevOps">DevOps</option>
-                <option value="Operations Manager">Operations Manager</option>
-                <option value="Solution Architect">Solution Architect</option>
-            </select>
-
-            <input type="text" name="designation" id="designation" placeholder="Designation">
-            <input type="text" name="given_ctc" id="given_ctc" placeholder="Given ctc">
-
-            <input type="date" name="joining" id="joining" placeholder="Joining Date">
-            <!-- <input type="text" name="interview_time" id="interview_time" placeholder="Interview Time"> -->
-
-
-            <div id="formbtns">
-                <button type="button" id="send_${candidate.user_id}" class="send"> Send </button>
-                <button type="button" id="cancel_details">Cancel</button>
-            </div>
-        </form>
-                `;
-            // div.innerHTML = html;
-            document.getElementById("approve-form").innerHTML = html;
-
-=======
           document.getElementById("scheduleForm").style.display = "block";
           // const res = await fetch(`/onboard/${candidate.user_id}`
   
@@ -187,7 +132,6 @@ async function generateListOfCandidate(data) {
   
           document.getElementById("scheduleForm").innerHTML = html;
   
->>>>>>> origin/anjali
           const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
   
           const today_date = current_date_time.split(',')[0];
@@ -202,64 +146,6 @@ async function generateListOfCandidate(data) {
   
             return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
           }
-<<<<<<< HEAD
-
-            document
-                .getElementById(`send_${candidate.user_id}`)
-                .addEventListener("click", async () => {
-                    let formdata = new FormData(
-                        document.getElementById("employee-details")
-                    );
-                    formdata.append("user_id", candidate.user_id);
-                    formdata.append("email", candidate.email);
-                    formdata.append("fname", candidate.fname);
-                    formdata.append("lname", candidate.lname);
-                    console.log(formdata);
-
-                    let result = await generalFetchPost("/hr/update-onboard", formdata);
-                    if (result.statusCode == 200) {
-                        showMsg("Onboard", "Employee onboard mail sent successfully...")
-                        document.getElementById("employee-details").reset();
-                        getListOfCandidate();
-
-                    } else {
-                        showMsg("",result.data.error)
-                    }
-                    document.getElementById("approve-form").style.display = "none";
-                    document
-                        .getElementById("dashboard-main")
-                        .classList.toggle("blured");
-                });
-            document
-                .getElementById("cancel_details")
-                .addEventListener("click", () => {
-                    document.getElementById("approve-form").style.display = "none";
-                    document
-                        .getElementById("dashboard-main")
-                        .classList.toggle("blured");
-                });
-        });
-
-        document
-            .getElementById(`reject_${candidate.user_id}`)
-            .addEventListener("click", async () => {
-                let formdata = new FormData();
-                formdata.append("user_id", candidate.user_id);
-                formdata.append("email", candidate.email);
-                formdata.append("name", candidate.fname + ' ' + candidate.lname);
-                console.log(formdata);
-                
-              if(await is_confirm("Want to reject candidate??")){        
-                let result =    await generalFetchPost("/hr/onreject", formdata);
-                   if (result.statusCode == 200) {
-                       showMsg("Rejection", "Candidate Rejection Mail sent Successfully...");
-                       getListOfCandidate();
-   
-                       
-                   } else {
-                       showMsg(result.data.error)
-                   }
-=======
   
           document
             .getElementById(`submit_${candidate.user_id}`)
@@ -283,7 +169,6 @@ async function generateListOfCandidate(data) {
                 document.getElementById("scheduleForm").style.display = "none";
                 document.getElementById("schedule-interview").reset();
   
->>>>>>> origin/anjali
               }
             });
   
