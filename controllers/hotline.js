@@ -21,25 +21,8 @@ exports.user_profile = async(req,res) => {
 exports.hotline2 = async(req, res) => {
     try{
 
-         //-------------------------------------------------On Leave------------------------------------------------
-    const query15 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate();`
-    
-    const [onLeaveData] = await con.query(query15);
 
-    const array5 = [];
-    onLeaveData.forEach(item => {
-        array5.push(item.user_id);
-    })
 
-    if(array5.length != 0){
-        // array = array.concat(array5)
-    const query25 = `update employee_bd set cur_status = 'OnLeave' where user_id in (${array5})`
-    await con.query(query25);
-    }
-
-    // const onLeave_length = array5.length;
-
-    console.log("onLeave_length", array5);
         
 
          //--------------------------------------------------Offline---------------------------------------------
@@ -64,6 +47,28 @@ exports.hotline2 = async(req, res) => {
 
     console.log('ofline_length', array4);
     // console.log('length of array1', array4);
+
+
+
+         //-------------------------------------------------On Leave------------------------------------------------
+         const query15 = `select distinct(eb.user_id) from employee_bd eb left join employee_leaves el on eb.user_id = el.user_id where leave_type != 'wfh' and status = 'approved' and date(leave_date) = curdate();`
+    
+         const [onLeaveData] = await con.query(query15);
+     
+         const array5 = [];
+         onLeaveData.forEach(item => {
+             array5.push(item.user_id);
+         })
+     
+         if(array5.length != 0){
+             // array = array.concat(array5)
+         const query25 = `update employee_bd set cur_status = 'OnLeave' where user_id in (${array5})`
+         await con.query(query25);
+         }
+     
+         // const onLeave_length = array5.length;
+     
+         console.log("onLeave_length", array5);
 
 
 

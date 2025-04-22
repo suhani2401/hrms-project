@@ -549,7 +549,7 @@ const setData = async (req, res) => {
     } else {
 
       // if(checkin > checkout){
-      //   console.log("Checkout time is earlier than Checkin time              4");
+      //   console.log("Checkout time is earlier than Checkin time 4");
       //   return sendResponse(res, 500, "Checkout time is earlier than Checkin time");
       // }
 

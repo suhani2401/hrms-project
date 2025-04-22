@@ -26,7 +26,7 @@ const registrationSchema = joi.object({
     .required()
     .regex(/^[0-9]{6}$/).message("ZipCode must be 6 digit"),
   address: joi.string().required(),
-  qualification: joi.array().items(joi.string().pattern(new RegExp(/^[A-Z|.|[0-9]]+$/i)).message("Invalid Qualification").required()).required(),
+  qualification: joi.array().items(joi.string().pattern(new RegExp(/^[A-Z|.]+$/i)).message("Invalid Qualification").required()).required(),
   board: joi
     .array()
     .items(joi.string().pattern(new RegExp(/^[A-Z]+$/i)).message("Invalid Board").required())
