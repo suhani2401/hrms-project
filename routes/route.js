@@ -409,7 +409,7 @@ routes.post(
 
 //wfh
 
-routes.get('/wfh',validateToken,wfh)
+// routes.get('/wfh',validateToken,wfh)
 
 //employee expenses
 
