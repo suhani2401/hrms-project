@@ -445,6 +445,8 @@ routes.post("/hr/editTeam", uploadNothing, EditTeam);
 //forget password
 
 
+// Hr and user Side resign-------------------------------------
+
 routes.get('/resignationApplied',validateToken,resignationApplied)
 routes.get('/getInfoResignation',validateToken,basicInforesignation)
 routes.post('/resign',validateToken,uploadNothing,resignationValidation,resignInsert)

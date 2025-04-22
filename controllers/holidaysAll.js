@@ -32,7 +32,9 @@ exports.holidays = async (req, res) => {
 
 // localhost:3000/holidaysAll?page=1
 exports.getHolidays = async (req, res) => {
-  const date = new Date()
+  const date = new Date();
+  console.log(req.query);
+  
   let year = date.getFullYear()
   try {
     let sqlCnt = `select count(*) as holidayCnt from holidays where is_deleted = false;`;
@@ -47,10 +49,10 @@ exports.getHolidays = async (req, res) => {
     let [holidayAllResult] = await conn.query(sql, [offset]);
     console.log(sql);
     console.log(holidayAllResult);
-    if(holidayAllResult.length == 0){
-      return sendResponse(res,200,"No Holiday Found")
+    if (holidayAllResult.length == 0) {
+      return sendResponse(res, 200, "No Holiday Found")
     }
-    let formattedDate = convertDateFormat(holidayAllResult[0].FormattedDate); 
+    let formattedDate = convertDateFormat(holidayAllResult[0].FormattedDate);
     return sendResponse(res, 200, "All public holidays get successfully", {
       holidayAllResult,
       formattedDate,
@@ -98,19 +100,19 @@ exports.deleteHolidays = async (req, res) => {
 };
 
 
-exports.viewHolidays = async (req,res) => {
-  try{
-  const query1 = `select id, holiday,DATE_FORMAT(date, '%d/%m/%Y') AS FormattedDate, holiday_image from holidays where is_deleted = false`
-  const [holidayResult]= await conn.query(query1)
+exports.viewHolidays = async (req, res) => {
+  try {
+    const query1 = `select id, holiday,DATE_FORMAT(date, '%d/%m/%Y') AS FormattedDate, holiday_image from holidays where is_deleted = false`
+    const [holidayResult] = await conn.query(query1)
 
-  sendResponse(res,200,"holidays fetched successfully",holidayResult)
+    sendResponse(res, 200, "holidays fetched successfully", holidayResult)
   }
-  catch(error){
+  catch (error) {
     console.log(error);
-    sendResponse(res,500,"error in fetching holiday data",error);
+    sendResponse(res, 500, "error in fetching holiday data", error);
 
   }
-  
+
 }
 
 function convertDateFormat(date) {
