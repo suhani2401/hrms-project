@@ -282,9 +282,9 @@ async function resetPassword(req, res) {
     let Decodedemail;
     // console.log(Decodedemail);
 
-    console.log("email",email);
+    //console.log("email",email);
     
-    console.log("tokhannnnnn",token);
+    //console.log("tokhannnnnn",token);
 
     jwt.verify(token, process.env.SECRET_KEY, (err, decoded) => {
       if (err) {
@@ -403,7 +403,7 @@ async function validateLogin(req, res) {
           process.env.SECRET_KEY,
           { expiresIn: "30days" }
         );
-        console.log("this is my token: ", token);
+        //console.log("this is my token: ", token);
 
         // let decode=jwt.verify(token,process.env.SECRET_KEY);
         // console.log(decode);
@@ -415,7 +415,7 @@ async function validateLogin(req, res) {
         res.cookie("token", token);
         // res.json("password validated...");
 
-        console.log("sending response...");
+        //console.log("sending response...");
         return sendResponse(res, 200, "login successful", { success: true });
       }
        else {
@@ -634,15 +634,15 @@ async function cancelExpense(req, res) {
 
 // ----------------     TOKEN VALIDATION    ----------------------------------
 async function validateToken(req, res, next) {
-  console.log("inside the validate token: ");
+  //console.log("inside the validate token: ");
 
   try {
     let valid = await jwt.verify(req.cookies.token, process.env.SECRET_KEY);
-    console.log(valid);
+    //console.log(valid);
     req.userId = valid.user_id;
     next();
   } catch (error) {
-    console.log("Error from token validation: ", error.message);
+    //console.log("Error from token validation: ", error.message);
 
     // res.json("Access Denied...")
     sendResponse(res, 400, error.message);
@@ -652,15 +652,15 @@ async function validateToken(req, res, next) {
 
 
 async function validateToken2(req, res, next) {
-  console.log("inside the validate token: ");
+  //console.log("inside the validate token: ");
 
   try {
     let valid = await jwt.verify(req.cookies.token, process.env.SECRET_KEY);
-    console.log(valid);
+    //console.log(valid);
     req.userId = valid.user_id;
     next();
   } catch (error) {
-    console.log("Error from token validation: ", error.message);
+    //console.log("Error from token validation: ", error.message);
 
     // res.json("Access Denied...")
     // sendResponse(res, 400, error.message);
