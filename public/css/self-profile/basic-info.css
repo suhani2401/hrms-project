@@ -24,6 +24,9 @@
 .basic-info .div-left img{
     border: 1px solid var(--blue);
     padding: 7px;
+    object-fit: cover;
+    height: 470px;
+    max-width: max-content;
     border-radius: 10px 10px 0 0;
 }
 
