@@ -9,7 +9,7 @@ const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd where dept is null order by user_id desc`;
+    let getDataQuery = `select * from employee_bd where is_employee is null and password is null order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
     if (result.length == 0) {
@@ -186,7 +186,7 @@ const updateOnboard = async (req, res) => {
 
     console.log(updateRes);
     let subject = "Congratulations  for Selection";
-    let link = "localhost:3000/set-password";
+    let link = "192.168.22.138:3000/set-password";
     sendMail(
       `${req.body.email}`,
       subject,
@@ -532,7 +532,7 @@ const setData = async (req, res) => {
     } else {
 
       // if(checkin > checkout){
-      //   console.log("Checkout time is earlier than Checkin time              4");
+      //   console.log("Checkout time is earlier than Checkin time 4");
       //   return sendResponse(res, 500, "Checkout time is earlier than Checkin time");
       // }
 

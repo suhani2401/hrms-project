@@ -24,7 +24,7 @@ exports.forget_password = async (req, res) => {
         //     sendResponse(res, 404, "Your Email id is wrong...")
         // }
         if (result.length != 0) {
-            let link = "localhost:3000/set-password";
+            let link = "192.168.22.138:3000/set-password";
             const subject = "Reset Password";
             let name = 'User';
             const html = `

@@ -35,7 +35,7 @@ exports.attendance = async(req, res) => {
         const [breakInOutDiffResult] = await db.query(breakInOutDIffQuery);
 
         const leaveCountQuery = `SELECT COUNT(*) AS leaveCount FROM employee_leaves 
-                                WHERE user_id = ${userId} AND DAY(leave_date) < DAY(CURDATE()) AND MONTH(leave_date) = MONTH(CURDATE()) AND YEAR(leave_date) = YEAR(CURDATE()) AND status = 'approved'`
+                                WHERE user_id = ${userId} AND DAY(leave_date) < DAY(CURDATE()) AND MONTH(leave_date) = MONTH(CURDATE()) AND YEAR(leave_date) = YEAR(CURDATE()) AND status = 'approved' AND is_half = 0`
 
         const [leaveCountResult] = await db.query(leaveCountQuery);
         const leaveCount = leaveCountResult[0].leaveCount;
@@ -168,8 +168,8 @@ exports.attendance = async(req, res) => {
 
         let workedMinutes = 0;
         let todayWorkedMinutes = 0;
-        let previousDayWorkedMinutes = 0;
-        let todayTotalWorkedMinutes = 0;
+        let previousDayWorkedMinutes;
+        //let todayTotalWorkedMinutes = 0;
         let checkInOutDiffLength = Object.keys(checkInOutDiff).length;
         for(let i=0; i<checkInOutDiffLength; i++ ){
 
@@ -231,12 +231,19 @@ exports.attendance = async(req, res) => {
         }
         
         let isLessThanNineHours = false;
-        console.log("previous day worked minutes",previousDayWorkedMinutes);
+
+        //console.log("previous day worked minutes",previousDayWorkedMinutes);
         if(Math.trunc(previousDayWorkedMinutes/60) >= 9){
             isLessThanNineHours = false;  
         }
         else{
-            isLessThanNineHours = true;
+
+            if(previousDayWorkedMinutes == undefined){
+                isLessThanNineHours = false;
+            }
+            else{
+                isLessThanNineHours = true;
+            }
         }
 
         // let todayLessThanNineHours = false;
@@ -275,7 +282,7 @@ exports.attendance = async(req, res) => {
             empBirthday : empBirthday
         }
 
-        console.log("the data",data);
+        //console.log("the data",data);
         sendResponse(res,200,"attendance data fetched",data);
 
     }

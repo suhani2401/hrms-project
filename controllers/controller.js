@@ -84,7 +84,7 @@ async function validateUserData(req, res, next) {
       sendResponse(
         res,
         500,
-        "education fields and workex are not in same length"
+        "education fields and work experience are not in same length"
       );
     }
   } catch (error) {
@@ -370,9 +370,9 @@ async function validateLogin(req, res) {
     // console.log();
 
     let [result_, index] = await db.query(sql);
-    // console.log("result from login validation: ",index);
-    console.log("user is present in database: ", result_[0].dept);
-    console.log("length of the data: ", result_.length);
+    console.log("result from login validation: ",result_);
+    // console.log("user is present in database: ", result_[0].dept);
+    // console.log("length of the data: ", result_.length);
 
     if (result_.length == 1) {
       let sql1 = `select password from employee_bd where email="${email_id}"`;
@@ -1261,7 +1261,7 @@ async function getLeaves(req, res) {
 
 
     let [result, index] = await db.query(sql);
-    let x = new Date(result[result.length-1].newLeave_date).getDate()
+    // let x = new Date(result[result.length-1].newLeave_date).getDate()
     // console.log(" employee leaves:", result,x);
 
     if (result.length == 0) {

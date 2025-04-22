@@ -153,17 +153,21 @@ routes.get("/logOut", logOut);
 
 // hr page routes
 //for listing
-routes.get("/hr/list-data", listData);
-routes.get("/hr/list-employee", listEmployee);
+routes.get('/hr/list-data',validateToken, listData);
+routes.get('/hr/list-employee',validateToken, listEmployee)
 
-routes.post("/hr/filter-dashboard-name", uploadNothing, filterName);
-routes.post("/hr/filter-dashboard-date", uploadNothing, filterDate);
+// filter routes
+// routes.get('/onboard:id',)
+routes.post('/hr/filter-dashboard-name',validateToken,uploadNothing,filterName)
+routes.post('/hr/filter-dashboard-date',validateToken,uploadNothing,filterDate)
 // checkin filter
-routes.get("/hr/filter-checkin", checkin);
-routes.get("/hr/filter-checkout", checkout);
-routes.get("/hr/filter-breakout", breakout);
-routes.get("/hr/filter-on-date", onDate);
-routes.get("/hr/filter-comment-name", onCommentName);
+routes.get('/hr/filter-checkin',validateToken,checkin);
+routes.get('/hr/filter-checkout',validateToken,checkout);
+routes.get('/hr/filter-breakout',validateToken,breakout);
+routes.get('/hr/filter-on-date',validateToken,onDate);
+routes.get('/hr/filter-comment-name',validateToken,onCommentName);
+
+routes.get('/hr/leave-listing',validateToken,listing_leave_hr)
 
 routes.get("/hr/leave-listing", listing_leave_hr);
 
@@ -174,45 +178,37 @@ routes.get("/hr/leave-listing", listing_leave_hr);
 routes.post('/hr/update-onboard',uploadNothing,validateOnboard,validateOnBoardDate,updateOnboard);
  
 // on reject update & send mail
-routes.post("/hr/onreject", uploadNothing, onReject);
+routes.post('/hr/onreject',validateToken, uploadNothing, onReject);
 
 //allow WFH and betch allocation
-routes.post(
-  "/hr/permission",
-  uploadNothing,
-  validatePermission,
-  permissionEdit
-);
+routes.post('/hr/permission',validateToken, uploadNothing,validatePermission, permissionEdit);
 
 // for reset password page
 // routes.get('/hr/reset-password-page',resetPage);
 
 // for update password
-routes.post(
-  "/hr/reset-password-update",
-  uploadNothing,
-  validatePassword,
-  updatePassword
-);
+routes.post('/hr/reset-password-update',validateToken, uploadNothing, validatePassword, updatePassword);
+
 
 // leaves
 // routes.get('/hr/get-all-leaves',allLeaves);
 // approved leave or Reject Leave update table
-routes.post("/hr/approve-leave", approveLeave);
-routes.post("/hr/getComments", listComment);
+routes.post('/hr/approve-leave',validateToken,approveLeave);
+routes.post('/hr/getComments',validateToken,listComment);
 // checkin checkout of all users
-routes.get("/hr/all-checkin-data", getAllCheckinData);
+routes.get('/hr/all-checkin-data',validateToken,getAllCheckinData)
 // all breakin data of the user
-routes.post("/hr/all-breakin-data", getUserBreakinData);
+routes.post('/hr/all-breakin-data',validateToken,getUserBreakinData)
 // last checkin data of the user
-routes.post("/hr/get-user-checkin", getUserCheckinData);
-// update checkout and break out on form submission
-routes.post("/hr/update-comment", uploadNothing, setData);
+routes.post('/hr/get-user-checkin',validateToken,getUserCheckinData)
+// update checkout and break out on form submission   
+routes.post('/hr/update-comment',validateToken,uploadNothing,setData)
+
 
 /// calender on hr page
-routes.post("/hr/all-leaves", leaveData);
-// birthdays on hr
-routes.post("/hr/birthdays", birthdays);
+routes.post('/hr/all-leaves',validateToken,leaveData);
+// birthdays on hr 
+routes.post('/hr/birthdays',validateToken,birthdays)
 
 // const multer = require('multer');
 
@@ -337,7 +333,7 @@ module.exports = routes;
 // const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 // const express = require("express");
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
-
+const {wfh} = require('../controllers/wfh');
 const { schedule_mail } = require("../controllers/hr-controller/schedule");
 const {
   show_expenses,

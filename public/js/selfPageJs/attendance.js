@@ -217,9 +217,16 @@ async function loadAttendanceData(page,date) {
         // Disable buttons if at first or last page
         document.getElementById('<<').style.pointerEvents = currentPage === 1 ? 'none' : 'auto';
         document.getElementById('<').style.pointerEvents = currentPage === 1 ? 'none' : 'auto';
-        document.getElementById('>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
-        document.getElementById('>>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
         
+        
+        if(totalPages == 0){
+            document.getElementById('>').style.pointerEvents = 'none';
+            document.getElementById('>>').style.pointerEvents = 'none';
+        }
+        else{
+            document.getElementById('>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
+            document.getElementById('>>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
+        }
 
     } catch (error) {
         console.error('Error loading attendance data:', error);

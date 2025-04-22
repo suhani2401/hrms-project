@@ -6,7 +6,7 @@ exports.hrDashboardFilterEmployee =async(req,res)=>{
     const name = req.body.name.trim();
     console.log(name);
     try {
-        let sql = `select emp_id,fname,lname,phone,email,cvFile from employee_bd where is_employee = 1 and ((fname like '%${name}%' or lname like '%${name}%') or (CONCAT(fname, ' ', lname) LIKE '%${name}%') OR (CONCAT(lname, ' ', fname) LIKE '%${name}%'));`
+        let sql = `select * from employee_bd where is_employee = 1 and ((fname like '%${name}%' or lname like '%${name}%') or (CONCAT(fname, ' ', lname) LIKE '%${name}%') OR (CONCAT(lname, ' ', fname) LIKE '%${name}%'));`
 
         // console.log(sql);
         let[dashboardFilterResult] = await db.query(sql)
@@ -26,7 +26,7 @@ exports.hrDashboardFilterCandidate =async(req,res)=>{
     const {name} = req.body;
     console.log(name);
     try {
-        let sql = `select user_id,fname,lname,phone,email,cvFile from employee_bd where is_employee is null and ((fname like '%${name}%' or lname like '%${name}%') OR (CONCAT(fname, ' ', lname) LIKE '%${name}%') OR (CONCAT(lname, ' ', fname) LIKE '%${name}%')) ;`
+        let sql = `select * from employee_bd where is_employee is null and ((fname like '%${name}%' or lname like '%${name}%') OR (CONCAT(fname, ' ', lname) LIKE '%${name}%') OR (CONCAT(lname, ' ', fname) LIKE '%${name}%')) ;`
 
         // console.log(sql);
         let[dashboardFilterResult] = await db.query(sql)
