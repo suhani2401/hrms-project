@@ -22,7 +22,7 @@ let tokenValid=jwt.verify(token,process.env.SECRET_KEY,(error,decoded)=>{
         return sendResponse(res,400,"Access denied")
         
     }else{
-        console.log("token validation from empMiddleware: ",decoded);
+        //console.log("token validation from empMiddleware: ",decoded);
         req.user_id=decoded.user_id;
         next()
     }
