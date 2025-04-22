@@ -129,7 +129,7 @@ exports.checkOutTime = async (req,res) => {
                         }
                     }
                     else{
-                        invalidTime = true;
+                        return sendResponse(res,400,"please enter correct checkout time!!")
                     }
                 }
 
