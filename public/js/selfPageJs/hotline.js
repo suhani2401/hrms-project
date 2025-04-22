@@ -1,7 +1,5 @@
 const page_title = document.getElementById("page-title");
 
-
-
 page_title.innerText = "Hotline";
 
 // i_hotline.classList.add('active-nav-item');
@@ -88,7 +86,6 @@ const generateHTML = (data) => {
 document.addEventListener("DOMContentLoaded", myfun2);
 
 async function myfun2() {
-
   s_name.value = "";
   department.value = "";
   designation.value = "";
@@ -108,14 +105,16 @@ async function myfun2() {
     }
     if (result)
     {
+      document.getElementById('hotline-emp-status-tab').style.display = 'flex';
+      document.getElementById('loader').remove();
       document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
       {
         elem.style.filter = 'blur(0)';
         elem.style.pointerEvents = 'initial';
         elem.style.userSelect = 'initial';
       });
-      document.getElementById('hotline-emp-status-tab').style.display = 'flex'
-      document.getElementById('loader').style.display = 'none'
+      
+
       const tab = document.getElementById("hotline-emp-status-tab");
       tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
                         <div class="status-img">
@@ -232,4 +231,95 @@ department.addEventListener("change", myfun);
 // document.getElementById('dept').addEventListener('click',myfun)
 designation.addEventListener("change", myfun);
 s_name.addEventListener("keyup", myfun);
-refresh.addEventListener("click", myfun2);
+refresh.addEventListener("click", () =>
+{
+   s_name.value = "";
+  department.value = "";
+  designation.value = "";
+  document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
+  {
+    elem.style.filter = 'blur(3px)';
+    elem.style.pointerEvents = 'none';
+    elem.style.userSelect = 'none';
+  });
+  loader();
+  setTimeout(async() => {
+    const result = await generalFetch("/hotline");
+    console.log(".......................................", result);
+    if (result == false)
+    {
+      window.location.href = '../login';
+    }
+    if (result)
+    {
+      console.log(document.getElementById('loader'));
+      document.getElementById('hotline-emp-status-tab').style.display = 'flex';
+      document.getElementById('loader').remove();
+      console.log(document.getElementById('loader'));
+
+      document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
+      {
+        elem.style.filter = 'blur(0)';
+        elem.style.pointerEvents = 'initial';
+        elem.style.userSelect = 'initial';
+      });
+      
+
+      const tab = document.getElementById("hotline-emp-status-tab");
+      tab.innerHTML = `<div class="online" onclick = "curStatus('Online')" id ="Online">
+                        <div class="status-img">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="hotline-status">
+                            <span class="status-name">Online</span>
+                            <span class="status-count">${result.online_length}</span>
+                        </div>
+                    </div>
+                    <div class="on-break" onclick = "curStatus('onBreak')" id = "onBreak">
+                        <div class="status-img">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <div class="hotline-status">
+                            <span class="status-name">On Break</span>
+                            <span class="status-count">${result.onBreak_length}</span>
+                        </div>
+                    </div>
+                    <div class="on-wfh" onclick = "curStatus('OnWFH')" id = "OnWFH">
+                        <div class="status-img">
+                            <i class="fa-solid fa-house-laptop"></i>
+                        </div>
+                        <div class="hotline-status">
+                            <span class="status-name">On WFH</span>
+                            <span class="status-count">${result.onWFH_length}</span>
+                        </div>
+                    </div>
+                    <div class="offline" onclick = "curStatus('offline')" id = "offline">
+                        <div class="status-img">
+                            <i class="fa-solid fa-door-open"></i>
+                        </div>
+                        <div class="hotline-status">
+                            <span class="status-name">Offline</span>
+                            <span class="status-count">${result.offline_length}</span>
+                        </div>
+                    </div>
+                    <div class="on-leave" onclick = "curStatus('onLeave')" id = "onLeave">
+                        <div class="status-img">
+                            <i class="fa-solid fa-person-walking-arrow-right"></i>
+                        </div>
+                        <div class="hotline-status">
+                            <span class="status-name">On Leave</span>
+                            <span class="status-count">${result.onLeave_length}</span>
+                        </div>
+                    </div>`;
+      document.getElementById("Online").classList.add("selected_card");
+
+      document.getElementById('Online').classList.add("statusCard")
+      document.getElementById('onLeave').classList.add("statusCard")
+      document.getElementById('offline').classList.add("statusCard")
+      document.getElementById('OnWFH').classList.add("statusCard")
+      document.getElementById('onBreak').classList.add("statusCard")
+      generateHTML(result);
+    }
+
+  }, 2500);
+});

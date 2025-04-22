@@ -286,11 +286,14 @@ const fileValidator = async (req, res, next) => {
   // let fileType=file.mimetype.split("/")[1];
   // console.log("file type:",fileType);
     if (!req.file) {
+
       return sendResponse(res, 500, "Upload Your file", {
         error: "File is required",
       });
     } else {
     try {
+      console.log(req.file);
+      
       await cvSchema.validateAsync(
         {
           mimetype: file.mimetype,
