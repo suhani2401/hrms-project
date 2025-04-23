@@ -8,31 +8,32 @@ exports.checkInTime = async (req, res) => {
         
         const userId = req.userId;
 
+        //check in false
         const empAlreadyCheckedInQuery = `SELECT checkin_time AS checkedIn FROM employee_checkin
                                           WHERE user_id = ${userId} AND DATE(checkin_time) = curdate();`
 
 
         const [empAlreadyCheckedInResult] = await db.query(empAlreadyCheckedInQuery);
         
-        //console.log("result",empAlreadyCheckedInResult[0]);
+        //console.log("result",empAlreadyCheckedInResult.length);
 
-        if(empAlreadyCheckedInResult[0] == undefined){
+        if(empAlreadyCheckedInResult.length == 0){
             
             const checkInQuery = `INSERT INTO employee_checkin (user_id)
                                                     VALUES (${userId})`
 
             const [checkInResult] = await db.query(checkInQuery);
 
+            //check emp taken leave today 
             const query1 = `select id from employee_leaves where user_id = ${userId} and date(leave_date) = curdate() and status = "approved"`
 
             const [id] = await db.query(query1)
         
             
             if(id.length != 0){
-                //console.log(id[0].id);
+                //if emp leave taken then make status as rejected
                 const query23 = `update employee_leaves set status = "rejected" where user_id = ${userId} and date(leave_date) = curdate()`
                 await db.query(query23) 
-               // console.log("id is",id);
             }
 
             sendResponse(res,200,"Check in time inserted!",checkInResult)
@@ -54,17 +55,17 @@ exports.checkOutTime = async (req,res) => {
 
     try{
 
-        //const userId = parseInt(req.user_id);
         const userId = req.userId;
         //if user forgot to checkout
         const checkOutTime = req.body.data;
 
+        //check is emp check out true
         const empAlreadyCheckOutQuery = `SELECT checkout_time AS checkedOut FROM employee_checkin
                                         WHERE user_id = ${userId} AND DATE(checkout_time) = curdate();`
 
         const [empAlreadyCheckOutResult] = await db.query(empAlreadyCheckOutQuery);
         
-        if(empAlreadyCheckOutResult[0] == undefined){
+        if(empAlreadyCheckOutResult.length == 0){
 
             const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
             const [currentDateResult] = await db.query(currentDateQuery);
@@ -72,8 +73,6 @@ exports.checkOutTime = async (req,res) => {
             const currentTimestamp = getISTTime(currentDateResult[0].todayDate);
 
             
-            //console.log("check out time is here by fronted",checkOutTime);
-
             const checkOutIdQuery = `SELECT checkin_time AS checkIn,id FROM employee_checkin 
                                     where user_id=${userId} AND checkout_time IS NULL
                                     order by checkin_time
@@ -110,6 +109,7 @@ exports.checkOutTime = async (req,res) => {
                     checkOutMinute = '0' + checkOutMinute;
                 }
                 let checkOutTimeStamp;
+                //create timestamp for check out
                 if(meridiemInLower == 'am'){
                     if(checkOutHour < 10){
                         checkOutHour = '0' + checkOutHour;
@@ -121,11 +121,11 @@ exports.checkOutTime = async (req,res) => {
                     checkOutTimeStamp = checkInDate + ' ' + checkOutHour +':'+ checkOutMinute + ':' + '00';
                 }
 
-                let invalidTime = false;
+                //check if user entered check-out time before check-in time
                 if(parseInt(checkOutHour) <= checkInHour){
                     if(checkOutHour == checkInHour){
                         if(parseInt(checkOutMinute) < checkInMinute){
-                            invalidTime = true;
+                            return sendResponse(res,400,"please enter correct checkout time!!")
                         }
                     }
                     else{
@@ -159,10 +159,6 @@ exports.checkOutTime = async (req,res) => {
                                     SET checkout_time = '${checkOutTimeStamp}'
                                     WHERE user_id = ${userId} AND id = ${checkOutId}`
 
-                if(invalidTime == true){
-                    //sendResponse(res,400,"Check-out Time Not Valid!")
-                    checkOutQuery = ' '
-                }
             }
 
             const [checkOutResult] = await db.query(checkOutQuery);

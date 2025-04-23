@@ -13,8 +13,6 @@ exports.attendance = async(req, res) => {
         
         const currentTimestamp = currentDateResult[0].todayDate;
 
-        //const month = 3;
-
         //check-in time and check-out time difference in time
         const checkInOutDiffQuery = `SELECT DAY(checkin_time) AS dayList,checkin_time AS checkInTime,IFNULL(checkout_time,"-") AS checkOutTime,
                                     IFNULL(timediff(checkout_time,checkin_time),0) as checkInOutDiff from employee_checkin AS ECI 
@@ -34,6 +32,7 @@ exports.attendance = async(req, res) => {
 
         const [breakInOutDiffResult] = await db.query(breakInOutDIffQuery);
 
+        //full day leave count
         const leaveCountQuery = `SELECT COUNT(*) AS leaveCount FROM employee_leaves 
                                 WHERE user_id = ${userId} AND DAY(leave_date) < DAY(CURDATE()) AND MONTH(leave_date) = MONTH(CURDATE()) AND YEAR(leave_date) = YEAR(CURDATE()) AND status = 'approved' AND is_half = 0`
 
@@ -63,6 +62,7 @@ exports.attendance = async(req, res) => {
         }
         let breakInTimeOnBreak = isEmployeeOnBreakresult[0]?.breakInTime;
 
+        //is emp cheked-in
         const empOnlyCheckInQuery = `SELECT checkin_time AS lastCheckInTime FROM employee_checkin
                                      WHERE user_id = ${userId} AND checkout_time IS NULL
                                      ORDER BY checkin_time
@@ -77,6 +77,7 @@ exports.attendance = async(req, res) => {
             isEmpJustCheckIn = 1
         }
 
+        //is emp checked-out
         const isEmployeeNotCheckedOutQuery = `select checkout_time AS isEmployeeCheckedOut from employee_checkin
                                          where user_id = ${userId} AND DATE(checkin_time) = CURDATE()
                                          order by checkin_time
@@ -123,6 +124,9 @@ exports.attendance = async(req, res) => {
                 j++;
             }
             else{
+                if(breakInOutDiffResult[j]?.finalSum == null){
+                    j++;
+                }
                 data = {
                     dayList : checkInOutDiffResult[i].dayList,
                     finalSum : parseFloat(0.000)
