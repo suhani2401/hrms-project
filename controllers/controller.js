@@ -802,8 +802,8 @@ async function editProfile(req, res) {
       address,
       phone,
       emergency_phone,
-      emergency_contact_person,
       permanent_address,
+      emergency_contact_person,
     ]);
     console.log(`contact info updated`);
 
