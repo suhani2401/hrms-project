@@ -35,9 +35,8 @@ exports.currentAttendance = async(req,res)=>{
       }
   
       let formattedResult = attendanceResult.map(row=>({
-        name : `${row.fname} ${row.lname}`,
         activity : row.activity_type,
-        time : row.activity_time? row.activity_time.toLocaleTimeString("en-US",{hour : '2-digit',minute : '2-digit'}) : null
+        time : row.activity_time? row.activity_time.toLocaleTimeString("en-IN",{hour : '2-digit',minute : '2-digit'}) : null
       }))
     
       return sendResponse(res,200,"User Attendance Got Fetched Scuccessfully",formattedResult)

@@ -55,6 +55,8 @@ exports.forget_password = async (req, res) => {
     }
 }
 
+
+// this one is not used set-password is used ------------------------------------------------------------------------
 exports.forget_reset_password = async (req, res) => {
     try {
         const email = req.query.email

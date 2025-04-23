@@ -414,7 +414,7 @@ async function generateListOfEmployee(data) {
     });
     div.innerHTML = rowHtml;
 
-    setTimeout(() => {
+    //setTimeout(() => {
       data.data.forEach((employee) => {
         document
           .getElementById(`edit_${employee.user_id}`)
@@ -595,7 +595,7 @@ async function generateListOfEmployee(data) {
             });
           });
       }, 1000);
-    });
+  //  });
   }
 }
 
