@@ -9,9 +9,6 @@ const cloudinaryConnect = ()=>{
             // api_key: '112293675752216', 
             // api_secret: 'NsDRae2XDINlkRXdBvXIPHkuEcE'
             // Click 'View API Keys' above to copy your API secret
-             
-             
-             
             cloud_name: process.env.CLOUDINARY_NAME , 
             api_key: process.env.CLOUDINARY_KEY, 
             api_secret: process.env.CLOUDINARY_SECRET

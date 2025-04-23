@@ -440,7 +440,7 @@ routes.post("/hr/endTeam", uploadNothing, endTeam);
 routes.post("/hr/search_by_teamName", uploadNothing, search_by_teamName);
 routes.post("/hr/fetch_team_member", uploadNothing, fetch_team_member);
 routes.post("/hr/getTeamData", getTeamData);
-routes.post("/hr/editTeam", uploadNothing, EditTeam);
+routes.post("/hr/editTeam", uploadNothing,validationForTeam, EditTeam);
 
 //forget password
 

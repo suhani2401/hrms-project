@@ -354,6 +354,8 @@ async function generateListOfCandidate(data) {
           document
               .getElementById(`reject_${candidate.user_id}`)
               .addEventListener("click", async () => {
+                if(await is_confirm("Sure you want to reject it ")){
+
                   let formdata = new FormData();
                   formdata.append("user_id", candidate.user_id);
                   formdata.append("email", candidate.email);
@@ -370,6 +372,7 @@ async function generateListOfCandidate(data) {
                   } else {
                       showMsg(result.data.error)
                   }
+                }
               });
       });
   }
