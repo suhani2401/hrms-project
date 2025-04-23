@@ -21,7 +21,7 @@ const registrationSchema = joi.object({
   marital_status: joi.string().required(),
   state: joi.string().required(),
   city: joi.string().required(),
-  zip_code: joi
+  zip_code: joi 
     .string()
     .required()
     .regex(/^[0-9]{6}$/).message("ZipCode must be 6 digit"),
