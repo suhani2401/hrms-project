@@ -300,7 +300,7 @@ function generateContactInfo(data) {
 
     <div class="div-inner-block">
         <span class="title">Permanent Address: </span>
-        <span class="value span-probation-perm-addr">${data.address}</span>
+        <span class="value span-probation-perm-addr">${data.permanent_address}</span>
     </div>
     
     `
