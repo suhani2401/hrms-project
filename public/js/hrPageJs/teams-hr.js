@@ -32,7 +32,6 @@ nav_resignation.classList.remove('active-nav-item')
 
     document.getElementById("create-team").addEventListener("click", async() => {
         let formdata = new FormData(document.getElementById("team-add-form"));
-        document.getElementById("team-add-form").reset();
         const result =await generalFetchPost("/hr/newTeam", formdata);
         document.getElementById("teams-main").classList.toggle("blured")
         document.getElementById("add-team-div").style.display = "none";
@@ -40,6 +39,7 @@ nav_resignation.classList.remove('active-nav-item')
         console.log(result);
         
         if(result.statusCode == 200){
+            document.getElementById("team-add-form").reset();
             showMsg("","Team created")
         }else{
             showMsg("",result.data.error)
@@ -181,7 +181,7 @@ function createHTMLofTeams(teamdata) {
                     if(data.statusCode !== 500){
                         showMsg("","Team edited successfully...")
                     }else{
-                        showMsg("","Error in team edit...")
+                        showMsg("",data.data.error)
                     }
                     document.getElementById("teams-main").classList.toggle("blured")
                     document.getElementById("edit-team-div").style.display = "none";
