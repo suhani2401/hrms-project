@@ -10,7 +10,7 @@ exports.attendanceSummary = async(req, res) => {
         const userId = req.userId;
         const { dateDuration } = req.body.data;
 
-        console.log("the date duration",dateDuration);
+        //console.log("the date duration",dateDuration);
 
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
         const [currentDateResult] = await db.query(currentDateQuery);
@@ -31,8 +31,6 @@ exports.attendanceSummary = async(req, res) => {
         const day = String(nextEndDate.getDate()).padStart(2, '0');
         const formattedDate = `${year}-${month}-${day}`;
         endDate = formattedDate;
-        //console.log("............................",formattedDate);
-
 
         //check-in time and check-out time difference in time
         const checkInOutDiffQuery = `SELECT DAY(checkin_time) AS dayList,checkin_time AS checkInTime,user_id,IFNULL(checkout_time,"-") AS checkOutTime,
