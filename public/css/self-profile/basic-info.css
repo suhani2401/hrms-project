@@ -106,7 +106,7 @@
 .basic-info .div-right .div-inner-block span.status-active i{
     padding: 0 10px;
 }
-#resignbtn{
+/* #resignbtn{ */
     /* margin: 10px 0;
     padding: 10px; */
     /* border: none;
@@ -116,4 +116,4 @@
     /* background-color: var(--d-red); */
     /* background-color: transparent;
     cursor: pointer; */
-}
+/* } */
