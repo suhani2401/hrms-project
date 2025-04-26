@@ -55,6 +55,89 @@ const {
   editProfileValidator,
 } = require("../middleware/fileValidation");
 
+// const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
+const {wfh} = require('../controllers/wfh');
+const { schedule_mail } = require("../controllers/hr-controller/schedule");
+const {
+  show_expenses,
+  approve,
+  expenseReject,
+  search_by_category,
+  search_by_expname,
+  expenseHistory,
+  history_search_by_category,
+  history_search_by_expname,
+} = require("../controllers/hr-controller/expense");
+const { hotline2, status, search_by_dept } = require("../controllers/hotline");
+const {
+  teams,
+  newTeam,
+  endTeam,
+  fetch_team_member,
+  search_by_teamName,
+  getTeamData,
+  EditTeam,
+} = require("../controllers/hr-controller/team");
+const {
+  forget_password,
+  forget_reset_password,
+} = require("../controllers/hr-controller/forget_password");
+const {
+  resignListing,
+  resignApprove,
+  resignReject,
+  resignInsert,
+  basicInforesignation,
+  resignSearchFilter,
+  resignDateFilter,
+  resignationApplied,
+} = require("../controllers/hr-controller/resign");
+const {
+  hrDashboardFilterEmployee,
+  hrDashboardFilterCandidate,
+} = require("../controllers/hr-controller/hrDashboardFilter");
+const {
+  hrAttendanceFilterByActivityStatus,
+  hrAttendanceSearchByName,
+  hrAttendanceFilterByDate,
+} = require("../controllers/hr-controller/hrAttendanceFilter");
+const resignationValidation = require("../middleware/resignation_validation");
+const multer = require("multer");
+const { sendResponse } = require("../helper/sendResponse");
+
+const { currentAttendance } = require("../controllers/currentAttendance");
+const {
+  employeeActivities,
+  searchEmployeeeActivities,
+  searchEmployeeActivitiesByTime,
+} = require("../controllers/employeeActivities");
+const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
+const {
+  holidays,
+  getHolidays,
+  updateHolidays,
+  deleteHolidays,
+  viewHolidays,
+} = require("../controllers/holidaysAll");
+const {
+  filterLeavesType,
+  filterLeaveStatus,
+  filterLeavesDuration,
+  leaveTypeSorting,
+  byDateSorting,
+} = require("../controllers/filterLeaves");
+const {
+  filterExpensesByType,
+  filterExpenseByStatus,
+  filterExpenseByBillDate,
+  expenseTypeSorting,
+  expenseCategorySorting,
+  expenseAmountSorting,
+  expenseBillSorting,
+} = require("../controllers/filterExpenses");
+
+// const routes = express.Router();
+
 // const upload = multer({
 //   storage: storage,
 //   fileFilter(req, file, cb) {
@@ -212,36 +295,6 @@ routes.post('/hr/birthdays',validateToken,birthdays)
 
 // const multer = require('multer');
 
-const { currentAttendance } = require("../controllers/currentAttendance");
-const {
-  employeeActivities,
-  searchEmployeeeActivities,
-  searchEmployeeActivitiesByTime,
-} = require("../controllers/employeeActivities");
-const { getBirthdayOfAll } = require("../controllers/getBirthdayOfAll");
-const {
-  holidays,
-  getHolidays,
-  updateHolidays,
-  deleteHolidays,
-  viewHolidays,
-} = require("../controllers/holidaysAll");
-const {
-  filterLeavesType,
-  filterLeaveStatus,
-  filterLeavesDuration,
-  leaveTypeSorting,
-  byDateSorting,
-} = require("../controllers/filterLeaves");
-const {
-  filterExpensesByType,
-  filterExpenseByStatus,
-  filterExpenseByBillDate,
-  expenseTypeSorting,
-  expenseCategorySorting,
-  expenseAmountSorting,
-  expenseBillSorting,
-} = require("../controllers/filterExpenses");
 
 // const storage = multer.diskStorage({
 //     destination: (req, imageFile, cb) => {
@@ -328,60 +381,11 @@ routes.get("/comment/view", validateToken, getComments);
 routes.get("/attendance", validateToken, attendance);
 routes.post("/emp/attendance", validateToken, attendanceSummary);
 
-module.exports = routes;
+// module.exports = routes;
 // const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
 // const {expense_page, teams_page, hotline_page} = require("../controllers/pages")
 // const express = require("express");
-// const { homePage, nextPage, userlist, mail } = require("../controllers/controller");
-const {wfh} = require('../controllers/wfh');
-const { schedule_mail } = require("../controllers/hr-controller/schedule");
-const {
-  show_expenses,
-  approve,
-  expenseReject,
-  search_by_category,
-  search_by_expname,
-  expenseHistory,
-  history_search_by_category,
-  history_search_by_expname,
-} = require("../controllers/hr-controller/expense");
-const { hotline2, status, search_by_dept } = require("../controllers/hotline");
-const {
-  teams,
-  newTeam,
-  endTeam,
-  fetch_team_member,
-  search_by_teamName,
-  getTeamData,
-  EditTeam,
-} = require("../controllers/hr-controller/team");
-const {
-  forget_password,
-  forget_reset_password,
-} = require("../controllers/hr-controller/forget_password");
-const {
-  resignListing,
-  resignApprove,
-  resignReject,
-  resignInsert,
-  basicInforesignation,
-  resignSearchFilter,
-  resignDateFilter,
-  resignationApplied,
-} = require("../controllers/hr-controller/resign");
-const {
-  hrDashboardFilterEmployee,
-  hrDashboardFilterCandidate,
-} = require("../controllers/hr-controller/hrDashboardFilter");
-const {
-  hrAttendanceFilterByActivityStatus,
-  hrAttendanceSearchByName,
-  hrAttendanceFilterByDate,
-} = require("../controllers/hr-controller/hrAttendanceFilter");
-const resignationValidation = require("../middleware/resignation_validation");
-const multer = require("multer");
-const { sendResponse } = require("../helper/sendResponse");
-// const routes = express.Router();
+
 
 routes.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {

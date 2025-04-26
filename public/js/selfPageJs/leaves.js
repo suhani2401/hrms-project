@@ -20,6 +20,8 @@ picker.addEventListener("input", function (e) {
   console.log("here");
 
   var day = new Date(this.value).getUTCDay();
+  console.log(day);
+  
   if ([6, 0].includes(day)) {
     e.preventDefault();
     this.value = "";

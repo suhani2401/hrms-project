@@ -296,7 +296,7 @@ async function resetPassword(req, res) {
 
       let password = req.body.password;
       let validatePass = await passSchema.validateAsync({ password });
-      console.log("validatePass-------------------:", validatePass);
+      // console.log("validatePass-------------------:", validatePass);
 
 
       console.log("here");
@@ -315,6 +315,8 @@ async function resetPassword(req, res) {
       let [result1, index1] = await db.query(sql1);
 
       console.log(result1);
+      // jwt.destroy(token);
+      
       return sendResponse(res, 200, "password reset successfully");
     }
 
