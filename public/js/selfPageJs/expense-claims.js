@@ -73,12 +73,24 @@ document.addEventListener("DOMContentLoaded", async () => {
             elem.style.pointerEvents = 'initial';
             elem.style.userSelect = 'initial';
           });
-       }else{
-          showMsg("", result.message)
-          setTimeout(() =>
+        } else
+        { 
+          document.getElementById('loader').remove();
+          document.getElementById("expenses-claim-div").style.display = "block";
+          document.getElementById("expenses-claim-div").style.width = "68%";
+          document.getElementById("expenses-claim-div").style.marginLeft = "-130px"
+          document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
           {
-            location.href = '/emp/expense-claims'
-          }, 1000)
+            document.getElementById("expenses-claims").classList.toggle('blured');
+            elem.style.filter = 'blur(0)';
+            elem.style.pointerEvents = 'initial';
+            elem.style.userSelect = 'initial';
+          });
+          showMsg("", result.message)
+          // setTimeout(() =>
+          // {
+          //   location.href = '/emp/expense-claims'
+          // }, 1000)
        }
       }, 1000);
     })
