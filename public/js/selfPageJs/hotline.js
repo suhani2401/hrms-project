@@ -1,7 +1,5 @@
 const page_title = document.getElementById("page-title");
 
-
-
 page_title.innerText = "Hotline";
 
 // i_hotline.classList.add('active-nav-item');
