@@ -10,24 +10,27 @@ exports.attendanceSummary = async(req, res) => {
         const userId = req.userId;
         const { dateDuration } = req.body.data;
 
-        console.log("the date duration",dateDuration);
+        //console.log("the date duration",dateDuration);
 
         const currentDateQuery = `SELECT CURRENT_TIMESTAMP() AS todayDate`
         const [currentDateResult] = await db.query(currentDateQuery);
         
         const currentTimestamp = currentDateResult[0].todayDate;
 
-         const datearray = dateDuration.split(" ");
-         console.log(datearray);
+        const datearray = dateDuration.split(" ");
+        //console.log(datearray);
 
-         const startDate = datearray[0];
-         let endDate = datearray[2];
+        const startDate = datearray[0];
+        let endDate = datearray[2];
 
-         var nextEndDate = new Date(endDate);
-         nextEndDate.setDate(nextEndDate.getDate() + 1);
-        //  endDate = nextEndDate.substring(0,10)
-        //  console.log("............................",endDate);
-
+        var nextEndDate = new Date(endDate);
+        nextEndDate.setDate(nextEndDate.getDate() + 1);
+        //newDate = Date(nextEndDate)
+        const year = nextEndDate.getFullYear();
+        const month = String(nextEndDate.getMonth() + 1).padStart(2, '0');
+        const day = String(nextEndDate.getDate()).padStart(2, '0');
+        const formattedDate = `${year}-${month}-${day}`;
+        endDate = formattedDate;
 
         //check-in time and check-out time difference in time
         const checkInOutDiffQuery = `SELECT DAY(checkin_time) AS dayList,checkin_time AS checkInTime,user_id,IFNULL(checkout_time,"-") AS checkOutTime,
@@ -81,8 +84,6 @@ exports.attendanceSummary = async(req, res) => {
         //if break in data not available then add break 0 minutes
         let j =0;
         let breakOutData = []
-        console.log("1",checkInOutDiffResult);
-        console.log("2",breakInOutDiffResult);
         for(let i=0; i<Object.keys(checkInOutDiffResult).length; i++){
             let data;
 
@@ -286,7 +287,7 @@ exports.attendanceSummary = async(req, res) => {
             productivityRatio : productivityRatio + ' %'
         }
 
-        console.log("summary data by filter",data);
+        //console.log("summary data by filter",data);
         
         const totalPages = Math.ceil(result.length / 5);
         const { currentPage } = req.body.data || 1;
@@ -297,7 +298,7 @@ exports.attendanceSummary = async(req, res) => {
         const totalEntries = result.length;
 
         const currentData = result.slice(startIndex, endIndex)
-        console.log("current data", currentData);
+        //console.log("current data", currentData);
 
         sendResponse(res, 200, "attendance data fetched", { data, currentData, totalPages ,totalEntries });
 

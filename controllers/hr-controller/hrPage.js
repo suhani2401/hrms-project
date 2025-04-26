@@ -5,11 +5,13 @@ const sendMail = require("../nodemailer");
 const { getISTTime } = require('../../helper/getISTTime')
 const jwt = require("jsonwebtoken")
 
+
+// candidate list who has applied for job via form--------------------------------------
 const listData = async (req, res) => {
   try {
     console.log("hr list");
 
-    let getDataQuery = `select * from employee_bd where dept is null order by user_id desc`;
+    let getDataQuery = `select * from employee_bd where is_employee is null and password is null order by user_id desc`;
 
     let [result, index] = await db.query(getDataQuery);
     if (result.length == 0) {
@@ -24,7 +26,8 @@ const listData = async (req, res) => {
   }
 };
 
-//onboarded employees
+
+//list of employee who are onboarded by hr -------------------------------
 const listEmployee = async (req, res) => {
   try {
     console.log("hr list");
@@ -44,6 +47,8 @@ const listEmployee = async (req, res) => {
   }
 };
 
+
+// permissions are given to employee---------------------------------at hr side
 const permissionEdit = async (req, res) => {
   try {
     console.log(req.body);
@@ -82,7 +87,7 @@ const permissionEdit = async (req, res) => {
 
 // search filter with name 
 
-
+// rejecting candidate at hr side
 const onReject = async (req, res) => {
   try {
     let user_id = req.body.user_id;
@@ -117,6 +122,8 @@ const onboardForm = async (req, res) => {
   // res.render('')
 };
 
+
+// onboarding employee at hr side with mail for reset password 
 const updateOnboard = async (req, res) => {
   // console.log("here");
 
@@ -186,7 +193,7 @@ const updateOnboard = async (req, res) => {
 
     console.log(updateRes);
     let subject = "Congratulations  for Selection";
-    let link = "localhost:3000/set-password";
+    let link = "192.168.22.138:3000/set-password";
     sendMail(
       `${req.body.email}`,
       subject,
@@ -213,6 +220,8 @@ const updateOnboard = async (req, res) => {
   }
 };
 
+
+// validation date for onboarding----------------------------------------------------------
 async function validateOnBoardDate(req,res,next){
   console.log("i am inside validateOnBoardDate.............................................");
   let joining=req.body.joining;
@@ -236,6 +245,8 @@ const resetPage = async (req, res) => {
   // res.render('')
 };
 
+
+// not used---------------
 const updatePassword = async (req, res) => {
   try {
     console.log("entered update pass");
@@ -255,7 +266,8 @@ const updatePassword = async (req, res) => {
 
   }
 };
-//////////////////////////////////////////////leaves /////////////////////////////////
+
+//////////////////////////////////////////////leaves for hr /////////////////////////////////
 const allLeaves = async (req, res) => {
   try {
     // let data = req.body;
@@ -273,6 +285,7 @@ const allLeaves = async (req, res) => {
   }
 };
 
+// approve  and reject leave at hr side using status from frontend-----------------------------------------
 const approveLeave = async (req, res) => {
   try {
     console.log(req.body);
@@ -336,7 +349,11 @@ const getAllCheckinData = async (req, res) => {
 }
 
 function convertTimeStamp(str) {
+  console.log(str);
+  
   let arr = str.split(" ");
+  console.log("timestamp................................................................",arr);
+  
   let newstr = arr[0] + 'T' + arr[1] + '.000Z'
   return newstr;
 }
@@ -532,7 +549,7 @@ const setData = async (req, res) => {
     } else {
 
       // if(checkin > checkout){
-      //   console.log("Checkout time is earlier than Checkin time              4");
+      //   console.log("Checkout time is earlier than Checkin time 4");
       //   return sendResponse(res, 500, "Checkout time is earlier than Checkin time");
       // }
 

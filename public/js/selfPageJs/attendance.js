@@ -21,7 +21,7 @@ const year = currentDate.getFullYear();
 
 document.addEventListener("DOMContentLoaded", () => {
     currentPage = 1;
-    let date = `${year}-${month}-${1} - ${year}-${month}-${day+1}`
+    let date = `${year}-${month}-${1} - ${year}-${month}-${day}`
     document.getElementById('duration').value = 'Duration';
     loadAttendanceData(currentPage,date);
 });
@@ -45,7 +45,7 @@ document.addEventListener('click', (e) => {
 
         }
 
-        let Duration = document.getElementById('duration').value;`${year}-${month}-${1} - ${year}-${month}-${day+1}`
+        let Duration = document.getElementById('duration').value;`${year}-${month}-${1} - ${year}-${month}-${day}`
 
         if(Duration == 'custom'){
             let date =  txt_custom_date_range.value;
@@ -217,9 +217,16 @@ async function loadAttendanceData(page,date) {
         // Disable buttons if at first or last page
         document.getElementById('<<').style.pointerEvents = currentPage === 1 ? 'none' : 'auto';
         document.getElementById('<').style.pointerEvents = currentPage === 1 ? 'none' : 'auto';
-        document.getElementById('>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
-        document.getElementById('>>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
         
+        
+        if(totalPages == 0){
+            document.getElementById('>').style.pointerEvents = 'none';
+            document.getElementById('>>').style.pointerEvents = 'none';
+        }
+        else{
+            document.getElementById('>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
+            document.getElementById('>>').style.pointerEvents = currentPage === totalPages ? 'none' : 'auto';
+        }
 
     } catch (error) {
         console.error('Error loading attendance data:', error);
@@ -437,12 +444,12 @@ function getDate() {
     
         if(Duration == 'Duration'){
             txt_custom_date_range.style.display = 'none';
-            return `${year}-${month}-${1} - ${year}-${month}-${day+1}`
+            return `${year}-${month}-${1} - ${year}-${month}-${day}`
         }
         else if(Duration == 'today'){
             txt_custom_date_range.style.display = 'none';
             const year = currentDate.getFullYear();
-            return `${year}-${month}-${day} - ${year}-${month}-${day+1}`
+            return `${year}-${month}-${day} - ${year}-${month}-${day}`
         }
         else if(Duration == 'yesterday'){
             txt_custom_date_range.style.display = 'none';
@@ -454,7 +461,7 @@ function getDate() {
                 return`${year}-${month-1}-30 - ${year}-${month}-${day}`
             }
             else{
-                return `${year}-${month}-${day-1} - ${year}-${month}-${day}`
+                return `${year}-${month}-${day-1} - ${year}-${month}-${day-1}`
             }
         }
         else if(Duration == 'last7days'){
@@ -464,7 +471,7 @@ function getDate() {
         }
         else if(Duration == 'last30days'){
             txt_custom_date_range.style.display = 'none';
-            return `${year}-${month-1}-${day} - ${year}-${month}-${day+1}`
+            return `${year}-${month-1}-${day} - ${year}-${month}-${day}`
         }
         else if(Duration == 'thismonth'){
             txt_custom_date_range.style.display = 'none';
@@ -480,18 +487,18 @@ function getDate() {
 
 function setdate(){
 
-    let date = `${year}-${month}-${day-6} - ${year}-${month}-${day+1}`
+    let date = `${year}-${month}-${day-6} - ${year}-${month}-${day}`
 
     if((day < 7) && (month ==3 || month == 5 || month == 7 || month == 10 || month == 12)){
         
         let day1 = 30 - (6-day)
-        date = `${year}-${month-1}-${day1} - ${year}-${month}-${day+1}`
+        date = `${year}-${month-1}-${day1} - ${year}-${month}-${day}`
     }
 
     if((day < 7)  && (month ==1 || month == 2 || month == 4 || month == 6 || month == 8 || month == 9 || month == 11)){
         
         let day1 = 31 - (6-day)
-        date = `${year}-${month-1}-${day1} - ${year}-${month}-${day+1}`
+        date = `${year}-${month-1}-${day1} - ${year}-${month}-${day}`
     }
     // console.log(date);
     return date

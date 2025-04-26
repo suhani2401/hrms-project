@@ -81,7 +81,7 @@ async function validateUserData(req, res, next) {
       sendResponse(
         res,
         500,
-        "education fields and workex are not in same length"
+        "education fields and work experience are not in same length"
       );
     }
   } catch (error) {
@@ -137,8 +137,10 @@ async function newRegistration(req, res) {
 
     if (result.length >= 1) {
       console.log("user already exist");
-      return sendResponse(res, 500, "Enter diffrerent email address");
-    } else {
+      return sendResponse(res, 500, "Enter diffrerent email address")
+    }
+
+    else {
       try {
         // -----------   data insertion for bd -------------
         let file = req.file;
@@ -159,7 +161,7 @@ async function newRegistration(req, res) {
           zip_code,
           expt_ctc,
           marital_status,
-          url,
+          url
         ]);
 
         console.log("result from employee basic details : ", result1);
@@ -232,12 +234,13 @@ async function newRegistration(req, res) {
 async function resetPassword(req, res) {
   try {
     console.log("inside the reset password....");
-    console.log("password data: ", req.query);
+    //console.log("password data: ", req.query);
     // console.log("cookie data: ",req.cookies);
 
     let passSchema = joi.object({
       password: joi.string().min(6),
     });
+
 
     //  ----------------------------------------------------------------------------
     //  we will use cookies for storing the data
@@ -253,16 +256,18 @@ async function resetPassword(req, res) {
     let password = req.body.password;
     // let user_id=req.cookies.user_id
     let data = req.query.email;
-    email = data.split("/")[0];
-    let token = data.split("/")[1].substring(7);
+    console.log(data);
+    
+    email = data.split('/')[0];
+    let token = data.split('/')[1].substring(7);
     // console.log(email.split('/'));
 
     let Decodedemail;
     // console.log(Decodedemail);
 
-    console.log("email", email);
-
-    console.log("tokhannnnnn", token);
+    //console.log("email",email);
+    
+    //console.log("tokhannnnnn",token);
 
     jwt.verify(token, process.env.SECRET_KEY, (err, decoded) => {
       if (err) {
@@ -296,6 +301,8 @@ async function resetPassword(req, res) {
       console.log(result1);
       return sendResponse(res, 200, "password reset successfully");
     }
+
+
   } catch (error) {
     console.log("Error from reset password: ", error);
     return sendResponse(res, 500, error.details[0].message);
@@ -343,9 +350,9 @@ async function validateLogin(req, res) {
     // console.log();
 
     let [result_, index] = await db.query(sql);
-    // console.log("result from login validation: ",index);
-    console.log("user is present in database: ", result_[0].dept);
-    console.log("length of the data: ", result_.length);
+    console.log("result from login validation: ", result_);
+    // console.log("user is present in database: ", result_[0].dept);
+    // console.log("length of the data: ", result_.length);
 
     if (result_.length == 1) {
       let sql1 = `select password from employee_bd where email="${email_id}"`;
@@ -383,7 +390,7 @@ async function validateLogin(req, res) {
           process.env.SECRET_KEY,
           { expiresIn: "30days" }
         );
-        console.log("this is my token: ", token);
+        //console.log("this is my token: ", token);
 
         // let decode=jwt.verify(token,process.env.SECRET_KEY);
         // console.log(decode);
@@ -395,9 +402,10 @@ async function validateLogin(req, res) {
         res.cookie("token", token);
         // res.json("password validated...");
 
-        console.log("sending response...");
+        //console.log("sending response...");
         return sendResponse(res, 200, "login successful", { success: true });
-      } else {
+      }
+      else {
         console.log("password invalid");
         return sendResponse(res, 400, "invalid credentials", {
           success: false,
@@ -471,10 +479,8 @@ async function submitLeave(req, res) {
     // let user_id="43";
 
     let { leave_type, leave_reason, date, half } = req.body;
-    console.log(
-      "i am req.body from submit leavess...........................",
-      req.body
-    );
+    console.log("i am req.body from submit leavess...........................", req.body);
+
 
     let sql = `insert into employee_leaves(user_id,leave_type,leave_reason,leave_date,is_half) values 
     ("${user_id}","${leave_type}","${leave_reason}","${date}","${half}")`;
@@ -490,32 +496,24 @@ async function submitLeave(req, res) {
 async function validateLeaveDate(req, res, next) {
   console.log("i am inside validateLeaveDate");
   let { leave_type, leave_reason, date, half } = req.body;
-  console.log(
-    "i am req.body from validateLeaveDate...........................",
-    req.body
-  );
+  console.log("i am req.body from validateLeaveDate...........................", req.body);
   let todayDate = new Date();
 
   let selectedDate = new Date(date);
 
-  if (
-    todayDate.getFullYear() == selectedDate.getFullYear() &&
-    todayDate.getMonth() == selectedDate.getMonth() &&
-    todayDate.getDate() == selectedDate.getDate()
-  ) {
+  if (todayDate.getFullYear() == selectedDate.getFullYear() && todayDate.getMonth() == selectedDate.getMonth() && todayDate.getDate() == selectedDate.getDate()) {
     console.log("successs,         today's date");
-    next();
-  } else if (todayDate.getTime() < selectedDate.getTime()) {
+    next()
+  }
+
+  else if (todayDate.getTime() < selectedDate.getTime()) {
     console.log("successs");
-    next();
+    next()
   } else {
     console.log("Invalid Date");
-    return sendResponse(res, 500, "Invalid Date");
+    return sendResponse(res, 500, "Invalid Date")
   }
-  console.log(
-    selectedDate.getTime(),
-    "i am from leave form........................."
-  );
+  console.log(selectedDate.getTime(), "i am from leave form.........................");
 }
 
 async function cancelLeave(req, res) {
@@ -539,7 +537,7 @@ async function submitExpense(req, res) {
 
   try {
     if (!req.file) {
-      return sendResponse(res, 500, "Please upload bill file");
+      return sendResponse(res, 500, "Please upload bill file")
     }
     // ----------- FETCHING USER ID -------------
     let user_email = req.cookies.email_id;
@@ -579,23 +577,19 @@ async function submitExpense(req, res) {
 }
 
 async function validateExpenseDate(req, res, next) {
-  console.log(
-    "i am inside validateExpenseDate......................................"
-  );
+  console.log("i am inside validateExpenseDate......................................");
   let date = req.body.bill_date;
   let bill_date = new Date(date);
   let todayDate = new Date();
-  if (
-    todayDate.getFullYear() == bill_date.getFullYear() &&
-    todayDate.getMonth() == bill_date.getMonth() &&
-    todayDate.getDate() == bill_date.getDate()
-  ) {
+  if (todayDate.getFullYear() == bill_date.getFullYear() && todayDate.getMonth() == bill_date.getMonth() && todayDate.getDate() == bill_date.getDate()) {
     console.log("today's date");
     console.log("success");
     next();
-  } else if (bill_date.getTime() < todayDate.getTime()) {
+  }
+  else if (bill_date.getTime() < todayDate.getTime()) {
     next();
-  } else {
+  }
+  else {
     return sendResponse(res, 500, "Invalid Date");
   }
 }
@@ -616,15 +610,15 @@ async function cancelExpense(req, res) {
 
 // ----------------     TOKEN VALIDATION    ----------------------------------
 async function validateToken(req, res, next) {
-  console.log("inside the validate token: ");
+  //console.log("inside the validate token: ");
 
   try {
     let valid = await jwt.verify(req.cookies.token, process.env.SECRET_KEY);
-    console.log(valid);
+    //console.log(valid);
     req.userId = valid.user_id;
     next();
   } catch (error) {
-    console.log("Error from token validation: ", error.message);
+    //console.log("Error from token validation: ", error.message);
 
     // res.json("Access Denied...")
     sendResponse(res, 400, error.message);
@@ -633,15 +627,15 @@ async function validateToken(req, res, next) {
 }
 
 async function validateToken2(req, res, next) {
-  console.log("inside the validate token: ");
+  //console.log("inside the validate token: ");
 
   try {
     let valid = await jwt.verify(req.cookies.token, process.env.SECRET_KEY);
-    console.log(valid);
+    //console.log(valid);
     req.userId = valid.user_id;
     next();
   } catch (error) {
-    console.log("Error from token validation: ", error.message);
+    //console.log("Error from token validation: ", error.message);
 
     // res.json("Access Denied...")
     // sendResponse(res, 400, error.message);
@@ -785,8 +779,8 @@ async function editProfile(req, res) {
       address,
       phone,
       emergency_phone,
-      emergency_contact_person,
       permanent_address,
+      emergency_contact_person,
     ]);
     console.log(`contact info updated`);
 
@@ -1102,14 +1096,13 @@ async function editProfile(req, res) {
 function setDataFromMidl(req, res, next) {
   console.log("setDataFromMidl");
   arr = ["1", "2"];
-  req.list = arr;
+  req.list = arr
   next();
 }
 
 async function changePassword(req, res) {
   console.log("inside change password..");
   // console.log("list set:",req.list);
-
   try {
 
     let user_id = req.user_id;
@@ -1239,10 +1232,10 @@ async function getLeaves(req, res) {
     // let user_id=1;
     console.log("user id for leaves: ", user_id);
     // let sql = `select * from employee_leaves where user_id='${user_id}' `;
-    let sql = `select * ,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id='${user_id}'`;
+    let sql = `select * ,DATE_FORMAT(leave_date, '%Y-%m-%d') AS newLeave_date from employee_leaves where user_id='${user_id}' order by id desc`;
 
     let [result, index] = await db.query(sql);
-    let x = new Date(result[result.length - 1].newLeave_date).getDate();
+    // let x = new Date(result[result.length-1].newLeave_date).getDate()
     // console.log(" employee leaves:", result,x);
 
     if (result.length == 0) {
@@ -1293,7 +1286,7 @@ async function getAttendance(req, res) {
 
   var Ytoday = new Date();
   var yesterday = new Date(Ytoday);
-  console.log("afesjh;sdfjhasd", Ytoday.getDay());
+  console.log('afesjh;sdfjhasd', Ytoday.getDay());
 
   if (Ytoday.getDay() == 1) {
     yesterday.setDate(Ytoday.getDate() - 3);
@@ -1315,6 +1308,8 @@ async function getAttendance(req, res) {
   holidays.forEach((item) => {
     // console.log(item.date);
     if (yesterday == item.date) {
+      console.log("................................",yesterday);
+      
       const prev_working_day = parseInt(yesterday.slice(-2)) - 1;
 
       yesterday = `${yesterday.substr(0, 7)}-${prev_working_day}`;
@@ -1344,6 +1339,7 @@ async function getAttendance(req, res) {
   }
 
   console.log("Modify Date : ", yesterday);
+ 
 
   // ------------------------   for checkin  -------------------------------------------------
 

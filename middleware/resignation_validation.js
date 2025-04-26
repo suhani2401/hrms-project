@@ -15,7 +15,7 @@ async function resignationValidation(req, res, next) {
     const response =await resign_val .validateAsync({
       emp_id,
       emp_name,
-      contact,
+      contact,  
       email,
       reason,
     });

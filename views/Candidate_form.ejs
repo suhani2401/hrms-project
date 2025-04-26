@@ -53,7 +53,7 @@
                         <div>
                             <label for="relationshipstatus">Marital status: </label>
                             <select name="marital_status" id="rstatus">
-                                <option value="Single">Single</option>
+                                <option value="Unmarried">Unmarried</option>
                                 <option value="Married">Married</option>
                             </select>
                         </div>
@@ -91,7 +91,7 @@
                 <div id="educationContainer" class="tabcontent">
                     <div id="edudiv">
                         <div class="dynamic-field">
-                            <input type="text" name="qualification[]" placeholder="Qualification"  />
+                            <input type="text" name="qualification[]" placeholder="Qualification   ex:'HSC'"  />
                             <input type="text" name="board[]" placeholder="Board/university"  />
                             <input type="text" name="passing_year[]" placeholder="Passing Year"  class="passing-year"/>
                             <input type="text" name="percentage[]" placeholder="Percentage"  />
@@ -106,7 +106,7 @@
 
                 <div id="workContainer" class="tabcontent">
                     <label for="resume-file" id="label-resume"><i class="fa-solid fa-paperclip"></i> &nbsp;&nbsp;&nbsp;Upload Resume</label>
-                    <input type="file" name="cvFile" id="resume-file">
+                    <input type="file" name="cvFile" id="resume-file" accept=".pdf">
                     <span id="filename"></span>
                     
                     <div id="workdiv">
@@ -128,5 +128,6 @@
     </div>
 </body>
 <script src="/js/showMsg.js"></script>
+<script src="/js/loader.js"></script>
 
 </html>

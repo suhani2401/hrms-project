@@ -20,6 +20,7 @@ const resignInsert = async (req, res) => {
 
     }
 }
+
 const resignListing = async (req, res) => {
     try {
         console.log("inside resign listing");

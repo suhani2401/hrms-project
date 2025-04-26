@@ -117,7 +117,40 @@ async function handleClick(){
 
         let result =await getData('/check-out',checkOutTime);
         //showMsg('Success', 'Checkout time inserted');
-        location.reload();
+
+        console.log("result......");
+
+        if(result.statusCode == 400){
+            showMsg('Error', result.message);
+
+            document.querySelector('.btn-break-in').style.pointerEvents = 'none'
+            document.querySelector('.btn-break-in').style.background = 'var(--l-blue)'
+            document.querySelector('.btn-break-out').style.background = 'var(--l-blue)'
+            document.querySelector('.btn-break-out').style.pointerEvents = 'none'
+            document.querySelector('.btn-check-in').style.background = 'var(-l--green)';
+            document.querySelector('.btn-check-in').style.pointerEvents = 'none'
+            document.querySelector('.btn-check-out').style.background = 'var(--red)'
+            document.querySelector('.btn-check-out').style.pointerEvents = 'none'
+        }
+
+        if(result.statusCode == 200){
+            const attendanceResult = await generalFetch('/attendance');
+
+            const isEmpJustCheckIn = attendanceResult?.isEmpJustCheckIn;
+
+            if(isEmpJustCheckIn == 0){
+                document.querySelector('.btn-break-in').style.pointerEvents = 'none'
+                document.querySelector('.btn-break-in').style.background = 'var(--l-blue)'
+                document.querySelector('.btn-break-out').style.background = 'var(--l-blue)'
+                document.querySelector('.btn-break-out').style.pointerEvents = 'none'
+                document.querySelector('.btn-check-in').style.background = 'var(--green)';
+                document.querySelector('.btn-check-in').style.pointerEvents = 'auto'
+                document.querySelector('.btn-check-out').style.background = 'var(--red)'
+                document.querySelector('.btn-check-out').style.pointerEvents = 'none'
+            }
+            showMsg('Success', 'Checkout time inserted');
+        }
+        //location.reload();
 
     }
     else{

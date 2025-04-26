@@ -1,5 +1,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("basicdetail").click();
+
+
         function getCookie(cname) {
             let name = cname + "=";
             let decodedCookie = decodeURIComponent(document.cookie);
@@ -23,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             console.log(document.cookies);
         }, 1000);
+
     const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
   
     let today_date = current_date_time.split(',')[0];
@@ -39,7 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return `${temp_arr[2]}-${temp_arr[1].toString().padStart(2, '0')}-${temp_arr[0].toString().padStart(2, '0')}`;
     }
 
-    document.getElementById("basicdetail").click();
+    
+
     let fileInput = document.getElementById("resume-file");
 // console.log(fileInput);
 
@@ -83,6 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function sendData() {
 
+    loader();
     const current_date_time = new Date(Date.now()).toLocaleString('en-IN', {timeZone: 'Asia/Calcutta'});
       
     const today_date = current_date_time.split(',')[0];
@@ -107,19 +113,24 @@ async function sendData() {
         const result = await response.json();
         console.log(result);
     
-        document.getElementById("basicdetail").click();
-       if(result.statusCode != 200){
-        //console.log("here");
-        
-        showMsg("",result.message)                                                                                                                                                                                                                                 
-       }else{
-           showMsg("Registered","Thank you for Registration We will get back to you")
+        if(result.statusCode != 200){
+            //console.log("here");
+            
+            showMsg("",result.message)                                                                                                                                                                                                                                 
+        }else{
+            showMsg("Registered","Thank you for Registration We will get back to you")
+            document.getElementById("basicdetail").click();
            document.getElementById("candidateDetails").reset();
        }
     }
     else{
         showMsg('', birth_year_err);
     }
+    setTimeout(async ()=>{
+        if(document.contains(document.getElementById('loader'))){
+            document.body.removeChild(document.getElementById('loader'));
+        }
+    }, 2000);
 
 
 
@@ -143,6 +154,8 @@ function openTab(evt, tabname) {
     }
 
     const activeTab = document.getElementById(tabname);
+    console.log(activeTab);
+    
     activeTab.style.display = "block";
     activeTab.style.animation = "fadeEffect 0.5s ease-in-out";
 
@@ -185,8 +198,8 @@ function addWorkExperience() {
     const newWork = `
     <div class="dynamic-field">
         <input type="text" name="company_name[]" id="companyname" placeholder="Company Name" required>
-        <input type="text" name="from_date[]" placeholder="From" id="from">
-        <input type="text" name="to_date[]" placeholder="To" id="c">
+        <input type="date" name="from_date[]" placeholder="From" id="from">
+        <input type="date" name="to_date[]" placeholder="To" id="c">
         <input type="text" name="designation[]" placeholder="Designation" id="designation">
         <button type="button" class="remove-button" onclick="removeField(this)"><i class="fa-solid fa-minus" style="color: black;"></i></button>
     </div>`;

@@ -95,6 +95,20 @@ async function getList() {
     generateListOfHtml(data)
 }
 
+async function Expensecancel (id) {
+  if(await is_confirm("Want To Cancel Applied Expense ?")){
+    const expense_id = id.split('-')[1];
+    const result = await getData("/cancel-expense",{exp_id:expense_id}) 
+    if(result.statusCode === 500){
+      showMsg("",result.message)
+    }  else{
+      showMsg("","Expense canceled");
+    }
+    await getList();         
+    }
+};
+
+
 function generateListOfHtml(data) {
   
 
@@ -119,7 +133,6 @@ function generateListOfHtml(data) {
         Status
     </span>`
         data.data.forEach(expense => {
-      const bill_date = new Date(expense.bill_date).toLocaleDateString();
 
             html += `
     <span class="expenses employee-title">${expense.title}</span>
@@ -128,7 +141,7 @@ function generateListOfHtml(data) {
     <span class="expenses employee-bill-date">${expense.newExpense_date}</span>
     <span class="expenses employee-action "> `
             if (expense.approve_status == "pending") {
-                html += `<div class="pending-div"> <p class="pending"> ${expense.approve_status}</p>  <i id="cancel-${expense.id}" class="fa-solid fa-xmark reject"></i></div>
+                html += `<div class="pending-div"> <p class="pending"> ${expense.approve_status}</p>  <i id="cancel-${expense.id}" onclick="Expensecancel(this.id)" class="fa-solid fa-xmark reject"></i></div>
 `
             }
             if (expense.approve_status == "approved") {
@@ -142,27 +155,10 @@ function generateListOfHtml(data) {
           }
             html += `</span>`
         });
-
-       
     }
     
     document.getElementById("list-applicant").innerHTML = html;
-    data.data.forEach((expense) => {
-      if(expense.approve_status == "pending"){
-        document.getElementById(`cancel-${expense.id}`).addEventListener("click",async()=>{
-            console.log("expjkhzdhb fjd");
-          if(await is_confirm("Want To Cancel Applied Expense ?")){
-          const result = await getData("/cancel-expense",{exp_id:expense.id}) 
-          if(result.statusCode === 500){
-            showMsg("",result.message)
-          }  else{
-            showMsg("","Expense canceled");
-          }
-          await getList();         
-          }
-        })
-      }
-  });
+   
 }
 
 /*--------------------------------Filter Expense By Status------------------------------------- */

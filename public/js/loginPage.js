@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (token) {
             location.href = "/emp/dashboard"
         }
-        console.log(document.cookies);
+        // console.log(document.cookies);
     }, 1000);
 
     document

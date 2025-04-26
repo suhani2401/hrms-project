@@ -8,12 +8,25 @@ exports.breakInTime = async (req, res) => {
 
         const userId = req.userId;
         
+        //emp need to check in and not have to entry of checkout
         const empValidToBreakInQuery = `SELECT checkin_time AS checkedIn,checkout_time AS checkedOut FROM employee_checkin
                                         WHERE user_id = ${userId} AND DATE(checkin_time) = curdate();`
 
+        //check emp on break 
+        const empOnBreakQuery = `SELECT breakin_time AS breakInTime,breakout_time AS breakOutTime FROM employee_breakin 
+                                where user_id = ${userId} AND DATE(breakin_time) = CURDATE()
+                                order by breakin_time DESC
+                                limit 1;`
+        
+        const [empOnBreakResult] = await db.query(empOnBreakQuery);
+
+
         const [empValidToBreakInResult] = await db.query(empValidToBreakInQuery);
 
-        if(empValidToBreakInResult[0].checkedIn !== null && empValidToBreakInResult[0].checkedOut == null){
+        //check in true,check out false, check emp on break then can not break in
+        if(empValidToBreakInResult[0].checkedIn !== null && empValidToBreakInResult[0].checkedOut == null
+            && (empOnBreakResult.length == 0 || (empOnBreakResult[0]?.breakInTime !== null && empOnBreakResult[0]?.breakOutTime !== null))
+        ){
 
             const breakInQuery = `INSERT INTO employee_breakin (user_id)
                                                     VALUES (${userId})`
@@ -38,15 +51,15 @@ exports.breakInTime = async (req, res) => {
 
 exports.breakOutTime = async (req, res) => {
     try{
-        //const userId = parseInt(req.user_id);
         const userId = req.userId;
-        console.log("user id",userId);
         
+        //check in true, check-out false
         const empValidQuery = `SELECT checkin_time AS checkedIn,checkout_time AS checkedOut FROM employee_checkin
                                 WHERE user_id = ${userId} AND DATE(checkin_time) = curdate();`
 
         const [empValidResult] = await db.query(empValidQuery);
 
+        //emp on break
         const empOnBreakQuery = `SELECT breakin_time AS breakInTime,breakout_time AS breakOutTime FROM employee_breakin 
                                 where user_id = ${userId} AND DATE(breakin_time) = CURDATE()
                                 order by breakin_time DESC
@@ -54,6 +67,7 @@ exports.breakOutTime = async (req, res) => {
 
         const [empOnBreakResult] = await db.query(empOnBreakQuery);
 
+        //check check-in true , check-out false and break in true and break-out false
         if(empValidResult[0].checkedIn !== null && empValidResult[0].checkedOut == null &&
         empOnBreakResult[0].breakInTime !== null && empOnBreakResult[0].breakOutTime == null){
             
@@ -68,11 +82,11 @@ exports.breakOutTime = async (req, res) => {
                                     order by id DESC limit 1`
 
             const [breakOutIdResult] = await db.query(breakOutIdQuery);
-            const checkOutId = breakOutIdResult[0].id;
+            const breakOutId = breakOutIdResult[0].id;
 
             const breakOutQuery = `UPDATE employee_breakin 
                                 SET breakout_time = '${currentTimestamp}'
-                                WHERE user_id = ${userId} AND id = ${checkOutId}`
+                                WHERE user_id = ${userId} AND id = ${breakOutId}`
                 
             const [breakOutResult] = await db.query(breakOutQuery)
 

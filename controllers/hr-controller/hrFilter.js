@@ -2,7 +2,7 @@ const db = require("../../config/db");
 const { sendResponse } = require("../../helper/sendResponse");
 
 
-
+// not used this one----------------------------------------------------------------------------------------
 const filterName =async (req,res)=>{
     try {
       let name = req.body.name;
