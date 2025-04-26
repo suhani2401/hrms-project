@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         { 
           document.getElementById('loader').remove();
           document.getElementById("expenses-claim-div").style.display = "block";
-          document.getElementById("expenses-claim-div").style.width = "68`%";
+          document.getElementById("expenses-claim-div").style.width = "68%";
           document.getElementById("expenses-claim-div").style.marginLeft = "-130px"
           document.querySelectorAll('body > *:not(.wrapper)').forEach(elem =>
           {
