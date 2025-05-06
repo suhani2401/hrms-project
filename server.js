@@ -18,7 +18,10 @@ const managerMiddleware = require('./middleware/managerMiddleware');
 const { uploadNothing } = require('./middleware/multer');
 const { forget_password, forget_reset_password } = require('./controllers/hr-controller/forget_password');
 // const uploadCv = require("../config/multer");
+
+
 const app = express();
+// app.all("*",()=>{console.log("jksbcf")})
 app.use(cookieParser());
 
 app.use((error,req,res,next)=>{
@@ -67,6 +70,8 @@ app.post('/forget_password', uploadNothing,forget_password
 app.use('/emp/',empMiddleware, page_routes);
 app.use('/manager/', empMiddleware,managerMiddleware,manager_page_routes);
 app.use('/',empMiddleware,routes);
+
+
 
 app.listen(port, () => {
     console.log(`http://localhost:${port}`);

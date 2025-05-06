@@ -16,7 +16,8 @@ document.addEventListener("DOMContentLoaded", () => {
 async function getBirthday(page) {
     console.log("Birthday Page is ",page);
     try {
-        let birthdayData = await generalFetch(`/getBirthDayOfAll?page=${page}`)
+        let birthdayData = await generalFetch(`/getBirthDayOfAll?page=${page}`);
+      //  console.log(birthdayData)
 
         let string = `${birthdayData.profile_pic}`
         let image = (birthdayData.profile_pic) ? string : '/assets/user_icon.png'; 
@@ -37,6 +38,10 @@ async function getBirthday(page) {
                             <span class="btn btn-next" onclick="next()"><i class="fa-solid fa-angle-right"></i></span>
                           </div>`;
             document.getElementById('div-upcoming-birthday').innerHTML = card;
+        }else{
+          const card = `<span>${birthdayData}</span>`
+          document.getElementById('div-upcoming-birthday').innerHTML = card;
+
         }
     } catch (error) {
         console.log("Error loading birthday data",error);

@@ -6,7 +6,7 @@ const { sendResponse } = require("../helper/sendResponse");
 //localhost:3000/publicHolidays
 exports.holidays = async (req, res) => {
   const { holiday_name, holiday_date } = req.body;
-  console.log(req.body);
+  //console.log(req.body);
 
   if (!req.file) {
     return sendResponse(res, 400, "No file uploaded");
@@ -14,7 +14,7 @@ exports.holidays = async (req, res) => {
 
   try {
     let sql = `insert into holidays (holiday,date,holiday_image) values ('${holiday_name}','${holiday_date}','${req.file.secure_url}')`;
-    // console.log(sql);
+    // //console.log(sql);
 
 
     let [holidayResult] = await conn.query(sql);
@@ -25,7 +25,7 @@ exports.holidays = async (req, res) => {
       holidayResult
     );
   } catch (error) {
-    console.log(error);
+    //console.log(error);
     return sendResponse(res, 500, "Failed to insert holiday", error);
   }
 };
@@ -33,7 +33,7 @@ exports.holidays = async (req, res) => {
 // localhost:3000/holidaysAll?page=1
 exports.getHolidays = async (req, res) => {
   const date = new Date();
-  console.log(req.query);
+  // //console.log(req.query);
   
   let year = date.getFullYear()
   try {
@@ -47,8 +47,8 @@ exports.getHolidays = async (req, res) => {
     let offset = page - (1 % totalHoliday);
 
     let [holidayAllResult] = await conn.query(sql, [offset]);
-    console.log(sql);
-    console.log(holidayAllResult);
+    //console.log(sql);
+    //console.log(holidayAllResult);
     if (holidayAllResult.length == 0) {
       return sendResponse(res, 200, "No Holiday Found")
     }
@@ -66,8 +66,8 @@ exports.getHolidays = async (req, res) => {
 // localhost:3000/holidaysAll?holidayId=1
 exports.updateHolidays = async (req, res) => {
   const { holidayId } = req.query;
-  console.log("Updating Holiday having ID:", holidayId);
-  console.log("Form Data Received:", req.body);
+  //console.log("Updating Holiday having ID:", holidayId);
+  //console.log("Form Data Received:", req.body);
 
   const data = req.body;
   try {
@@ -77,7 +77,7 @@ exports.updateHolidays = async (req, res) => {
       data.holiday_date,
       holidayId,
     ]);
-    console.log("Updated Holiday result is ", updatedHolidayResult);
+    //console.log("Updated Holiday result is ", updatedHolidayResult);
     return sendResponse(res, 200, "Holiday Updated Successfully");
   } catch (error) {
     return sendResponse(res, 500, "Failed To Update Holiday", error);
@@ -87,11 +87,11 @@ exports.updateHolidays = async (req, res) => {
 //localhost:3000/deleteHoliday?holidayId=12
 exports.deleteHolidays = async (req, res) => {
   const { holidayId } = req.query;
-  console.log("Updating Holiday having ID:", holidayId);
+  //console.log("Updating Holiday having ID:", holidayId);
 
   try {
     let sql = `update holidays set is_deleted = true where id = ${holidayId}`;
-    console.log(sql);
+    //console.log(sql);
     let [deleteHolidayResult] = await conn.query(sql);
     return sendResponse(res, 200, "Holiday deleted successfully");
   } catch (error) {
@@ -108,7 +108,7 @@ exports.viewHolidays = async (req, res) => {
     sendResponse(res, 200, "holidays fetched successfully", holidayResult)
   }
   catch (error) {
-    console.log(error);
+    //console.log(error);
     sendResponse(res, 500, "error in fetching holiday data", error);
 
   }
