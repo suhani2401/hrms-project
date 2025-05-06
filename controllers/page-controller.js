@@ -6,7 +6,7 @@ exports.dashboard = (req,res)=>{
     res.setHeader('Cache-Control', 'no-store')
 
         const user = req.cookies.token
-        console.log(".....................................", user);
+        //console.log(".....................................", user);
         if(!user){
             res.redirect('../login')
         }
@@ -17,7 +17,7 @@ exports.hotline = (req,res)=>{
     res.setHeader('Cache-Control', 'no-store')
 
         const user = req.cookies.token
-        console.log(".....................................", user);
+        //console.log(".....................................", user);
         if(!user){
             res.redirect('../login')
         }
