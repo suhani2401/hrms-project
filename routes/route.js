@@ -18,7 +18,7 @@ const { checkOutTime } = require("../controllers/checkInAndOut");
 const { breakInTime } = require("../controllers/breakInAndOut");
 const { breakOutTime } = require("../controllers/breakInAndOut");
 const { comment, getComments, addComment } = require("../controllers/comment");
-const { attendance } = require("../controllers/attendance");
+const { dashboardSummary } = require("../controllers/dashboardSummary");
 const { attendanceSummary } = require("../controllers/attendanceSummary");
 // const upload = multer()
 const routes = express.Router();
@@ -325,7 +325,7 @@ routes.get("/break-out", upload.none(), validateToken, breakOutTime);
 routes.post("/comment/add", validateToken, upload.none(), addComment);
 routes.get("/comment/view", validateToken, getComments);
 
-routes.get("/attendance", validateToken, attendance);
+routes.get("/attendance", validateToken, dashboardSummary);
 routes.post("/emp/attendance", validateToken, attendanceSummary);
 
 module.exports = routes;

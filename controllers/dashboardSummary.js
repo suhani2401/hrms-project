@@ -3,7 +3,7 @@ const { getISTTime } = require("../helper/getISTTime");
 const { sendResponse } = require("../helper/sendResponse");
 
 
-exports.attendance = async(req, res) => {
+exports.dashboardSummary = async(req, res) => {
 
     try{
 
