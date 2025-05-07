@@ -126,15 +126,8 @@ exports.attendanceSummary = async(req, res) => {
             const hours = checkInArray[4].slice(0,2);
             const minute = checkInArray[4].slice(3,5);
             
-            if(hours >= 10 ){
-                if(hours == 10){
-                    if(minute > 30){
-                        lateCount++;
-                    }
-                }
-                else{
-                    lateCount++;
-                }
+            if(hours >= 10 || (hours == 10 && minute > 30)){
+                lateCount++;
             }
 
             //date 
